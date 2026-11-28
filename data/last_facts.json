@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T19:29+00:00",
+ "generated_utc": "2026-11-28T19:30+00:00",
  "window": {
   "start_utc": "2026-11-30T08:00:00+00:00",
   "end_utc": "2026-12-01T08:00:00+00:00",
@@ -8,18 +8,18 @@
   "is_monday": true
  },
  "indicators": {
-  "price": 59315.0,
-  "ema20_d": 64394.0,
-  "ema50_d": 70646.5,
-  "ema200_d": 74343.6,
-  "rsi14_d": 25.6,
-  "rsi14_4h": 40.9,
-  "macd_hist_d": 94.8,
-  "macd_hist_4h": -127.4,
+  "price": 59304.8,
+  "ema20_d": 64393.1,
+  "ema50_d": 70646.1,
+  "ema200_d": 74343.5,
+  "rsi14_d": 25.5,
+  "rsi14_4h": 40.8,
+  "macd_hist_d": 94.2,
+  "macd_hist_4h": -128.2,
   "atr14_d": 2883.4,
   "atr14_4h": 986.7,
-  "chg_24h_pct": -1.01,
-  "chg_7d_pct": -1.5
+  "chg_24h_pct": -1.03,
+  "chg_7d_pct": -1.51
  },
  "sessions": {
   "asia_high": null,
@@ -29,7 +29,7 @@
   "week_open": 61271,
   "weekend": {
    "cme_friday_close_approx": 59737,
-   "move_since_pct": -0.7,
+   "move_since_pct": -0.72,
    "weekend_high": 60266,
    "weekend_low": 58935,
    "note": "CME gap ≈ فاصلهٔ قیمت فعلی تا بستهٔ جمعهٔ CME؛ اغلب (نه همیشه) پر می‌شود"
@@ -114,17 +114,17 @@
  },
  "derivatives": {
   "hyperliquid": {
-   "funding_hourly": -1.15382e-05,
-   "funding_annualized_pct": -10.11,
-   "open_interest_btc": 36091.1932,
-   "open_interest_usd": 2139269386,
-   "mark_price": 59274.0,
-   "day_volume_usd": 1383881323.1610684
+   "funding_hourly": -1.15999e-05,
+   "funding_annualized_pct": -10.16,
+   "open_interest_btc": 36090.7327,
+   "open_interest_usd": 2139133818,
+   "mark_price": 59271.0,
+   "day_volume_usd": 1384053570.8254194
   },
   "deribit_perp": {
    "funding_8h": -2.8e-07,
    "funding_annualized_pct": -0.03,
-   "open_interest_usd": 808753950
+   "open_interest_usd": 808794700
   },
   "options": {
    "put_call_oi_ratio": 0.81,
@@ -133,16 +133,16 @@
    "max_pain": 62000.0
   },
   "dvol": {
-   "dvol": 53.78,
+   "dvol": 53.79,
    "dvol_7d_avg": 53.61,
-   "dvol_24h_change": 2.12
+   "dvol_24h_change": 2.13
   },
-  "funding_annualized_pct_avg": -5.07,
-  "hl_oi_btc": 36091.1932
+  "funding_annualized_pct_avg": -5.09,
+  "hl_oi_btc": 36090.7327
  },
  "coinbase_premium": {
-  "premium_now_pct": -0.1041,
-  "premium_24h_avg_pct": -0.1067
+  "premium_now_pct": -0.0939,
+  "premium_24h_avg_pct": -0.1063
  },
  "macro": {
   "DXY": {
@@ -201,11 +201,15 @@
   },
   "momentum": {
    "score": -0.96,
-   "why": "RSI 4h=40.9، MACD 4h منفی"
+   "why": "RSI 4h=40.8، MACD 4h منفی"
   },
   "funding": {
    "score": 0.4,
-   "why": "فاندینگ سالانه ≈ -5.07٪"
+   "why": "فاندینگ سالانه ≈ -5.09٪"
+  },
+  "open_interest": {
+   "score": 0.0,
+   "why": "OI تقریباً ثابت؛ تغییر OI -0.0٪ از اجرای قبل"
   },
   "fear_greed": {
    "score": 1.0,
@@ -221,24 +225,24 @@
   },
   "coinbase_premium": {
    "score": -2.0,
-   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.107٪"
+   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.106٪"
   }
  },
- "composite_score": -0.627,
+ "composite_score": -0.563,
  "bias": "bearish",
  "range": {
-  "sigma_pct": 3.19,
-  "sigma_iv_pct": 2.81,
+  "sigma_pct": 3.2,
+  "sigma_iv_pct": 2.82,
   "sigma_atr_pct": 3.04,
   "multiplier": 1.1,
-  "center": 59166,
+  "center": 59171,
   "range_68": [
-   57276,
-   61057
+   57281,
+   61062
   ],
   "range_95": [
-   55386,
-   62947
+   55390,
+   62953
   ]
  },
  "news_scored": [],
