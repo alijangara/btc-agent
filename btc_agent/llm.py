@@ -19,22 +19,31 @@ def _ask_json(model, system, user, max_tokens=4000):
     tool = {"name": "submit", "description": "Submit the final answer as structured JSON in `data`.",
             "input_schema": {"type": "object", "properties": {"data": {}}, "required": ["data"]}}
     last = None
-    for _ in range(2):
+    choice = {"type": "tool", "name": "submit"}
+    for _ in range(3):
         try:
             msg = _client().messages.create(
                 model=model, max_tokens=max_tokens, system=system + "\n\nSubmit your answer via the `submit` tool, in its `data` field.",
                 messages=[{"role": "user", "content": user}],
-                tools=[tool], tool_choice={"type": "tool", "name": "submit"})
+                tools=[tool], tool_choice=choice)
+            texts = []
             for b in msg.content:
+                if getattr(b, "type", "") == "text":
+                    texts.append(b.text)
                 if getattr(b, "type", "") == "tool_use":
                     data = b.input.get("data")
                     if isinstance(data, str):          # گاهی مدل JSON را به‌صورت رشته می‌دهد
                         data = json.loads(re.search(r"[\[{].*[\]}]", data, re.S).group(0))
                     if data is not None:
                         return data
+            m = re.search(r"[\[{].*[\]}]", "".join(texts), re.S)  # اگر مدل ابزار را صدا نزد
+            if m:
+                return json.loads(m.group(0))
             raise ValueError("no tool output")
         except Exception as e:  # noqa: BLE001
             last = e
+            if "tool_choice" in str(e):     # بعضی مدل‌ها اجبار به ابزار را پشتیبانی نمی‌کنند
+                choice = {"type": "auto"}
             log.info("LLM attempt failed: %s", e)
     raise last
 
@@ -109,7 +118,7 @@ def write_report(facts):
         return None
     try:
         return _ask_json(REPORT_MODEL, REPORT_SYSTEM,
-                         "FACTS:\n" + json.dumps(facts, ensure_ascii=False, default=str), max_tokens=3000)
+                         "FACTS:\n" + json.dumps(facts, ensure_ascii=False, default=str), max_tokens=8000)
     except Exception as e:  # noqa: BLE001
         log.warning("report LLM failed: %s", e)
         return None
