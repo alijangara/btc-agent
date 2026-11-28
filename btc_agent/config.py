@@ -12,9 +12,9 @@ SIGNAL_STATS_FILE = DATA_DIR / "signal_stats.json"
 LAST_REPORT_FILE = DATA_DIR / "last_report.txt"
 
 # --- کلیدها ---
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "").strip()  # فاصله/خط اضافهٔ کپی‌شده حذف شود
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()  # فاصله/خط اضافهٔ کپی‌شده حذف شود
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()  # فاصله/خط اضافهٔ کپی‌شده حذف شود
 
 # --- مدل‌ها (قابل تغییر بدون دست‌زدن به کد) ---
 NEWS_MODEL = os.getenv("NEWS_MODEL", "claude-haiku-5-5")      # امتیازدهی اخبار: سریع و ارزان
