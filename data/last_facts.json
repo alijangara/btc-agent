@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T19:36+00:00",
+ "generated_utc": "2026-11-28T19:49+00:00",
  "window": {
   "start_utc": "2026-11-30T08:00:00+00:00",
   "end_utc": "2026-12-01T08:00:00+00:00",
@@ -8,18 +8,18 @@
   "is_monday": true
  },
  "indicators": {
-  "price": 59292.8,
-  "ema20_d": 64391.9,
-  "ema50_d": 70645.6,
-  "ema200_d": 74343.4,
-  "rsi14_d": 25.5,
-  "rsi14_4h": 40.7,
-  "macd_hist_d": 93.4,
-  "macd_hist_4h": -129.0,
+  "price": 59346.6,
+  "ema20_d": 64397.0,
+  "ema50_d": 70647.7,
+  "ema200_d": 74343.9,
+  "rsi14_d": 25.6,
+  "rsi14_4h": 41.1,
+  "macd_hist_d": 96.8,
+  "macd_hist_4h": -125.5,
   "atr14_d": 2883.4,
   "atr14_4h": 986.7,
-  "chg_24h_pct": -1.05,
-  "chg_7d_pct": -1.53
+  "chg_24h_pct": -0.96,
+  "chg_7d_pct": -1.44
  },
  "sessions": {
   "asia_high": null,
@@ -29,7 +29,7 @@
   "week_open": 61271,
   "weekend": {
    "cme_friday_close_approx": 59737,
-   "move_since_pct": -0.74,
+   "move_since_pct": -0.65,
    "weekend_high": 60266,
    "weekend_low": 58935,
    "note": "CME gap ≈ فاصلهٔ قیمت فعلی تا بستهٔ جمعهٔ CME؛ اغلب (نه همیشه) پر می‌شود"
@@ -114,17 +114,17 @@
  },
  "derivatives": {
   "hyperliquid": {
-   "funding_hourly": -1.05231e-05,
-   "funding_annualized_pct": -9.22,
-   "open_interest_btc": 36063.40484,
-   "open_interest_usd": 2137081307,
-   "mark_price": 59259.0,
-   "day_volume_usd": 1367778397.002979
+   "funding_hourly": -9.8674e-06,
+   "funding_annualized_pct": -8.64,
+   "open_interest_btc": 36059.47796,
+   "open_interest_usd": 2138759757,
+   "mark_price": 59312.0,
+   "day_volume_usd": 1373206940.0634217
   },
   "deribit_perp": {
    "funding_8h": -2.8e-07,
    "funding_annualized_pct": -0.03,
-   "open_interest_usd": 809535630
+   "open_interest_usd": 809105440
   },
   "options": {
    "put_call_oi_ratio": 0.81,
@@ -137,11 +137,11 @@
    "dvol_7d_avg": 53.61,
    "dvol_24h_change": 2.11
   },
-  "funding_annualized_pct_avg": -4.62,
-  "hl_oi_btc": 36063.40484
+  "funding_annualized_pct_avg": -4.33,
+  "hl_oi_btc": 36059.47796
  },
  "coinbase_premium": {
-  "premium_now_pct": -0.0934,
+  "premium_now_pct": -0.0844,
   "premium_24h_avg_pct": -0.1059
  },
  "macro": {
@@ -200,16 +200,16 @@
    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
   },
   "momentum": {
-   "score": -0.96,
-   "why": "RSI 4h=40.7، MACD 4h منفی"
+   "score": -0.94,
+   "why": "RSI 4h=41.1، MACD 4h منفی"
   },
   "funding": {
    "score": 0.4,
-   "why": "فاندینگ سالانه ≈ -4.62٪"
+   "why": "فاندینگ سالانه ≈ -4.33٪"
   },
   "open_interest": {
    "score": 0.0,
-   "why": "OI تقریباً ثابت؛ تغییر OI +0.0٪ از اجرای قبل"
+   "why": "OI تقریباً ثابت؛ تغییر OI -0.0٪ از اجرای قبل"
   },
   "fear_greed": {
    "score": 1.0,
@@ -228,25 +228,25 @@
    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.106٪"
   },
   "news": {
-   "score": -0.05,
-   "why": "امتیاز وزنی اخبار -0.05"
+   "score": -0.03,
+   "why": "امتیاز وزنی اخبار -0.03"
   }
  },
- "composite_score": -0.501,
+ "composite_score": -0.496,
  "bias": "bearish",
  "range": {
   "sigma_pct": 3.19,
   "sigma_iv_pct": 2.81,
   "sigma_atr_pct": 3.04,
   "multiplier": 1.1,
-  "center": 59174,
+  "center": 59229,
   "range_68": [
-   57284,
-   61065
+   57338,
+   61121
   ],
   "range_95": [
-   55393,
-   62955
+   55446,
+   63012
   ]
  },
  "news_scored": [
@@ -258,7 +258,7 @@
    "importance": 4,
    "priced_in": true,
    "category": "macro_fed",
-   "reason_fa": "BTC زیر ۵۹ هزار دلار؛ افت اخیر در بازار سهام صعودی رخ داد"
+   "reason_fa": "ریزش زیر ۵۹ هزار دلار؛ اثر کوتاه‌مدت منفی، بازار در حال واکنش"
   },
   {
    "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
@@ -268,7 +268,7 @@
    "importance": 3,
    "priced_in": false,
    "category": "altcoins",
-   "reason_fa": "درخواست حذف WLFI مرتبط با خانواده ترامپ؛ ریسک اعتماد بازار"
+   "reason_fa": "درخواست حذف WLFI؛ فشار منفی روی توکن‌های مرتبط با ترامپ"
   },
   {
    "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
@@ -276,29 +276,29 @@
    "published": "11-28 09:32",
    "sentiment": -1,
    "importance": 3,
-   "priced_in": false,
+   "priced_in": true,
    "category": "altcoins",
-   "reason_fa": "سقوط WLFI و خروج اتر؛ احساس منفی اما محدود به یک توکن"
+   "reason_fa": "سقوط WLFI و خروج اتر؛ بیشتر اثر روی توکن خودش"
   },
   {
-   "title": "Bitcoin whales pile into BTC despite shrinking profit cushion",
-   "source": "cointelegraph.com",
-   "published": "11-27 19:23",
+   "title": "Binance Fully Lifts Withdrawal Suspension a Month After $6.3 Billion Hack",
+   "source": "bitcoinmagazine.com",
+   "published": "11-27 18:00",
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "رفع تعلیق برداشت بایننس؛ خبر بازیابی، ولی قبلاً منتشر شده"
+  },
+  {
+   "title": "Russia’s VTB Opens Bitcoin Trading as Central Bank Finalizes Crypto Test",
+   "source": "bitcoinmagazine.com",
+   "published": "11-27 17:06",
    "sentiment": 1,
    "importance": 3,
    "priced_in": false,
-   "category": "whales_onchain",
-   "reason_fa": "خرید نهنگ‌ها در Q4 با وجود افت؛ نشانه انباشت احتمالی"
-  },
-  {
-   "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
-   "source": "decrypt.co",
-   "published": "11-28 17:01",
-   "sentiment": 1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "بانک ژاپن بررسی استیبل‌کوین و توکن‌سازی؛ اثر بلندمدت و محدود"
+   "category": "adoption",
+   "reason_fa": "ورود بانک روسی VTB به معاملات بیت‌کوین؛ پذیرش نهادی مثبت"
   },
   {
    "title": "Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.",
@@ -308,7 +308,7 @@
    "importance": 2,
    "priced_in": false,
    "category": "exchange_hack",
-   "reason_fa": "عدم انتشار گزارش هک Bybit؛ اعتماد به صرافی‌ها را کم می‌کند"
+   "reason_fa": "شفافیت ضعیف درباره هک بای‌بیت؛ ریسک اعتماد کوتاه‌مدت"
   },
   {
    "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
@@ -318,17 +318,17 @@
    "importance": 2,
    "priced_in": true,
    "category": "other",
-   "reason_fa": "نظر بدبینانه درباره ارزش بیت‌کوین؛ وضعیت خرسی شناخته‌شده است"
+   "reason_fa": "نظر بدبینانه درباره ارزش بیت‌کوین؛ در بازار خرسی تازه نیست"
   },
   {
-   "title": "Franklin Templeton makes room for HYPE in crypto index ETF",
+   "title": "ASEAN+3 agrees on initiative to explore crypto payments cooperation",
    "source": "cointelegraph.com",
-   "published": "11-27 21:15",
+   "published": "11-28 10:31",
    "sentiment": 1,
    "importance": 2,
    "priced_in": false,
-   "category": "etf_flows",
-   "reason_fa": "ورود HYPE به شاخص Franklin؛ اثر مثبت کوچک روی آلت‌کوین"
+   "category": "adoption",
+   "reason_fa": "همکاری آسه‌آن+۳ برای پرداخت کریپتو؛ اثر کوتاه‌مدت کم"
   },
   {
    "title": "4 Scary Bitcoin Charts That Suggest This Bear Market Is Different",
@@ -337,38 +337,18 @@
    "sentiment": -1,
    "importance": 2,
    "priced_in": true,
-   "category": "other",
-   "reason_fa": "شکست مدل‌های بلندمدت قیمت؛ نگرانی شناخته‌شده در بازار خرسی"
+   "category": "whales_onchain",
+   "reason_fa": "زیر مدل‌های بلندمدت؛ تحلیل شناخته‌شده و تکراری"
   },
   {
-   "title": "$7 Billion in Bitcoin Options Just Expired: Here’s What It Means",
-   "source": "decrypt.co",
-   "published": "11-27 18:16",
-   "sentiment": -1,
-   "importance": 2,
-   "priced_in": true,
-   "category": "derivatives",
-   "reason_fa": "انقضای ۷ میلیارد دلاری اختیار؛ هجینگ نزولی اما از قبل قابل پیش‌بینی"
-  },
-  {
-   "title": "Binance Fully Lifts Withdrawal Suspension a Month After $6.3 Billion Hack",
-   "source": "bitcoinmagazine.com",
-   "published": "11-27 18:00",
-   "sentiment": 1,
-   "importance": 2,
-   "priced_in": true,
-   "category": "exchange_hack",
-   "reason_fa": "رفع تعلیق برداشت Binance؛ بهبود اعتماد اما خبر قدیمی"
-  },
-  {
-   "title": "Russia’s VTB Opens Bitcoin Trading as Central Bank Finalizes Crypto Test",
-   "source": "bitcoinmagazine.com",
-   "published": "11-27 17:06",
+   "title": "Bitcoin whales pile into BTC despite shrinking profit cushion",
+   "source": "cointelegraph.com",
+   "published": "11-27 19:23",
    "sentiment": 1,
    "importance": 2,
    "priced_in": false,
-   "category": "adoption",
-   "reason_fa": "VTB معامله بیت‌کوین را باز کرد؛ پذیرش نهادی روسیه بیشتر شد"
+   "category": "whales_onchain",
+   "reason_fa": "خرید نهنگ‌ها در فصل نزولی؛ نشانه نسبتاً مثبت"
   },
   {
    "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
@@ -378,7 +358,27 @@
    "importance": 2,
    "priced_in": false,
    "category": "regulation",
-   "reason_fa": "بانک مرکزی لتونی نسبت به ذخیره بیت‌کوین محتاط است؛ اثر محدود"
+   "reason_fa": "بانک مرکزی لتونی نسبت به ذخیره بیت‌کوین محتاط است؛ اثر ناچیز"
+  },
+  {
+   "title": "AI Usage Is Soaring But Spending Has Stalled. Here's What It Means",
+   "source": "decrypt.co",
+   "published": "11-28 18:01",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "تحلیل هوش مصنوعی؛ تأثیر مستقیم کم بر بیت‌کوین"
+  },
+  {
+   "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
+   "source": "decrypt.co",
+   "published": "11-28 17:01",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "بررسی بانک ژاپن درباره استیبل‌کوین؛ خبر کلی و بلندمدت"
   },
   {
    "title": "Bitcoin recovery needs USDT supply growth: CryptoQuant, K33 weighs AI threat to Bitcoin, and more",
@@ -388,7 +388,7 @@
    "importance": 2,
    "priced_in": true,
    "category": "whales_onchain",
-   "reason_fa": "تحلیل CryptoQuant درباره رشد USDT؛ تکراری و نامطمئن"
+   "reason_fa": "رشد عرضه USDT لازم برای بازیابی؛ تکرار نظر قبلی"
   },
   {
    "title": "Could AI Break Bitcoin? Not Yet, Research Firm K33 Says",
@@ -398,7 +398,7 @@
    "importance": 2,
    "priced_in": true,
    "category": "other",
-   "reason_fa": "K33: خطر کوانتومی/ریاضی فعلاً اثبات نشده؛ ترس تکراری"
+   "reason_fa": "ریسک کوانتومی/هوش مصنوعی فعلاً اثبات نشده؛ نگرانی تکراری"
   }
  ],
  "track_record": null,
