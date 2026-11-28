@@ -1,0 +1,135 @@
+"""تحلیلگر: امتیازدهی اخبار (Haiku) و نوشتن گزارش سه‌سناریویی (Sonnet) با Claude API."""
+import json
+import logging
+import re
+
+from .config import ANTHROPIC_API_KEY, NEWS_MODEL, REPORT_MODEL
+
+log = logging.getLogger("btc_agent")
+
+
+def _client():
+    import anthropic  # فقط وقتی کلید هست لازم می‌شود
+    return anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
+
+
+def _ask_json(model, system, user, max_tokens=4000):
+    msg = _client().messages.create(model=model, max_tokens=max_tokens, system=system,
+                                    messages=[{"role": "user", "content": user}])
+    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+    m = re.search(r"[\[{].*[\]}]", text, re.S)
+    if not m:
+        raise ValueError("no JSON in model output")
+    return json.loads(m.group(0))
+
+
+# ---------------------------------------------------------------- اخبار
+NEWS_SYSTEM = """You are a crypto-macro news analyst. For each headline, judge its likely effect on the
+BTC price over the NEXT 24 HOURS. Return ONLY a JSON array, one object per headline:
+{"id": int, "sentiment": -2..2 (negative=bearish), "importance": 1..5,
+ "priced_in": true if the market has very likely already reacted (old news, follow-up, widely expected),
+ "category": one of ["etf_flows","macro_fed","regulation","whales_onchain","exchange_hack","adoption",
+                     "derivatives","mining","geopolitics","altcoins","other"],
+ "reason_fa": short Persian reason, max 12 words}
+Ignore pure price-recap articles (importance 1). Be skeptical of hype and promotional content."""
+
+
+def score_news(items):
+    if not items or not ANTHROPIC_API_KEY:
+        return None, []
+    payload = [{"id": i["id"], "title": i["title"], "summary": i["summary"][:200],
+                "source": i["source"], "published_utc": i["published"]} for i in items]
+    try:
+        scored = _ask_json(NEWS_MODEL, NEWS_SYSTEM, json.dumps(payload, ensure_ascii=False))
+    except Exception as e:  # noqa: BLE001
+        log.warning("news scoring failed: %s", e)
+        return None, []
+    by_id = {i["id"]: i for i in items}
+    num = den = 0.0
+    out = []
+    for s in scored:
+        it = by_id.get(s.get("id"))
+        if not it:
+            continue
+        w = float(s.get("importance", 1)) * (0.4 if s.get("priced_in") else 1.0)
+        num += float(s.get("sentiment", 0)) * w
+        den += w
+        out.append({**it, **s})
+    out.sort(key=lambda x: (-x.get("importance", 0), -abs(x.get("sentiment", 0))))
+    # امتیاز کل بین ۲- و ۲+؛ با den+5 تا وقتی خبر مهمی نیست نمره به صفر میل کند
+    return round(num / (den + 5), 3) if out else None, out
+
+
+# ---------------------------------------------------------------- گزارش
+REPORT_SYSTEM = """You are a disciplined Bitcoin market analyst writing the morning brief for a trader in
+London, BEFORE the London open. You receive a JSON of FACTS computed by code.
+
+HARD RULES:
+- Use ONLY numbers that appear in FACTS. Never invent prices, levels, flows or events.
+- The base-case range must lie inside FACTS.range.range_95; prefer edges near real levels
+  (supply/demand zones, swing levels, POC/VAH/VAL, Asia high/low) from FACTS.
+- Every scenario needs a concrete trigger level and an invalidation level.
+- If data sources failed (FACTS.data_status), say what is missing and lower confidence.
+- If a high-impact US event is in FACTS.calendar, warn and give its UTC time.
+- Write in Persian, keeping trading terms in English (e.g. supply zone, POC, funding, liquidity sweep).
+- Probabilistic language only. No financial advice, no position sizing.
+
+Return ONLY this JSON:
+{"bias": "bullish|bearish|neutral",
+ "confidence": "low|medium|high",
+ "headline_fa": "one-line summary",
+ "base_case": {"low": number, "high": number, "probability_pct": number, "text_fa": "..."},
+ "bull_case": {"trigger": number, "targets": [number], "invalidation": number, "probability_pct": number, "text_fa": "..."},
+ "bear_case": {"trigger": number, "targets": [number], "invalidation": number, "probability_pct": number, "text_fa": "..."},
+ "london_open_playbook_fa": "what to watch in the first 2 hours of London (Asia high/low sweeps etc.)",
+ "key_levels": [{"price": number, "type": "support|resistance|demand|supply|poc|other", "note_fa": "..."}],
+ "drivers_fa": ["top 3-5 drivers, each one line"],
+ "warnings_fa": ["event risk, data gaps, crowded positioning..."]}
+Probabilities of the three cases should sum to ~100."""
+
+
+def write_report(facts):
+    if not ANTHROPIC_API_KEY:
+        return None
+    try:
+        return _ask_json(REPORT_MODEL, REPORT_SYSTEM,
+                         "FACTS:\n" + json.dumps(facts, ensure_ascii=False, default=str), max_tokens=3000)
+    except Exception as e:  # noqa: BLE001
+        log.warning("report LLM failed: %s", e)
+        return None
+
+
+def validate(report, facts):
+    """جلوی عددسازی را می‌گیرد: محدودهٔ اصلی باید داخل محدودهٔ ۹۵٪ آماری باشد."""
+    lo95, hi95 = facts["range"]["range_95"]
+    bc = report.get("base_case", {})
+    try:
+        lo, hi = float(bc["low"]), float(bc["high"])
+        if not (lo95 <= lo < hi <= hi95):
+            raise ValueError
+    except (KeyError, TypeError, ValueError):
+        bc["low"], bc["high"] = facts["range"]["range_68"]
+        report.setdefault("warnings_fa", []).append("محدودهٔ پیشنهادی مدل نامعتبر بود؛ محدودهٔ آماری ۶۸٪ جایگزین شد.")
+    report["base_case"] = bc
+    return report
+
+
+def rule_based_report(facts):
+    """اگر کلید Claude نباشد یا خطا بدهد، گزارش ساده بدون LLM."""
+    r = facts["range"]
+    lv = facts["levels"]
+    res = lv["resistances"][0]["price"] if lv["resistances"] else r["range_68"][1]
+    sup = lv["supports"][0]["price"] if lv["supports"] else r["range_68"][0]
+    return {
+        "bias": facts["bias"], "confidence": "low",
+        "headline_fa": "گزارش خودکار بدون LLM (فقط محاسبات)",
+        "base_case": {"low": r["range_68"][0], "high": r["range_68"][1], "probability_pct": 68,
+                      "text_fa": "محدودهٔ آماری ±۱σ بر اساس DVOL و ATR."},
+        "bull_case": {"trigger": res, "targets": [r["range_95"][1]], "invalidation": sup,
+                      "probability_pct": 16, "text_fa": "تثبیت بالای اولین مقاومت."},
+        "bear_case": {"trigger": sup, "targets": [r["range_95"][0]], "invalidation": res,
+                      "probability_pct": 16, "text_fa": "شکست اولین حمایت."},
+        "london_open_playbook_fa": "به واکنش قیمت به سقف و کف سشن آسیا دقت کن.",
+        "key_levels": [], "drivers_fa": [f"{k}: {v['why']}" for k, v in facts["signals"].items()],
+        "warnings_fa": ["کلید Claude API تنظیم نشده یا خطا داده است."],
+    }
