@@ -1,22 +1,22 @@
-<b>₿ 59,347</b> (-1.0٪) | 🔴 نزولی | اطمینان کم
-<i>BTC زیر همهٔ EMAها و در رنج تنگ بالای حمایت ۵۸٬۷۸۰؛ سوگیری نزولیِ ضعیف.</i>
-<code>Mon 30 Nov 08:00</code> → ۲۴ ساعت
+<b>₿ 59,312</b> (-1.0%) | 🔴 Bearish | Confidence low
+<i>BTC sits near 59.3k below all key EMAs, with a mild bearish tilt while oversold conditions cap downside.</i>
+<code>Mon 30 Nov 08:00</code> → 24h
 
-📊 <b>رنج اصلی (45٪):</b> 58,780 – 60,386
-📈 <b>بالای 60,386</b> → 61,622 / 62,249 <i>(ابطال 58,780)</i>
-📉 <b>زیر 58,780</b> → 57,300 / 55,130 <i>(ابطال 59,915)</i>
-σ روزانه 3.19٪ | رنج ۹۵٪: 55,446–63,012
+📊 <b>Base range (50%):</b> 58,000 – 60,400
+📈 <b>Above 60,386</b> → 60,996 / 61,663 <i>(invalidation 58,780)</i>
+📉 <b>Below 58,780</b> → 57,300 / 55,130 <i>(invalidation 59,915)</i>
+Daily σ 3.22% | 95% range: 55,382–62,996
 
-🕗 <b>لندن:</b> Asia high/low در دسترس نیست؛ prev day low ۵۸٬۷۹۲ و high ۶۲٬۲۴۹ را برای liquidity sweep رصد کنید. تأیید بعد از sweep مهم‌تر از اولین حرکت است.
+🕗 <b>London:</b> Asia high/low are unavailable, so use the weekend range 58,935–60,266 as the reference. Watch for a sweep of 58,935 or 60,266 and whether it holds.
 
-🎯 <b>سطوح:</b>
-62,249 · prev day high، supply
-60,386 · مقاومت کلیدی رنج
-59,915 · مقاومت نزدیک
-58,780 · دو بار تست‌شده
-57,300 · لبهٔ پایین demand
-55,130 · حمایت عمیق‌تر
+🎯 <b>Levels:</b>
+62,249 · Prev-day high, supply
+60,386 · Range-top resistance
+60,011 · 30-day POC
+59,737 · CME Friday close
+58,780 · Double-touch support
+57,300 · Demand zone base
 
-⚠️ Asia high/low هنوز موجود نیست؛ اطمینان پایین است.
-⚠️ رویداد پرریسک آمریکایی در تقویم نیست؛ نقدینگی Monday کم است.
-<i>تحلیل احتمالاتی؛ توصیهٔ مالی نیست.</i>
+⚠️ Asia session data is missing, so confidence is lower.
+⚠️ WLFI and Tether headlines add risk-off pressure.
+<i>Probabilistic analysis, not financial advice.</i>
