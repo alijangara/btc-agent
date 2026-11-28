@@ -3,7 +3,7 @@ import json
 import logging
 import re
 
-from .config import ANTHROPIC_API_KEY, NEWS_MODEL, REPORT_MODEL
+from .config import ANTHROPIC_API_KEY, NEWS_MODEL, REPORT_MODEL, REPORT_STYLE
 
 log = logging.getLogger("btc_agent")
 
@@ -113,11 +113,18 @@ Return this JSON object (in `data`):
 Probabilities of the three cases should sum to ~100."""
 
 
+SHORT_RULES = """
+BREVITY MODE (mobile): every text_fa field max ONE short sentence; london_open_playbook_fa max 2 short
+sentences; key_levels max 6 (note_fa max 4 words); drivers_fa max 3 items; warnings_fa max 2 items,
+each under 12 words. Do not add a financial-advice disclaimer (the app adds one)."""
+
+
 def write_report(facts):
     if not ANTHROPIC_API_KEY:
         return None
+    system = REPORT_SYSTEM + (SHORT_RULES if REPORT_STYLE == "short" else "")
     try:
-        return _ask_json(REPORT_MODEL, REPORT_SYSTEM,
+        return _ask_json(REPORT_MODEL, system,
                          "FACTS:\n" + json.dumps(facts, ensure_ascii=False, default=str), max_tokens=8000)
     except Exception as e:  # noqa: BLE001
         log.warning("report LLM failed: %s", e)

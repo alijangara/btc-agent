@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 from . import analysis as A
 from . import collectors as C
 from . import evaluator, llm, report, signals
-from .config import LAST_REPORT_FILE, LONDON_TZ, STATE_FILE
+from .config import LAST_REPORT_FILE, LONDON_TZ, REPORT_STYLE, STATE_FILE
 from .http import safe
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -98,7 +98,8 @@ def run(dry_run=False, offline=False):
     rep = llm.validate(rep, facts) if isinstance(rep, dict) else llm.rule_based_report(facts)
 
     # ---------- ۴. ارسال و ثبت
-    text = report.format_report(rep, facts, track)
+    fmt = report.format_short if REPORT_STYLE == "short" else report.format_report
+    text = fmt(rep, facts, track)
     LAST_REPORT_FILE.write_text(text)
     (STATE_FILE.parent / "last_facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=1, default=str))
     if dry_run or offline:

@@ -20,6 +20,9 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()  # فاصله/خط 
 NEWS_MODEL = os.getenv("NEWS_MODEL", "claude-haiku-5-5")      # امتیازدهی اخبار: سریع و ارزان
 REPORT_MODEL = os.getenv("REPORT_MODEL", "claude-sonnet-5-5")  # گزارش نهایی: دقیق‌تر
 
+# --- سبک گزارش: "short" (کوتاه، مناسب موبایل) یا "long" (کامل) ---
+REPORT_STYLE = os.getenv("REPORT_STYLE", "short").strip().lower() or "short"
+
 # --- بازار ---
 LONDON_TZ = "Europe/London"
 LONDON_OPEN_HOUR = 8            # ساعت باز شدن لندن به وقت محلی لندن

@@ -79,6 +79,38 @@ def format_report(rep, facts, track):
     return "\n".join(lines)
 
 
+def format_short(rep, facts, track):
+    ind, r = facts["indicators"], facts["range"]
+    ws = facts["window"]
+    bc, bu, be = rep.get("base_case", {}), rep.get("bull_case", {}), rep.get("bear_case", {})
+    tg = lambda c: " / ".join(_n(t) for t in c.get("targets", [])[:2])  # noqa: E731
+    lines = [
+        f"<b>₿ {_n(ind['price'])}</b> ({ind['chg_24h_pct']:+.1f}٪) | {BIAS_FA.get(rep.get('bias'), rep.get('bias'))} "
+        f"| اطمینان {CONF_FA.get(rep.get('confidence'), '?')}",
+        f"<i>{e(rep.get('headline_fa'))}</i>",
+        f"<code>{ws['start_london']}</code> → ۲۴ ساعت",
+        "",
+        f"📊 <b>رنج اصلی ({bc.get('probability_pct', '?')}٪):</b> {_n(bc.get('low'))} – {_n(bc.get('high'))}",
+        f"📈 <b>بالای {_n(bu.get('trigger'))}</b> → {tg(bu)} <i>(ابطال {_n(bu.get('invalidation'))})</i>",
+        f"📉 <b>زیر {_n(be.get('trigger'))}</b> → {tg(be)} <i>(ابطال {_n(be.get('invalidation'))})</i>",
+        f"σ روزانه {r['sigma_pct']}٪ | رنج ۹۵٪: {_n(r['range_95'][0])}–{_n(r['range_95'][1])}",
+        "",
+        f"🕗 <b>لندن:</b> {e(rep.get('london_open_playbook_fa'))}",
+    ]
+    lv = sorted(rep.get("key_levels", []), key=lambda x: -float(x.get("price", 0)))[:6]
+    if lv:
+        lines += ["", "🎯 <b>سطوح:</b>"] + [f"{_n(x.get('price'))} · {e(x.get('note_fa') or x.get('type'))}" for x in lv]
+    if rep.get("warnings_fa"):
+        lines += [""] + [f"⚠️ {e(w)}" for w in rep["warnings_fa"][:2]]
+    if track:
+        lines.append(f"📒 کارنامه ({track['n']} روز): رنج {track['range_hit_pct']}٪ | جهت {track['bias_hit_pct']}٪")
+    failed = [k for k, v in facts["data_status"].items() if v not in ("ok", "skipped")]
+    if failed:
+        lines.append(f"<i>منابع ناموفق: {', '.join(failed)}</i>")
+    lines.append("<i>تحلیل احتمالاتی؛ توصیهٔ مالی نیست.</i>")
+    return "\n".join(lines)
+
+
 def send_telegram(text):
     if not (TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID):
         log.info("Telegram not configured; skipping send")
