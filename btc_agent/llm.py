@@ -14,18 +14,34 @@ def _client():
 
 
 def _ask_json(model, system, user, max_tokens=4000):
-    msg = _client().messages.create(model=model, max_tokens=max_tokens, system=system,
-                                    messages=[{"role": "user", "content": user}])
-    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
-    m = re.search(r"[\[{].*[\]}]", text, re.S)
-    if not m:
-        raise ValueError("no JSON in model output")
-    return json.loads(m.group(0))
+    """خروجی را از طریق tool use می‌گیرد تا JSON همیشه معتبر باشد (گیومه در متن فارسی مشکلی نسازد).
+    خروجی در فیلد data قرار می‌گیرد. یک بار دوباره تلاش می‌کند."""
+    tool = {"name": "submit", "description": "Submit the final answer as structured JSON in `data`.",
+            "input_schema": {"type": "object", "properties": {"data": {}}, "required": ["data"]}}
+    last = None
+    for _ in range(2):
+        try:
+            msg = _client().messages.create(
+                model=model, max_tokens=max_tokens, system=system + "\n\nSubmit your answer via the `submit` tool, in its `data` field.",
+                messages=[{"role": "user", "content": user}],
+                tools=[tool], tool_choice={"type": "tool", "name": "submit"})
+            for b in msg.content:
+                if getattr(b, "type", "") == "tool_use":
+                    data = b.input.get("data")
+                    if isinstance(data, str):          # گاهی مدل JSON را به‌صورت رشته می‌دهد
+                        data = json.loads(re.search(r"[\[{].*[\]}]", data, re.S).group(0))
+                    if data is not None:
+                        return data
+            raise ValueError("no tool output")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            log.info("LLM attempt failed: %s", e)
+    raise last
 
 
 # ---------------------------------------------------------------- اخبار
 NEWS_SYSTEM = """You are a crypto-macro news analyst. For each headline, judge its likely effect on the
-BTC price over the NEXT 24 HOURS. Return ONLY a JSON array, one object per headline:
+BTC price over the NEXT 24 HOURS. Return a JSON array (in `data`), one object per headline:
 {"id": int, "sentiment": -2..2 (negative=bearish), "importance": 1..5,
  "priced_in": true if the market has very likely already reacted (old news, follow-up, widely expected),
  "category": one of ["etf_flows","macro_fed","regulation","whales_onchain","exchange_hack","adoption",
@@ -74,7 +90,7 @@ HARD RULES:
 - Write in Persian, keeping trading terms in English (e.g. supply zone, POC, funding, liquidity sweep).
 - Probabilistic language only. No financial advice, no position sizing.
 
-Return ONLY this JSON:
+Return this JSON object (in `data`):
 {"bias": "bullish|bearish|neutral",
  "confidence": "low|medium|high",
  "headline_fa": "one-line summary",
