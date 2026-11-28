@@ -39,6 +39,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REPORT_STYLE: ${{ vars.REPORT_STYLE || 'short' }}   # برای گزارش کامل: long
+          REPORT_LANG: ${{ vars.REPORT_LANG || 'en' }}         # برای فارسی: fa
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python -m btc_agent.main --dry-run

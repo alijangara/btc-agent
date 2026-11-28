@@ -23,6 +23,9 @@ REPORT_MODEL = os.getenv("REPORT_MODEL", "claude-sonnet-5-5")  # گزارش نه
 # --- سبک گزارش: "short" (کوتاه، مناسب موبایل) یا "long" (کامل) ---
 REPORT_STYLE = os.getenv("REPORT_STYLE", "short").strip().lower() or "short"
 
+# --- زبان گزارش: "en" (انگلیسی) یا "fa" (فارسی) ---
+REPORT_LANG = os.getenv("REPORT_LANG", "en").strip().lower() or "en"
+
 # --- بازار ---
 LONDON_TZ = "Europe/London"
 LONDON_OPEN_HOUR = 8            # ساعت باز شدن لندن به وقت محلی لندن
