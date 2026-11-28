@@ -1,0 +1,260 @@
+{
+ "generated_utc": "2026-11-28T19:29+00:00",
+ "window": {
+  "start_utc": "2026-11-30T08:00:00+00:00",
+  "end_utc": "2026-12-01T08:00:00+00:00",
+  "start_london": "Mon 30 Nov 08:00",
+  "end_london": "Tue 01 Dec 08:00",
+  "is_monday": true
+ },
+ "indicators": {
+  "price": 59315.0,
+  "ema20_d": 64394.0,
+  "ema50_d": 70646.5,
+  "ema200_d": 74343.6,
+  "rsi14_d": 25.6,
+  "rsi14_4h": 40.9,
+  "macd_hist_d": 94.8,
+  "macd_hist_4h": -127.4,
+  "atr14_d": 2883.4,
+  "atr14_4h": 986.7,
+  "chg_24h_pct": -1.01,
+  "chg_7d_pct": -1.5
+ },
+ "sessions": {
+  "asia_high": null,
+  "asia_low": null,
+  "prev_day_high": 62249,
+  "prev_day_low": 58792,
+  "week_open": 61271,
+  "weekend": {
+   "cme_friday_close_approx": 59737,
+   "move_since_pct": -0.7,
+   "weekend_high": 60266,
+   "weekend_low": 58935,
+   "note": "CME gap ≈ فاصلهٔ قیمت فعلی تا بستهٔ جمعهٔ CME؛ اغلب (نه همیشه) پر می‌شود"
+  }
+ },
+ "levels": {
+  "supports": [
+   {
+    "price": 58780.0,
+    "touches": 2
+   },
+   {
+    "price": 57300.0,
+    "touches": 1
+   },
+   {
+    "price": 55130.0,
+    "touches": 1
+   }
+  ],
+  "resistances": [
+   {
+    "price": 59915.0,
+    "touches": 1
+   },
+   {
+    "price": 60386.0,
+    "touches": 1
+   },
+   {
+    "price": 60996.0,
+    "touches": 1
+   },
+   {
+    "price": 61622.0,
+    "touches": 1
+   }
+  ]
+ },
+ "zones": {
+  "demand": [
+   {
+    "low": 57300,
+    "high": 58640,
+    "tests": 0,
+    "formed": "11-25 12:00"
+   }
+  ],
+  "supply": [
+   {
+    "low": 61663,
+    "high": 62249,
+    "tests": 0,
+    "formed": "11-27 08:00"
+   },
+   {
+    "low": 68900,
+    "high": 69134,
+    "tests": 0,
+    "formed": "11-13 16:00"
+   },
+   {
+    "low": 71460,
+    "high": 71701,
+    "tests": 0,
+    "formed": "11-12 20:00"
+   }
+  ]
+ },
+ "volume_profile": {
+  "days": 30,
+  "poc": 65015,
+  "vah": 74543,
+  "val": 57765,
+  "low_volume_nodes": [
+   67500,
+   67915,
+   71229,
+   73300,
+   79514
+  ]
+ },
+ "derivatives": {
+  "hyperliquid": {
+   "funding_hourly": -1.15382e-05,
+   "funding_annualized_pct": -10.11,
+   "open_interest_btc": 36091.1932,
+   "open_interest_usd": 2139269386,
+   "mark_price": 59274.0,
+   "day_volume_usd": 1383881323.1610684
+  },
+  "deribit_perp": {
+   "funding_8h": -2.8e-07,
+   "funding_annualized_pct": -0.03,
+   "open_interest_usd": 808753950
+  },
+  "options": {
+   "put_call_oi_ratio": 0.81,
+   "key_expiry": "2026-12-04",
+   "key_expiry_oi_btc": 29799,
+   "max_pain": 62000.0
+  },
+  "dvol": {
+   "dvol": 53.78,
+   "dvol_7d_avg": 53.61,
+   "dvol_24h_change": 2.12
+  },
+  "funding_annualized_pct_avg": -5.07,
+  "hl_oi_btc": 36091.1932
+ },
+ "coinbase_premium": {
+  "premium_now_pct": -0.1041,
+  "premium_24h_avg_pct": -0.1067
+ },
+ "macro": {
+  "DXY": {
+   "last": 104.01,
+   "chg_1d_pct": 0.328,
+   "chg_5d_pct": 0.106,
+   "corr_30d_with_btc": -0.08,
+   "as_of": "2026-11-27"
+  },
+  "Nasdaq100_fut": {
+   "last": 26765.0,
+   "chg_1d_pct": 2.547,
+   "chg_5d_pct": 0.619,
+   "corr_30d_with_btc": 0.6,
+   "as_of": "2026-11-27"
+  },
+  "SP500_fut": {
+   "last": 7308.25,
+   "chg_1d_pct": 1.563,
+   "chg_5d_pct": 1.542,
+   "corr_30d_with_btc": 0.6,
+   "as_of": "2026-11-27"
+  },
+  "Gold": {
+   "last": 3639.6001,
+   "chg_1d_pct": 2.936,
+   "chg_5d_pct": -1.245,
+   "corr_30d_with_btc": 0.45,
+   "as_of": "2026-11-27"
+  },
+  "US10Y": {
+   "last": 4.936,
+   "chg_1d_pct": 1.815,
+   "chg_5d_pct": -2.296,
+   "corr_30d_with_btc": 0.21,
+   "as_of": "2026-11-27"
+  },
+  "USDJPY": {
+   "last": 159.515,
+   "chg_1d_pct": 0.147,
+   "chg_5d_pct": 0.367,
+   "corr_30d_with_btc": 0.21,
+   "as_of": "2026-11-28"
+  }
+ },
+ "fear_greed": {
+  "value": 10,
+  "label": "Extreme Fear",
+  "week_ago": 11
+ },
+ "calendar": [],
+ "signals": {
+  "trend": {
+   "score": -1.8,
+   "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
+  },
+  "momentum": {
+   "score": -0.96,
+   "why": "RSI 4h=40.9، MACD 4h منفی"
+  },
+  "funding": {
+   "score": 0.4,
+   "why": "فاندینگ سالانه ≈ -5.07٪"
+  },
+  "fear_greed": {
+   "score": 1.0,
+   "why": "شاخص ترس و طمع 10 (Extreme Fear)"
+  },
+  "dxy": {
+   "score": -1.09,
+   "why": "DXY روز قبل +0.33٪"
+  },
+  "nasdaq": {
+   "score": 2.0,
+   "why": "نزدک فیوچرز +2.55٪، همبستگی ۳۰ روزه 0.6"
+  },
+  "coinbase_premium": {
+   "score": -2.0,
+   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.107٪"
+  }
+ },
+ "composite_score": -0.627,
+ "bias": "bearish",
+ "range": {
+  "sigma_pct": 3.19,
+  "sigma_iv_pct": 2.81,
+  "sigma_atr_pct": 3.04,
+  "multiplier": 1.1,
+  "center": 59166,
+  "range_68": [
+   57276,
+   61057
+  ],
+  "range_95": [
+   55386,
+   62947
+  ]
+ },
+ "news_scored": [],
+ "track_record": null,
+ "data_status": {
+  "binance_1h": "ok",
+  "binance_1d": "ok",
+  "coinbase_premium": "ok",
+  "hyperliquid": "ok",
+  "deribit_perp": "ok",
+  "deribit_dvol": "ok",
+  "deribit_options": "ok",
+  "macro_yahoo": "ok",
+  "fear_greed": "ok",
+  "calendar": "ok",
+  "news": "ok",
+  "news_llm": "failed/no key"
+ }
+}
