@@ -21,8 +21,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements-ml.txt
-      - name: Download history, backtest, train
-        run: python -m ml.train
+      - name: Download history, backtest, train (stage 1)
+        run: python -m ml.train --cache
+      - name: Setup backtest and ML filter (stage 2)
+        run: python -m ml.setups --cache
       - name: Save results
         if: always()
         run: |
