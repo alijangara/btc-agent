@@ -1,28 +1,28 @@
-<b>₿ 58,442</b> (-2.6%) | 🔴 Bearish | Confidence low
-<i>BTC is weak below 58,832 resistance, with a likely range of 57,300–59,915 before the NY open.</i>
+<b>₿ 58,316</b> (-2.8%) | 🔴 Bearish | Confidence low
+<i>BTC is weak near 58.3k after oversold selling, with a likely range of 57.3k–59.9k into the NY open.</i>
 <code>NY open: Tue 01 Dec 14:30 London time</code>
 
 📊 <b>Base range (50%):</b> 57,300 – 59,915
-📈 <b>Above 59,915</b> → 60,386 / 60,998 <i>(invalidation 58,832)</i>
+📈 <b>Above 58,832</b> → 59,915 / 60,386 <i>(invalidation 58,237)</i>
 📉 <b>Below 58,237</b> → 57,300 / 55,130 <i>(invalidation 58,832)</i>
-Daily σ 2.84% | 95% range: 54,984–61,615
+Daily σ 2.85% | 95% range: 54,871–61,503
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
 Entry <b>58,832</b> | Stop <b>59,100</b> (risk 0.46%)
 Targets: 58,237 (2.22R) / 57,300 (5.72R)
-<i>Selling a rally into the 3-touch 58,832 resistance fits the bearish bias, with a stop above it and R:R about 2.2 to target 1.</i>
+<i>Selling a rally into the triple-touch 58,832 resistance fits the bearish bias, with a stop above it and reward:risk of about 2.2.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Asia and London high/low data are missing, so use prior-day high 60,652 and low 58,308 as sweep references. ISM and JOLTS land at 15:00 UTC, 10:00 NY, after the open.
+🕗 <b>NY open:</b> Asia/London highs and lows are not available, so watch the 58,237 and 58,832 edges for sweeps and rejections. ISM and JOLTS land at 15:00 UTC, after the NY open.
 
 🎯 <b>Levels:</b>
 60,011 · 30-day POC
 59,915 · Range top
-58,832 · Three-touch resistance
-58,237 · Nearest support
+58,832 · Three touches
+58,237 · Near prior-day low
 57,300 · Next support
-55,130 · Deeper swing support
+55,130 · Deeper support
 
-⚠️ ISM and JOLTS at 15:00 UTC (10:00 NY); Asia/London data missing.
-⚠️ Oversold RSI means sharp squeezes are possible.
+⚠️ Asia/London session levels missing; confidence lowered.
+⚠️ ISM and JOLTS at 15:00 UTC (10:00 NY).
 <i>Probabilistic analysis, not financial advice.</i>
