@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from .config import FORECAST_HOURS, LONDON_OPEN_HOUR, LONDON_TZ
+from .config import FORECAST_HOURS, LONDON_TZ, NY_CLOSE, NY_OPEN, NY_TZ
 
 
 # ---------------------------------------------------------------- اندیکاتورها
@@ -139,51 +139,57 @@ def volume_profile(h1, days=30, bins=120):
 
 
 # ---------------------------------------------------------------- سشن‌ها
-def london_window(now=None):
-    """زمان باز شدن بعدی (یا امروزِ) لندن به UTC و پایان افق پیش‌بینی."""
+def ny_window(now=None):
+    """زمان باز شدن بعدی (یا امروزِ) نیویورک به UTC، پایان افق پیش‌بینی و پایان اعتبار معامله."""
     now = now or datetime.now(timezone.utc)
-    lon = now.astimezone(ZoneInfo(LONDON_TZ))
-    open_local = lon.replace(hour=LONDON_OPEN_HOUR, minute=0, second=0, microsecond=0)
-    if lon >= open_local + timedelta(hours=4):   # اگر خیلی دیر اجرا شد، روز کاری بعد
+    ny = now.astimezone(ZoneInfo(NY_TZ))
+    open_local = ny.replace(hour=NY_OPEN[0], minute=NY_OPEN[1], second=0, microsecond=0)
+    if ny >= open_local + timedelta(hours=3):    # اگر خیلی دیر اجرا شد، روز کاری بعد
         open_local += timedelta(days=1)
     while open_local.weekday() >= 5:
         open_local += timedelta(days=1)
+    close_local = open_local.replace(hour=NY_CLOSE[0], minute=NY_CLOSE[1])
     start = open_local.astimezone(timezone.utc)
-    return start, start + timedelta(hours=FORECAST_HOURS)
+    return start, start + timedelta(hours=FORECAST_HOURS), close_local.astimezone(timezone.utc)
+
+
+def _hl(df):
+    return (round(float(df.high.max())), round(float(df.low.min()))) if len(df) else (None, None)
 
 
 def sessions(h1, window_start):
-    lon = ZoneInfo(LONDON_TZ)
-    ws_local = window_start.astimezone(lon)
-    asia_start = ws_local.replace(hour=0).astimezone(timezone.utc)
-    asia = h1[(h1.index >= asia_start) & (h1.index < window_start)]
+    """سقف و کف سشن آسیا و لندنِ همان روز، روز قبل، و (دوشنبه‌ها) آخر هفته و گپ CME."""
+    lon, ny_tz = ZoneInfo(LONDON_TZ), ZoneInfo(NY_TZ)
+    ny_open_local = window_start.astimezone(ny_tz)
+    day_lon = window_start.astimezone(lon).replace(hour=0, minute=0, second=0, microsecond=0)
+    asia_s, london_s = day_lon.astimezone(timezone.utc), day_lon.replace(hour=8).astimezone(timezone.utc)
+    asia = h1[(h1.index >= asia_s) & (h1.index < london_s)]
+    london = h1[(h1.index >= london_s) & (h1.index < window_start)]
+    prev_s = asia_s - timedelta(days=1)
+    prev = h1[(h1.index >= prev_s) & (h1.index < asia_s)]
     day = h1.index[-1].normalize()
-    prev = h1[(h1.index >= day - pd.Timedelta(days=1)) & (h1.index < day)]
-    week_start = day - pd.Timedelta(days=day.weekday())
-    week = h1[h1.index >= week_start]
-    out = {
-        "asia_high": round(float(asia.high.max())) if len(asia) else None,
-        "asia_low": round(float(asia.low.min())) if len(asia) else None,
-        "prev_day_high": round(float(prev.high.max())) if len(prev) else None,
-        "prev_day_low": round(float(prev.low.min())) if len(prev) else None,
-        "week_open": round(float(week.open.iloc[0])) if len(week) else None,
-    }
-    # دوشنبه: حرکت آخر هفته و گپ تقریبی CME (بستهٔ جمعه ساعت ۱۶ شیکاگو)
-    if ws_local.weekday() == 0:
+    week = h1[h1.index >= day - pd.Timedelta(days=day.weekday())]
+    out = {}
+    out["asia_high"], out["asia_low"] = _hl(asia)
+    out["london_high_so_far"], out["london_low_so_far"] = _hl(london)
+    out["prev_day_high"], out["prev_day_low"] = _hl(prev)
+    out["week_open"] = round(float(week.open.iloc[0])) if len(week) else None
+    out["note"] = "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+    # دوشنبه: حرکت آخر هفته و گپ CME (بستهٔ جمعه ۱۶:۰۰ و بازگشایی یکشنبه ۱۷:۰۰ شیکاگو)
+    if ny_open_local.weekday() == 0:
         chi = ZoneInfo("America/Chicago")
-        fri = (ws_local - timedelta(days=3)).astimezone(chi).replace(hour=16, minute=0, second=0, microsecond=0)
-        fri_utc = fri.astimezone(timezone.utc)
-        before = h1[h1.index <= fri_utc]
-        weekend = h1[h1.index > fri_utc]
-        if len(before) and len(weekend):
-            cme_close = float(before.close.iloc[-1])
-            now_p = float(h1.close.iloc[-1])
+        base = ny_open_local.astimezone(chi)
+        fri = (base - timedelta(days=3)).replace(hour=16, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+        sun = (base - timedelta(days=1)).replace(hour=17, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+        before, at_sun = h1[h1.index <= fri], h1[h1.index <= sun]
+        weekend = h1[(h1.index > fri) & (h1.index <= sun)]
+        if len(before) and len(at_sun) and len(weekend):
+            fc, so = float(before.close.iloc[-1]), float(at_sun.close.iloc[-1])
             out["weekend"] = {
-                "cme_friday_close_approx": round(cme_close),
-                "move_since_pct": round((now_p / cme_close - 1) * 100, 2),
-                "weekend_high": round(float(weekend.high.max())),
-                "weekend_low": round(float(weekend.low.min())),
-                "note": "CME gap ≈ فاصلهٔ قیمت فعلی تا بستهٔ جمعهٔ CME؛ اغلب (نه همیشه) پر می‌شود",
+                "cme_friday_close_approx": round(fc), "cme_sunday_open_approx": round(so),
+                "cme_gap_pct": round((so / fc - 1) * 100, 2),
+                "weekend_high": round(float(weekend.high.max())), "weekend_low": round(float(weekend.low.min())),
+                "note": "CME gap between Friday close and Sunday open often (not always) gets filled.",
             }
     return out
 

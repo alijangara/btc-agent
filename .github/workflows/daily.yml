@@ -1,11 +1,13 @@
-name: BTC London Brief
+name: BTC NY Brief
 
 on:
   schedule:
-    # دوشنبه تا جمعه ساعت ۰۵:۳۰ UTC (زمستان ۰۵:۳۰ و تابستان ۰۶:۳۰ به وقت لندن)
-    # اجرای زمان‌بندی‌شدهٔ گیت‌هاب ممکن است چند دقیقه تا نیم ساعت دیرتر شروع شود
-    - cron: "30 5 * * 1-5"
-  workflow_dispatch:        # دکمهٔ Run workflow برای اجرای دستی و تست
+    # هدف: یک ساعت قبل از باز شدن نیویورک (۰۸:۳۰ به وقت نیویورک).
+    # چون گیت‌هاب گاهی تا یک ساعت دیر اجرا می‌کند و ساعت تابستانی آمریکا و انگلیس فرق دارد،
+    # چند بار روشن می‌شود و btc_agent/gate.py فقط یکی را (در زمان درست) اجرا می‌کند.
+    - cron: "0,30 12-13 * * 1-5"
+    - cron: "0 14 * * 1-5"
+  workflow_dispatch:        # دکمهٔ Run workflow برای اجرای دستی (بدون دروازهٔ زمانی)
     inputs:
       dry_run:
         description: "فقط اجرا، بدون ارسال به تلگرام"
@@ -26,14 +28,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Time gate
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 btc_agent/gate.py
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.should_run == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - if: steps.gate.outputs.should_run == 'true'
+        run: pip install -r requirements.txt
 
       - name: Run agent
+        if: steps.gate.outputs.should_run == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -48,7 +62,7 @@ jobs:
           fi
 
       - name: Save predictions
-        if: always()
+        if: always() && steps.gate.outputs.should_run == 'true'
         run: |
           git config user.name "btc-agent"
           git config user.email "btc-agent@users.noreply.github.com"
@@ -57,7 +71,7 @@ jobs:
           git push || true
 
       - name: Upload report
-        if: always()
+        if: always() && steps.gate.outputs.should_run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: brief-${{ github.run_id }}

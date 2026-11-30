@@ -45,11 +45,53 @@ def evaluate(h1):
             "bias_correct": p["bias"] == actual_dir,
             "signal_hits": {k: (v > 0) == (ret > 0) for k, v in p.get("signals", {}).items() if abs(v) >= 0.25},
         }
+        if (p.get("trade") or {}).get("action") in ("long", "short"):
+            p["result"]["trade"] = simulate_trade(p["trade"], h1, pd.Timestamp(p["made_at"]),
+                                                  pd.Timestamp(p["trade_valid_until"]), end)
         changed = True
     if changed:
         save_all(preds)
         _update_signal_stats(preds)
     return track_record(preds)
+
+
+def simulate_trade(t, h1, made_at, valid_until, end):
+    """با کندل‌های ۱ ساعته: آیا ورود فعال شد؟ اول حد ضرر خورد یا تارگت ۱؟ نتیجه به R.
+    محافظه‌کارانه: اگر در یک کندل هم حد ضرر و هم تارگت لمس شده باشد، ضرر حساب می‌شود.
+    اگر تا پایان افق (۲۴ ساعت بعد از باز شدن نیویورک) هیچ‌کدام نخورد، با قیمت آخر بسته می‌شود."""
+    sign = 1 if t["action"] == "long" else -1
+    entry, stop, t1 = t["entry"], t["stop"], t["targets"][0]
+    t2 = t["targets"][1] if len(t["targets"]) > 1 else None
+    risk = (entry - stop) * sign
+    c = h1[(h1.index >= made_at.ceil("h")) & (h1.index < end)]
+    filled_at = None
+    for ts, row in c.iterrows():
+        if ts >= valid_until:
+            break
+        if t["entry_type"] == "market":
+            hit = True
+        elif t["entry_type"] == "limit":
+            hit = row.low <= entry if sign == 1 else row.high >= entry
+        else:  # stop / breakout
+            hit = row.high >= entry if sign == 1 else row.low <= entry
+        if hit:
+            filled_at = ts
+            break
+    if filled_at is None:
+        return {"filled": False}
+    after = c[c.index >= filled_at]
+    for i, (ts, row) in enumerate(after.iterrows()):
+        stop_hit = row.low <= stop if sign == 1 else row.high >= stop
+        t1_hit = (row.high >= t1 if sign == 1 else row.low <= t1) and i > 0   # تارگت از کندل بعدی
+        if stop_hit:
+            return {"filled": True, "filled_at": str(filled_at), "outcome": "stop", "r": -1.0, "exit_at": str(ts)}
+        if t1_hit:
+            rest = after.iloc[i:]
+            t2_hit = bool(t2 and ((rest.high >= t2).any() if sign == 1 else (rest.low <= t2).any()))
+            return {"filled": True, "filled_at": str(filled_at), "outcome": "target1", "r": round((t1 - entry) * sign / risk, 2),
+                    "t2_reached": t2_hit, "exit_at": str(ts)}
+    last = float(after.close.iloc[-1])
+    return {"filled": True, "outcome": "open_at_end", "r": round((last - entry) * sign / risk, 2)}
 
 
 def _update_signal_stats(preds):
@@ -70,8 +112,16 @@ def track_record(preds, last=20):
         return None
     n = len(done)
     pct = lambda key: round(100 * sum(p["result"][key] for p in done) / n)  # noqa: E731
-    return {"n": n, "range_hit_pct": pct("range_held"), "close_in_range_pct": pct("close_in_range"),
-            "in_95_pct": pct("in_95"), "bias_hit_pct": pct("bias_correct")}
+    out = {"n": n, "range_hit_pct": pct("range_held"), "close_in_range_pct": pct("close_in_range"),
+           "in_95_pct": pct("in_95"), "bias_hit_pct": pct("bias_correct")}
+    trades = [p["result"]["trade"] for p in done if (p["result"].get("trade") or {}).get("filled")]
+    proposed = sum(1 for p in done if "trade" in p["result"])
+    if trades:
+        rs = [x["r"] for x in trades]
+        out["trades"] = {"proposed": proposed, "n": len(trades),
+                         "win_pct": round(100 * sum(r > 0 for r in rs) / len(rs)),
+                         "avg_r": round(sum(rs) / len(rs), 2), "total_r": round(sum(rs), 2)}
+    return out
 
 
 def record(facts, rep):
@@ -85,5 +135,7 @@ def record(facts, rep):
         "range_68": facts["range"]["range_68"], "range_95": facts["range"]["range_95"],
         "bias": rep.get("bias", facts["bias"]), "composite": facts["composite_score"],
         "signals": {k: v["score"] for k, v in facts["signals"].items()},
+        "trade": rep.get("trade"),
+        "trade_valid_until": facts["window"]["trade_valid_until_utc"],
     })
     save_all(preds)

@@ -27,9 +27,15 @@ REPORT_STYLE = os.getenv("REPORT_STYLE", "short").strip().lower() or "short"
 REPORT_LANG = os.getenv("REPORT_LANG", "en").strip().lower() or "en"
 
 # --- بازار ---
-LONDON_TZ = "Europe/London"
-LONDON_OPEN_HOUR = 8            # ساعت باز شدن لندن به وقت محلی لندن
-FORECAST_HOURS = 24             # افق پیش‌بینی از لحظهٔ باز شدن لندن
+LONDON_TZ = "Europe/London"     # برای نمایش زمان‌ها به وقت تو و سشن لندن
+NY_TZ = "America/New_York"
+NY_OPEN = (9, 30)               # باز شدن بازار سهام نیویورک به وقت محلی نیویورک
+REPORT_LEAD_MIN = 60            # گزارش چند دقیقه قبل از باز شدن نیویورک برسد
+NY_CLOSE = (16, 0)              # معامله‌ای که تا این ساعت فعال نشده، باطل است
+FORECAST_HOURS = 24             # افق پیش‌بینی از لحظهٔ باز شدن نیویورک
+
+# --- معامله ---
+MIN_RR = 1.5                    # حداقل نسبت سود به ضرر تا تارگت اول
 
 # --- منابع خبری (RSS رایگان) ---
 NEWS_FEEDS = [
@@ -66,4 +72,4 @@ SIGNAL_WEIGHTS = {
 }
 
 HTTP_TIMEOUT = 20
-USER_AGENT = "Mozilla/5.0 (btc-london-agent; +https://github.com)"
+USER_AGENT = "Mozilla/5.0 (btc-ny-agent; +https://github.com)"

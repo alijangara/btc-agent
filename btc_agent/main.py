@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 from . import analysis as A
 from . import collectors as C
 from . import evaluator, llm, report, signals
-from .config import LAST_REPORT_FILE, LONDON_TZ, REPORT_STYLE, STATE_FILE
+from .config import LAST_REPORT_FILE, LONDON_TZ, NY_TZ, REPORT_STYLE, STATE_FILE
 from .http import safe
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -26,9 +26,9 @@ def run(dry_run=False, offline=False):
         offline_data.patch(C)
     status = {}
     now = datetime.now(timezone.utc)
-    win_start, win_end = A.london_window(now)
-    lon = ZoneInfo(LONDON_TZ)
-    monday = win_start.astimezone(lon).weekday() == 0
+    win_start, win_end, trade_until = A.ny_window(now)
+    lon, ny = ZoneInfo(LONDON_TZ), ZoneInfo(NY_TZ)
+    monday = win_start.astimezone(ny).weekday() == 0
 
     # ---------- ۱. جمع‌آوری
     h1 = safe("binance_1h", C.binance_klines, status, "1h", 1440)
@@ -68,9 +68,11 @@ def run(dry_run=False, offline=False):
 
     facts = {
         "generated_utc": now.isoformat(timespec="minutes"),
-        "window": {"start_utc": win_start.isoformat(), "end_utc": win_end.isoformat(),
-                   "start_london": win_start.astimezone(lon).strftime("%a %d %b %H:%M"),
-                   "end_london": win_end.astimezone(lon).strftime("%a %d %b %H:%M"),
+        "window": {"ny_open_utc": win_start.isoformat(), "start_utc": win_start.isoformat(),
+                   "end_utc": win_end.isoformat(), "trade_valid_until_utc": trade_until.isoformat(),
+                   "ny_open_london_time": win_start.astimezone(lon).strftime("%a %d %b %H:%M"),
+                   "ny_close_london_time": trade_until.astimezone(lon).strftime("%H:%M"),
+                   "now_london_time": now.astimezone(lon).strftime("%H:%M"),
                    "is_monday": monday},
         "indicators": ind,
         "sessions": A.sessions(h1, win_start),
@@ -108,8 +110,12 @@ def run(dry_run=False, offline=False):
         report.send_telegram(text)
     if not offline:
         evaluator.record(facts, rep)
-        STATE_FILE.write_text(json.dumps({"hl_oi_btc": deriv["hl_oi_btc"], "price": price,
-                                          "at": now.isoformat()}))
+        state = {"hl_oi_btc": deriv["hl_oi_btc"], "price": price, "at": now.isoformat()}
+        if not dry_run:   # دروازهٔ زمانی با این می‌فهمد امروز گزارش رفته
+            state["last_brief_ny_date"] = now.astimezone(ny).date().isoformat()
+        elif prev_state.get("last_brief_ny_date"):
+            state["last_brief_ny_date"] = prev_state["last_brief_ny_date"]
+        STATE_FILE.write_text(json.dumps(state))
     return text
 
 
