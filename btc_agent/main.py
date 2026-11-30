@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from . import analysis as A
 from . import collectors as C
-from . import evaluator, llm, report, signals
+from . import evaluator, features, llm, report, signals
 from .config import LAST_REPORT_FILE, LONDON_TZ, NY_TZ, REPORT_STYLE, STATE_FILE
 from .http import safe
 
@@ -51,6 +51,7 @@ def run(dry_run=False, offline=False):
     cal = safe("calendar", C.economic_calendar, status) or []
     news_items = safe("news", C.news, status, 72 if monday else 24) or []
     news_score, news_scored = llm.score_news(news_items)
+    news_feats = features.news_features(news_scored)
     status["news_llm"] = "ok" if news_score is not None else ("skipped" if not news_items else "failed/no key")
 
     # ---------- ۲. محاسبات
@@ -91,6 +92,7 @@ def run(dry_run=False, offline=False):
         "news_scored": [{k: n.get(k) for k in ("title", "source", "published", "sentiment",
                                                 "importance", "priced_in", "category", "reason_fa")}
                         for n in news_scored[:15]],
+        "news_features": {k: v for k, v in news_feats.items() if v},
         "track_record": track,
         "data_status": status,
     }
@@ -110,6 +112,10 @@ def run(dry_run=False, offline=False):
         report.send_telegram(text)
     if not offline:
         evaluator.record(facts, rep)
+        try:
+            features.save(facts, news_scored, news_feats, rep, text)
+        except Exception as e:  # noqa: BLE001  ذخیره نباید گزارش را خراب کند
+            log.warning("feature store failed: %s", e)
         state = {"hl_oi_btc": deriv["hl_oi_btc"], "price": price, "at": now.isoformat()}
         if not dry_run:   # دروازهٔ زمانی با این می‌فهمد امروز گزارش رفته
             state["last_brief_ny_date"] = now.astimezone(ny).date().isoformat()
