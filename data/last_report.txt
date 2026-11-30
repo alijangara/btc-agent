@@ -1,28 +1,28 @@
-<b>₿ 58,460</b> (-2.6%) | 🔴 Bearish | Confidence low
-<i>BTC is weak near 58.4k under falling EMAs, but oversold conditions raise bounce risk.</i>
+<b>₿ 58,442</b> (-2.6%) | 🔴 Bearish | Confidence low
+<i>BTC is weak below 58,832 resistance, with a likely range of 57,300–59,915 before the NY open.</i>
 <code>NY open: Tue 01 Dec 14:30 London time</code>
 
-📊 <b>Base range (45%):</b> 57,751 – 59,915
-📈 <b>Above 58,832</b> → 59,915 / 60,998 <i>(invalidation 58,237)</i>
+📊 <b>Base range (50%):</b> 57,300 – 59,915
+📈 <b>Above 59,915</b> → 60,386 / 60,998 <i>(invalidation 58,832)</i>
 📉 <b>Below 58,237</b> → 57,300 / 55,130 <i>(invalidation 58,832)</i>
-Daily σ 2.84% | 95% range: 54,988–61,623
+Daily σ 2.84% | 95% range: 54,984–61,615
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>58,832</b> | Stop <b>59,150</b> (risk 0.54%)
-Targets: 58,237 (1.87R) / 57,300 (4.82R)
-<i>Selling a rally into the 3-touch 58832 resistance fits the bearish bias, with a stop above it.</i>
+Entry <b>58,832</b> | Stop <b>59,100</b> (risk 0.46%)
+Targets: 58,237 (2.22R) / 57,300 (5.72R)
+<i>Selling a rally into the 3-touch 58,832 resistance fits the bearish bias, with a stop above it and R:R about 2.2 to target 1.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Today&#x27;s Asia and London highs and lows are unavailable, so use 60652 and 58308 (previous day high and low) as sweep levels. ISM and JOLTS are due at 15:00 UTC (10:00 NY), after the open.
+🕗 <b>NY open:</b> Asia and London high/low data are missing, so use prior-day high 60,652 and low 58,308 as sweep references. ISM and JOLTS land at 15:00 UTC, 10:00 NY, after the open.
 
 🎯 <b>Levels:</b>
 60,011 · 30-day POC
-59,915 · Next resistance
+59,915 · Range top
 58,832 · Three-touch resistance
-58,237 · Nearby support
-57,751 · Value area low
+58,237 · Nearest support
 57,300 · Next support
+55,130 · Deeper swing support
 
-⚠️ Session highs and lows missing; confidence lowered.
-⚠️ ISM and JOLTS at 15:00 UTC; oversold bounce risk.
+⚠️ ISM and JOLTS at 15:00 UTC (10:00 NY); Asia/London data missing.
+⚠️ Oversold RSI means sharp squeezes are possible.
 <i>Probabilistic analysis, not financial advice.</i>
