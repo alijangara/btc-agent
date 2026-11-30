@@ -1,0 +1,98 @@
+generated 2026-11-30 21:45 UTC
+1_sep20_oct04_1h_k2.png: 16 zones, retested 16, wins 8, losses 8
+   #1 supply 81310–81951 formed 09-19 19:00 retest 09-19 23:00 win
+   #2 supply 80904–81431 formed 09-20 01:00 retest 09-20 15:00 loss
+   #3 demand 80126–80789 formed 09-20 14:00 retest 09-20 21:00 win
+   #4 supply 81031–81462 formed 09-20 20:00 retest 09-20 22:00 loss
+   #5 demand 80952–81792 formed 09-21 05:00 retest 10-08 13:00 loss
+   #6 demand 85050–86345 formed 09-21 18:00 retest 09-21 22:00 loss
+   #7 supply 86296–87396 formed 09-21 23:00 retest 09-22 08:00 win
+   #8 supply 83500–84670 formed 09-24 07:00 retest 09-24 10:00 loss
+   #9 demand 82875–83743 formed 09-24 12:00 retest 09-24 14:00 win
+   #10 demand 84282–84654 formed 09-27 06:00 retest 09-27 09:00 win
+   #11 demand 82598–83296 formed 09-28 11:00 retest 09-28 14:00 win
+   #12 demand 82776–83435 formed 09-29 05:00 retest 09-29 15:00 win
+   #13 supply 83688–84564 formed 09-29 14:00 retest 09-29 18:00 loss
+   #14 demand 83400–84098 formed 10-01 13:00 retest 10-01 16:00 win
+   #15 demand 84493–85569 formed 10-02 03:00 retest 10-02 14:00 loss
+   #16 demand 85767–86670 formed 10-02 11:00 retest 10-02 13:00 loss
+1_sep20_oct04_1h_k3.png: 11 zones, retested 11, wins 4, losses 7
+   #1 supply 80904–81951 formed 09-20 01:00 retest 09-20 15:00 loss
+   #2 demand 80126–80970 formed 09-20 15:00 retest 09-20 21:00 win
+   #3 demand 80579–81497 formed 09-20 23:00 retest 09-21 01:00 win
+   #4 demand 80850–82100 formed 09-21 07:00 retest 10-08 12:00 loss
+   #5 demand 83700–85474 formed 09-21 12:00 retest 09-22 01:00 loss
+   #6 demand 84778–86345 formed 09-21 18:00 retest 09-21 22:00 loss
+   #7 supply 85267–86264 formed 09-23 13:00 retest 09-30 12:00 win
+   #8 supply 83210–84239 formed 09-28 04:00 retest 09-28 06:00 loss
+   #9 supply 83688–84564 formed 09-29 14:00 retest 09-29 18:00 loss
+   #10 demand 82900–83981 formed 09-30 11:00 retest 09-30 14:00 win
+   #11 demand 84198–85569 formed 10-02 03:00 retest 10-02 14:00 loss
+2_oct04_oct20_1h_k2.png: 11 zones, retested 9, wins 5, losses 4
+   #1 demand 83888–85113 formed 10-04 07:00 retest 10-04 12:00 win
+   #2 demand 85178–85470 formed 10-04 18:00 retest 10-05 05:00 win
+   #3 supply 85777–86498 formed 10-05 13:00 retest 10-05 19:00 loss
+   #4 supply 85950–86626 formed 10-06 14:00 not retested
+   #5 supply 85347–85854 formed 10-07 00:00 not retested
+   #6 supply 83650–84379 formed 10-07 09:00 retest 10-07 16:00 win
+   #7 demand 82225–82750 formed 10-09 10:00 retest 10-09 13:00 win
+   #8 demand 82975–83259 formed 10-11 14:00 retest 10-12 12:00 loss
+   #9 supply 81398–82092 formed 10-15 01:00 retest 10-15 04:00 win
+   #10 supply 80500–81686 formed 10-15 12:00 retest 10-15 14:00 loss
+   #11 supply 81004–81564 formed 10-18 18:00 retest 10-18 21:00 loss
+2_oct04_oct20_1h_k3.png: 13 zones, retested 12, wins 6, losses 6
+   #1 demand 83888–85574 formed 10-04 19:00 retest 10-05 04:00 loss
+   #2 supply 85768–86498 formed 10-05 13:00 retest 10-05 19:00 loss
+   #3 supply 85347–85854 formed 10-07 00:00 not retested
+   #4 supply 83422–84533 formed 10-07 12:00 retest 10-07 15:00 win
+   #5 supply 82228–83283 formed 10-08 11:00 retest 10-08 14:00 win
+   #6 demand 80394–81996 formed 10-09 01:00 retest 10-12 23:00 win
+   #7 demand 81910–82750 formed 10-09 10:00 retest 10-09 13:00 win
+   #8 demand 82286–83529 formed 10-11 14:00 retest 10-11 21:00 loss
+   #9 supply 83573–84199 formed 10-11 20:00 retest 10-11 22:00 loss
+   #10 supply 83500–84352 formed 10-12 08:00 retest 10-13 03:00 win
+   #11 supply 82102–83148 formed 10-12 22:00 retest 10-13 01:00 loss
+   #12 supply 81398–82521 formed 10-15 01:00 retest 10-15 04:00 win
+   #13 supply 80500–81744 formed 10-15 12:00 retest 10-15 14:00 loss
+3_nov20_nov24_1h_k2.png: 4 zones, retested 4, wins 1, losses 3
+   #1 supply 61230–62404 formed 11-20 14:00 retest 11-22 09:00 loss
+   #2 supply 57778–59411 formed 11-21 02:00 retest 11-21 06:00 loss
+   #3 demand 57381–59175 formed 11-21 12:00 retest 11-22 03:00 win
+   #4 demand 61060–61941 formed 11-23 12:00 retest 11-23 16:00 loss
+3_nov20_nov24_1h_k3.png: 4 zones, retested 4, wins 1, losses 3
+   #1 supply 61230–62640 formed 11-20 14:00 retest 11-22 09:00 loss
+   #2 supply 57778–60025 formed 11-21 02:00 retest 11-21 06:00 loss
+   #3 demand 57381–59175 formed 11-21 12:00 retest 11-22 03:00 win
+   #4 demand 60600–61960 formed 11-23 12:00 retest 11-23 16:00 loss
+4_nov30_5m_k2.png: 15 zones, retested 13, wins 2, losses 11
+   #1 demand 60015–60263 formed 11-30 01:10 retest 11-30 01:20 loss
+   #2 demand 59817–60155 formed 11-30 02:25 retest 11-30 05:30 loss
+   #3 supply 60377–60652 formed 11-30 04:10 retest 11-30 05:00 win
+   #4 demand 60215–60465 formed 11-30 05:00 retest 11-30 05:10 loss
+   #5 supply 59970–60108 formed 11-30 07:15 not retested
+   #6 demand 59570–59720 formed 11-30 07:55 retest 11-30 08:10 loss
+   #7 demand 59247–59388 formed 11-30 10:00 retest 11-30 11:55 loss
+   #8 demand 59289–59487 formed 11-30 12:45 retest 11-30 13:30 loss
+   #9 supply 59525–59734 formed 11-30 13:25 retest 11-30 14:30 win
+   #10 supply 59224–59487 formed 11-30 13:50 retest 11-30 14:30 loss
+   #11 supply 58828–59287 formed 11-30 15:10 retest 11-30 15:35 loss
+   #12 demand 58723–59166 formed 11-30 17:10 retest 11-30 17:20 loss
+   #13 supply 58861–59240 formed 11-30 17:55 retest 11-30 21:10 loss
+   #14 supply 58270–58502 formed 11-30 19:10 retest 11-30 20:35 loss
+   #15 demand 58186–58396 formed 11-30 20:55 not retested
+4_nov30_5m_k3.png: 15 zones, retested 12, wins 2, losses 10
+   #1 demand 59695–60263 formed 11-30 01:10 retest 11-30 01:20 loss
+   #2 demand 59644–60155 formed 11-30 02:25 retest 11-30 05:30 loss
+   #3 supply 60215–60652 formed 11-30 05:25 not retested
+   #4 supply 59948–60268 formed 11-30 07:15 not retested
+   #5 demand 59504–59743 formed 11-30 07:55 retest 11-30 08:05 loss
+   #6 supply 59574–59858 formed 11-30 08:15 retest 11-30 08:35 win
+   #7 demand 59247–59554 formed 11-30 10:10 retest 11-30 11:50 loss
+   #8 supply 59484–59792 formed 11-30 11:50 retest 11-30 12:45 loss
+   #9 demand 59190–59487 formed 11-30 12:45 retest 11-30 13:30 loss
+   #10 supply 59525–59822 formed 11-30 13:25 retest 11-30 14:30 win
+   #11 supply 59060–59487 formed 11-30 14:00 retest 11-30 14:10 loss
+   #12 demand 58788–59114 formed 11-30 14:25 retest 11-30 14:50 loss
+   #13 supply 58700–59287 formed 11-30 15:20 retest 11-30 15:35 loss
+   #14 supply 58270–58646 formed 11-30 19:10 retest 11-30 20:35 loss
+   #15 demand 58073–58396 formed 11-30 20:55 not retested
