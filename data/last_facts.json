@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-11-28T22:21+00:00",
+ "generated_utc": "2026-11-30T06:46+00:00",
  "window": {
   "start_utc": "2026-11-30T08:00:00+00:00",
   "end_utc": "2026-12-01T08:00:00+00:00",
@@ -8,73 +8,83 @@
   "is_monday": true
  },
  "indicators": {
-  "price": 59312.0,
-  "ema20_d": 64393.8,
-  "ema50_d": 70646.4,
-  "ema200_d": 74343.6,
-  "rsi14_d": 25.6,
-  "rsi14_4h": 40.9,
-  "macd_hist_d": 94.6,
-  "macd_hist_4h": -125.7,
-  "atr14_d": 2883.4,
-  "atr14_4h": 932.0,
-  "chg_24h_pct": -1.02,
-  "chg_7d_pct": -1.5
+  "price": 60063.0,
+  "ema20_d": 63608.6,
+  "ema50_d": 69832.9,
+  "ema200_d": 74105.4,
+  "rsi14_d": 29.1,
+  "rsi14_4h": 50.2,
+  "macd_hist_d": 328.4,
+  "macd_hist_4h": 91.1,
+  "atr14_d": 2741.4,
+  "atr14_4h": 977.4,
+  "chg_24h_pct": 0.08,
+  "chg_7d_pct": -1.97
  },
  "sessions": {
-  "asia_high": null,
-  "asia_low": null,
-  "prev_day_high": 62249,
-  "prev_day_low": 58792,
-  "week_open": 61271,
+  "asia_high": 60652,
+  "asia_low": 59644,
+  "prev_day_high": 61000,
+  "prev_day_low": 58237,
+  "week_open": 60013,
   "weekend": {
    "cme_friday_close_approx": 59737,
-   "move_since_pct": -0.71,
-   "weekend_high": 60266,
-   "weekend_low": 58935,
+   "move_since_pct": 0.55,
+   "weekend_high": 61000,
+   "weekend_low": 58237,
    "note": "CME gap ≈ فاصلهٔ قیمت فعلی تا بستهٔ جمعهٔ CME؛ اغلب (نه همیشه) پر می‌شود"
   }
  },
  "levels": {
   "supports": [
    {
-    "price": 58780.0,
-    "touches": 2
-   },
-   {
-    "price": 57300.0,
+    "price": 59915.0,
     "touches": 1
    },
    {
-    "price": 55130.0,
+    "price": 58832.0,
+    "touches": 3
+   },
+   {
+    "price": 58237.0,
+    "touches": 1
+   },
+   {
+    "price": 57300.0,
     "touches": 1
    }
   ],
   "resistances": [
    {
-    "price": 59915.0,
-    "touches": 1
-   },
-   {
     "price": 60386.0,
     "touches": 1
    },
    {
-    "price": 60996.0,
-    "touches": 1
+    "price": 60998.0,
+    "touches": 2
    },
    {
     "price": 61622.0,
     "touches": 1
+   },
+   {
+    "price": 62106.0,
+    "touches": 3
    }
   ]
  },
  "zones": {
   "demand": [
    {
+    "low": 58237,
+    "high": 59381,
+    "tests": 1,
+    "formed": "11-29 08:00"
+   },
+   {
     "low": 57300,
     "high": 58640,
-    "tests": 0,
+    "tests": 1,
     "formed": "11-25 12:00"
    }
   ],
@@ -102,75 +112,76 @@
  "volume_profile": {
   "days": 30,
   "poc": 60011,
-  "vah": 74392,
+  "vah": 73570,
   "val": 57751,
   "low_volume_nodes": [
    57545,
    65969,
    69461,
-   72748
+   72748,
+   78912
   ]
  },
  "derivatives": {
   "hyperliquid": {
-   "funding_hourly": -7.853e-06,
-   "funding_annualized_pct": -6.88,
-   "open_interest_btc": 36781.99994,
-   "open_interest_usd": 2180547302,
-   "mark_price": 59283.0,
-   "day_volume_usd": 1294687992.7948895
+   "funding_hourly": 8.0906e-06,
+   "funding_annualized_pct": 7.09,
+   "open_interest_btc": 35822.34002,
+   "open_interest_usd": 2150701650,
+   "mark_price": 60038.0,
+   "day_volume_usd": 4225606785.171699
   },
   "deribit_perp": {
-   "funding_8h": -2.8e-07,
-   "funding_annualized_pct": -0.03,
-   "open_interest_usd": 809953290
+   "funding_8h": 6.6e-07,
+   "funding_annualized_pct": 0.07,
+   "open_interest_usd": 833524870
   },
   "options": {
-   "put_call_oi_ratio": 0.81,
+   "put_call_oi_ratio": 0.813,
    "key_expiry": "2026-12-04",
-   "key_expiry_oi_btc": 29849,
+   "key_expiry_oi_btc": 30293,
    "max_pain": 62000.0
   },
   "dvol": {
-   "dvol": 54.4,
-   "dvol_7d_avg": 53.62,
-   "dvol_24h_change": 2.63
+   "dvol": 53.9,
+   "dvol_7d_avg": 53.09,
+   "dvol_24h_change": -0.76
   },
-  "funding_annualized_pct_avg": -3.46,
-  "hl_oi_btc": 36781.99994
+  "funding_annualized_pct_avg": 3.58,
+  "hl_oi_btc": 35822.34002
  },
  "coinbase_premium": {
-  "premium_now_pct": -0.0897,
-  "premium_24h_avg_pct": -0.1032
+  "premium_now_pct": -0.13,
+  "premium_24h_avg_pct": -0.1196
  },
  "macro": {
   "DXY": {
-   "last": 104.01,
-   "chg_1d_pct": 0.328,
-   "chg_5d_pct": 0.106,
+   "last": 104.201,
+   "chg_1d_pct": 0.184,
+   "chg_5d_pct": 0.377,
    "corr_30d_with_btc": -0.08,
-   "as_of": "2026-11-27"
+   "as_of": "2026-11-30"
   },
   "Nasdaq100_fut": {
-   "last": 26765.0,
-   "chg_1d_pct": 2.547,
-   "chg_5d_pct": 0.619,
-   "corr_30d_with_btc": 0.6,
-   "as_of": "2026-11-27"
+   "last": 27135.25,
+   "chg_1d_pct": 1.383,
+   "chg_5d_pct": 7.995,
+   "corr_30d_with_btc": 0.61,
+   "as_of": "2026-11-30"
   },
   "SP500_fut": {
-   "last": 7308.25,
-   "chg_1d_pct": 1.563,
-   "chg_5d_pct": 1.542,
-   "corr_30d_with_btc": 0.6,
-   "as_of": "2026-11-27"
+   "last": 7366.5,
+   "chg_1d_pct": 0.797,
+   "chg_5d_pct": 6.222,
+   "corr_30d_with_btc": 0.61,
+   "as_of": "2026-11-30"
   },
   "Gold": {
-   "last": 3639.6001,
-   "chg_1d_pct": 2.936,
-   "chg_5d_pct": -1.245,
-   "corr_30d_with_btc": 0.45,
-   "as_of": "2026-11-27"
+   "last": 3681.0,
+   "chg_1d_pct": 1.137,
+   "chg_5d_pct": 4.711,
+   "corr_30d_with_btc": 0.46,
+   "as_of": "2026-11-30"
   },
   "US10Y": {
    "last": 4.936,
@@ -180,184 +191,159 @@
    "as_of": "2026-11-27"
   },
   "USDJPY": {
-   "last": 159.515,
-   "chg_1d_pct": 0.147,
-   "chg_5d_pct": 0.367,
-   "corr_30d_with_btc": 0.21,
-   "as_of": "2026-11-28"
+   "last": 159.668,
+   "chg_1d_pct": 0.243,
+   "chg_5d_pct": 0.464,
+   "corr_30d_with_btc": 0.22,
+   "as_of": "2026-11-30"
   }
  },
  "fear_greed": {
-  "value": 10,
+  "value": 19,
   "label": "Extreme Fear",
   "week_ago": 11
  },
- "calendar": [],
+ "calendar": [
+  {
+   "time_utc": "Tue 15:00",
+   "event": "ISM Manufacturing PMI",
+   "impact": "Medium",
+   "forecast": "55.2",
+   "previous": "55.5"
+  },
+  {
+   "time_utc": "Tue 15:00",
+   "event": "JOLTS Job Openings",
+   "impact": "Medium",
+   "forecast": "7.49M",
+   "previous": "7.52M"
+  }
+ ],
  "signals": {
   "trend": {
    "score": -1.8,
    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
   },
   "momentum": {
-   "score": -0.96,
-   "why": "RSI 4h=40.9، MACD 4h منفی"
+   "score": 0.51,
+   "why": "RSI 4h=50.2، MACD 4h مثبت"
   },
   "funding": {
-   "score": 0.4,
-   "why": "فاندینگ سالانه ≈ -3.46٪"
+   "score": 0.0,
+   "why": "فاندینگ سالانه ≈ 3.58٪"
   },
   "open_interest": {
    "score": 0.0,
-   "why": "OI تقریباً ثابت؛ تغییر OI +2.0٪ از اجرای قبل"
+   "why": "OI تقریباً ثابت؛ تغییر OI -2.6٪ از اجرای قبل"
   },
   "fear_greed": {
    "score": 1.0,
-   "why": "شاخص ترس و طمع 10 (Extreme Fear)"
+   "why": "شاخص ترس و طمع 19 (Extreme Fear)"
   },
   "dxy": {
-   "score": -1.09,
-   "why": "DXY روز قبل +0.33٪"
+   "score": -0.61,
+   "why": "DXY روز قبل +0.18٪"
   },
   "nasdaq": {
-   "score": 2.0,
-   "why": "نزدک فیوچرز +2.55٪، همبستگی ۳۰ روزه 0.6"
+   "score": 1.38,
+   "why": "نزدک فیوچرز +1.38٪، همبستگی ۳۰ روزه 0.61"
   },
   "coinbase_premium": {
    "score": -2.0,
-   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.103٪"
+   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.120٪"
   },
   "news": {
    "score": -0.18,
    "why": "امتیاز وزنی اخبار -0.18"
   }
  },
- "composite_score": -0.516,
+ "composite_score": -0.4,
  "bias": "bearish",
  "range": {
-  "sigma_pct": 3.22,
-  "sigma_iv_pct": 2.85,
-  "sigma_atr_pct": 3.04,
+  "sigma_pct": 3.12,
+  "sigma_iv_pct": 2.82,
+  "sigma_atr_pct": 2.85,
   "multiplier": 1.1,
-  "center": 59189,
+  "center": 59969,
   "range_68": [
-   57285,
-   61093
+   58100,
+   61839
   ],
   "range_95": [
-   55382,
-   62996
+   56231,
+   63708
   ]
  },
  "news_scored": [
   {
-   "title": "WLFI plunges to record low as Trump-backed project props up loan on protocol co-founded by its CTO",
-   "source": "theblock.co",
-   "published": "11-28 20:33",
+   "title": "Bitcoin ETFs Shatter Monthly Outflow Record With $5.5 Billion Exit in November",
+   "source": "decrypt.co",
+   "published": "11-29 17:01",
    "sentiment": -2,
    "importance": 4,
-   "priced_in": false,
-   "category": "other",
-   "reason_fa": "WLFI record lows and USD1 depeg signal stablecoin and political-token stress"
+   "priced_in": true,
+   "category": "etf_flows",
+   "reason_fa": "Record $5.5B monthly ETF outflows; largely realized, still bearish momentum."
   },
   {
-   "title": "Bitcoin price drops below $59K as Anthropic joins tech stock rebound",
-   "source": "cointelegraph.com",
-   "published": "11-27 16:48",
-   "sentiment": -2,
-   "importance": 4,
+   "title": "Bitcoin climbs back above $60,000 as AI rebound lifts Asian stocks",
+   "source": "coindesk.com",
+   "published": "11-30 04:15",
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "BTC back above $60k on Asian equity rebound; price-move recap."
+  },
+  {
+   "title": "Ripple's lending system wins enough votes to bring interest payments to XRP Ledger",
+   "source": "coindesk.com",
+   "published": "11-30 05:13",
+   "sentiment": 1,
+   "importance": 2,
    "priced_in": false,
-   "category": "macro_fed",
-   "reason_fa": "BTC breaks below $59K to local lows; risk-off momentum continues"
+   "category": "adoption",
+   "reason_fa": "XRP Ledger lending upgrade passed; minor, XRP-specific, limited BTC impact."
+  },
+  {
+   "title": "Buda says hacker accessed 190K customers’ data by guessing a password",
+   "source": "cointelegraph.com",
+   "published": "11-30 04:44",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Data breach at Buda via password guess; funds unaffected."
+  },
+  {
+   "title": "Pots Money IBS exploit drains $5.71M in USDT on BNB Chain",
+   "source": "cointelegraph.com",
+   "published": "11-29 10:38",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "$5.7M DeFi exploit on BNB Chain; small, sentiment-only effect."
   },
   {
    "title": "Russian venture capitalist revealed as multibillion-dollar stakeholder in Tether: FT",
    "source": "theblock.co",
    "published": "11-28 22:09",
    "sentiment": -1,
-   "importance": 3,
+   "importance": 2,
    "priced_in": false,
    "category": "other",
-   "reason_fa": "Undisclosed Russian stakeholder in Tether raises counterparty and sanctions concerns"
+   "reason_fa": "Russian investor's large Tether stake revealed; FUD risk for USDT."
   },
   {
-   "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
-   "source": "cointelegraph.com",
-   "published": "11-28 13:28",
+   "title": "WLFI plunges to record low as Trump-backed project props up loan on protocol co-founded by its CTO",
+   "source": "theblock.co",
+   "published": "11-28 20:33",
    "sentiment": -1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "altcoins",
-   "reason_fa": "Calls to delist WLFI add pressure on the already-stressed token"
-  },
-  {
-   "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
-   "source": "coindesk.com",
-   "published": "11-28 13:02",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Bearish sentiment opinion; bear market already widely acknowledged"
-  },
-  {
-   "title": "Trump-linked crypto token WLFI plunges 50% to record lows",
-   "source": "coindesk.com",
-   "published": "11-28 09:32",
-   "sentiment": -1,
-   "importance": 3,
+   "importance": 2,
    "priced_in": true,
    "category": "altcoins",
-   "reason_fa": "WLFI crash already happened; limited direct BTC spillover"
-  },
-  {
-   "title": "4 Scary Bitcoin Charts That Suggest This Bear Market Is Different",
-   "source": "decrypt.co",
-   "published": "11-27 19:46",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "whales_onchain",
-   "reason_fa": "Bearish technical charts; widely discussed, mostly priced in"
-  },
-  {
-   "title": "Bitcoin whales pile into BTC despite shrinking profit cushion",
-   "source": "cointelegraph.com",
-   "published": "11-27 19:23",
-   "sentiment": 1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "whales_onchain",
-   "reason_fa": "Whales accumulating through seasonal weakness is mildly bullish"
-  },
-  {
-   "title": "$7 Billion in Bitcoin Options Just Expired: Here’s What It Means",
-   "source": "decrypt.co",
-   "published": "11-27 18:16",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "derivatives",
-   "reason_fa": "Large expiry with downside hedges; expiry already occurred"
-  },
-  {
-   "title": "Binance Fully Lifts Withdrawal Suspension a Month After $6.3 Billion Hack",
-   "source": "bitcoinmagazine.com",
-   "published": "11-27 18:00",
-   "sentiment": 1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "exchange_hack",
-   "reason_fa": "Withdrawals restored; positive but expected after a month"
-  },
-  {
-   "title": "Russia’s VTB Opens Bitcoin Trading as Central Bank Finalizes Crypto Test",
-   "source": "bitcoinmagazine.com",
-   "published": "11-27 17:06",
-   "sentiment": 1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "adoption",
-   "reason_fa": "Major Russian bank opens BTC trading; positive institutional access"
+   "reason_fa": "WLFI record low and USD1 depeg; contained to Trump-linked token."
   },
   {
    "title": "Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking",
@@ -367,37 +353,77 @@
    "importance": 2,
    "priced_in": false,
    "category": "regulation",
-   "reason_fa": "BoJ exploring stablecoins in banking; mildly positive long-term adoption"
+   "reason_fa": "BoJ exploring stablecoin integration; long-term constructive, not immediate."
   },
   {
-   "title": "Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.",
+   "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
+   "source": "cointelegraph.com",
+   "published": "11-28 13:28",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Justin Sun urges WLFI delisting; token-specific, mild sentiment hit."
+  },
+  {
+   "title": "Bitcoin not delivering: The bear market has digital asset veteran questioning BTC's value",
    "source": "coindesk.com",
-   "published": "11-28 14:00",
+   "published": "11-28 13:02",
    "sentiment": -1,
    "importance": 2,
    "priced_in": true,
-   "category": "exchange_hack",
-   "reason_fa": "Bybit hack opacity is old news; mild trust concern"
+   "category": "other",
+   "reason_fa": "Bearish sentiment opinion piece; reflects existing bear market."
   },
   {
-   "title": "ASEAN+3 agrees on initiative to explore crypto payments cooperation",
+   "title": "SpaceX, Tesla merger could come as early as year-end: WSJ",
    "source": "cointelegraph.com",
-   "published": "11-28 10:31",
-   "sentiment": 1,
+   "published": "11-30 03:00",
+   "sentiment": 0,
    "importance": 2,
    "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "ASEAN+3 crypto payments working group; slow-moving adoption signal"
+   "category": "other",
+   "reason_fa": "SpaceX-Tesla merger rumor (WSJ); speculative, no direct BTC effect."
   },
   {
-   "title": "Binance plans Asia hub in Bhutan, receives preliminary approval",
+   "title": "Anthropic lattice breakthrough report, K-shaped crypto recovery: Hodler’s Digest",
    "source": "cointelegraph.com",
-   "published": "11-28 07:43",
-   "sentiment": 1,
+   "published": "11-29 23:10",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Weekly digest; quantum and AI cryptography fears already circulating."
+  },
+  {
+   "title": "Leading cryptography researchers launch group for disclosing cryptographic breaks",
+   "source": "theblock.co",
+   "published": "11-29 19:53",
+   "sentiment": 0,
    "importance": 2,
    "priced_in": false,
-   "category": "adoption",
-   "reason_fa": "Binance Bhutan hub preliminary approval; modest positive adoption news"
+   "category": "other",
+   "reason_fa": "Cryptographers form disclosure group; mild security-sentiment signal, not an immediate threat."
+  },
+  {
+   "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
+   "source": "coindesk.com",
+   "published": "11-29 18:27",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Review group on AI crypto threats; Coinbase sees no immediate risk."
+  },
+  {
+   "title": "A stock-market bottom could be forming — but the Fed remains a wild card",
+   "source": "feeds.content.dowjones.io",
+   "published": "11-29 14:00",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "General equity bottom and Fed commentary; not a new catalyst."
   }
  ],
  "track_record": null,

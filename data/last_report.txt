@@ -1,22 +1,22 @@
-<b>₿ 59,312</b> (-1.0%) | 🔴 Bearish | Confidence low
-<i>BTC sits near 59.3k below all key EMAs, with a mild bearish tilt while oversold conditions cap downside.</i>
+<b>₿ 60,063</b> (+0.1%) | ⚪️ Neutral | Confidence low
+<i>BTC is chopping around 60k POC after a record ETF outflow month, with a mild bearish tilt.</i>
 <code>Mon 30 Nov 08:00</code> → 24h
 
-📊 <b>Base range (50%):</b> 58,000 – 60,400
-📈 <b>Above 60,386</b> → 60,996 / 61,663 <i>(invalidation 58,780)</i>
-📉 <b>Below 58,780</b> → 57,300 / 55,130 <i>(invalidation 59,915)</i>
-Daily σ 3.22% | 95% range: 55,382–62,996
+📊 <b>Base range (55%):</b> 58,832 – 61,622
+📈 <b>Above 61,000</b> → 61,663 / 62,106 <i>(invalidation 59,915)</i>
+📉 <b>Below 59,644</b> → 58,832 / 58,237 <i>(invalidation 60,652)</i>
+Daily σ 3.12% | 95% range: 56,231–63,708
 
-🕗 <b>London:</b> Asia high/low are unavailable, so use the weekend range 58,935–60,266 as the reference. Watch for a sweep of 58,935 or 60,266 and whether it holds.
+🕗 <b>London:</b> Watch for a sweep of the Asia high 60,652 or low 59,644 and whether price reclaims it. A failed sweep back inside the range hints at reversal toward the opposite side.
 
 🎯 <b>Levels:</b>
-62,249 · Prev-day high, supply
-60,386 · Range-top resistance
+62,106 · Three-touch resistance
+61,663 · Untested supply zone base
+60,652 · Asia high
 60,011 · 30-day POC
-59,737 · CME Friday close
-58,780 · Double-touch support
-57,300 · Demand zone base
+58,832 · Three-touch support
+58,237 · Weekend low, demand
 
-⚠️ Asia session data is missing, so confidence is lower.
-⚠️ WLFI and Tether headlines add risk-off pressure.
+⚠️ ISM PMI and JOLTS at 15:00 UTC Tuesday, medium impact.
+⚠️ Dec 4 options expiry, max pain 62,000, may pull price.
 <i>Probabilistic analysis, not financial advice.</i>
