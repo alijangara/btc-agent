@@ -1,22 +1,28 @@
-<b>₿ 60,063</b> (+0.1%) | ⚪️ Neutral | Confidence low
-<i>BTC is chopping around 60k POC after a record ETF outflow month, with a mild bearish tilt.</i>
-<code>Mon 30 Nov 08:00</code> → 24h
+<b>₿ 58,460</b> (-2.6%) | 🔴 Bearish | Confidence low
+<i>BTC is weak near 58.4k under falling EMAs, but oversold conditions raise bounce risk.</i>
+<code>NY open: Tue 01 Dec 14:30 London time</code>
 
-📊 <b>Base range (55%):</b> 58,832 – 61,622
-📈 <b>Above 61,000</b> → 61,663 / 62,106 <i>(invalidation 59,915)</i>
-📉 <b>Below 59,644</b> → 58,832 / 58,237 <i>(invalidation 60,652)</i>
-Daily σ 3.12% | 95% range: 56,231–63,708
+📊 <b>Base range (45%):</b> 57,751 – 59,915
+📈 <b>Above 58,832</b> → 59,915 / 60,998 <i>(invalidation 58,237)</i>
+📉 <b>Below 58,237</b> → 57,300 / 55,130 <i>(invalidation 58,832)</i>
+Daily σ 2.84% | 95% range: 54,988–61,623
 
-🕗 <b>London:</b> Watch for a sweep of the Asia high 60,652 or low 59,644 and whether price reclaims it. A failed sweep back inside the range hints at reversal toward the opposite side.
+💼 <b>Trade idea: 🔴 SHORT</b> · limit order
+Entry <b>58,832</b> | Stop <b>59,150</b> (risk 0.54%)
+Targets: 58,237 (1.87R) / 57,300 (4.82R)
+<i>Selling a rally into the 3-touch 58832 resistance fits the bearish bias, with a stop above it.</i>
+⏱ valid until 16:00 NY (21:00 London time)
+
+🕗 <b>NY open:</b> Today&#x27;s Asia and London highs and lows are unavailable, so use 60652 and 58308 (previous day high and low) as sweep levels. ISM and JOLTS are due at 15:00 UTC (10:00 NY), after the open.
 
 🎯 <b>Levels:</b>
-62,106 · Three-touch resistance
-61,663 · Untested supply zone base
-60,652 · Asia high
 60,011 · 30-day POC
-58,832 · Three-touch support
-58,237 · Weekend low, demand
+59,915 · Next resistance
+58,832 · Three-touch resistance
+58,237 · Nearby support
+57,751 · Value area low
+57,300 · Next support
 
-⚠️ ISM PMI and JOLTS at 15:00 UTC Tuesday, medium impact.
-⚠️ Dec 4 options expiry, max pain 62,000, may pull price.
+⚠️ Session highs and lows missing; confidence lowered.
+⚠️ ISM and JOLTS at 15:00 UTC; oversold bounce risk.
 <i>Probabilistic analysis, not financial advice.</i>
