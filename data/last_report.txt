@@ -1,28 +1,28 @@
-<b>₿ 58,316</b> (-2.8%) | 🔴 Bearish | Confidence low
-<i>BTC is weak near 58.3k after oversold selling, with a likely range of 57.3k–59.9k into the NY open.</i>
+<b>₿ 58,211</b> (-3.0%) | 🔴 Bearish | Confidence low
+<i>BTC is weak below the EMAs but oversold, so a range between 57,300 and 60,386 is the most likely outcome.</i>
 <code>NY open: Tue 01 Dec 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 57,300 – 59,915
-📈 <b>Above 58,832</b> → 59,915 / 60,386 <i>(invalidation 58,237)</i>
-📉 <b>Below 58,237</b> → 57,300 / 55,130 <i>(invalidation 58,832)</i>
-Daily σ 2.85% | 95% range: 54,871–61,503
+📊 <b>Base range (50%):</b> 57,300 – 60,386
+📈 <b>Above 59,915</b> → 60,386 / 62,249 <i>(invalidation 58,832)</i>
+📉 <b>Below 57,300</b> → 55,130 / 53,561 <i>(invalidation 58,237)</i>
+Daily σ 2.85% | 95% range: 53,561–62,860
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>58,832</b> | Stop <b>59,100</b> (risk 0.46%)
-Targets: 58,237 (2.22R) / 57,300 (5.72R)
-<i>Selling a rally into the triple-touch 58,832 resistance fits the bearish bias, with a stop above it and reward:risk of about 2.2.</i>
+Entry <b>58,832</b> | Stop <b>59,500</b> (risk 1.14%)
+Targets: 57,300 (2.29R) / 55,130 (5.54R)
+<i>Sell a rally into the 3-touch 58,832 resistance, with the stop above it and targets at the next supports.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Asia/London highs and lows are not available, so watch the 58,237 and 58,832 edges for sweeps and rejections. ISM and JOLTS land at 15:00 UTC, after the NY open.
+🕗 <b>NY open:</b> Asia/London highs and lows are missing from the data, so use prev-day 60,652/58,110 as sweep levels. ISM and JOLTS come out at 15:00 UTC (10:00 NY), just after the open.
 
 🎯 <b>Levels:</b>
-60,011 · 30-day POC
-59,915 · Range top
+60,386 · Range top, swing high
+59,915 · Bull trigger
 58,832 · Three touches
-58,237 · Near prior-day low
-57,300 · Next support
-55,130 · Deeper support
+58,237 · Just above price
+57,300 · Key support, bear trigger
+55,130 · Next support
 
-⚠️ Asia/London session levels missing; confidence lowered.
-⚠️ ISM and JOLTS at 15:00 UTC (10:00 NY).
+⚠️ Asia/London session data is missing; confidence is lower.
+⚠️ ISM and JOLTS at 15:00 UTC (10:00 NY); directional edge is unproven.
 <i>Probabilistic analysis, not financial advice.</i>
