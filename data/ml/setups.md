@@ -1,4 +1,4 @@
-# Setup backtest — 2026-11-30 20:36 UTC
+# Setup backtest — 2026-11-30 21:36 UTC
 
 2175 weekdays, 2018-07-20 → 2026-11-27. Decision at 08:30 NY, orders valid until 16:00 NY, exit at stop/target or 24h after NY open. Costs 0.1% round trip included. Conservative: stop wins ties inside a candle.
 
@@ -39,16 +39,16 @@ Random baseline (should be ≈ minus costs): random_baseline|short 2R avg -0.047
 |---|---|---|---|---|---|---|---|
 | unfiltered_all_setups | 3488 | 37.0 | -0.144 | -503.1 | 0.75 | -7.43 | 507.4 |
 | filtered_all | 1608 | 38.1 | -0.131 | -210.1 | 0.76 | -4.75 | 212.9 |
-| one_trade_per_day | 914 | 38.6 | -0.130 | -118.8 | 0.75 | -3.72 | 121.9 |
+| one_trade_per_day | 914 | 38.6 | -0.130 | -119.1 | 0.75 | -3.74 | 122.1 |
 
 One trade per day, by year:
 
 | year | n | win% | avg R | total R |
 |---|---|---|---|---|
-| 2021 | 153 | 41.8 | -0.015 | -2.3 |
+| 2021 | 153 | 42.5 | -0.020 | -3.1 |
 | 2022 | 178 | 32.6 | -0.227 | -40.5 |
 | 2023 | 157 | 37.6 | -0.139 | -21.8 |
-| 2024 | 158 | 46.2 | -0.012 | -1.9 |
+| 2024 | 158 | 45.6 | -0.009 | -1.3 |
 | 2025 | 137 | 43.1 | -0.107 | -14.7 |
 | 2026 | 131 | 30.5 | -0.288 | -37.7 |
 

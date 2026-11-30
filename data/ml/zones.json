@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-11-30 20:36 UTC",
+  "generated": "2026-11-30 21:36 UTC",
   "from": "2018-01-01",
   "to": "2026-11-30"
  },
@@ -81,19 +81,19 @@
     "confirmation": {
      "n": 492,
      "win_pct": 23.0,
-     "avg_r": -0.316,
-     "total_r": -155.6,
-     "profit_factor": 0.67,
-     "t_stat": -4.13,
+     "avg_r": -0.319,
+     "total_r": -156.9,
+     "profit_factor": 0.66,
+     "t_stat": -4.17,
      "max_dd_r": 159.8
     },
     "confirmation_conservative_costs": {
      "n": 492,
      "win_pct": 23.0,
-     "avg_r": -0.367,
-     "total_r": -180.3,
+     "avg_r": -0.369,
+     "total_r": -181.7,
      "profit_factor": 0.62,
-     "t_stat": -4.91,
+     "t_stat": -4.96,
      "max_dd_r": 183.7
     },
     "years_positive": "0/9"
@@ -1496,251 +1496,251 @@
  },
  "placebo": {
   "placebo|short": {
-   "n": 726,
-   "median_risk_pct": 1.146,
+   "n": 704,
+   "median_risk_pct": 1.206,
    "1R": {
     "selection": {
-     "n": 390,
-     "win_pct": 52.1,
-     "avg_r": -0.016,
-     "total_r": -6.2,
-     "profit_factor": 0.97,
-     "t_stat": -0.31,
-     "max_dd_r": 31.2
-    },
-    "confirmation": {
-     "n": 336,
-     "win_pct": 49.4,
-     "avg_r": -0.082,
-     "total_r": -27.4,
-     "profit_factor": 0.85,
-     "t_stat": -1.47,
-     "max_dd_r": 34.1
-    },
-    "confirmation_conservative_costs": {
-     "n": 336,
-     "win_pct": 49.1,
-     "avg_r": -0.123,
-     "total_r": -41.5,
-     "profit_factor": 0.78,
-     "t_stat": -2.28,
-     "max_dd_r": 44.4
-    },
-    "years_positive": "3/9"
-   },
-   "2R": {
-    "selection": {
-     "n": 390,
-     "win_pct": 38.7,
-     "avg_r": 0.007,
-     "total_r": 2.9,
-     "profit_factor": 1.01,
-     "t_stat": 0.1,
-     "max_dd_r": 41.3
-    },
-    "confirmation": {
-     "n": 336,
-     "win_pct": 36.3,
-     "avg_r": -0.041,
-     "total_r": -13.8,
-     "profit_factor": 0.94,
-     "t_stat": -0.54,
-     "max_dd_r": 31.1
-    },
-    "confirmation_conservative_costs": {
-     "n": 336,
-     "win_pct": 36.0,
-     "avg_r": -0.072,
-     "total_r": -24.3,
-     "profit_factor": 0.89,
-     "t_stat": -0.96,
-     "max_dd_r": 37.3
-    },
-    "years_positive": "3/9"
-   },
-   "3R": {
-    "selection": {
-     "n": 390,
-     "win_pct": 33.1,
-     "avg_r": 0.012,
-     "total_r": 4.8,
+     "n": 404,
+     "win_pct": 53.2,
+     "avg_r": 0.009,
+     "total_r": 3.6,
      "profit_factor": 1.02,
-     "t_stat": 0.15,
-     "max_dd_r": 34.0
+     "t_stat": 0.17,
+     "max_dd_r": 30.7
     },
     "confirmation": {
-     "n": 336,
-     "win_pct": 31.5,
-     "avg_r": 0.012,
-     "total_r": 4.2,
-     "profit_factor": 1.02,
-     "t_stat": 0.13,
-     "max_dd_r": 24.3
+     "n": 300,
+     "win_pct": 47.7,
+     "avg_r": -0.13,
+     "total_r": -38.9,
+     "profit_factor": 0.77,
+     "t_stat": -2.22,
+     "max_dd_r": 42.2
     },
     "confirmation_conservative_costs": {
-     "n": 336,
-     "win_pct": 31.2,
-     "avg_r": -0.014,
-     "total_r": -4.6,
-     "profit_factor": 0.98,
-     "t_stat": -0.15,
-     "max_dd_r": 27.9
+     "n": 300,
+     "win_pct": 47.3,
+     "avg_r": -0.168,
+     "total_r": -50.5,
+     "profit_factor": 0.71,
+     "t_stat": -2.95,
+     "max_dd_r": 53.3
     },
     "years_positive": "4/9"
    },
-   "ext": {
-    "selection": {
-     "n": 360,
-     "win_pct": 40.3,
-     "avg_r": -0.089,
-     "total_r": -31.9,
-     "profit_factor": 0.86,
-     "t_stat": -1.3,
-     "max_dd_r": 47.8
-    },
-    "confirmation": {
-     "n": 306,
-     "win_pct": 37.3,
-     "avg_r": -0.089,
-     "total_r": -27.2,
-     "profit_factor": 0.87,
-     "t_stat": -1.09,
-     "max_dd_r": 38.5
-    },
-    "confirmation_conservative_costs": {
-     "n": 306,
-     "win_pct": 36.9,
-     "avg_r": -0.119,
-     "total_r": -36.5,
-     "profit_factor": 0.82,
-     "t_stat": -1.48,
-     "max_dd_r": 41.9
-    },
-    "years_positive": "3/9"
-   }
-  },
-  "placebo|long": {
-   "n": 735,
-   "median_risk_pct": 1.148,
-   "1R": {
-    "selection": {
-     "n": 407,
-     "win_pct": 40.5,
-     "avg_r": -0.25,
-     "total_r": -101.7,
-     "profit_factor": 0.6,
-     "t_stat": -5.07,
-     "max_dd_r": 103.4
-    },
-    "confirmation": {
-     "n": 328,
-     "win_pct": 48.8,
-     "avg_r": -0.125,
-     "total_r": -41.1,
-     "profit_factor": 0.78,
-     "t_stat": -2.22,
-     "max_dd_r": 45.7
-    },
-    "confirmation_conservative_costs": {
-     "n": 328,
-     "win_pct": 48.8,
-     "avg_r": -0.171,
-     "total_r": -56.2,
-     "profit_factor": 0.7,
-     "t_stat": -3.13,
-     "max_dd_r": 60.1
-    },
-    "years_positive": "0/9"
-   },
    "2R": {
     "selection": {
-     "n": 407,
-     "win_pct": 30.2,
-     "avg_r": -0.216,
-     "total_r": -88.1,
-     "profit_factor": 0.71,
-     "t_stat": -3.31,
-     "max_dd_r": 89.6
+     "n": 404,
+     "win_pct": 34.7,
+     "avg_r": -0.083,
+     "total_r": -33.4,
+     "profit_factor": 0.88,
+     "t_stat": -1.22,
+     "max_dd_r": 64.5
     },
     "confirmation": {
-     "n": 328,
-     "win_pct": 36.9,
-     "avg_r": -0.079,
-     "total_r": -26.0,
-     "profit_factor": 0.89,
-     "t_stat": -1.02,
-     "max_dd_r": 42.1
+     "n": 300,
+     "win_pct": 33.7,
+     "avg_r": -0.166,
+     "total_r": -49.8,
+     "profit_factor": 0.77,
+     "t_stat": -2.15,
+     "max_dd_r": 57.4
     },
     "confirmation_conservative_costs": {
-     "n": 328,
-     "win_pct": 36.9,
-     "avg_r": -0.113,
-     "total_r": -37.0,
-     "profit_factor": 0.84,
-     "t_stat": -1.48,
-     "max_dd_r": 51.2
+     "n": 300,
+     "win_pct": 33.3,
+     "avg_r": -0.195,
+     "total_r": -58.4,
+     "profit_factor": 0.73,
+     "t_stat": -2.57,
+     "max_dd_r": 65.6
     },
     "years_positive": "2/9"
    },
    "3R": {
     "selection": {
-     "n": 407,
-     "win_pct": 25.8,
-     "avg_r": -0.213,
-     "total_r": -86.6,
-     "profit_factor": 0.73,
-     "t_stat": -2.81,
-     "max_dd_r": 107.0
+     "n": 404,
+     "win_pct": 30.4,
+     "avg_r": -0.04,
+     "total_r": -16.2,
+     "profit_factor": 0.94,
+     "t_stat": -0.5,
+     "max_dd_r": 57.7
     },
     "confirmation": {
-     "n": 328,
-     "win_pct": 30.5,
-     "avg_r": -0.129,
-     "total_r": -42.2,
-     "profit_factor": 0.83,
-     "t_stat": -1.44,
-     "max_dd_r": 60.7
+     "n": 300,
+     "win_pct": 28.3,
+     "avg_r": -0.173,
+     "total_r": -51.9,
+     "profit_factor": 0.78,
+     "t_stat": -1.9,
+     "max_dd_r": 64.5
     },
     "confirmation_conservative_costs": {
-     "n": 328,
-     "win_pct": 30.5,
-     "avg_r": -0.155,
-     "total_r": -50.9,
-     "profit_factor": 0.8,
-     "t_stat": -1.76,
-     "max_dd_r": 67.8
+     "n": 300,
+     "win_pct": 28.0,
+     "avg_r": -0.196,
+     "total_r": -58.9,
+     "profit_factor": 0.75,
+     "t_stat": -2.19,
+     "max_dd_r": 71.2
+    },
+    "years_positive": "3/9"
+   },
+   "ext": {
+    "selection": {
+     "n": 379,
+     "win_pct": 38.5,
+     "avg_r": -0.12,
+     "total_r": -45.7,
+     "profit_factor": 0.81,
+     "t_stat": -1.82,
+     "max_dd_r": 64.0
+    },
+    "confirmation": {
+     "n": 273,
+     "win_pct": 32.6,
+     "avg_r": -0.244,
+     "total_r": -66.5,
+     "profit_factor": 0.67,
+     "t_stat": -2.98,
+     "max_dd_r": 69.2
+    },
+    "confirmation_conservative_costs": {
+     "n": 273,
+     "win_pct": 32.2,
+     "avg_r": -0.27,
+     "total_r": -73.8,
+     "profit_factor": 0.63,
+     "t_stat": -3.36,
+     "max_dd_r": 76.1
+    },
+    "years_positive": "1/9"
+   }
+  },
+  "placebo|long": {
+   "n": 719,
+   "median_risk_pct": 1.104,
+   "1R": {
+    "selection": {
+     "n": 390,
+     "win_pct": 42.1,
+     "avg_r": -0.207,
+     "total_r": -80.9,
+     "profit_factor": 0.66,
+     "t_stat": -4.08,
+     "max_dd_r": 85.7
+    },
+    "confirmation": {
+     "n": 329,
+     "win_pct": 51.4,
+     "avg_r": -0.067,
+     "total_r": -22.2,
+     "profit_factor": 0.88,
+     "t_stat": -1.18,
+     "max_dd_r": 29.7
+    },
+    "confirmation_conservative_costs": {
+     "n": 329,
+     "win_pct": 51.4,
+     "avg_r": -0.116,
+     "total_r": -38.1,
+     "profit_factor": 0.79,
+     "t_stat": -2.09,
+     "max_dd_r": 44.4
+    },
+    "years_positive": "2/9"
+   },
+   "2R": {
+    "selection": {
+     "n": 390,
+     "win_pct": 31.5,
+     "avg_r": -0.173,
+     "total_r": -67.6,
+     "profit_factor": 0.76,
+     "t_stat": -2.56,
+     "max_dd_r": 74.4
+    },
+    "confirmation": {
+     "n": 329,
+     "win_pct": 39.8,
+     "avg_r": 0.041,
+     "total_r": 13.5,
+     "profit_factor": 1.06,
+     "t_stat": 0.51,
+     "max_dd_r": 17.1
+    },
+    "confirmation_conservative_costs": {
+     "n": 329,
+     "win_pct": 39.8,
+     "avg_r": 0.003,
+     "total_r": 1.1,
+     "profit_factor": 1.01,
+     "t_stat": 0.04,
+     "max_dd_r": 20.8
+    },
+    "years_positive": "4/9"
+   },
+   "3R": {
+    "selection": {
+     "n": 390,
+     "win_pct": 27.9,
+     "avg_r": -0.128,
+     "total_r": -49.9,
+     "profit_factor": 0.83,
+     "t_stat": -1.6,
+     "max_dd_r": 63.5
+    },
+    "confirmation": {
+     "n": 329,
+     "win_pct": 31.0,
+     "avg_r": -0.033,
+     "total_r": -11.0,
+     "profit_factor": 0.96,
+     "t_stat": -0.36,
+     "max_dd_r": 27.4
+    },
+    "confirmation_conservative_costs": {
+     "n": 329,
+     "win_pct": 31.0,
+     "avg_r": -0.062,
+     "total_r": -20.6,
+     "profit_factor": 0.92,
+     "t_stat": -0.68,
+     "max_dd_r": 30.6
     },
     "years_positive": "1/9"
    },
    "ext": {
     "selection": {
-     "n": 373,
-     "win_pct": 31.6,
-     "avg_r": -0.251,
-     "total_r": -93.6,
-     "profit_factor": 0.65,
-     "t_stat": -3.72,
-     "max_dd_r": 96.4
+     "n": 366,
+     "win_pct": 33.1,
+     "avg_r": -0.215,
+     "total_r": -78.8,
+     "profit_factor": 0.69,
+     "t_stat": -3.17,
+     "max_dd_r": 86.2
     },
     "confirmation": {
-     "n": 295,
-     "win_pct": 37.3,
-     "avg_r": -0.13,
-     "total_r": -38.3,
-     "profit_factor": 0.81,
-     "t_stat": -1.57,
-     "max_dd_r": 50.1
+     "n": 296,
+     "win_pct": 37.8,
+     "avg_r": -0.013,
+     "total_r": -3.8,
+     "profit_factor": 0.98,
+     "t_stat": -0.14,
+     "max_dd_r": 39.6
     },
     "confirmation_conservative_costs": {
-     "n": 295,
-     "win_pct": 37.3,
-     "avg_r": -0.162,
-     "total_r": -47.8,
-     "profit_factor": 0.77,
-     "t_stat": -2.0,
-     "max_dd_r": 57.9
+     "n": 296,
+     "win_pct": 37.8,
+     "avg_r": -0.048,
+     "total_r": -14.2,
+     "profit_factor": 0.93,
+     "t_stat": -0.53,
+     "max_dd_r": 41.3
     },
-    "years_positive": "1/9"
+    "years_positive": "2/9"
    }
   }
  },

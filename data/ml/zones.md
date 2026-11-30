@@ -1,4 +1,4 @@
-# 1h supply/demand zones — first retest backtest (2026-11-30 20:36 UTC)
+# 1h supply/demand zones — first retest backtest (2026-11-30 21:36 UTC)
 
 Data 2018-01-01 → 2026-11-30. Zones: ≥4 1h candles with overlapping bodies, departure within 3 candles reaching m × zone height. Limit at near edge on FIRST retest (≤120h), stop beyond far edge + 0.1 ATR, 48h time stop. Simulated on 15m candles, stop wins ties in the entry candle.
 
@@ -32,8 +32,8 @@ Selection = fills up to 2022, confirmation = 2023 onwards.
 | body|m1 | short | 1R | 492 | 0.595% | -0.073 (-1.61) | -0.279 (-5.74) | 44.7 | -0.355 | 0/9 |
 | wick|m2 | short | 2R | 50 | 0.823% | -0.026 (-0.12) | -0.303 (-1.51) | 28.0 | -0.342 | 2/9 |
 | body|m1 | short | 2R | 492 | 0.595% | -0.099 (-1.57) | -0.305 (-4.75) | 29.9 | -0.366 | 0/9 |
-| body|m1 | short | 3R | 492 | 0.595% | -0.115 (-1.51) | -0.316 (-4.13) | 23.0 | -0.367 | 0/9 |
 | body|m1 | short | ext | 417 | 0.595% | -0.177 (-2.37) | -0.317 (-4.26) | 31.7 | -0.372 | 1/9 |
+| body|m1 | short | 3R | 492 | 0.595% | -0.115 (-1.51) | -0.319 (-4.17) | 23.0 | -0.369 | 0/9 |
 | body|m2 | short | 3R | 217 | 0.513% | -0.235 (-2.22) | -0.326 (-2.74) | 23.0 | -0.384 | 0/9 |
 | wick|m1 | short | 2R | 155 | 1.069% | -0.134 (-1.31) | -0.326 (-3.05) | 27.7 | -0.355 | 1/9 |
 | wick|m2 | short | 1R | 50 | 0.823% | -0.175 (-1.18) | -0.329 (-2.24) | 40.0 | -0.382 | 2/9 |
@@ -52,14 +52,14 @@ Selection = fills up to 2022, confirmation = 2023 onwards.
 
 | dir | target | n | avg R | win% |
 |---|---|---|---|---|
-| short | 1R | 336 | -0.082 | 49.4 |
-| short | 2R | 336 | -0.041 | 36.3 |
-| short | 3R | 336 | +0.012 | 31.5 |
-| short | ext | 306 | -0.089 | 37.3 |
-| long | 1R | 328 | -0.125 | 48.8 |
-| long | 2R | 328 | -0.079 | 36.9 |
-| long | 3R | 328 | -0.129 | 30.5 |
-| long | ext | 295 | -0.130 | 37.3 |
+| short | 1R | 300 | -0.130 | 47.7 |
+| short | 2R | 300 | -0.166 | 33.7 |
+| short | 3R | 300 | -0.173 | 28.3 |
+| short | ext | 273 | -0.244 | 32.6 |
+| long | 1R | 329 | -0.067 | 51.4 |
+| long | 2R | 329 | +0.041 | 39.8 |
+| long | 3R | 329 | -0.033 | 31.0 |
+| long | ext | 296 | -0.013 | 37.8 |
 
 ## ML zone filter — wick|m1, target 2R (walk-forward from 2023-01-02)
 
