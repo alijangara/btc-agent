@@ -29,6 +29,8 @@ jobs:
         run: python -m ml.zones --cache
       - name: Zones v3 (wider stops, partial exit at 1R + break-even)
         run: python -m ml.zones_v3 --cache
+      - name: Zones v4 (box ranges, level history, no expiry)
+        run: python -m ml.zones_v4 --cache
       - name: Save results
         if: always()
         run: |
