@@ -1,4 +1,4 @@
-# Setup backtest — 2026-11-30 20:13 UTC
+# Setup backtest — 2026-11-30 20:36 UTC
 
 2175 weekdays, 2018-07-20 → 2026-11-27. Decision at 08:30 NY, orders valid until 16:00 NY, exit at stop/target or 24h after NY open. Costs 0.1% round trip included. Conservative: stop wins ties inside a candle.
 

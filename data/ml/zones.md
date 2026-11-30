@@ -1,4 +1,4 @@
-# 1h supply/demand zones — first retest backtest (2026-11-30 20:13 UTC)
+# 1h supply/demand zones — first retest backtest (2026-11-30 20:36 UTC)
 
 Data 2018-01-01 → 2026-11-30. Zones: ≥4 1h candles with overlapping bodies, departure within 3 candles reaching m × zone height. Limit at near edge on FIRST retest (≤120h), stop beyond far edge + 0.1 ATR, 48h time stop. Simulated on 15m candles, stop wins ties in the entry candle.
 
@@ -31,8 +31,8 @@ Selection = fills up to 2022, confirmation = 2023 onwards.
 | wick|m2 | short | 3R | 50 | 0.823% | -0.256 (-1.11) | -0.226 (-0.95) | 26.0 | -0.260 | 2/9 |
 | body|m1 | short | 1R | 492 | 0.595% | -0.073 (-1.61) | -0.279 (-5.74) | 44.7 | -0.355 | 0/9 |
 | wick|m2 | short | 2R | 50 | 0.823% | -0.026 (-0.12) | -0.303 (-1.51) | 28.0 | -0.342 | 2/9 |
-| body|m1 | short | 2R | 492 | 0.595% | -0.099 (-1.57) | -0.305 (-4.76) | 29.9 | -0.367 | 0/9 |
-| body|m1 | short | 3R | 492 | 0.595% | -0.115 (-1.51) | -0.317 (-4.14) | 23.0 | -0.367 | 0/9 |
+| body|m1 | short | 2R | 492 | 0.595% | -0.099 (-1.57) | -0.305 (-4.75) | 29.9 | -0.366 | 0/9 |
+| body|m1 | short | 3R | 492 | 0.595% | -0.115 (-1.51) | -0.316 (-4.13) | 23.0 | -0.367 | 0/9 |
 | body|m1 | short | ext | 417 | 0.595% | -0.177 (-2.37) | -0.317 (-4.26) | 31.7 | -0.372 | 1/9 |
 | body|m2 | short | 3R | 217 | 0.513% | -0.235 (-2.22) | -0.326 (-2.74) | 23.0 | -0.384 | 0/9 |
 | wick|m1 | short | 2R | 155 | 1.069% | -0.134 (-1.31) | -0.326 (-3.05) | 27.7 | -0.355 | 1/9 |
@@ -78,7 +78,7 @@ Calibration: p 0.00-0.25: n=98, win 34.7%; p 0.25-0.30: n=52, win 23.1%; p 0.30-
 
 | take trades with | n | win% | avg R | total R | PF | t | max DD R |
 |---|---|---|---|---|---|---|---|
-| all | 1422 | 33.3 | -0.187 | -265.8 | 0.77 | -4.82 | 288.1 |
+| all | 1422 | 33.3 | -0.187 | -265.6 | 0.77 | -4.82 | 288.1 |
 | ev>0.0 | 758 | 37.2 | -0.075 | -56.6 | 0.9 | -1.37 | 101.7 |
 | ev>0.1 | 595 | 37.8 | -0.060 | -35.7 | 0.92 | -0.97 | 81.7 |
 | ev>0.2 | 435 | 37.5 | -0.082 | -35.8 | 0.89 | -1.14 | 69.7 |
