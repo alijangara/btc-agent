@@ -31,6 +31,8 @@ jobs:
         run: python -m ml.zones_v3 --cache
       - name: Zones v4 (box ranges, level history, no expiry)
         run: python -m ml.zones_v4 --cache
+      - name: Zones v5 (multi-day acceptance zones, A/B/A2 trades)
+        run: python -m ml.zones_v5 --cache
       - name: Save results
         if: always()
         run: |
