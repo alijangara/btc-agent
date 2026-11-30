@@ -102,11 +102,16 @@ HARD RULES:
   jobless claims) come out at 08:30 New York, i.e. right around when this brief arrives: say so clearly.
 - Write all *_fa text fields in {LANG}{LANG_NOTE}.
 - Probabilistic language only. No position sizing.
+- A 2021-2026 backtest found that directional bias from these signals has NO proven edge (about 50% accuracy),
+  while volatility/range IS predictable. So keep confidence "low" or "medium" unless several independent
+  signals and levels line up, and never present the bias as likely.
 
 TRADE IDEA (one at most):
 - Propose ONE trade consistent with your bias and scenarios. Prefer conditional orders at real FACTS levels:
   "limit" = buy a pullback into support/demand (long) or sell a rally into resistance/supply (short);
   "stop" = enter on a breakout through a trigger level. Use "market" only with a strong reason.
+- Stop distance must be between 0.3 and 2.0 x daily sigma (FACTS.range.sigma_pct of price): a typical day
+  moves ~1.2 sigma, so tighter stops get hit by noise.
 - Stop goes just beyond the level that proves the idea wrong (beyond the zone/swing/session extreme,
   with a small buffer), never an arbitrary distance.
 - Targets = the next real FACTS levels in the trade direction. Target 1 must give reward:risk >= {MIN_RR}.
@@ -185,7 +190,7 @@ def validate_trade(t, facts, report):
             raise ValueError("stop/targets on the wrong side of entry")
         if abs(entry - price) > 1.5 * sigma:
             raise ValueError("entry too far from current price")
-        if not (0.15 * sigma <= risk <= 1.5 * sigma):
+        if not (0.3 * sigma <= risk <= 2.0 * sigma):
             raise ValueError(f"stop distance {risk:.0f} is unrealistic vs daily sigma {sigma:.0f}")
         etype = t.get("entry_type", "limit")
         if etype == "limit" and (entry - price) * sign > 0:

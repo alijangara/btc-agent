@@ -65,7 +65,7 @@ def run(dry_run=False, offline=False):
     sig, composite = signals.score_all(ind, deriv, prev_state, mac, fng, premium, news_score)
     event_risk = any(c["impact"] == "High" for c in cal)
     rng = A.expected_range(price, ind["atr14_d"], dvol["dvol"] if dvol else None,
-                           composite, event_risk, monday)
+                           event_risk, win_start.astimezone(ny).weekday())
 
     facts = {
         "generated_utc": now.isoformat(timespec="minutes"),

@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from .config import FORECAST_HOURS, LONDON_TZ, NY_CLOSE, NY_OPEN, NY_TZ
+from .config import EVENT_MULT, FORECAST_HOURS, LONDON_TZ, NY_CLOSE, NY_OPEN, NY_TZ, RANGE_K
 
 
 # ---------------------------------------------------------------- اندیکاتورها
@@ -195,25 +195,29 @@ def sessions(h1, window_start):
 
 
 # ---------------------------------------------------------------- محدودهٔ آماری
-def expected_range(price, atr_d, dvol=None, score=0.0, event_risk=False, monday=False):
-    """σ روزانه از ترکیب نوسان ضمنی آپشن‌ها (DVOL) و ATR. ±۱σ ≈ ۶۸٪ و ±۲σ ≈ ۹۵٪ احتمال
-    (با فرض توزیع نرمال؛ بازار واقعی دُم چاق‌تری دارد، پس محدودهٔ ۹۵٪ را خوش‌بینانه بدان)."""
+def expected_range(price, atr_d, dvol=None, event_risk=False, dow=0):
+    """σ روزانه از ترکیب نوسان ضمنی آپشن‌ها (DVOL) و ATR.
+    رنج‌ها با ضریب‌های کالیبره‌شده از بک‌تست ساخته می‌شوند (RANGE_K)، نه با فرض توزیع نرمال؛
+    یعنی «رنج ۶۸٪» واقعاً حدود ۶۸٪ روزهای گذشته حفظ شده. مرکز رنج = قیمت فعلی
+    (بک‌تست نشان داد امتیاز جهت مهارت ثابت‌شده‌ای ندارد، پس رنج را جابه‌جا نمی‌کنیم)."""
     sig_atr = (atr_d / price) / 1.6            # ATR روزانه تقریباً ۱٫۶ برابر σ بازده روزانه است
     if dvol:
         sig_iv = dvol / 100 / math.sqrt(365)
         sigma = 0.6 * sig_iv + 0.4 * sig_atr
     else:
         sig_iv, sigma = None, sig_atr
-    mult = 1.0 * (1.2 if event_risk else 1.0) * (1.1 if monday else 1.0)
+    mult = EVENT_MULT if event_risk else 1.0
     sigma *= mult
-    drift = 0.25 * (score / 2) * sigma           # امتیاز کلی مرکز محدوده را کمی جابه‌جا می‌کند
-    center = price * (1 + drift)
+    k68, k95 = RANGE_K.get(dow, (1.4, 2.85))
     return {
         "sigma_pct": round(sigma * 100, 2),
         "sigma_iv_pct": round(sig_iv * 100, 2) if sig_iv else None,
         "sigma_atr_pct": round(sig_atr * 100, 2),
-        "multiplier": mult,
-        "center": round(center),
-        "range_68": [round(center * (1 - sigma)), round(center * (1 + sigma))],
-        "range_95": [round(center * (1 - 2 * sigma)), round(center * (1 + 2 * sigma))],
+        "event_multiplier": mult,
+        "k68": k68, "k95": k95,
+        "center": round(price),
+        "range_68": [round(price * (1 - k68 * sigma)), round(price * (1 + k68 * sigma))],
+        "range_95": [round(price * (1 - k95 * sigma)), round(price * (1 + k95 * sigma))],
+        "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. "
+                "Typical (median) max move from the report price over 24h is about 1.2 sigma.",
     }
