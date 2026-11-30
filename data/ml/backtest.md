@@ -1,4 +1,4 @@
-# Backtest — 2026-11-30 21:35 UTC
+# Backtest — 2026-11-30 22:16 UTC
 
 Data: 2018-07-20 → 2026-11-27 (2175 weekdays). Walk-forward test: 2021-01-01 → 2026-11-27 (1541 days).
 
