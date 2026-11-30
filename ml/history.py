@@ -28,7 +28,7 @@ def _ms(dt):
 
 
 def btc_hourly(start=START, interval="1h"):
-    step_ms = {"1h": 3600_000, "15m": 900_000}[interval]
+    step_ms = {"1h": 3600_000, "15m": 900_000, "5m": 300_000, "1m": 60_000}[interval]
     rows, t = [], _ms(start)
     now = _ms(datetime.now(timezone.utc))
     while t < now:
