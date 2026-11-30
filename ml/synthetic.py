@@ -33,3 +33,28 @@ def make(seed=0):
                                              ("SP500_fut", 2000, 0.01), ("Gold", 1200, 0.008),
                                              ("US10Y", 2.0, 0.02), ("USDJPY", 110, 0.004))}, index=b_idx)
     return {"btc_1h": h, "dvol": dvol, "funding": funding, "fng": fng, "macro": macro}
+
+
+def make_15m(h1_unused=None, seed=1):
+    """مسیر ۱۵ دقیقه‌ای ساختگی؛ کندل ۱ ساعته از همین ساخته می‌شود تا با هم سازگار باشند."""
+    rng = np.random.default_rng(seed)
+    end = pd.Timestamp.now(tz="UTC").floor("h") - pd.Timedelta(hours=1)
+    idx = pd.date_range(pd.Timestamp("2018-01-01", tz="UTC"), end, freq="15min")
+    n = len(idx)
+    shocks = rng.standard_normal(n)
+    vol = np.empty(n)
+    vol[0] = 0.003
+    for i in range(1, n):
+        vol[i] = np.sqrt(0.0000005 + 0.05 * (vol[i - 1] * shocks[i - 1]) ** 2 + 0.93 * vol[i - 1] ** 2)
+    close = 15000 * np.exp(np.cumsum(vol * shocks))
+    open_ = np.r_[close[0], close[:-1]]
+    wig = np.abs(rng.normal(0, 1, n)) * vol * close * 0.5
+    m = pd.DataFrame({"open": open_, "high": np.maximum(open_, close) + wig, "low": np.minimum(open_, close) - wig,
+                      "close": close, "volume": rng.uniform(100, 800, n)}, index=idx)
+    return m
+
+
+def hourly_from_15m(m):
+    h = m.resample("1h").agg({"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}).dropna()
+    h["quote_volume"] = h.volume * h.close
+    return h

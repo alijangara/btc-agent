@@ -27,23 +27,29 @@ def _ms(dt):
     return int(dt.timestamp() * 1000)
 
 
-def btc_hourly(start=START):
+def btc_hourly(start=START, interval="1h"):
+    step_ms = {"1h": 3600_000, "15m": 900_000}[interval]
     rows, t = [], _ms(start)
     now = _ms(datetime.now(timezone.utc))
     while t < now:
         batch = http.get("https://data-api.binance.vision/api/v3/klines",
-                         params={"symbol": "BTCUSDT", "interval": "1h", "startTime": t, "limit": 1000}).json()
+                         params={"symbol": "BTCUSDT", "interval": interval, "startTime": t, "limit": 1000}).json()
         if not batch:
             break
         rows += batch
-        t = batch[-1][0] + 3600_000
-        time.sleep(0.15)
+        t = batch[-1][0] + step_ms
+        time.sleep(0.1)
     df = pd.DataFrame(rows).iloc[:, :8]
     df.columns = ["t", "open", "high", "low", "close", "volume", "ct", "quote_volume"]
     df.index = pd.to_datetime(df.pop("t"), unit="ms", utc=True)
     df = df[["open", "high", "low", "close", "volume", "quote_volume"]].astype(float)
     df = df[~df.index.duplicated()].sort_index()
-    return df[df.index < pd.Timestamp.now(tz="UTC").floor("h")]   # فقط کندل‌های بسته‌شده
+    now = pd.Timestamp.now(tz="UTC")
+    return df[df.index + pd.Timedelta(milliseconds=step_ms) <= now]   # فقط کندل‌های بسته‌شده
+
+
+def btc_15m():
+    return btc_hourly(START, "15m")
 
 
 def dvol_hourly():
@@ -103,7 +109,7 @@ def yahoo_daily():
     return pd.DataFrame(cols).sort_index()
 
 
-SOURCES = {"btc_1h": btc_hourly, "dvol": dvol_hourly, "funding": hl_funding,
+SOURCES = {"btc_1h": btc_hourly, "btc_15m": btc_15m, "dvol": dvol_hourly, "funding": hl_funding,
            "fng": fear_greed, "macro": yahoo_daily}
 
 
@@ -120,7 +126,7 @@ def load_all(use_cache=False):
             log.info("downloaded %s: %d rows (%s → %s) in %.0fs", name, len(data[name]),
                      data[name].index.min(), data[name].index.max(), time.time() - t0)
         except Exception as e:  # noqa: BLE001
-            if name == "btc_1h":
+            if name in ("btc_1h", "btc_15m"):
                 raise
             log.warning("source %s failed, continuing without it: %s", name, e)
             data[name] = pd.DataFrame()
