@@ -1,0 +1,22 @@
+generated 2026-12-01 06:05 UTC; data to 2026-12-01 06:04:00+00:00
+
+user_upper_supply (short) zone 60650-61000
+  first retest 29 Nov 18:16 UTC, fill 60650, stop 61061 (ATR5m 123), risk 0.68%
+  worst price in first 4h after entry: 61000 (above far edge by -0)
+  plain_2R: +1.94R, exit target at 29 Nov 21:01
+  half1R_be_2R: +1.44R, exit target at 29 Nov 21:01
+  best price within 48h: 57873 (= 6.8R from entry)
+
+user_lower_demand (long) zone 59150-59350
+  first retest 29 Nov 21:33 UTC, fill 59350, stop 59076 (ATR5m 149), risk 0.46%
+  worst price in first 4h after entry: 58764 (below far edge by 386)
+  plain_2R: -1.19R, exit stop at 29 Nov 23:06
+  half1R_be_2R: -1.19R, exit stop at 29 Nov 23:06
+  best price within 48h: 60760 (= 5.1R from entry)
+
+code_demand (long) zone 58862-59043
+  first retest 29 Nov 23:06 UTC, fill 59043, stop 58778 (ATR5m 168), risk 0.45%
+  worst price in first 4h after entry: 58764 (below far edge by 98)
+  plain_2R: -1.20R, exit stop at 29 Nov 23:07
+  half1R_be_2R: -1.20R, exit stop at 29 Nov 23:07
+  best price within 48h: 60760 (= 6.5R from entry)
