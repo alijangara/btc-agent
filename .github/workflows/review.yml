@@ -2,6 +2,10 @@ name: Latest 15m breakout for review
 
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "ml.latest_breakout or ml.check_zones"
+        default: "ml.latest_breakout"
 
 permissions:
   contents: write
@@ -21,7 +25,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements-ml.txt matplotlib
-      - run: python -m ml.latest_breakout
+      - run: python -m ${{ inputs.script || 'ml.latest_breakout' }}
       - name: Save
         run: |
           git config user.name "btc-agent"
