@@ -216,6 +216,9 @@ def collect_labels(state):
     return n
 
 
+SEND_BREAKOUTS = False   # به درخواست کاربر (۱ دسامبر ۲۰۲۶) ارسال کندل‌های شکست ۱۵ دقیقه‌ای متوقف شد؛ ژورنال ادامه دارد
+
+
 def telegram_cycle():
     import json
     from btc_agent.config import TELEGRAM_CHAT_ID
@@ -223,10 +226,15 @@ def telegram_cycle():
     sp = OUT / "state.json"
     state = json.loads(sp.read_text()) if sp.exists() else {}
     got = collect_labels(state)
+    if not SEND_BREAKOUTS:
+        bos = []
+    else:
+        bos = None
     from .history import btc_hourly
-    start = datetime.now(timezone.utc) - pd.Timedelta(days=6)
-    m15, m5 = btc_hourly(start, "15m"), btc_hourly(start, "5m")
-    bos = [b for b in breakouts15(m15) if b["b"] < len(m15) - 1]     # کندل بعد هم بسته شده باشد
+    if bos is None:
+        start = datetime.now(timezone.utc) - pd.Timedelta(days=6)
+        m15, m5 = btc_hourly(start, "15m"), btc_hourly(start, "5m")
+        bos = [b for b in breakouts15(m15) if b["b"] < len(m15) - 1]     # کندل بعد هم بسته شده باشد
     if bos:
         bo = bos[-1]
         key = str(m15.index[bo["b"]])
