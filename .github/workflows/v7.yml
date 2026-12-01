@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements-ml.txt
+      - run: pip install -r requirements-ml.txt matplotlib
       - name: Download 1m history and run v7
         run: python -m ml.zones_v7
       - name: Save results
