@@ -181,5 +181,74 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--n", type=int, default=3)
+    ap.add_argument("--telegram", action="store_true")
     a = ap.parse_args()
-    main(a.synthetic, a.n)
+    if a.telegram:
+        telegram_cycle()
+    else:
+        main(a.synthetic, a.n)
+
+
+# ============================================================ بررسی خودکار در تلگرام
+def _tg(method, **kw):
+    import requests
+    from btc_agent.config import TELEGRAM_BOT_TOKEN
+    return requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/{method}", timeout=30, **kw).json()
+
+
+def collect_labels(state):
+    """پیام‌های کاربر (متن یا عکس چارت) از آخرین بار را ذخیره می‌کند؛ هر پیام به آخرین کندل ارسال‌شده نسبت داده می‌شود."""
+    import json
+    import requests
+    from btc_agent.config import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+    res = _tg("getUpdates", data={"offset": state.get("offset", 0), "timeout": 0})
+    labels = OUT / "labels.jsonl"
+    imgs = OUT / "label_images"
+    n = 0
+    for u in res.get("result", []):
+        state["offset"] = u["update_id"] + 1
+        msg = u.get("message") or {}
+        if str(msg.get("chat", {}).get("id")) != str(TELEGRAM_CHAT_ID):
+            continue
+        rec = {"received_utc": datetime.fromtimestamp(msg.get("date", 0), timezone.utc).isoformat(),
+               "about_breakout": state.get("last_sent"), "text": msg.get("text") or msg.get("caption") or ""}
+        if msg.get("photo"):
+            fid = msg["photo"][-1]["file_id"]
+            fp = _tg("getFile", data={"file_id": fid}).get("result", {}).get("file_path")
+            if fp:
+                imgs.mkdir(parents=True, exist_ok=True)
+                name = f"{msg['date']}_{fid[-8:]}.jpg"
+                img = requests.get(f"https://api.telegram.org/file/bot{TELEGRAM_BOT_TOKEN}/{fp}", timeout=60).content
+                (imgs / name).write_bytes(img)
+                rec["image"] = f"label_images/{name}"
+        with open(labels, "a") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        n += 1
+    return n
+
+
+def telegram_cycle():
+    import json
+    from btc_agent.config import TELEGRAM_CHAT_ID
+    OUT.mkdir(parents=True, exist_ok=True)
+    sp = OUT / "state.json"
+    state = json.loads(sp.read_text()) if sp.exists() else {}
+    got = collect_labels(state)
+    from .history import btc_hourly
+    start = datetime.now(timezone.utc) - pd.Timedelta(days=6)
+    m15, m5 = btc_hourly(start, "15m"), btc_hourly(start, "5m")
+    bos = [b for b in breakouts15(m15) if b["b"] < len(m15) - 1]     # کندل بعد هم بسته شده باشد
+    if bos:
+        bo = bos[-1]
+        key = str(m15.index[bo["b"]])
+        if key != state.get("last_sent"):
+            info = analyse(m15, m5, bo)
+            plot(m15, m5, bo, info, OUT / "latest.png")
+            cap = (describe(m15, bo, info)[:850] +
+                   "\n\nنظرت؟ جواب بده: ok / node پایین بالا (مثلاً node 58850 59050) / یا عکس چارت خودت")
+            with open(OUT / "latest.png", "rb") as fh:
+                _tg("sendPhoto", data={"chat_id": TELEGRAM_CHAT_ID, "caption": cap}, files={"photo": fh})
+            state["last_sent"] = key
+            (OUT / "latest.txt").write_text(describe(m15, bo, info))
+    sp.write_text(json.dumps(state))
+    print(f"labels collected: {got}; last_sent: {state.get('last_sent')}")
