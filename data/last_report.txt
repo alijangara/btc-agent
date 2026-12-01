@@ -1,28 +1,29 @@
-<b>₿ 58,211</b> (-3.0%) | 🔴 Bearish | Confidence low
-<i>BTC is weak below the EMAs but oversold, so a range between 57,300 and 60,386 is the most likely outcome.</i>
+<b>₿ 60,696</b> (+1.8%) | ⚪️ Neutral | Confidence low
+<i>BTC is near 60.7k in a range under supply at 61.7-62.2k, with a neutral bias and low confidence.</i>
 <code>NY open: Tue 01 Dec 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 57,300 – 60,386
-📈 <b>Above 59,915</b> → 60,386 / 62,249 <i>(invalidation 58,832)</i>
-📉 <b>Below 57,300</b> → 55,130 / 53,561 <i>(invalidation 58,237)</i>
-Daily σ 2.85% | 95% range: 53,561–62,860
+📊 <b>Base range (55%):</b> 59,267 – 62,106
+📈 <b>Above 62,249</b> → 63,336 <i>(invalidation 61,500)</i>
+📉 <b>Below 59,915</b> → 58,832 / 58,237 <i>(invalidation 60,998)</i>
+Daily σ 2.66% | 95% range: 56,169–65,223
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>58,832</b> | Stop <b>59,500</b> (risk 1.14%)
-Targets: 57,300 (2.29R) / 55,130 (5.54R)
-<i>Sell a rally into the 3-touch 58,832 resistance, with the stop above it and targets at the next supports.</i>
+Entry <b>61,663</b> | Stop <b>62,400</b> (risk 1.2%)
+Targets: 60,386 (1.73R) / 59,915 (2.37R)
+<i>Sell a rally into untested supply, with a stop above the zone and targets at the next supports.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Asia/London highs and lows are missing from the data, so use prev-day 60,652/58,110 as sweep levels. ISM and JOLTS come out at 15:00 UTC (10:00 NY), just after the open.
+🕗 <b>NY open:</b> Watch for a sweep of the London high at 61,500 and a rejection or acceptance at the 61,663-62,249 supply. ISM and JOLTS land at 15:00 UTC (10:00 NY), shortly after the open.
 
 🎯 <b>Levels:</b>
-60,386 · Range top, swing high
-59,915 · Bull trigger
-58,832 · Three touches
-58,237 · Just above price
-57,300 · Key support, bear trigger
-55,130 · Next support
+62,249 · Supply zone top
+61,663 · Supply zone low
+60,998 · Nearby resistance
+60,386 · First support
+59,267 · Asia low
+58,832 · Triple-touch support
 
-⚠️ Asia/London session data is missing; confidence is lower.
-⚠️ ISM and JOLTS at 15:00 UTC (10:00 NY); directional edge is unproven.
+⚠️ ISM and JOLTS at 15:00 UTC; the entry is void after 16:00 NY.
+⚠️ The directional edge is unproven, so confidence is low.
+📒 Track record (1d): range 0% | bias 0%
 <i>Probabilistic analysis, not financial advice.</i>
