@@ -1,0 +1,14 @@
+generated 2026-12-01 05:54 UTC
+
+[latest] Breakout UP at Sun 29 Nov 13:15 London (15m candle)
+  broken level (24h high): 59711; close 59803
+  body 8.0x average; close in outer 21%; body 79% of candle; volume 5.3x average; next candle confirms: False
+  move start: 29 10:15 at 58237
+  code's node (5m): 58862–59043, 46% of the move; entry would be 59043, stop beyond 58862
+  first retest: 29 23:05 London
+
+[previous_1] Breakout DOWN at Fri 27 Nov 14:45 London (15m candle)
+  broken level (24h low): 59800; close 59217
+  body 9.6x average; close in outer 11%; body 85% of candle; volume 7.6x average; next candle confirms: True
+  move start: 27 08:15 at 62249
+  code found no valid mid-move node on 5m
