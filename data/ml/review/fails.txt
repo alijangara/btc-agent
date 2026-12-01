@@ -1,0 +1,8 @@
+generated 2026-12-01 08:06 UTC
+[fail_1] breakout Sun 29 Nov 13:15 London, LONG; node 58980–59174 (54% of move, 8 5m candles)
+  entry 59174 at 29 23:05, stop 58896 (risk 0.47%)
+  stop hit 29 23:07 London; worst price 57873 (1107 beyond the far edge); best move within 48h = 6.4R
+
+[fail_2] breakout Thu 26 Nov 00:00 London, LONG; node 59022–59262 (50% of move, 4 5m candles)
+  entry 59262 at 27 14:51, stop 58878 (risk 0.65%)
+  stop hit 27 15:01 London; worst price 58237 (785 beyond the far edge); best move within 48h = 3.4R
