@@ -1,0 +1,3 @@
+{"q": 1, "answer": "skip", "reason": "wrong zone selected"}
+{"q": 2, "answer": "skip", "reason": "did not see a node"}
+{"q": 3, "answer": "skip", "reason": "cannot see the node - need to see which past candles formed it"}

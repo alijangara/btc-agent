@@ -50,7 +50,21 @@ def main(n=30, seed=1):
         ft = z.fill_time
         cut_h = ft.floor("h")                    # فقط کندل‌های ساعتیِ بسته‌شده قبل از ساعتِ ورود
         cut_15 = ft.floor("15min")
-        h = klines("1h", cut_h - pd.Timedelta(days=6), cut_h - pd.Timedelta(seconds=1))
+        h = klines("1h", cut_h - pd.Timedelta(days=12), cut_h - pd.Timedelta(seconds=1))
+        # کندل(های) خلاف جهتی که گره را ساخته‌اند: گروه پشت‌سرهمِ هم‌رنگ با سقف/کف دقیقاً برابر گره
+        cnt = (h.close < h.open) if sign == 1 else (h.close > h.open)
+        grp, best = [], None
+        for i in range(len(h)):
+            if cnt.iloc[i]:
+                grp.append(i)
+                hi_, lo_ = h.high.iloc[grp].max(), h.low.iloc[grp].min()
+                if abs(hi_ - z.zone_hi) < 0.01 and abs(lo_ - z.zone_lo) < 0.01:
+                    best = list(grp)
+            else:
+                grp = []
+        g0 = best[0] if best else max(0, len(h) - 144)
+        h = h.iloc[max(0, g0 - 60):]                 # از ۶۰ ساعت قبل از گره تا لحظهٔ ورود
+        node_idx = [i - max(0, g0 - 60) for i in best] if best else []
         m = klines("15m", cut_15 - pd.Timedelta(hours=18), cut_15 - pd.Timedelta(seconds=1))
         ent = z.entry_px
         far = z.zone_lo if sign == 1 else z.zone_hi
@@ -64,8 +78,12 @@ def main(n=30, seed=1):
                 ds[c] = sc(ds[c])
             ds.index = range(len(ds))
             candles(ax, ds, 0.7)
-            ax.add_patch(Rectangle((0, sc(z.zone_lo)), len(ds) + 6, sc(z.zone_hi) - sc(z.zone_lo),
+            x0 = node_idx[0] if (ax is a1 and node_idx) else 0
+            ax.add_patch(Rectangle((x0 - 0.5, sc(z.zone_lo)), len(ds) + 6 - x0, sc(z.zone_hi) - sc(z.zone_lo),
                                    facecolor="#9e9e9e", alpha=0.25, edgecolor="#424242"))
+            if ax is a1:
+                for i in node_idx:
+                    ax.axvspan(i - 0.5, i + 0.5, color="#f9a825", alpha=0.35)
             ax.axhline(100, color="#1565c0", linewidth=1.2)
             ax.axhline(sc(far), color="#c62828", linewidth=1.2, linestyle="--")
             ax.axhline(sc(tgt), color="#2e7d32", linewidth=1.2, linestyle="--")
@@ -73,13 +91,13 @@ def main(n=30, seed=1):
             ax.set_xticks([])
             ax.yaxis.tick_right()
             ax.grid(alpha=0.2)
-        a1.set_title(f"#{k + 1}  1h — {'LONG' if sign == 1 else 'SHORT'} idea. Grey = node, blue = entry (100), "
+        a1.set_title(f"#{k + 1}  1h — {'LONG' if sign == 1 else 'SHORT'} idea. Yellow = candle(s) that formed the node, grey = node, blue = entry (100), "
                      f"red = stop, green = target ({z.room_R:.1f}R). Chart ends just before entry.", fontsize=10)
         a2.set_title("15m zoom (last 18h before entry)", fontsize=10)
         fig.tight_layout()
         fig.savefig(OUT / f"q{k + 1:02d}.png")
         plt.close(fig)
-        key.append({"q": k + 1, "fill_time": str(ft), "dir": sign, "room_R": round(z.room_R, 2),
+        key.append({"q": k + 1, "node_found_in_chart": bool(node_idx), "fill_time": str(ft), "dir": sign, "room_R": round(z.room_R, 2),
                     "pos_in_leg": round(z.pos_in_leg, 2), "r_obstacle": round(z.obstacle, 3),
                     "r_fixed_1R": round(z.fixed_1R, 3), "r_half": round(z.half1R_be_2R, 3)})
     (OUT / "key.json").write_text(json.dumps(key, indent=1))
