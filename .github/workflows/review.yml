@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "btc-agent"
           git config user.email "btc-agent@users.noreply.github.com"
-          git add data/ml/review/ data/journal/
+          git add data/ml/review/ data/journal/ data/ml/blind/ || true
           git diff --cached --quiet || git commit -m "review: latest 15m breakout"
           git pull --rebase || true
           git push || true
