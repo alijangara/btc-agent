@@ -74,7 +74,11 @@ def main():
              "R per trade after costs. with = long above MA / short below. far = top 20% |deviation| (sel-period threshold).", ""]
     cols = ["ma", "entry", "mgmt", "period", "with_n", "with_R", "with_t", "against_n", "against_R", "against_t",
             "with_far_R", "with_near_R", "against_far_R", "against_near_R", "far_thr_pct"]
-    lines.append(res[cols].to_markdown(index=False))
+    sub = res[cols]
+    lines.append("| " + " | ".join(cols) + " |")
+    lines.append("|" + "---|" * len(cols))
+    for _, r in sub.iterrows():
+        lines.append("| " + " | ".join(str(v) for v in r.values) + " |")
     (OUT / "ma_align.md").write_text("\n".join(lines))
     print("\n".join(lines))
 
