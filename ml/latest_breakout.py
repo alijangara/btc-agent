@@ -240,6 +240,13 @@ def telegram_cycle():
             state["last_sent"] = key
             (OUT / "latest.txt").write_text(describe(m15, bo, info))
     sp.write_text(json.dumps(state))
+    # پیگیری ژورنال زنده و خبر دادن تغییر وضعیت معاملات
+    try:
+        from .journal import update
+        for ch in update():
+            _tg("sendMessage", data={"chat_id": TELEGRAM_CHAT_ID, "text": "📒 ژورنال: " + ch})
+    except Exception as e:  # noqa: BLE001
+        print("journal update failed:", e)
     print(f"labels collected: {got}; last_sent: {state.get('last_sent')}")
 
 if __name__ == "__main__":
