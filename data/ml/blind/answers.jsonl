@@ -1,3 +1,13 @@
 {"q": 1, "answer": "skip", "reason": "wrong zone selected"}
 {"q": 2, "answer": "skip", "reason": "did not see a node"}
 {"q": 3, "answer": "skip", "reason": "cannot see the node - need to see which past candles formed it"}
+{"q": 1, "round": 2, "answer": "skip", "reason": ""}
+{"q": 2, "round": 2, "answer": "skip", "reason": ""}
+{"q": 3, "round": 2, "answer": "skip", "reason": ""}
+{"q": 4, "round": 2, "answer": "skip", "reason": "not the first touch"}
+{"q": 5, "round": 2, "answer": "take", "reason": "worth the risk"}
+{"q": 6, "round": 2, "answer": "take", "reason": ""}
+{"q": 7, "round": 2, "answer": "skip", "reason": "breakout/node candle chosen wrongly"}
+{"q": 8, "round": 2, "answer": "skip", "reason": ""}
+{"q": 9, "round": 2, "answer": "skip", "reason": ""}
+{"q": 10, "round": 2, "answer": "take", "reason": ""}
