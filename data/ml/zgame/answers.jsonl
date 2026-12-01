@@ -1,0 +1,12 @@
+{"id": 1, "dir": "short", "entry": 102, "stop": 103, "exit": "half at 1R + BE, rest 2R"}
+{"id": 1, "note": "user: would not keep the order - price came near the level twice and turned; counts as a touch"}
+{"id": 2, "dir": "short", "entry": 100.3, "stop": 101.2, "exit": "half at 1R + BE, rest 2R", "near_cancel": 0.3}
+{"id": 3, "answer": "skip"}
+{"id": 4, "dir": "short", "entry": 102.5, "stop": 105.5, "exit": "half at 1R + BE, rest 2R", "near_cancel": 0.3}
+{"id": 5, "dir": "long", "entry": 91, "stop": 84, "exit": "half at 1R + BE, rest 2R", "near_cancel": 0.3}
+{"id": 6, "answer": "skip", "view": "up"}
+{"id": 7, "dir": "long", "entry": 99.8, "stop": 98.6, "exit": "half at 1R + BE, rest 2R", "near_cancel": 0.3}
+{"id": 8, "answer": "excluded", "note": "user felt it was already seen next to the previous reveal"}
+{"id": 9, "dir": "short", "entry": 103, "stop": 107, "exit": "half at 1R + BE, rest 2R", "near_cancel": 0.3}
+{"id": 10, "answer": "skip"}
+{"id": 11, "dir": "short", "entry": 101.5, "stop": 104, "exit": "half at 1R + BE, rest 2R", "near_cancel": 0.3}

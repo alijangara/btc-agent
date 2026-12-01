@@ -191,3 +191,60 @@ if __name__ == "__main__":
             res, f, past, first, exit_i = out
             reveal_chart(a.id, res, f, past, first, exit_i, OUT / f"reveal_{a.id:02d}.png")
             print(json.dumps(res))
+
+
+def score_half(cid, direction, entry, stop, rem_target_r=2.0, near_tol_r=0.3):
+    """روش خروج کاربر: ۵۰٪ در 1R، حد ضرر به نقطهٔ ورود، بقیه تا rem_target_r."""
+    meta = {x["id"]: x for x in json.loads((OUT / "meta.json").read_text())}[cid]
+    ref = meta["ref"]
+    f = pd.read_csv(OUT / f"future_{cid:02d}.csv.gz", index_col=0, parse_dates=True)
+    past = pd.read_csv(OUT / f"past_{cid:02d}.csv.gz", index_col=0, parse_dates=True)
+    sign = 1 if direction.lower().startswith(("l", "b")) else -1
+    P = lambda x: x * ref / 100  # noqa: E731
+    e_p, s_p = P(entry), P(stop)
+    risk = (e_p - s_p) * sign
+    t1, t2 = e_p + sign * risk, e_p + sign * rem_target_r * risk
+    hi, lo, cl = f.high.values, f.low.values, f.close.values
+    res = {"id": cid, "dir": "long" if sign == 1 else "short", "entry": entry, "stop": stop,
+           "target": round(entry + sign * rem_target_r * abs(entry - stop), 2), "rr": rem_target_r}
+    # قانون کاربر: اگر قیمت تا نزدیکی سطح بیاید (≤ near_tol_r × ریسک از ورود) و بدون پر شدن «برگردد»
+    # (یعنی بعدش دست‌کم 1R از ورود دور شود)، آن برخورد حساب می‌شود و سفارش لغو می‌شود.
+    near_p = e_p + sign * near_tol_r * risk
+    away_p = e_p + sign * 1.0 * risk
+    first, approached = None, False
+    for i in range(len(f)):
+        if (lo[i] <= e_p) if sign == 1 else (hi[i] >= e_p):
+            first = i
+            break
+        if (lo[i] <= near_p) if sign == 1 else (hi[i] >= near_p):
+            approached = True
+        if approached and ((hi[i] >= away_p) if sign == 1 else (lo[i] <= away_p)):
+            res.update({"result": f"cancelled: price came within {near_tol_r}R of entry and turned away (counts as the touch)",
+                        "r": 0.0, "cancelled_after_h": round((f.index[i] - f.index[0]).total_seconds() / 3600, 1)})
+            return res, f, past, None, None
+    if first is None:
+        res.update({"result": "not filled in 7 days", "r": 0.0})
+        return res, f, past, None, None
+    half, exit_i, r, how = False, None, None, None
+    for j in range(first, len(f)):
+        if not half and ((lo[j] <= s_p) if sign == 1 else (hi[j] >= s_p)):
+            exit_i, r, how = j, -1.0 - (MAKER + TAKER + SLIP) * e_p / risk, "stop"
+            break
+        if half and ((lo[j] <= e_p) if sign == 1 else (hi[j] >= e_p)):
+            exit_i, r, how = j, 0.5 - (MAKER + 0.5 * MAKER + 0.5 * (TAKER + SLIP)) * e_p / risk, "50% at 1R, rest at break-even"
+            break
+        if j > first and not half and ((hi[j] >= t1) if sign == 1 else (lo[j] <= t1)):
+            half = True
+        if j > first and half and ((hi[j] >= t2) if sign == 1 else (lo[j] <= t2)):
+            exit_i, r, how = j, 0.5 + 0.5 * rem_target_r - 2 * MAKER * e_p / risk, f"50% at 1R, rest at {rem_target_r}R"
+            break
+    if exit_i is None:
+        exit_i = len(f) - 1
+        last = (cl[-1] - e_p) * sign / risk
+        r = (0.5 + 0.5 * last) if half else last
+        how = "still open after 7 days"
+    res.update({"result": how, "r": round(r, 2),
+                "filled_after_h": round((f.index[first] - f.index[0]).total_seconds() / 3600, 1),
+                "closed_after_h": round((f.index[exit_i] - f.index[0]).total_seconds() / 3600, 1),
+                "best_R_in_7d": round(((hi[first:].max() - e_p) if sign == 1 else (e_p - lo[first:].min())) / risk, 2)})
+    return res, f, past, first, exit_i
