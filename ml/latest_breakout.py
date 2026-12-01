@@ -177,17 +177,6 @@ def main(synthetic=False, n=3):
     print(txt)
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--synthetic", action="store_true")
-    ap.add_argument("--n", type=int, default=3)
-    ap.add_argument("--telegram", action="store_true")
-    a = ap.parse_args()
-    if a.telegram:
-        telegram_cycle()
-    else:
-        main(a.synthetic, a.n)
-
 
 # ============================================================ بررسی خودکار در تلگرام
 def _tg(method, **kw):
@@ -252,3 +241,14 @@ def telegram_cycle():
             (OUT / "latest.txt").write_text(describe(m15, bo, info))
     sp.write_text(json.dumps(state))
     print(f"labels collected: {got}; last_sent: {state.get('last_sent')}")
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--synthetic", action="store_true")
+    ap.add_argument("--n", type=int, default=3)
+    ap.add_argument("--telegram", action="store_true")
+    a = ap.parse_args()
+    if a.telegram:
+        telegram_cycle()
+    else:
+        main(a.synthetic, a.n)
