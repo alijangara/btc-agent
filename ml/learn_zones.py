@@ -42,21 +42,20 @@ def candidates(d, a1, W, body):
 
 
 def final_leg(d, sign, retr=0.33):
-    """آخرین لگ: از اوج/کف چارت به عقب، تا جایی که اصلاح داخل لگ ≤ retr × اندازهٔ لگ بماند."""
+    """آخرین لگ: از اوج/کف چارت به عقب؛ بزرگ‌ترین لگی که هیچ اصلاح داخلش (از سقف قبلی تا کف بعدی)
+    بیش از retr × اندازهٔ لگ نباشد."""
     hi, lo = d.high.values, d.low.values
     x_hi, x_lo = (hi, lo) if sign == 1 else (-lo, -hi)
     peak = int(np.argmax(x_hi))
-    best = peak
-    for st in range(peak - 1, -1, -1):
-        seg_lo = x_lo[st:peak + 1]
-        start = st + int(np.argmin(seg_lo))
+    best, best_size = peak, 0.0
+    for start in range(peak - 1, -1, -1):
+        if x_lo[start] > x_lo[start:peak + 1].min():
+            continue                       # شروع لگ باید پایین‌ترین نقطه تا اوج باشد
         size = x_hi[peak] - x_lo[start]
-        if size <= 0:
-            continue
-        runmax = np.maximum.accumulate(x_hi[start:peak + 1])
-        if (runmax - x_lo[start:peak + 1]).max() > retr * size:
-            break
-        best = start
+        prev_max = np.maximum.accumulate(x_hi[start:peak + 1])[:-1]
+        dd = (prev_max - x_lo[start + 1:peak + 1]).max() if peak > start else 0
+        if dd <= retr * size and size > best_size:
+            best, best_size = start, size
     return best, peak
 
 
