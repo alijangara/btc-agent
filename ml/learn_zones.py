@@ -179,6 +179,31 @@ def main():
             c.setdefault("legpick", {})[g] = b
         score[g] = np.array(sc)
         grid.append(g)
+    # --- ترکیبی: لگ ضربه‌ای از پایهٔ پرتاب (جعبهٔ شامل open کندل شکست) تا اوج؛ گره وسط آن، وگرنه خود پایه
+    for W, M, gap, (fl, fh), kind, fb in itertools.product([2.0, 3.0], [3, 4], [0, 1], [(0.25, 0.75), (0.3, 0.8), (0.2, 0.7)],
+                                                          ["counter", "box"], [True, False]):
+        if kind == "box" and gap:
+            continue
+        g = ("impulse_" + kind, W, M, gap, fl, fh, "fallback_base" if fb else "no_fallback")
+        sc = []
+        for c in charts:
+            base = select(cache[(c["n"], W, False)], M, 8, "contains_bo_open", len(c["d"]), c["bo_open"], c["level"])
+            b = None
+            if base:
+                d, sign = c["d"], c["dir"]
+                x_hi = d.high.values if sign == 1 else -d.low.values
+                st = base["s"] + int(np.argmin((d.low.values if sign == 1 else -d.high.values)[base["s"]:base["e"] + 1]))
+                pk = st + int(np.argmax(x_hi[st:]))
+                if pk > base["e"]:
+                    cands = leg_nodes(d, sign, gap, base["e"] + 1, pk) if kind == "counter" else \
+                        [x for x in cache[(c["n"], W, False)] if x["L"] >= 2 and x["s"] > base["e"]]
+                    b = select_leg(cands, d, sign, st, pk, fl, fh, True)
+                if b is None and fb:
+                    b = base
+            sc.append(max(iou((b["lo"], b["hi"]), u) for u in c["user"]) if b else 0.0)
+            c.setdefault("legpick", {})[g] = b
+        score[g] = np.array(sc)
+        grid.append(g)
     best = sorted(grid, key=lambda g: -score[g].mean())
     # --- leave-one-out
     loo = []
@@ -200,11 +225,11 @@ def main():
     lines += ["", f"## Leave-one-out (honest): mean IoU {L.iou.mean():.2f}, IoU>=0.5 on {(L.iou >= 0.5).mean() * 100:.0f}% "
               f"(old code rule: {D.code_iou.mean():.2f} / {(D.code_iou >= 0.5).mean() * 100:.0f}%)", "",
               "| chart | IoU (LOO) | leg-rule IoU | your zone | model zone (best rule) | leg-rule zone |", "|---|---|---|---|---|---|"]
-    gl = max([g for g in grid if str(g[0]).startswith("leg_")], key=lambda g: score[g].mean())
+    gl = max([g for g in grid if str(g[0]).startswith(("leg_", "impulse_"))], key=lambda g: score[g].mean())
     gb = best[0]
     picks = {}
     for c in charts:
-        b = c["legpick"][gb] if str(gb[0]).startswith("leg_") else \
+        b = c["legpick"][gb] if str(gb[0]).startswith(("leg_", "impulse_")) else \
             select(cache[(c["n"], gb[0], gb[1])], gb[2], gb[3], gb[4], len(c["d"]), c["bo_open"], c["level"])
         picks[c["n"]] = b
         bl = c["legpick"][gl]
