@@ -1,9 +1,9 @@
-"""یاد گرفتن انتخاب ناحیه از ناحیه‌هایی که کاربر کورکورانه روی ۲۶ چارت کشید (فقط گذشته تا کندل شکست).
+"""یاد گرفتن انتخاب ناحیه از ناحیه‌هایی که کاربر کورکورانه روی ۲۶ چارت کشید (همان بازه‌ای که کاربر دید: تا ۴ ساعت بعد از کندل شکست).
 
 ۱) نامزدها: هر جعبهٔ تراکم روی 1h که تا بسته‌شدن کندل شکست تمام شده: برای هر کندل پایانی e، بلندترین
    بازه‌ای که پهنایش ≤ W × ATR(1h) است (سقف/کف با سایه یا با بدنه).
 ۲) انتخابگر پارامتری: حداقل طول M، پنجرهٔ پایان (E ساعت قبل از بسته‌شدن کندل شکست)، و سیاست انتخاب
-   (آخرین / بلندترین / شامل قیمت باز شدن کندل شکست / نزدیک‌ترین به سطح شکسته‌شده).
+   (پنجره نسبت به انتهای چارت) (آخرین / بلندترین / شامل قیمت باز شدن کندل شکست / نزدیک‌ترین به سطح شکسته‌شده).
 ۳) امتیاز = هم‌پوشانی قیمتی (IoU) با جعبهٔ کاربر (اگر دو جعبه، بهترین). ارزیابی leave-one-out:
    پارامترها روی ۲۵ چارت انتخاب، روی چارت ۲۶-ام سنجیده می‌شود.
 python -m ml.learn_zones
@@ -74,7 +74,7 @@ def main():
             continue
         k = K[n]
         bt = pd.Timestamp(k["breakout_time"])
-        d = h1.loc[pd.Timestamp(k["chart_from"]): bt + pd.Timedelta("3h")]     # تا بسته‌شدن کندل شکست
+        d = h1.loc[pd.Timestamp(k["chart_from"]): pd.Timestamp(k["chart_to"]) - pd.Timedelta("1h")]  # همان چیزی که کاربر دید
         bo = h1.loc[bt: bt + pd.Timedelta("3h")]
         charts.append({"n": n, "dir": k["dir"], "d": d, "a1": a1all.loc[d.index].values,
                        "user": [(b["lo"], b["hi"]) for b in z["boxes"]],
@@ -115,7 +115,7 @@ def main():
              f">=0.5 on {(D.code_iou >= 0.5).mean() * 100:.0f}% of charts",
              f"- your zone contains the 4h breakout candle's OPEN: {D.contains_bo_open.mean() * 100:.0f}% of charts",
              f"- your zone contains the broken level (96-candle high/low): {D.contains_level.mean() * 100:.0f}%", "",
-             "## Best rules (in-sample)", "", "| W (ATR1h) | body only | min candles | ends within h | pick | mean IoU | IoU>=0.5 |",
+             "## Best rules (in-sample)", "", "| W (ATR1h) | body only | min candles | ends within h of chart end | pick | mean IoU | IoU>=0.5 |",
              "|---|---|---|---|---|---|---|"]
     for g in best[:12]:
         lines.append(f"| {g[0]} | {g[1]} | {g[2]} | {g[3]} | {g[4]} | {score[g].mean():.2f} | {(score[g] >= 0.5).mean() * 100:.0f}% |")
