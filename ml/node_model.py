@@ -21,7 +21,7 @@ from .bo4h_pdf import draw  # noqa: E402
 from .breakout import atr  # noqa: E402
 from .history import btc_hourly  # noqa: E402
 from .learn2 import impulse_leg  # noqa: E402
-from .learn_zones import candidates, iou  # noqa: E402
+from .learn_zones import candidates, final_leg, iou  # noqa: E402
 from .zones_bo4h import OUT  # noqa: E402
 
 V, RETR, W15, M15, FR = 0.8, 0.35, 5.0, 4, (0.3, 0.7)
@@ -71,7 +71,13 @@ def main():
             d15 = m15.loc[c_from: c_to - pd.Timedelta("15min")]
             r = detect(d1, d15, a1.loc[d1.index].values, a15.loc[d15.index].values, sign)
             ul = LG[LG.n == n].sort_values("end")
-            row = {"n": n, "user_trade": u["trade"], "model_trade": r["trade"]}
+            row = {"n": n, "user_trade": u["trade"], "model_trade": r["trade"],
+                   "imp_speed": r.get("speed", 0.0), "imp_atr": r.get("leg_atr", 0.0)}
+            for rr in (0.15, 0.2, 0.25):
+                st2, pk2 = final_leg(d1, sign, rr)
+                row[f"move_h_{rr}"] = pk2 - st2
+                a_ = a1.loc[d1.index].values[st2]
+                row[f"move_speed_{rr}"] = abs(d1.high.iloc[pk2] - d1.low.iloc[st2] if sign == 1 else d1.high.iloc[st2] - d1.low.iloc[pk2]) / a_ / max(pk2 - st2, 1)
             if u["trade"] and r["trade"] and len(ul):
                 last = ul.iloc[-1]
                 row["leg_start_err_h"] = abs((r["leg"][0] - last.start).total_seconds()) / 3600
@@ -120,6 +126,30 @@ def main():
             pdf.savefig(fig)
             plt.close(fig)
     R = pd.DataFrame(rows)
+    # --- فیلتر «نه»: آستانه روی یک ویژگی (حرکت آخر کوتاه/سریع)، با leave-one-out
+    feats = [c for c in R.columns if c.startswith(("move_h", "move_speed", "imp_"))]
+    def fit(D):
+        best = None
+        for f in feats:
+            for thr in sorted(D[f].unique()):
+                for side in (1, -1):
+                    pred = D.model_trade & ((D[f] <= thr) if side == 1 else (D[f] >= thr))
+                    acc = (pred == D.user_trade).mean()
+                    if best is None or acc > best[0]:
+                        best = (acc, f, thr, side)
+        return best
+    acc, f, thr, side = fit(R)
+    loo = []
+    for i in range(len(R)):
+        _, f2, t2, s2 = fit(R.drop(index=i))
+        x = R.iloc[i]
+        p_ = bool(x.model_trade and ((x[f2] <= t2) if s2 == 1 else (x[f2] >= t2)))
+        loo.append(p_ == x.user_trade)
+    R["filtered_trade"] = R.model_trade & ((R[f] <= thr) if side == 1 else (R[f] >= thr))
+    filt_line = (f"- trade filter learned: {f} {'<=' if side == 1 else '>='} {thr:.2f} -> agreement {acc * 100:.0f}% "
+                 f"(leave-one-out {np.mean(loo) * 100:.0f}%); you NO but model TRADE now: "
+                 f"{int((~R.user_trade & R.filtered_trade).sum())}, you TRADE but model NO: {int((R.user_trade & ~R.filtered_trade).sum())}")
+    med = R.groupby("user_trade")[feats].median().T.round(2).to_string()
     both = R[R.user_trade & R.model_trade]
     agree = (R.user_trade == R.model_trade).mean()
     L = ["# Full node model on round-2 charts", "",
@@ -129,10 +159,12 @@ def main():
          f"both NO: {int((~R.user_trade & ~R.model_trade).sum())}",
          f"- leg start error (charts both trade): median {both.leg_start_err_h.median():.1f} h, within 3h "
          f"{(both.leg_start_err_h <= 3).mean() * 100:.0f}%",
-         f"- node IoU (charts both trade): mean {both.node_iou.mean():.2f}, >=0.5 on {(both.node_iou >= 0.5).mean() * 100:.0f}%", "",
-         "| chart | you | model | leg start err h | node IoU |", "|---|---|---|---|---|"]
+         f"- node IoU (charts both trade): mean {both.node_iou.mean():.2f}, >=0.5 on {(both.node_iou >= 0.5).mean() * 100:.0f}%",
+         filt_line, "", "medians (False = your NO, True = your TRADE):", "```", med, "```", "",
+         "| chart | you | model | model+filter | leg start err h | node IoU |", "|---|---|---|---|---|---|"]
     for _, x in R.iterrows():
         L.append(f"| {x.n} | {'trade' if x.user_trade else 'no'} | {'trade' if x.model_trade else 'no'} | "
+                 f"{'trade' if x.filtered_trade else 'no'} | "
                  f"{x.get('leg_start_err_h', np.nan):.1f} | {x.get('node_iou', np.nan):.2f} |")
     md = "\n".join(L)
     (OUT / "node_model.md").write_text(md)
