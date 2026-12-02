@@ -199,17 +199,20 @@ def main():
               + f" mean IoU {max(score[g].mean() for g in grid if str(g[0]).startswith('leg_')):.2f}"]
     lines += ["", f"## Leave-one-out (honest): mean IoU {L.iou.mean():.2f}, IoU>=0.5 on {(L.iou >= 0.5).mean() * 100:.0f}% "
               f"(old code rule: {D.code_iou.mean():.2f} / {(D.code_iou >= 0.5).mean() * 100:.0f}%)", "",
-              "| chart | IoU | your zone | model zone (best rule) |", "|---|---|---|---|"]
+              "| chart | IoU (LOO) | leg-rule IoU | your zone | model zone (best rule) | leg-rule zone |", "|---|---|---|---|---|---|"]
+    gl = max([g for g in grid if str(g[0]).startswith("leg_")], key=lambda g: score[g].mean())
     gb = best[0]
     picks = {}
     for c in charts:
         b = c["legpick"][gb] if str(gb[0]).startswith("leg_") else \
             select(cache[(c["n"], gb[0], gb[1])], gb[2], gb[3], gb[4], len(c["d"]), c["bo_open"], c["level"])
         picks[c["n"]] = b
-        lines.append(f"| {c['n']} | {L.set_index('n').iou[c['n']]:.2f} | "
+        bl = c["legpick"][gl]
+        lz = f"{bl['lo']:.0f}-{bl['hi']:.0f}" if bl else "none"
+        lines.append(f"| {c['n']} | {L.set_index('n').iou[c['n']]:.2f} | {score[gl][charts.index(c)]:.2f} | "
                      + ", ".join(f"{u[0]:.0f}-{u[1]:.0f}" for u in c["user"])
                      + (f" | {b['lo']:.0f}-{b['hi']:.0f} ({b['L']} candles, {c['d'].index[b['s']]:%m-%d %H:%M}"
-                        f"→{c['d'].index[b['e']]:%H:%M})" if b else " | none") + " |")
+                        f"→{c['d'].index[b['e']]:%H:%M})" if b else " | none") + f" | {lz} |")
     md = "\n".join(lines)
     (OUT / "learn_zones.md").write_text(md)
     json.dump({str(n): {"lo": b["lo"], "hi": b["hi"], "t_from": str(charts[[c["n"] for c in charts].index(n)]["d"].index[b["s"]]),
