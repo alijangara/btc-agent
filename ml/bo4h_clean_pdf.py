@@ -34,10 +34,13 @@ def main():
             ax.grid(alpha=0.25)
             ax.text(0.01, 0.98, f"{i + 1}", transform=ax.transAxes, fontsize=14, va="top")
             fig.autofmt_xdate()
+            ylim, xlim = ax.get_ylim(), ax.get_xlim()
+            bb = ax.get_position()
             pdf.savefig(fig)
             plt.close(fig)
             key.append({"n": i + 1, "breakout_time": str(r.breakout_time), "dir": int(r.dir),
-                        "code_zone": [r.zone_lo, r.zone_hi], "chart_from": str(t0), "chart_to": str(t1)})
+                        "code_zone": [r.zone_lo, r.zone_hi], "chart_from": str(t0), "chart_to": str(t1),
+                        "ylim": list(ylim), "xlim": list(xlim), "axes_bbox": [bb.x0, bb.y0, bb.x1, bb.y1]})
     (OUT / "bo4h_clean_key.json").write_text(json.dumps(key, indent=1))
     print("charts:", len(key))
 
