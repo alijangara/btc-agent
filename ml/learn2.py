@@ -29,9 +29,10 @@ def ts(s):
 
 def true_leg(h, sign, t_s, t_e, t_end_chart):
     """نقطهٔ شروع/پایان واقعی نزدیک خط کاربر."""
-    w0 = h.loc[t_s - pd.Timedelta(hours=10): t_s + pd.Timedelta(hours=10)]
+    # خط کاربر معمولاً کمی سمت راست کندل‌ها کشیده شده → پنجرهٔ جستجو بیشتر به عقب
+    w0 = h.loc[t_s - pd.Timedelta(hours=16): min(t_s + pd.Timedelta(hours=4), t_end_chart)]
     s = w0.low.idxmin() if sign == 1 else w0.high.idxmax()
-    w1 = h.loc[s: min(t_e + pd.Timedelta(hours=6), t_end_chart)]
+    w1 = h.loc[s: max(min(t_e + pd.Timedelta(hours=6), t_end_chart), s)]
     e = w1.high.idxmax() if sign == 1 else w1.low.idxmin()
     return s, e
 
