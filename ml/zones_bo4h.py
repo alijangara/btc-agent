@@ -58,7 +58,21 @@ def find_node(lt, a, t_from, t_to, start_px, end_px):
     return best
 
 
-def run(h4, lt, ltf, m1, sma_dev, cands, label):
+def first_pullback_pivot(p, k, step, t_close, sign):
+    """زمان تأیید اولین پیوت پولبک بعد از بسته‌شدن کندل شکست.
+    خرید: کفی که از k کندل قبلش پایین‌تر و از k کندل بعدش پایین‌تر یا برابر است؛ تأیید = بسته‌شدن k-امین کندل بعد."""
+    i0 = p.index.searchsorted(t_close)
+    x = p.low.values if sign == 1 else -p.high.values
+    for j in range(max(i0, k), len(p) - k):
+        if x[j] < x[j - k:j].min() and x[j] <= x[j + 1:j + k + 1].min():
+            return p.index[j + k] + step
+    return pd.Timestamp.max.tz_localize("UTC")
+
+
+PIVOTS = {"piv_1h_k2": ("1h", 2), "piv_1h_k3": ("1h", 3), "piv_4h_k2": ("4h", 2)}
+
+
+def run(h4, lt, ltf, m1, sma_dev, cands, label, h1=None):
     a = atr(lt).values
     mi = m1.index
     mh, ml, mo, mc = (m1[k].values for k in ("high", "low", "open", "close"))
@@ -97,6 +111,11 @@ def run(h4, lt, ltf, m1, sma_dev, cands, label):
             continue
         dv = sma_dev.asof(mi[f]) if len(sma_dev) else np.nan
         align = "with" if (dv > 0) == (sign == 1) else "against"
+        piv = {}
+        for name, (ptf, k) in PIVOTS.items():
+            pdf_ = h4 if ptf == "4h" or h1 is None else h1
+            ct = first_pullback_pivot(pdf_, k, pd.Timedelta(ptf), t_close, sign)
+            piv[name] = mi[f] < ct
         for mg in MGMTS:
             r, g1, how, xi = simulate(mh, ml, mc, f, end, sign, fill, stop, mg, MAKER)
             rows.append({"fill": fill, "stop": stop, "t_start": t_start, "start_px": start_px,
@@ -104,7 +123,7 @@ def run(h4, lt, ltf, m1, sma_dev, cands, label):
                          "zone_lo": zl, "zone_hi": zh, "frac": node["frac"], "fill_time": mi[f], "r": r,
                          "reached_1R": g1, "exit": how, "risk_pct": (fill - stop) * sign / fill * 100,
                          "hours_to_retest": (mi[f] - t_close).total_seconds() / 3600,
-                         "ma108_dev": dv, "ma108": align, "far": abs(dv) >= 0.07 if np.isfinite(dv) else False})
+                         "ma108_dev": dv, "ma108": align, "far": abs(dv) >= 0.07 if np.isfinite(dv) else False, **piv})
     return pd.DataFrame(rows)
 
 
@@ -137,6 +156,10 @@ def report(t, n_bo):
             L.append(line("against MA108, far (>7%)", b[(b.ma108 == "against") & b.far]))
             L.append(line("retest within 24h", b[b.hours_to_retest <= 24]))
             L.append(line("retest after 24h", b[b.hours_to_retest > 24]))
+            for name in PIVOTS:
+                L.append(line(f"FIRST PULLBACK only ({name})", b[b[name]]))
+                L.append(line(f"  not first pullback ({name})", b[~b[name]]))
+                L.append(line(f"  placebo, first pullback ({name})", p[p[name]]))
             L.append(line("PLACEBO (random 4h candles)", p))
             L += [""]
     L += ["Real edge = positive in BOTH periods and clearly better than placebo. t below ~2 = not proven."]
@@ -158,7 +181,7 @@ def main(use_cache=False):
     log.info("4h breakouts: %d", len(bo))
     parts = []
     for ltf, lt in (("1h", h1), ("15m", m15)):
-        parts += [run(h4, lt, ltf, m1, dev, bo, "breakout"), run(h4, lt, ltf, m1, dev, pl, "placebo")]
+        parts += [run(h4, lt, ltf, m1, dev, bo, "breakout", h1), run(h4, lt, ltf, m1, dev, pl, "placebo", h1)]
     t = pd.concat(parts, ignore_index=True)
     OUT.mkdir(parents=True, exist_ok=True)
     t.to_csv(OUT / "zones_bo4h_trades.csv.gz", compression="gzip", index=False)

@@ -30,7 +30,7 @@ def main():
     dev = (h1.close / h1.close.rolling(108).mean() - 1).dropna()
     dev.index = dev.index + pd.Timedelta("1h")
     bo = [x for x in breakouts(h4) if x["b"] < len(h4) - 1]
-    t = run(h4, h1, "1h", m1, dev, bo, "breakout")
+    t = run(h4, h1, "1h", m1, dev, bo, "breakout", h1)
     t = t[(t.mgmt == "half1R_be_2R") & (t.fill_time <= SELECTION_END)].reset_index(drop=True)
     t.to_csv(OUT / "bo4h_sel_trades.csv", index=False)
     with PdfPages(OUT / "bo4h_trades.pdf") as pdf:
@@ -72,7 +72,7 @@ def main():
             ax.plot([r.t_start], [r.start_px], marker="o", color="purple", ms=6, label="move start")
             ax.set_title(f"#{i + 1}  {'LONG' if sign == 1 else 'SHORT'}  breakout {r.breakout_time:%Y-%m-%d %H:%M} UTC  |  "
                          f"fill {r.fill_time:%m-%d %H:%M}  exit {r.exit_time:%m-%d %H:%M} ({r.exit})  |  "
-                         f"result {r.r:+.2f}R  |  MA108 {r.ma108_dev * 100:+.1f}%  |  {tf} candles", fontsize=9)
+                         f"result {r.r:+.2f}R  |  1st pullback (1h k3): {'YES' if r.piv_1h_k3 else 'no'}  |  MA108 {r.ma108_dev * 100:+.1f}%  |  {tf} candles", fontsize=9)
             ax.legend(loc="upper left", fontsize=7)
             ax.grid(alpha=0.2)
             fig.autofmt_xdate()
