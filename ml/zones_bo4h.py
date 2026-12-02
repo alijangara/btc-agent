@@ -98,8 +98,9 @@ def run(h4, lt, ltf, m1, sma_dev, cands, label):
         dv = sma_dev.asof(mi[f]) if len(sma_dev) else np.nan
         align = "with" if (dv > 0) == (sign == 1) else "against"
         for mg in MGMTS:
-            r, g1, how, _ = simulate(mh, ml, mc, f, end, sign, fill, stop, mg, MAKER)
-            rows.append({"set": label, "ltf": ltf, "mgmt": mg, "dir": sign, "breakout_time": h4.index[b],
+            r, g1, how, xi = simulate(mh, ml, mc, f, end, sign, fill, stop, mg, MAKER)
+            rows.append({"fill": fill, "stop": stop, "t_start": t_start, "start_px": start_px,
+                         "level": cd.get("level"), "exit_time": mi[xi], "set": label, "ltf": ltf, "mgmt": mg, "dir": sign, "breakout_time": h4.index[b],
                          "zone_lo": zl, "zone_hi": zh, "frac": node["frac"], "fill_time": mi[f], "r": r,
                          "reached_1R": g1, "exit": how, "risk_pct": (fill - stop) * sign / fill * 100,
                          "hours_to_retest": (mi[f] - t_close).total_seconds() / 3600,
