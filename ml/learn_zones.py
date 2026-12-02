@@ -41,6 +41,64 @@ def candidates(d, a1, W, body):
     return out
 
 
+def final_leg(d, sign, retr=0.33):
+    """آخرین لگ: از اوج/کف چارت به عقب، تا جایی که اصلاح داخل لگ ≤ retr × اندازهٔ لگ بماند."""
+    hi, lo = d.high.values, d.low.values
+    x_hi, x_lo = (hi, lo) if sign == 1 else (-lo, -hi)
+    peak = int(np.argmax(x_hi))
+    best = peak
+    for st in range(peak - 1, -1, -1):
+        seg_lo = x_lo[st:peak + 1]
+        start = st + int(np.argmin(seg_lo))
+        size = x_hi[peak] - x_lo[start]
+        if size <= 0:
+            continue
+        runmax = np.maximum.accumulate(x_hi[start:peak + 1])
+        if (runmax - x_lo[start:peak + 1]).max() > retr * size:
+            break
+        best = start
+    return best, peak
+
+
+def leg_nodes(d, sign, gap, start, peak):
+    """گره‌ها: خوشه‌های کندل خلاف‌رنگ (با سایه) داخل لگ؛ gap = حداکثر کندل هم‌جهت بین آن‌ها."""
+    o, c, hi, lo = d.open.values, d.close.values, d.high.values, d.low.values
+    counter = (c < o) if sign == 1 else (c > o)
+    out, i = [], start
+    while i <= peak:
+        if counter[i]:
+            j, last, g = i, i, 0
+            while j + 1 <= peak and (counter[j + 1] or g < gap):
+                j += 1
+                if counter[j]:
+                    last, g = j, 0
+                else:
+                    g += 1
+            out.append({"s": i, "e": last, "L": last - i + 1, "lo": lo[i:last + 1].min(), "hi": hi[i:last + 1].max()})
+            i = last + 1
+        else:
+            i += 1
+    return out
+
+
+def select_leg(cands, d, sign, start, peak, fr_lo, fr_hi, fresh):
+    hi, lo = d.high.values, d.low.values
+    a, b = (lo[start], hi[peak]) if sign == 1 else (hi[start], lo[peak])
+    pool = []
+    for c in cands:
+        if c["s"] < start or c["e"] > peak:
+            continue
+        frac = ((c["lo"] + c["hi"]) / 2 - a) / (b - a)
+        if not fr_lo <= frac <= fr_hi:
+            continue
+        if fresh:     # بعد از ترک گره، قیمت تا انتهای چارت دوباره واردش نشده
+            after = lo[c["e"] + 2:] if sign == 1 else hi[c["e"] + 2:]
+            if len(after) and ((after.min() <= c["hi"]) if sign == 1 else (after.max() >= c["lo"])):
+                continue
+        pool.append((abs(frac - 0.5), -c["L"], c))
+    return min(pool, key=lambda t: t[:2])[2] if pool else None
+
+
 POLICIES = ["latest", "longest", "contains_bo_open", "nearest_level", "latest_long"]
 
 
@@ -103,6 +161,25 @@ def main():
             b = select(cache[(c["n"], W, body)], M, E, pol, len(c["d"]), c["bo_open"], c["level"])
             s.append(max(iou((b["lo"], b["hi"]), u) for u in c["user"]) if b else 0.0)
         score[g] = np.array(s)
+    # --- قانون لگ (توضیح کاربر: گره وسط لگ حرکتی، دست‌نخورده، کل گره با سایه)
+    leg = {c["n"]: final_leg(c["d"], c["dir"]) for c in charts}
+    for kind, gap, (fl, fh), fresh, W in itertools.product(["counter", "box"], [0, 1, 2], [(0.25, 0.75), (0.2, 0.8), (0.3, 0.7)],
+                                                          [True, False], [2.0, 3.0]):
+        if kind == "box" and gap:
+            continue
+        if kind == "counter" and W != 2.0:
+            continue
+        g = ("leg_" + kind, gap, fl, fh, fresh, W)
+        sc = []
+        for c in charts:
+            st, pk = leg[c["n"]]
+            cands = leg_nodes(c["d"], c["dir"], gap, st, pk) if kind == "counter" else \
+                [x for x in cache[(c["n"], W, False)] if x["L"] >= 3]
+            b = select_leg(cands, c["d"], c["dir"], st, pk, fl, fh, fresh)
+            sc.append(max(iou((b["lo"], b["hi"]), u) for u in c["user"]) if b else 0.0)
+            c.setdefault("legpick", {})[g] = b
+        score[g] = np.array(sc)
+        grid.append(g)
     best = sorted(grid, key=lambda g: -score[g].mean())
     # --- leave-one-out
     loo = []
@@ -118,14 +195,17 @@ def main():
              "## Best rules (in-sample)", "", "| W (ATR1h) | body only | min candles | ends within h of chart end | pick | mean IoU | IoU>=0.5 |",
              "|---|---|---|---|---|---|---|"]
     for g in best[:12]:
-        lines.append(f"| {g[0]} | {g[1]} | {g[2]} | {g[3]} | {g[4]} | {score[g].mean():.2f} | {(score[g] >= 0.5).mean() * 100:.0f}% |")
+        lines.append("| " + " | ".join(str(x) for x in g) + f" | {score[g].mean():.2f} | {(score[g] >= 0.5).mean() * 100:.0f}% |")
+    lines += ["", "best leg rule: " + str(max([g for g in grid if str(g[0]).startswith('leg_')], key=lambda g: score[g].mean()))
+              + f" mean IoU {max(score[g].mean() for g in grid if str(g[0]).startswith('leg_')):.2f}"]
     lines += ["", f"## Leave-one-out (honest): mean IoU {L.iou.mean():.2f}, IoU>=0.5 on {(L.iou >= 0.5).mean() * 100:.0f}% "
               f"(old code rule: {D.code_iou.mean():.2f} / {(D.code_iou >= 0.5).mean() * 100:.0f}%)", "",
               "| chart | IoU | your zone | model zone (best rule) |", "|---|---|---|---|"]
     gb = best[0]
     picks = {}
     for c in charts:
-        b = select(cache[(c["n"], gb[0], gb[1])], gb[2], gb[3], gb[4], len(c["d"]), c["bo_open"], c["level"])
+        b = c["legpick"][gb] if str(gb[0]).startswith("leg_") else \
+            select(cache[(c["n"], gb[0], gb[1])], gb[2], gb[3], gb[4], len(c["d"]), c["bo_open"], c["level"])
         picks[c["n"]] = b
         lines.append(f"| {c['n']} | {L.set_index('n').iou[c['n']]:.2f} | "
                      + ", ".join(f"{u[0]:.0f}-{u[1]:.0f}" for u in c["user"])
