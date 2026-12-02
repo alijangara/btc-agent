@@ -1,7 +1,7 @@
 """تازه‌ترین کندل شکست ۱۵ دقیقه‌ای + گرهٔ پیشنهادی روی ۵ دقیقه، برای بررسی با کاربر.
 
-تعریف کندل شکست (۱۵m): بسته‌شدن بیرون بالاترین/پایین‌ترین قیمت ۲۴ ساعت قبل (۹۶ کندل) با فاصلهٔ ≥ ۰٫۲ ATR؛
-بدنه ≥ ۱٫۵ × میانگین بدنهٔ ۲۰ کندل قبل؛ بسته‌شدن در ۲۵٪ انتهایی کندل. معیارهای تکمیلی فقط گزارش می‌شوند.
+تعریف کندل شکست: ml/breakout.py (تعریف کلی کاربر: بسته‌شدن پشت سطح ۹۶ کندل قبل، لانگ‌بار با سایهٔ کوتاه،
+فاصلهٔ ≥ ۱ ATR از سطح).
 گره: جعبهٔ ≥۴ کندلی روی ۵m (ارتفاع ≤ ۲ ATR) بین شروع حرکت و بسته‌شدن کندل شکست، وسطش در ۲۵ تا ۷۵٪ حرکت.
 
 خروجی: data/ml/review/latest.png و latest.txt
@@ -29,27 +29,9 @@ LOOK = 96
 
 
 def breakouts15(m):
-    o, hi, lo, c, v = (m[k].values for k in ("open", "high", "low", "close", "volume"))
-    atr = atr_1h(m)
-    body, rng = np.abs(c - o), hi - lo
-    avg_body = pd.Series(body).shift(1).rolling(20).mean().values
-    avg_vol = pd.Series(v).shift(1).rolling(20).mean().values
-    hh = pd.Series(hi).shift(1).rolling(LOOK).max().values
-    ll = pd.Series(lo).shift(1).rolling(LOOK).min().values
-    out = []
-    for b in range(LOOK + 21, len(c)):
-        if rng[b] <= 0:
-            continue
-        for sign, lvl in ((1, hh[b]), (-1, ll[b])):
-            if sign * (c[b] - lvl) <= 0.2 * atr[b] or body[b] < 1.5 * avg_body[b] or sign * (c[b] - o[b]) <= 0:
-                continue
-            loc = (c[b] - lo[b]) / rng[b] if sign == 1 else (hi[b] - c[b]) / rng[b]
-            if loc < 0.75:
-                continue
-            out.append({"b": b, "dir": sign, "level": lvl, "body_x": body[b] / avg_body[b],
-                        "close_loc": loc, "vol_x": v[b] / avg_vol[b], "body_pct": body[b] / rng[b],
-                        "follow": (sign * (c[b + 1] - lvl) > 0) if b + 1 < len(c) else None})
-    return out
+    """تعریف کلی کندل شکست در ml/breakout.py (بسته‌شدن پشت سطح، لانگ‌بار، ≥ ۱ ATR)."""
+    from .breakout import breakouts
+    return breakouts(m, look=LOOK)
 
 
 def candles(ax, d, width):
