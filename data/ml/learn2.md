@@ -36,14 +36,14 @@
 
 | tf | max pullback r | median error h | within 3h | within 6h |
 |---|---|---|---|---|
-| 1h | 0.2 | 10.0 | 17% | 33% |
-| 15m | 0.2 | 11.0 | 17% | 33% |
-| 15m | 0.25 | 26.0 | 11% | 28% |
-| 1h | 0.25 | 26.0 | 11% | 22% |
-| 15m | 0.33 | 60.5 | 6% | 6% |
-| 1h | 0.15 | 16.0 | 6% | 17% |
-| 1h | 0.33 | 61.0 | 6% | 6% |
-| 1h | 0.4 | 82.5 | 6% | 6% |
+| impulse v>=0.8 | 0.35 | 2.0 | 50% | 61% |
+| impulse v>=0.8 | 0.45 | 2.0 | 50% | 61% |
+| impulse v>=0.8 | 0.3 | 3.0 | 50% | 56% |
+| impulse v>=0.5 | 0.3 | 8.5 | 39% | 39% |
+| impulse v>=0.5 | 0.35 | 9.5 | 39% | 39% |
+| impulse v>=0.5 | 0.45 | 9.5 | 39% | 39% |
+| impulse v>=0.6 | 0.3 | 8.5 | 39% | 39% |
+| impulse v>=0.6 | 0.35 | 9.0 | 39% | 39% |
 
 ## C) Your nodes relative to your legs
 
@@ -58,22 +58,22 @@
 | 5.0 | 3 | 0.3-0.7 | longest | 0.53 | 59% |
 | 5.0 | 4 | 0.3-0.7 | longest | 0.53 | 59% |
 | 5.0 | 6 | 0.3-0.7 | longest | 0.53 | 59% |
+| middle band 0.30-0.70 of leg | – | – | – | 0.53 | 45% |
 | 5.0 | 8 | 0.3-0.7 | longest | 0.52 | 59% |
+| middle band 0.33-0.67 of leg | – | – | – | 0.52 | 45% |
 | 4.0 | 3 | 0.3-0.7 | longest | 0.51 | 64% |
-| 5.0 | 4 | 0.2-0.8 | mid | 0.49 | 45% |
-| 5.0 | 4 | 0.25-0.75 | mid | 0.49 | 45% |
-| 5.0 | 4 | 0.3-0.7 | mid | 0.49 | 45% |
+| middle band 0.35-0.65 of leg | – | – | – | 0.50 | 45% |
 
-leave-one-out: mean IoU 0.53, IoU>=0.5 on 59%
+leave-one-out: mean IoU 0.40, IoU>=0.5 on 32%
 
 ## E) Charts you trade vs charts you said NO (medians)
 
 | feature | trade | no |
 |---|---|---|
-| leg_atr | 8.78 | 15.52 |
-| leg_hours | 8.50 | 64.50 |
-| speed | 0.88 | 0.36 |
-| leg_retr | 0.15 | 0.18 |
-| bo_body_atr | 4.36 | 4.71 |
-| pre_range_atr | 9.38 | 7.31 |
+| leg_atr | 11.90 | 19.11 |
+| leg_hours | 77.00 | 103.00 |
+| speed | 0.20 | 0.28 |
+| leg_retr | 0.25 | 0.19 |
+| bo_body_atr | 5.17 | 5.62 |
+| pre_range_atr | 5.81 | 5.96 |
 | trend_dev_pct | 4.46 | 4.89 |
