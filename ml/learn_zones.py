@@ -136,6 +136,8 @@ def main():
     T = pd.read_csv(OUT / "bo4h_sel_trades.csv", parse_dates=["breakout_time"])
     h1 = btc_hourly((T.breakout_time.min() - timedelta(days=12)).to_pydatetime(), "1h")
     a1all = atr(h1)
+    m15 = btc_hourly((T.breakout_time.min() - timedelta(days=12)).to_pydatetime(), "15m")
+    a15all = atr(m15)
     charts = []
     for n, z in Z.items():
         if not z["boxes"]:
@@ -147,7 +149,9 @@ def main():
         charts.append({"n": n, "dir": k["dir"], "d": d, "a1": a1all.loc[d.index].values,
                        "user": [(b["lo"], b["hi"]) for b in z["boxes"]],
                        "bo_open": bo.open.iloc[0], "bo_close": bo.close.iloc[-1],
-                       "level": T.iloc[n - 1].level, "code": tuple(k["code_zone"])})
+                       "level": T.iloc[n - 1].level, "code": tuple(k["code_zone"]),
+                       "d15": m15.loc[d.index[0]: d.index[-1] + pd.Timedelta("45min")]})
+        charts[-1]["a15"] = a15all.loc[charts[-1]["d15"].index].values
     # --- توصیف رابطهٔ جعبهٔ کاربر با کندل شکست
     desc = []
     for c in charts:
@@ -199,6 +203,37 @@ def main():
             st, pk = leg[c["n"]]
             cands = [x for x in cache[(c["n"], W, False)] if x["L"] >= M]
             b = select_leg(cands, c["d"], c["dir"], st, pk, fl, fh, fresh, pick, c["bo_open"])
+            sc.append(max(iou((b["lo"], b["hi"]), u) for u in c["user"]) if b else 0.0)
+            c.setdefault("legpick", {})[g] = b
+        score[g] = np.array(sc)
+        grid.append(g)
+    # --- گره در تایم پایین‌تر (۱۵ دقیقه): اگر روی 1h گرهٔ مناسب نبود (یا همیشه)
+    def c15(c, W, M):
+        out = []
+        idx = c["d"].index
+        for x in candidates(c["d15"], c["a15"], W, False):
+            if x["L"] < M:
+                continue
+            ts, te = c["d15"].index[x["s"]], c["d15"].index[x["e"]]
+            sh, eh = idx.searchsorted(ts.floor("h")), idx.searchsorted(te.floor("h"))
+            if eh < len(idx):
+                out.append({**x, "s": sh, "e": eh, "L15": x["L"], "L": x["L"] / 4})
+        return out
+    for W1, W15, M15, (fl, fh), mode in itertools.product([3.0], [2.0, 3.0, 4.0], [4, 6, 8], [(0.25, 0.75), (0.2, 0.8)],
+                                                          ["fallback", "always15", "both"]):
+        g = ("legV_15m", W1, W15, M15, fl, fh, mode)
+        sc = []
+        for c in charts:
+            st, pk = leg[c["n"]]
+            b = None
+            if mode in ("fallback", "both"):
+                b = select_leg([x for x in cache[(c["n"], W1, False)] if x["L"] >= 4], c["d"], c["dir"], st, pk, fl, fh, True, "latest")
+            if mode == "always15" or (mode == "fallback" and b is None):
+                b = select_leg(c15(c, W15, M15), c["d"], c["dir"], st, pk, fl, fh, True, "latest")
+            if mode == "both":
+                b2 = select_leg(c15(c, W15, M15), c["d"], c["dir"], st, pk, fl, fh, True, "latest")
+                if b2 is not None and (b is None or b2["e"] > b["e"]):
+                    b = b2
             sc.append(max(iou((b["lo"], b["hi"]), u) for u in c["user"]) if b else 0.0)
             c.setdefault("legpick", {})[g] = b
         score[g] = np.array(sc)
