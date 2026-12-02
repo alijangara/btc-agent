@@ -90,10 +90,14 @@ def select_leg(cands, d, sign, start, peak, fr_lo, fr_hi, fresh):
         frac = ((c["lo"] + c["hi"]) / 2 - a) / (b - a)
         if not fr_lo <= frac <= fr_hi:
             continue
-        if fresh:     # بعد از ترک گره، قیمت تا انتهای چارت دوباره واردش نشده
-            after = lo[c["e"] + 2:] if sign == 1 else hi[c["e"] + 2:]
-            if len(after) and ((after.min() <= c["hi"]) if sign == 1 else (after.max() >= c["lo"])):
-                continue
+        if fresh:     # بعد از اینکه قیمت به اندازهٔ یک ارتفاع گره از آن دور شد، دیگر برنگشته باشد
+            H = c["hi"] - c["lo"]
+            rest = range(c["e"] + 1, len(hi))
+            left = next((j for j in rest if ((hi[j] >= c["hi"] + H) if sign == 1 else (lo[j] <= c["lo"] - H))), None)
+            if left is not None:
+                after = lo[left + 1:] if sign == 1 else hi[left + 1:]
+                if len(after) and ((after.min() <= c["hi"]) if sign == 1 else (after.max() >= c["lo"])):
+                    continue
         pool.append((abs(frac - 0.5), -c["L"], c))
     return min(pool, key=lambda t: t[:2])[2] if pool else None
 
