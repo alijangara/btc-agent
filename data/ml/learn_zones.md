@@ -21,6 +21,8 @@
 | 4.0 | False | 4 | 24 | nearest_level | 0.49 | 54% |
 | 4.0 | False | 6 | 16 | nearest_level | 0.49 | 54% |
 
+best leg rule: ('leg_counter', 0, 0.25, 0.75, True, 2.0) mean IoU 0.00
+
 ## Leave-one-out (honest): mean IoU 0.49, IoU>=0.5 on 58% (old code rule: 0.25 / 19%)
 
 | chart | IoU | your zone | model zone (best rule) |
