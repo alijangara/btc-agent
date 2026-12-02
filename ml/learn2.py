@@ -45,6 +45,27 @@ def max_retr(seg, sign):
     return float(((pm - x_lo[1:]).max() / size)) if len(seg) > 1 and size > 0 else 0.0
 
 
+def impulse_leg(d, sign, a, v, retr):
+    """لگ ضربه‌ای: از اوج/کف انتهای چارت به عقب؛ بلندترین شروعی که سرعت میانگین ≥ v ATR در ساعت
+    و بیشترین اصلاح داخلی ≤ retr باشد. a = ATR(1h) در شروع."""
+    hi, lo = d.high.values, d.low.values
+    x_hi, x_lo = (hi, lo) if sign == 1 else (-lo, -hi)
+    pk = int(np.argmax(x_hi[-24:])) + len(d) - min(24, len(d))
+    best = None
+    for st in range(pk - 2, max(-1, pk - 60), -1):
+        if x_lo[st] > x_lo[st:pk + 1].min():
+            continue
+        size = x_hi[pk] - x_lo[st]
+        if size <= 0:
+            continue
+        hrs = pk - st
+        pm = np.maximum.accumulate(x_hi[st:pk + 1])[:-1]
+        rr = (pm - x_lo[st + 1:pk + 1]).max() / size
+        if size / a[st] / hrs >= v and rr <= retr and size / a[st] >= 5:
+            best = st
+    return best, pk
+
+
 def main():
     U = {r["n"]: r for r in json.load(open(OUT / "label2_user.json"))}
     K = {k["n"]: k for k in json.load(open(OUT / "label2_key.json"))}
@@ -94,7 +115,17 @@ def main():
         errs = np.array(errs)
         resB.append({"tf": tf, "r": r, "median_err_h": np.median(errs), "within3h": (errs <= 3).mean(),
                      "within6h": (errs <= 6).mean()})
-    B = pd.DataFrame(resB).sort_values("within3h", ascending=False)
+    for v, rt in itertools.product([0.3, 0.4, 0.5, 0.6, 0.8], [0.3, 0.35, 0.45]):
+        errs = []
+        for n, lr in last.iterrows():
+            k = K[n]
+            d = h1.loc[ts(k["chart_from"]): ts(k["chart_to"]) - pd.Timedelta("1h")]
+            st, pk = impulse_leg(d, k["dir"], a1.loc[d.index].values, v, rt)
+            errs.append(abs((d.index[st] - lr.start).total_seconds()) / 3600 if st is not None else 99)
+        errs = np.array(errs)
+        resB.append({"tf": f"impulse v>={v}", "r": rt, "median_err_h": np.median(errs), "within3h": (errs <= 3).mean(),
+                     "within6h": (errs <= 6).mean()})
+    B = pd.DataFrame(resB).sort_values(["within3h", "within6h"], ascending=False)
     bestB = B.iloc[0]
     L += ["", "## B) Detecting the LAST leg start (vs your start)", "",
           "| tf | max pullback r | median error h | within 3h | within 6h |", "|---|---|---|---|---|"]
@@ -164,13 +195,28 @@ def main():
                 else:
                     b = max(pool, key=lambda t: (t[1]["e"], t[1]["L"]))[1]
                 sc[g].append(iou((b["lo"], b["hi"]), (nd["lo"], nd["hi"])))
+    for band in [(1 / 3, 2 / 3), (0.3, 0.7), (0.35, 0.65)]:
+        g = ("band", band)
+        v = []
+        for n, nd, lr in nodes:
+            sign = K[n]["dir"]
+            seg = h1.loc[lr.start:lr.end]
+            p_s = seg.low.iloc[0] if sign == 1 else seg.high.iloc[0]
+            p_e = seg.high.max() if sign == 1 else seg.low.min()
+            a_, b_ = sorted([p_s + band[0] * (p_e - p_s), p_s + band[1] * (p_e - p_s)])
+            v.append(iou((a_, b_), (nd["lo"], nd["hi"])))
+        sc[g] = v
+        grid.append(g)
     best = sorted(grid, key=lambda g: -np.mean(sc[g]))
     arr = {g: np.array(v) for g, v in sc.items()}
     loo = [arr[max(grid, key=lambda g: np.delete(arr[g], i).mean())][i] for i in range(len(nodes))]
     L += ["### Node finder on 15m given YOUR leg", "",
           "| W (ATR15m) | min 15m candles | frac band | pick | mean IoU | IoU>=0.5 |", "|---|---|---|---|---|---|"]
     for g in best[:8]:
-        L.append(f"| {g[0]} | {g[1]} | {g[2][0]}-{g[2][1]} | {g[3]} | {arr[g].mean():.2f} | {(arr[g] >= 0.5).mean() * 100:.0f}% |")
+        if g[0] == "band":
+            L.append(f"| middle band {g[1][0]:.2f}-{g[1][1]:.2f} of leg | – | – | – | {arr[g].mean():.2f} | {(arr[g] >= 0.5).mean() * 100:.0f}% |")
+        else:
+            L.append(f"| {g[0]} | {g[1]} | {g[2][0]}-{g[2][1]} | {g[3]} | {arr[g].mean():.2f} | {(arr[g] >= 0.5).mean() * 100:.0f}% |")
     L += ["", f"leave-one-out: mean IoU {np.mean(loo):.2f}, IoU>=0.5 on {np.mean(np.array(loo) >= 0.5) * 100:.0f}%"]
     # ---------------- E: معامله / نه
     feats = []
