@@ -1,0 +1,143 @@
+"""یاد گرفتن انتخاب ناحیه از ناحیه‌هایی که کاربر کورکورانه روی ۲۶ چارت کشید (فقط گذشته تا کندل شکست).
+
+۱) نامزدها: هر جعبهٔ تراکم روی 1h که تا بسته‌شدن کندل شکست تمام شده: برای هر کندل پایانی e، بلندترین
+   بازه‌ای که پهنایش ≤ W × ATR(1h) است (سقف/کف با سایه یا با بدنه).
+۲) انتخابگر پارامتری: حداقل طول M، پنجرهٔ پایان (E ساعت قبل از بسته‌شدن کندل شکست)، و سیاست انتخاب
+   (آخرین / بلندترین / شامل قیمت باز شدن کندل شکست / نزدیک‌ترین به سطح شکسته‌شده).
+۳) امتیاز = هم‌پوشانی قیمتی (IoU) با جعبهٔ کاربر (اگر دو جعبه، بهترین). ارزیابی leave-one-out:
+   پارامترها روی ۲۵ چارت انتخاب، روی چارت ۲۶-ام سنجیده می‌شود.
+python -m ml.learn_zones
+"""
+import itertools
+import json
+from datetime import timedelta
+
+import numpy as np
+import pandas as pd
+
+from .breakout import atr
+from .history import btc_hourly
+from .zones_bo4h import OUT
+
+
+def iou(a, b):
+    inter = max(0.0, min(a[1], b[1]) - max(a[0], b[0]))
+    uni = max(a[1], b[1]) - min(a[0], b[0])
+    return inter / uni if uni > 0 else 0.0
+
+
+def candidates(d, a1, W, body):
+    hi = np.maximum(d.open, d.close).values if body else d.high.values
+    lo = np.minimum(d.open, d.close).values if body else d.low.values
+    out = []
+    for e in range(len(d)):
+        top, bot, s = hi[e], lo[e], e
+        for s2 in range(e - 1, max(-1, e - 72), -1):
+            nt, nb = max(top, hi[s2]), min(bot, lo[s2])
+            if nt - nb > W * a1[e]:
+                break
+            top, bot, s = nt, nb, s2
+        out.append({"s": s, "e": e, "L": e - s + 1, "lo": bot, "hi": top})
+    return out
+
+
+POLICIES = ["latest", "longest", "contains_bo_open", "nearest_level", "latest_long"]
+
+
+def select(cands, M, E, policy, n, bo_open, level):
+    pool = [c for c in cands if c["L"] >= M and c["e"] >= n - 1 - E]
+    if not pool:
+        return None
+    if policy == "latest":
+        return max(pool, key=lambda c: (c["e"], c["L"]))
+    if policy == "longest":
+        return max(pool, key=lambda c: (c["L"], c["e"]))
+    if policy == "latest_long":      # آخرین جعبه از میان بلندترین‌ها (≥ ۷۵٪ بلندترین)
+        Lm = max(c["L"] for c in pool)
+        return max([c for c in pool if c["L"] >= 0.75 * Lm], key=lambda c: c["e"])
+    if policy == "contains_bo_open":
+        p2 = [c for c in pool if c["lo"] <= bo_open <= c["hi"]]
+        return max(p2 or pool, key=lambda c: (c["L"], c["e"]))
+    if policy == "nearest_level":
+        return min(pool, key=lambda c: (min(abs(c["hi"] - level), abs(c["lo"] - level)), -c["L"]))
+
+
+def main():
+    Z = {z["n"]: z for z in json.load(open(OUT / "bo4h_user_zones.json"))}
+    K = {k["n"]: k for k in json.load(open(OUT / "bo4h_clean_key.json"))}
+    T = pd.read_csv(OUT / "bo4h_sel_trades.csv", parse_dates=["breakout_time"])
+    h1 = btc_hourly((T.breakout_time.min() - timedelta(days=12)).to_pydatetime(), "1h")
+    a1all = atr(h1)
+    charts = []
+    for n, z in Z.items():
+        if not z["boxes"]:
+            continue
+        k = K[n]
+        bt = pd.Timestamp(k["breakout_time"])
+        d = h1.loc[pd.Timestamp(k["chart_from"]): bt + pd.Timedelta("3h")]     # تا بسته‌شدن کندل شکست
+        bo = h1.loc[bt: bt + pd.Timedelta("3h")]
+        charts.append({"n": n, "dir": k["dir"], "d": d, "a1": a1all.loc[d.index].values,
+                       "user": [(b["lo"], b["hi"]) for b in z["boxes"]],
+                       "bo_open": bo.open.iloc[0], "bo_close": bo.close.iloc[-1],
+                       "level": T.iloc[n - 1].level, "code": tuple(k["code_zone"])})
+    # --- توصیف رابطهٔ جعبهٔ کاربر با کندل شکست
+    desc = []
+    for c in charts:
+        lo, hi = max(c["user"], key=lambda u: -abs((u[0] + u[1]) / 2 - c["bo_open"]))
+        desc.append({"n": c["n"], "contains_bo_open": lo <= c["bo_open"] <= hi,
+                     "contains_level": lo <= c["level"] <= hi,
+                     "code_iou": max(iou(c["code"], u) for u in c["user"])})
+    D = pd.DataFrame(desc)
+    # --- جستجوی پارامترها
+    grid = list(itertools.product([1.0, 1.5, 2.0, 2.5, 3.0, 4.0], [True, False], [3, 4, 6, 8, 12],
+                                  [0, 4, 8, 16, 24, 48], POLICIES))
+    cache = {}
+    for c in charts:
+        for W, body in {(g[0], g[1]) for g in grid}:
+            cache[(c["n"], W, body)] = candidates(c["d"], c["a1"], W, body)
+    score = {}
+    for g in grid:
+        W, body, M, E, pol = g
+        s = []
+        for c in charts:
+            b = select(cache[(c["n"], W, body)], M, E, pol, len(c["d"]), c["bo_open"], c["level"])
+            s.append(max(iou((b["lo"], b["hi"]), u) for u in c["user"]) if b else 0.0)
+        score[g] = np.array(s)
+    best = sorted(grid, key=lambda g: -score[g].mean())
+    # --- leave-one-out
+    loo = []
+    for i, c in enumerate(charts):
+        g = max(grid, key=lambda g: np.delete(score[g], i).mean())
+        loo.append({"n": c["n"], "iou": score[g][i], "params": g})
+    L = pd.DataFrame(loo)
+    lines = ["# Learning your zone selection (26 charts, 1h, past only)", "",
+             f"- code node (old rule) vs your zone: mean price-IoU {D.code_iou.mean():.2f}, "
+             f">=0.5 on {(D.code_iou >= 0.5).mean() * 100:.0f}% of charts",
+             f"- your zone contains the 4h breakout candle's OPEN: {D.contains_bo_open.mean() * 100:.0f}% of charts",
+             f"- your zone contains the broken level (96-candle high/low): {D.contains_level.mean() * 100:.0f}%", "",
+             "## Best rules (in-sample)", "", "| W (ATR1h) | body only | min candles | ends within h | pick | mean IoU | IoU>=0.5 |",
+             "|---|---|---|---|---|---|---|"]
+    for g in best[:12]:
+        lines.append(f"| {g[0]} | {g[1]} | {g[2]} | {g[3]} | {g[4]} | {score[g].mean():.2f} | {(score[g] >= 0.5).mean() * 100:.0f}% |")
+    lines += ["", f"## Leave-one-out (honest): mean IoU {L.iou.mean():.2f}, IoU>=0.5 on {(L.iou >= 0.5).mean() * 100:.0f}% "
+              f"(old code rule: {D.code_iou.mean():.2f} / {(D.code_iou >= 0.5).mean() * 100:.0f}%)", "",
+              "| chart | IoU | your zone | model zone (best rule) |", "|---|---|---|---|"]
+    gb = best[0]
+    picks = {}
+    for c in charts:
+        b = select(cache[(c["n"], gb[0], gb[1])], gb[2], gb[3], gb[4], len(c["d"]), c["bo_open"], c["level"])
+        picks[c["n"]] = b
+        lines.append(f"| {c['n']} | {L.set_index('n').iou[c['n']]:.2f} | "
+                     + ", ".join(f"{u[0]:.0f}-{u[1]:.0f}" for u in c["user"])
+                     + (f" | {b['lo']:.0f}-{b['hi']:.0f} ({b['L']} candles, {c['d'].index[b['s']]:%m-%d %H:%M}"
+                        f"→{c['d'].index[b['e']]:%H:%M})" if b else " | none") + " |")
+    md = "\n".join(lines)
+    (OUT / "learn_zones.md").write_text(md)
+    json.dump({str(n): {"lo": b["lo"], "hi": b["hi"], "t_from": str(charts[[c["n"] for c in charts].index(n)]["d"].index[b["s"]]),
+                        "t_to": str(charts[[c["n"] for c in charts].index(n)]["d"].index[b["e"]])} for n, b in picks.items() if b},
+              open(OUT / "learn_zones_picks.json", "w"), indent=1)
+    print(md)
+
+
+if __name__ == "__main__":
+    main()
