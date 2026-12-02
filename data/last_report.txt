@@ -1,29 +1,29 @@
-<b>₿ 60,696</b> (+1.8%) | ⚪️ Neutral | Confidence low
-<i>BTC is near 60.7k in a range under supply at 61.7-62.2k, with a neutral bias and low confidence.</i>
-<code>NY open: Tue 01 Dec 14:30 London time</code>
+<b>₿ 59,822</b> (+0.2%) | 🔴 Bearish | Confidence low
+<i>BTC is stuck under $60k with a weak tape, so the range is more reliable than direction.</i>
+<code>NY open: Wed 02 Dec 14:30 London time</code>
 
-📊 <b>Base range (55%):</b> 59,267 – 62,106
-📈 <b>Above 62,249</b> → 63,336 <i>(invalidation 61,500)</i>
-📉 <b>Below 59,915</b> → 58,832 / 58,237 <i>(invalidation 60,998)</i>
-Daily σ 2.66% | 95% range: 56,169–65,223
+📊 <b>Base range (55%):</b> 58,832 – 60,998
+📈 <b>Above 60,998</b> → 61,561 / 61,663 <i>(invalidation 60,386)</i>
+📉 <b>Below 59,501</b> → 58,832 / 58,640 <i>(invalidation 60,386)</i>
+Daily σ 2.63% | 95% range: 55,339–64,304
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>61,663</b> | Stop <b>62,400</b> (risk 1.2%)
-Targets: 60,386 (1.73R) / 59,915 (2.37R)
-<i>Sell a rally into untested supply, with a stop above the zone and targets at the next supports.</i>
+Entry <b>60,386</b> | Stop <b>61,050</b> (risk 1.1%)
+Targets: 58,832 (2.34R) / 58,237 (3.24R)
+<i>Sell a rally into 60386 resistance with the stop above the 60998 double-touch level, as the trend, ETF outflows and Coinbase premium are weak.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the London high at 61,500 and a rejection or acceptance at the 61,663-62,249 supply. ISM and JOLTS land at 15:00 UTC (10:00 NY), shortly after the open.
+🕗 <b>NY open:</b> Watch for a sweep of the London high at 60751 or low at 59586, and whether it is reclaimed or accepted. No high-impact US release is listed for today&#x27;s open.
 
 🎯 <b>Levels:</b>
-62,249 · Supply zone top
-61,663 · Supply zone low
-60,998 · Nearby resistance
-60,386 · First support
-59,267 · Asia low
+61,663 · Untested supply zone
+60,998 · Double-touch resistance
+60,386 · Short entry level
+60,011 · 30-day POC
+59,501 · Asia low
 58,832 · Triple-touch support
 
-⚠️ ISM and JOLTS at 15:00 UTC; the entry is void after 16:00 NY.
-⚠️ The directional edge is unproven, so confidence is low.
+⚠️ ISM Services PMI is due Thu 15:00 UTC (medium impact).
+⚠️ Direction has no proven edge; trade idea is void after 21:00 UTC.
 📒 Track record (1d): range 0% | bias 0%
 <i>Probabilistic analysis, not financial advice.</i>
