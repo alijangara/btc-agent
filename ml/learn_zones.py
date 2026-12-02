@@ -80,7 +80,7 @@ def leg_nodes(d, sign, gap, start, peak):
     return out
 
 
-def select_leg(cands, d, sign, start, peak, fr_lo, fr_hi, fresh):
+def select_leg(cands, d, sign, start, peak, fr_lo, fr_hi, fresh, pick="mid", bo_open=None):
     hi, lo = d.high.values, d.low.values
     a, b = (lo[start], hi[peak]) if sign == 1 else (hi[start], lo[peak])
     pool = []
@@ -99,7 +99,14 @@ def select_leg(cands, d, sign, start, peak, fr_lo, fr_hi, fresh):
                 if len(after) and ((after.min() <= c["hi"]) if sign == 1 else (after.max() >= c["lo"])):
                     continue
         pool.append((abs(frac - 0.5), -c["L"], c))
-    return min(pool, key=lambda t: t[:2])[2] if pool else None
+    if not pool:
+        return None
+    if pick == "latest":
+        return max(pool, key=lambda t: (t[2]["e"], t[2]["L"]))[2]
+    if pick == "bo_open":
+        p2 = [t for t in pool if t[2]["lo"] <= bo_open <= t[2]["hi"]]
+        return max(p2 or pool, key=lambda t: (t[2]["e"], t[2]["L"]))[2]
+    return min(pool, key=lambda t: t[:2])[2]
 
 
 POLICIES = ["latest", "longest", "contains_bo_open", "nearest_level", "latest_long"]
@@ -183,6 +190,19 @@ def main():
             c.setdefault("legpick", {})[g] = b
         score[g] = np.array(sc)
         grid.append(g)
+    # --- تصحیح کاربر (چارت ۳۱): لگ از کف V (شروع حرکت) تا اوج؛ گره = مکث داخل همین لگ.
+    for W, M, (fl, fh), fresh, pick in itertools.product([2.0, 3.0, 4.0], [3, 4, 6], [(0.2, 0.8), (0.1, 0.9), (0.25, 0.75)],
+                                                         [True, False], ["mid", "latest", "bo_open"]):
+        g = ("legV_box", W, M, fl, fh, "fresh" if fresh else "any", pick)
+        sc = []
+        for c in charts:
+            st, pk = leg[c["n"]]
+            cands = [x for x in cache[(c["n"], W, False)] if x["L"] >= M]
+            b = select_leg(cands, c["d"], c["dir"], st, pk, fl, fh, fresh, pick, c["bo_open"])
+            sc.append(max(iou((b["lo"], b["hi"]), u) for u in c["user"]) if b else 0.0)
+            c.setdefault("legpick", {})[g] = b
+        score[g] = np.array(sc)
+        grid.append(g)
     # --- ترکیبی: لگ ضربه‌ای از پایهٔ پرتاب (جعبهٔ شامل open کندل شکست) تا اوج؛ گره وسط آن، وگرنه خود پایه
     for W, M, gap, (fl, fh), kind, fb in itertools.product([2.0, 3.0], [3, 4], [0, 1], [(0.25, 0.75), (0.3, 0.8), (0.2, 0.7)],
                                                           ["counter", "box"], [True, False]):
@@ -229,11 +249,11 @@ def main():
     lines += ["", f"## Leave-one-out (honest): mean IoU {L.iou.mean():.2f}, IoU>=0.5 on {(L.iou >= 0.5).mean() * 100:.0f}% "
               f"(old code rule: {D.code_iou.mean():.2f} / {(D.code_iou >= 0.5).mean() * 100:.0f}%)", "",
               "| chart | IoU (LOO) | leg-rule IoU | your zone | model zone (best rule) | leg-rule zone |", "|---|---|---|---|---|---|"]
-    gl = max([g for g in grid if str(g[0]).startswith(("leg_", "impulse_"))], key=lambda g: score[g].mean())
+    gl = max([g for g in grid if str(g[0]).startswith(("leg_", "impulse_", "legV_"))], key=lambda g: score[g].mean())
     gb = best[0]
     picks = {}
     for c in charts:
-        b = c["legpick"][gb] if str(gb[0]).startswith(("leg_", "impulse_")) else \
+        b = c["legpick"][gb] if str(gb[0]).startswith(("leg_", "impulse_", "legV_")) else \
             select(cache[(c["n"], gb[0], gb[1])], gb[2], gb[3], gb[4], len(c["d"]), c["bo_open"], c["level"])
         picks[c["n"]] = b
         bl = c["legpick"][gl]
