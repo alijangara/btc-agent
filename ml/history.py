@@ -27,13 +27,13 @@ def _ms(dt):
     return int(dt.timestamp() * 1000)
 
 
-def btc_hourly(start=START, interval="1h"):
+def btc_hourly(start=START, interval="1h", symbol="BTCUSDT"):
     step_ms = {"1h": 3600_000, "15m": 900_000, "5m": 300_000, "1m": 60_000}[interval]
     rows, t = [], _ms(start)
     now = _ms(datetime.now(timezone.utc))
     while t < now:
         batch = http.get("https://data-api.binance.vision/api/v3/klines",
-                         params={"symbol": "BTCUSDT", "interval": interval, "startTime": t, "limit": 1000}).json()
+                         params={"symbol": symbol, "interval": interval, "startTime": t, "limit": 1000}).json()
         if not batch:
             break
         rows += batch
