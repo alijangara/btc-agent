@@ -1,0 +1,512 @@
+[
+ {
+  "n": 1,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 2,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2021-02-07 04:00",
+    "p_start": 5.75,
+    "t_end": "2021-02-08 09:00",
+    "p_end": 7.7158,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 6.1,
+    "hi": 6.9,
+    "t_from": "2021-02-07 03:22",
+    "t_to": "2021-02-08 17:36",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2021-02-22 14:00",
+    "p_start": 9.1,
+    "t_end": "2021-02-22 23:00",
+    "p_end": 14.8,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 11.3394,
+    "hi": 12.3655,
+    "t_from": "2021-02-22 17:30",
+    "t_to": "2021-02-22 19:00",
+    "src": "model_ok"
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 5,
+  "dir": 1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 6,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2021-08-04 10:58",
+    "p_start": 33.4,
+    "t_end": "2021-08-06 16:25",
+    "p_end": 40.4,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 35.4,
+    "hi": 38.3,
+    "t_from": "2021-08-04 14:09",
+    "t_to": "2021-08-06 17:51",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "dir": 1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 8,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 9,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 10,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "slow",
+  "legs": [
+   {
+    "t_start": "2023-01-02 06:00",
+    "p_start": 9.95,
+    "t_end": "2023-01-03 16:00",
+    "p_end": 13.91,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 10.9,
+    "hi": 12.2,
+    "t_from": "2023-01-02 04:22",
+    "t_to": "2023-01-03 20:37",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "fast",
+  "legs": [
+   {
+    "t_start": "2023-01-13 14:00",
+    "p_start": 16.46,
+    "t_end": "2023-01-14 07:00",
+    "p_end": 24.74,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 19.6,
+    "hi": 22.8,
+    "t_from": "2023-01-14 00:17",
+    "t_to": "2023-01-14 07:30",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 13,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2023-04-10 16:00",
+    "p_start": 20.17,
+    "t_end": "2023-04-11 07:00",
+    "p_end": 22.68,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 21.0,
+    "hi": 21.6,
+    "t_from": "2023-04-11 01:34",
+    "t_to": "2023-04-11 07:01",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2023-06-29 05:29",
+    "p_start": 16.0,
+    "t_end": "2023-06-30 06:19",
+    "p_end": 19.1,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 17.2,
+    "hi": 18.3,
+    "t_from": "2023-06-29 08:36",
+    "t_to": "2023-06-30 04:58",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2023-07-13 04:00",
+    "p_start": 21.42,
+    "t_end": "2023-07-13 18:00",
+    "p_end": 26.82,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 23.8,
+    "hi": 25.4,
+    "t_from": "2023-07-13 14:45",
+    "t_to": "2023-07-13 19:04",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "slow",
+  "legs": [
+   {
+    "t_start": "2023-10-30 11:10",
+    "p_start": 32.3,
+    "t_end": "2023-11-01 04:47",
+    "p_end": 39.0,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 34.4,
+    "hi": 36.9,
+    "t_from": "2023-10-29 23:39",
+    "t_to": "2023-11-01 03:53",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "slow",
+  "legs": [
+   {
+    "t_start": "2024-05-16 17:00",
+    "p_start": 156.46,
+    "t_end": "2024-05-17 07:00",
+    "p_end": 170.0,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 159.0,
+    "hi": 164.2,
+    "t_from": "2024-05-16 23:21",
+    "t_to": "2024-05-17 08:53",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "dir": 1,
+  "trade": false,
+  "reason": "fast",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 19,
+  "dir": 1,
+  "trade": false,
+  "reason": "fast",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 20,
+  "dir": 1,
+  "trade": false,
+  "reason": "fast",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 21,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 22,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 23,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2025-07-16 04:00",
+    "p_start": 161.79,
+    "t_end": "2025-07-16 21:00",
+    "p_end": 176.0,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 165.4,
+    "hi": 168.8,
+    "t_from": "2025-07-16 09:09",
+    "t_to": "2025-07-16 16:18",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 24,
+  "dir": -1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2025-11-03 00:00",
+    "p_start": 189.13,
+    "t_end": "2025-11-03 15:00",
+    "p_end": 165.0,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 172.8,
+    "hi": 179.1,
+    "t_from": "2025-11-03 03:05",
+    "t_to": "2025-11-03 15:49",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 25,
+  "dir": -1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2025-12-18 15:00",
+    "p_start": 129.05,
+    "t_end": "2025-12-18 20:00",
+    "p_end": 116.88,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 120.4,
+    "hi": 124.2,
+    "t_from": "2025-12-18 16:38",
+    "t_to": "2025-12-18 20:02",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 26,
+  "dir": -1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2026-01-25 10:00",
+    "p_start": 127.2,
+    "t_end": "2026-01-25 19:00",
+    "p_end": 117.15,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 119.1,
+    "hi": 123.2,
+    "t_from": "2026-01-25 15:32",
+    "t_to": "2026-01-25 20:08",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 27,
+  "dir": -1,
+  "trade": true,
+  "reason": null,
+  "model_decision": "trade",
+  "legs": [
+   {
+    "t_start": "2026-01-31 04:00",
+    "p_start": 118.85,
+    "t_end": "2026-01-31 18:00",
+    "p_end": 96.4,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 105.6,
+    "hi": 111.2,
+    "t_from": "2026-01-31 13:58",
+    "t_to": "2026-01-31 17:19",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 28,
+  "dir": 1,
+  "trade": false,
+  "reason": "slow",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 29,
+  "dir": 1,
+  "trade": false,
+  "reason": "fast",
+  "model_decision": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 30,
+  "dir": 1,
+  "trade": false,
+  "reason": "wrong_leg",
+  "model_decision": "trade",
+  "legs": [],
+  "nodes": []
+ }
+]
