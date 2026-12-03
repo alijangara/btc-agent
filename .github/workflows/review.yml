@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "btc-agent"
           git config user.email "btc-agent@users.noreply.github.com"
-          git add data/ml/review/ data/journal/ data/ml/blind/ data/ml/zgame/ data/ml/ma_deviation* data/ml/ma_align* data/ml/bo4h_* data/ml/pivot_fit* data/ml/learn_zones* data/ml/label2* data/ml/label3* data/ml/learn2* data/ml/learn3* data/ml/eth1* data/ml/learn4* data/ml/node_model* || true
+          git add data/ml/review/ data/journal/ data/ml/blind/ data/ml/zgame/ data/ml/ma_deviation* data/ml/ma_align* data/ml/bo4h_* data/ml/pivot_fit* data/ml/learn_zones* data/ml/label2* data/ml/label3* data/ml/learn2* data/ml/learn3* data/ml/eth1* data/ml/learn4* data/ml/sol1* data/ml/node_model* || true
           git diff --cached --quiet || git commit -m "review: latest 15m breakout"
           git pull --rebase || true
           git push || true
