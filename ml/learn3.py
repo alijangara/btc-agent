@@ -145,13 +145,21 @@ def main():
         size = abs((d1.high.iloc[pk] - d1.low.iloc[st]) if sign == 1 else (d1.high.iloc[st] - d1.low.iloc[pk])) / c["a1v"][st]
         hrs = max(pk - st, 1)
         bo = d1.loc[c["bt"]: c["bt"] + pd.Timedelta("3h")]
-        F.append({"i": i, "speed": size / hrs, "hours": hrs, "size": size,
+        seg = d1.iloc[st:pk + 1]
+        legsz = size * c["a1v"][st]
+        spike = (seg.close - seg.open).abs().max() / legsz if legsz > 0 else np.nan
+        top3 = np.sort((seg.close - seg.open).abs().values)[-3:].sum() / legsz if legsz > 0 else np.nan
+        # روند قبل از لگ: چند ساعت قبل از شروع لگ، قیمت در همان جهت رفته (شیب ۴۸ ساعته بر حسب ATR)
+        pre = d1.iloc[max(0, st - 48):st + 1]
+        pre_trend = sign * (pre.close.iloc[-1] - pre.close.iloc[0]) / c["a1v"][st] if len(pre) > 1 else np.nan
+        F.append({"i": i, "speed": size / hrs, "hours": hrs, "size": size, "spike": spike, "top3": top3,
+                  "pre_trend": pre_trend,
                   "bo_atr": abs(bo.close.iloc[-1] - bo.open.iloc[0]) / c["a1v"][st] if len(bo) else np.nan})
     F = pd.DataFrame(F)
     F["trade"] = [c["trade"] for c in C]
     F["batch"] = [c["batch"] for c in C]
     L += ["", "## 3) Trade vs NO (medians, and band fitted on one batch, tested on the other)", "",
-          "```", F.groupby(["batch", "trade"])[["speed", "hours", "size", "bo_atr"]].median().round(2).to_string(), "```", ""]
+          "```", F.groupby(["batch", "trade"])[["speed", "hours", "size", "bo_atr", "spike", "top3", "pre_trend"]].median().round(2).to_string(), "```", ""]
 
     def fit_band(D, f):
         vals = np.sort(D[f].dropna().unique())
@@ -162,7 +170,7 @@ def main():
             if acc > best[0]:
                 best = (acc, lo, hi)
         return best
-    for f in ("speed", "size", "hours", "bo_atr"):
+    for f in ("speed", "size", "hours", "bo_atr", "spike", "top3", "pre_trend"):
         line = []
         for fb, tb in ((2, 3), (3, 2)):
             acc, lo, hi = fit_band(F[F.batch == fb], f)
@@ -171,6 +179,24 @@ def main():
             base = max(T.trade.mean(), 1 - T.trade.mean())
             line.append(f"fit {fb}: {lo:.2f}-{hi:.2f} (fit {acc * 100:.0f}%) -> test {tb}: {tacc * 100:.0f}% (always-trade {base * 100:.0f}%)")
         L.append(f"- {f}: " + " | ".join(line))
+    # دو شرط: خیلی تند (spike بالا) یا خیلی کند (pre_trend بالا = روند آرام طولانی قبل از لگ) → نه
+    def fit2(D):
+        best = (-1, None, None)
+        for a_ in np.unique(np.r_[D.spike.dropna().values, 9]):
+            for b_ in np.unique(np.r_[D.pre_trend.dropna().values, 99]):
+                pred = (D.spike <= a_) & (D.pre_trend <= b_)
+                acc = (pred == D.trade).mean()
+                if acc > best[0]:
+                    best = (acc, a_, b_)
+        return best
+    line = []
+    for fb, tb in ((2, 3), (3, 2)):
+        acc, a_, b_ = fit2(F[F.batch == fb])
+        T = F[F.batch == tb]
+        tacc = (((T.spike <= a_) & (T.pre_trend <= b_)) == T.trade).mean()
+        line.append(f"fit {fb}: spike<={a_:.2f} & pre_trend<={b_:.1f} (fit {acc * 100:.0f}%) -> test {tb}: {tacc * 100:.0f}% "
+                    f"(always-trade {max(T.trade.mean(), 1 - T.trade.mean()) * 100:.0f}%)")
+    L.append("- two-sided (too fast OR too slow): " + " | ".join(line))
     md = "\n".join(L)
     (OUT / "learn3.md").write_text(md)
     F.to_csv(OUT / "learn3_features.csv", index=False)
