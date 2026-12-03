@@ -1,0 +1,434 @@
+[
+ {
+  "n": 1,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2023-01-08 12:00",
+    "p_start": 1261.27,
+    "t_end": "2023-01-09 03:00",
+    "p_end": 1313.61,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 1281.2,
+    "hi": 1301.0,
+    "t_from": "2023-01-08 22:54",
+    "t_to": "2023-01-09 03:41",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2023-01-11 15:00",
+    "p_start": 1321.04,
+    "t_end": "2023-01-12 00:00",
+    "p_end": 1418.77,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 1384.3,
+    "hi": 1397.8,
+    "t_from": "2023-01-11 23:04",
+    "t_to": "2023-01-12 02:50",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "dir": -1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 4,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2023-03-13 13:49",
+    "p_start": 1572.5,
+    "t_end": "2023-03-14 12:24",
+    "p_end": 1782.3,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 1642.3,
+    "hi": 1698.6,
+    "t_from": "2023-03-13 12:06",
+    "t_to": "2023-03-14 16:49",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2023-04-12 05:42",
+    "p_start": 1852.2,
+    "t_end": "2023-04-13 09:18",
+    "p_end": 2008.7,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 1894.3,
+    "hi": 1933.2,
+    "t_from": "2023-04-12 11:19",
+    "t_to": "2023-04-13 14:48",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "dir": 1,
+  "trade": false,
+  "reason": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 7,
+  "dir": -1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 8,
+  "dir": -1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 9,
+  "dir": -1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 10,
+  "dir": 1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 11,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2024-02-05 23:46",
+    "p_start": 2290.1,
+    "t_end": "2024-02-07 18:07",
+    "p_end": 2446.8,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 2350.8,
+    "hi": 2393.3,
+    "t_from": "2024-02-06 16:11",
+    "t_to": "2024-02-07 22:15",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2024-02-07 15:22",
+    "p_start": 2350.9,
+    "t_end": "2024-02-09 11:33",
+    "p_end": 2527.1,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 2409.6,
+    "hi": 2466.0,
+    "t_from": "2024-02-07 18:18",
+    "t_to": "2024-02-09 08:43",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2024-05-20 06:00",
+    "p_start": 3065.0,
+    "t_end": "2024-05-20 23:00",
+    "p_end": 3694.0,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 3417.9,
+    "hi": 3580.5,
+    "t_from": "2024-05-20 18:33",
+    "t_to": "2024-05-21 00:58",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2024-11-06 01:04",
+    "p_start": 2417.8,
+    "t_end": "2024-11-07 00:09",
+    "p_end": 2889.7,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 2563.5,
+    "hi": 2742.0,
+    "t_from": "2024-11-05 17:29",
+    "t_to": "2024-11-07 09:44",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 16,
+  "dir": -1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2025-04-06 05:00",
+    "p_start": 1813.55,
+    "t_end": "2025-04-06 23:00",
+    "p_end": 1537.5,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 1602.0,
+    "hi": 1644.29,
+    "t_from": "2025-04-06 18:30",
+    "t_to": "2025-04-06 20:30",
+    "src": "model_ok"
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "dir": 1,
+  "trade": false,
+  "reason": "no",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 18,
+  "dir": 1,
+  "trade": false,
+  "reason": "no",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 19,
+  "dir": 1,
+  "trade": false,
+  "reason": "no",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 20,
+  "dir": -1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2025-11-03 00:00",
+    "p_start": 3914.29,
+    "t_end": "2025-11-03 16:00",
+    "p_end": 3564.13,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 3666.8,
+    "hi": 3775.3,
+    "t_from": "2025-11-03 00:43",
+    "t_to": "2025-11-03 20:31",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 21,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 22,
+  "dir": 1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2025-12-09 10:00",
+    "p_start": 3093.0,
+    "t_end": "2025-12-09 17:00",
+    "p_end": 3397.85,
+    "src": "model_ok"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 3238.2,
+    "hi": 3305.5,
+    "t_from": "2025-12-09 15:24",
+    "t_to": "2025-12-09 19:05",
+    "src": "user"
+   }
+  ]
+ },
+ {
+  "n": 23,
+  "dir": -1,
+  "trade": false,
+  "reason": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 24,
+  "dir": -1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 25,
+  "dir": 1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 26,
+  "dir": 1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 27,
+  "dir": 1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 28,
+  "dir": 1,
+  "trade": false,
+  "reason": "slow",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 29,
+  "dir": -1,
+  "trade": false,
+  "reason": "fast",
+  "legs": [],
+  "nodes": []
+ },
+ {
+  "n": 30,
+  "dir": -1,
+  "trade": true,
+  "reason": null,
+  "legs": [
+   {
+    "t_start": "2026-11-11 17:43",
+    "p_start": 2101.0,
+    "t_end": "2026-11-13 03:21",
+    "p_end": 1897.1,
+    "src": "user"
+   }
+  ],
+  "nodes": [
+   {
+    "lo": 1983.3,
+    "hi": 2032.4,
+    "t_from": "2026-11-12 08:27",
+    "t_to": "2026-11-13 06:39",
+    "src": "user"
+   }
+  ]
+ }
+]
