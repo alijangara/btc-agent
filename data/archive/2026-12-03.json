@@ -1,0 +1,928 @@
+{
+ "facts": {
+  "generated_utc": "2026-12-03T13:52+00:00",
+  "window": {
+   "ny_open_utc": "2026-12-03T14:30:00+00:00",
+   "start_utc": "2026-12-03T14:30:00+00:00",
+   "end_utc": "2026-12-04T14:30:00+00:00",
+   "trade_valid_until_utc": "2026-12-03T21:00:00+00:00",
+   "ny_open_london_time": "Thu 03 Dec 14:30",
+   "ny_close_london_time": "21:00",
+   "now_london_time": "13:52",
+   "is_monday": false
+  },
+  "indicators": {
+   "price": 52642.8,
+   "ema20_d": 61824.7,
+   "ema50_d": 68365.6,
+   "ema200_d": 73492.6,
+   "rsi14_d": 17.8,
+   "rsi14_4h": 21.5,
+   "macd_hist_d": 24.4,
+   "macd_hist_4h": -813.6,
+   "atr14_d": 3190.7,
+   "atr14_4h": 1432.3,
+   "chg_24h_pct": -10.68,
+   "chg_7d_pct": -13.1
+  },
+  "sessions": {
+   "asia_high": 59640,
+   "asia_low": 55866,
+   "london_high_so_far": 56477,
+   "london_low_so_far": 50855,
+   "prev_day_high": 60751,
+   "prev_day_low": 58800,
+   "week_open": 60013,
+   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  },
+  "levels": {
+   "supports": [],
+   "resistances": [
+    {
+     "price": 55130.0,
+     "touches": 1
+    },
+    {
+     "price": 57300.0,
+     "touches": 1
+    },
+    {
+     "price": 57873.0,
+     "touches": 1
+    },
+    {
+     "price": 58237.0,
+     "touches": 1
+    }
+   ]
+  },
+  "zones": {
+   "demand": [],
+   "supply": [
+    {
+     "low": 58935,
+     "high": 59640,
+     "tests": 0,
+     "formed": "12-03 00:00"
+    },
+    {
+     "low": 61663,
+     "high": 62249,
+     "tests": 0,
+     "formed": "11-27 08:00"
+    },
+    {
+     "low": 68900,
+     "high": 69134,
+     "tests": 0,
+     "formed": "11-13 16:00"
+    }
+   ]
+  },
+  "volume_profile": {
+   "days": 30,
+   "poc": 59972,
+   "vah": 71827,
+   "val": 56827,
+   "low_volume_nodes": [
+    51988,
+    52472,
+    52956,
+    53440,
+    56585,
+    66021
+   ]
+  },
+  "derivatives": {
+   "hyperliquid": {
+    "funding_hourly": 1.25e-05,
+    "funding_annualized_pct": 10.95,
+    "open_interest_btc": 47824.50112,
+    "open_interest_usd": 2519729491,
+    "mark_price": 52687.0,
+    "day_volume_usd": 10331954238.856031
+   },
+   "deribit_perp": {
+    "funding_8h": -0.00067501,
+    "funding_annualized_pct": -73.91,
+    "open_interest_usd": 842544300
+   },
+   "options": {
+    "put_call_oi_ratio": 0.801,
+    "key_expiry": "2026-12-11",
+    "key_expiry_oi_btc": 16621,
+    "max_pain": 61000.0
+   },
+   "dvol": {
+    "dvol": 75.88,
+    "dvol_7d_avg": 52.34,
+    "dvol_24h_change": 28.24
+   },
+   "funding_annualized_pct_avg": -31.48,
+   "hl_oi_btc": 47824.50112
+  },
+  "coinbase_premium": {
+   "premium_now_pct": -0.2193,
+   "premium_24h_avg_pct": -0.1625
+  },
+  "macro": {
+   "DXY": {
+    "last": 104.987,
+    "chg_1d_pct": 0.14,
+    "chg_5d_pct": 1.27,
+    "corr_30d_with_btc": -0.03,
+    "as_of": "2026-12-03"
+   },
+   "Nasdaq100_fut": {
+    "last": 27202.0,
+    "chg_1d_pct": -0.777,
+    "chg_5d_pct": 4.221,
+    "corr_30d_with_btc": 0.5,
+    "as_of": "2026-12-03"
+   },
+   "SP500_fut": {
+    "last": 7347.0,
+    "chg_1d_pct": -0.914,
+    "chg_5d_pct": 2.102,
+    "corr_30d_with_btc": 0.52,
+    "as_of": "2026-12-03"
+   },
+   "Gold": {
+    "last": 3788.3,
+    "chg_1d_pct": 2.957,
+    "chg_5d_pct": 7.141,
+    "corr_30d_with_btc": 0.13,
+    "as_of": "2026-12-03"
+   },
+   "US10Y": {
+    "last": 5.024,
+    "chg_1d_pct": -1.024,
+    "chg_5d_pct": 3.63,
+    "corr_30d_with_btc": 0.25,
+    "as_of": "2026-12-03"
+   },
+   "USDJPY": {
+    "last": 160.395,
+    "chg_1d_pct": -0.196,
+    "chg_5d_pct": 0.741,
+    "corr_30d_with_btc": 0.26,
+    "as_of": "2026-12-03"
+   }
+  },
+  "fear_greed": {
+   "value": 13,
+   "label": "Extreme Fear",
+   "week_ago": 12
+  },
+  "calendar": [
+   {
+    "time_utc": "Thu 15:00",
+    "event": "ISM Services PMI",
+    "impact": "Medium",
+    "forecast": "54.6",
+    "previous": "54.5"
+   },
+   {
+    "time_utc": "Fri 13:30",
+    "event": "Average Hourly Earnings m/m",
+    "impact": "High",
+    "forecast": "0.3%",
+    "previous": "0.4%"
+   },
+   {
+    "time_utc": "Fri 13:30",
+    "event": "Non-Farm Employment Change",
+    "impact": "High",
+    "forecast": "92K",
+    "previous": "165K"
+   },
+   {
+    "time_utc": "Fri 13:30",
+    "event": "Unemployment Rate",
+    "impact": "High",
+    "forecast": "4.1%",
+    "previous": "4.1%"
+   },
+   {
+    "time_utc": "Fri 15:00",
+    "event": "Prelim UoM Consumer Sentiment",
+    "impact": "Medium",
+    "forecast": "53.4",
+    "previous": "51.0"
+   },
+   {
+    "time_utc": "Fri 15:00",
+    "event": "Prelim UoM Inflation Expectations",
+    "impact": "Medium",
+    "forecast": "",
+    "previous": "4.3%"
+   }
+  ],
+  "signals": {
+   "trend": {
+    "score": -1.8,
+    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
+   },
+   "momentum": {
+    "score": 0.5,
+    "why": "RSI 4h=21.5 اشباع فروش، MACD 4h منفی"
+   },
+   "funding": {
+    "score": 1.0,
+    "why": "فاندینگ سالانه ≈ -31.48٪"
+   },
+   "open_interest": {
+    "score": -0.75,
+    "why": "قیمت↓ و OI↑ (شورت‌های جدید)؛ تغییر OI +34.7٪ از اجرای قبل"
+   },
+   "fear_greed": {
+    "score": 1.0,
+    "why": "شاخص ترس و طمع 13 (Extreme Fear)"
+   },
+   "dxy": {
+    "score": -0.47,
+    "why": "DXY روز قبل +0.14٪"
+   },
+   "nasdaq": {
+    "score": -0.78,
+    "why": "نزدک فیوچرز -0.78٪، همبستگی ۳۰ روزه 0.5"
+   },
+   "coinbase_premium": {
+    "score": -2.0,
+    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.163٪"
+   },
+   "news": {
+    "score": -0.65,
+    "why": "امتیاز وزنی اخبار -0.65"
+   }
+  },
+  "composite_score": -0.587,
+  "bias": "bearish",
+  "range": {
+   "sigma_pct": 4.29,
+   "sigma_iv_pct": 3.97,
+   "sigma_atr_pct": 3.79,
+   "event_multiplier": 1.1,
+   "k68": 1.5,
+   "k95": 3.25,
+   "center": 52643,
+   "range_68": [
+    49257,
+    56029
+   ],
+   "range_95": [
+    45306,
+    59979
+   ],
+   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
+  },
+  "news_features": {
+   "news_n": 40,
+   "news_n_important": 9,
+   "news_pos": 1,
+   "news_neg": 20,
+   "news_weighted": -97.0,
+   "news_weighted_fresh": 1.0,
+   "news_max_importance": 4.0,
+   "news_priced_in_share": 0.525,
+   "news_macro_fed_n": 4,
+   "news_regulation_n": 5,
+   "news_regulation_score": -8.0,
+   "news_whales_onchain_n": 3,
+   "news_whales_onchain_score": -9.0,
+   "news_derivatives_n": 4,
+   "news_derivatives_score": -23.0,
+   "news_mining_n": 1,
+   "news_mining_score": -3.0,
+   "news_altcoins_n": 4,
+   "news_other_n": 19,
+   "news_other_score": -54.0
+  },
+  "track_record": {
+   "n": 2,
+   "range_hit_pct": 0,
+   "close_in_range_pct": 100,
+   "in_95_pct": 100,
+   "bias_hit_pct": 0
+  },
+  "data_status": {
+   "binance_1h": "ok",
+   "binance_1d": "ok",
+   "coinbase_premium": "ok",
+   "hyperliquid": "ok",
+   "deribit_perp": "ok",
+   "deribit_dvol": "ok",
+   "deribit_options": "ok",
+   "macro_yahoo": "ok",
+   "fear_greed": "ok",
+   "calendar": "ok",
+   "news": "ok",
+   "news_llm": "ok"
+  }
+ },
+ "news_all_scored": [
+  {
+   "title": "Morning Minute: Bitcoin Plummets as The NSA Warns Post-Quantum Crypto Needed Now",
+   "summary": "Bitcoin has fallen 15% overnight to new multi-year lows in the wake of the latest warning about AI-powered threats to cryptography.",
+   "source": "decrypt.co",
+   "published": "12-03 13:19",
+   "id": 9,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Crash already occurred; quantum fear narrative continues to weigh"
+  },
+  {
+   "title": "Bitcoin Price Crashes 15% to $50,800 as Quantum Fears Spread",
+   "summary": "Bitcoin Magazine\n\nBitcoin Price Crashes 15% to $50,800 as Quantum Fears Spread\nThe bitcoin price crashed about 15% to its lowest level since August 2024 on Thursday after U.S. security agencies and Big Tech urged a fast move to post-quantum",
+   "source": "bitcoinmagazine.com",
+   "published": "12-03 12:41",
+   "id": 18,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Post-crash report; reaction already happened, fear persists"
+  },
+  {
+   "title": "Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
+   "summary": "Analysts urged Bitcoin developers to swiftly agree on how to upgrade the network against future quantum attacks.",
+   "source": "theblock.co",
+   "published": "12-03 12:21",
+   "id": 21,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "derivatives",
+   "reason_fa": "Liquidations over $2B; forced selling already occurred, cascade risk remains"
+  },
+  {
+   "title": "Bitcoin falls to 28-month low of $52K on quantum, AI security fears",
+   "summary": "Bitcoin extended daily losses to 12.7% on Thursday amid increasing panic of AI and quantum’s impact on algorithm security.",
+   "source": "cointelegraph.com",
+   "published": "12-03 12:02",
+   "id": 24,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "28-month low already reached; fear-driven selling ongoing"
+  },
+  {
+   "title": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears",
+   "summary": "Bitcoin (BTC) has slumped 9.8% since midnight UTC to $53,100 after hitting the lowest level since August 2024 as concerns over the cryptography securing crypto grow.",
+   "source": "coindesk.com",
+   "published": "12-03 11:48",
+   "id": 25,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Breakdown to August 2024 lows already priced; sentiment bearish"
+  },
+  {
+   "title": "U.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000",
+   "summary": "Prominent industry participants such as Hunter Beast and Bit Paynet said they sold some of their BTC holdings.",
+   "source": "coindesk.com",
+   "published": "12-03 10:27",
+   "id": 32,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Holder sales and crash already reported; fear narrative persists"
+  },
+  {
+   "title": "Bitcoin Plunges Double Digits as Big Tech Urges Switch to Post-Quantum Cryptography",
+   "summary": "Bitcoin crashed by more than 11% on the day after tech giants and U.S. agencies urged a faster move to quantum-resistant encryption.",
+   "source": "decrypt.co",
+   "published": "12-03 10:12",
+   "id": 33,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Double-digit crash already occurred; reaction largely priced in"
+  },
+  {
+   "title": "Live updates: Bitcoin nosedives below $53,000 as U.S. issues quantum warning",
+   "summary": "More than $1.4 billion in leveraged bets were wiped out after an NSA warning about AI-found cryptography flaws and moves from Satoshi-era wallets rattled traders.",
+   "source": "coindesk.com",
+   "published": "12-03 10:00",
+   "id": 34,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "derivatives",
+   "reason_fa": "Live crash coverage; $1.4B liquidations already realized"
+  },
+  {
+   "title": "Bitcoin breaks below $56K after NSA urges quantum security upgrade",
+   "summary": "Bitcoin fell to $55,768 before rebounding above $57,000 as crypto liquidations hit $580 million in the four hours to 8 a.m. UTC on Thursday.",
+   "source": "cointelegraph.com",
+   "published": "12-03 08:21",
+   "id": 39,
+   "sentiment": -1,
+   "importance": 4,
+   "priced_in": true,
+   "category": "derivatives",
+   "reason_fa": "Break below $56K and rebound; liquidations already occurred, price stabilizing"
+  },
+  {
+   "title": "Bitcoin Price Sinks Below Average Holder’s Cost Basis, First Time Since 2023",
+   "summary": "Bitcoin Magazine\n\nBitcoin Price Sinks Below Average Holder&#8217;s Cost Basis, First Time Since 2023\nThe bitcoin price fell below its realized price of about $52,850 on Thursday, leaving the average coin underwater for the first time since",
+   "source": "bitcoinmagazine.com",
+   "published": "12-03 13:45",
+   "id": 2,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Price below realized price is a sentiment marker; already reflected in crash"
+  },
+  {
+   "title": "Cybersecurity Stocks Jump as Bitcoin Sinks on Quantum Encryption Fears",
+   "summary": "Bitcoin Magazine\n\nCybersecurity Stocks Jump as Bitcoin Sinks on Quantum Encryption Fears\nCybersecurity and quantum computing stocks rallied in premarket trading Thursday while bitcoin, Strategy and Coinbase sank, after the NSA and eight tec",
+   "source": "bitcoinmagazine.com",
+   "published": "12-03 13:30",
+   "id": 4,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Rotation to cyber stocks during quantum scare; reflects existing selloff"
+  },
+  {
+   "title": "Bitcoin Miners Squeezed as Hashprice Sinks Nearly 30% as Bitcoin Crashes and Difficulty Cut Nears",
+   "summary": "Bitcoin Magazine\n\nBitcoin Miners Squeezed as Hashprice Sinks Nearly 30% as Bitcoin Crashes and Difficulty Cut Nears\nBitcoin's crash pushed hashprice down nearly 30% in a month, while MARA, Core Scientific and CleanSpark took on billions in",
+   "source": "bitcoinmagazine.com",
+   "published": "12-03 13:25",
+   "id": 8,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "mining",
+   "reason_fa": "Miner margin squeeze; difficulty cut may ease pressure over time"
+  },
+  {
+   "title": "Coinbase, Binance and Elon Musk Push Back on Bitcoin Quantum Panic",
+   "summary": "Bitcoin Magazine\n\nCoinbase, Binance and Elon Musk Push Back on Bitcoin Quantum Panic\nCoinbase, Binance, Elon Musk and leading bitcoin developers moved to calm holders on Thursday after NSA and Big Tech post-quantum warnings sent bitcoin to",
+   "source": "bitcoinmagazine.com",
+   "published": "12-03 13:10",
+   "id": 12,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Major exchanges and Musk calming fears may stabilize sentiment"
+  },
+  {
+   "title": "Cybersecurity stocks jump and bitcoin slumps after Big Tech warns of encryption dangers",
+   "summary": "Anthropic, Microsoft and OpenAI are among those saying organizations must beef up security now.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 12:56",
+   "id": 15,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Big Tech quantum warnings; same narrative already priced in"
+  },
+  {
+   "title": "Strategy Stock (MSTR) Plunges 18% to Lowest Since Early 2024 as Bitcoin Crashes",
+   "summary": "Bitcoin Magazine\n\nStrategy Stock (MSTR) Plunges 18% to Lowest Since Early 2024 as Bitcoin Crashes\nStrategy shares fell about 18% in premarket trading Thursday to a new 52-week low as bitcoin's crash left the company's 852,500 BTC worth roug",
+   "source": "bitcoinmagazine.com",
+   "published": "12-03 12:55",
+   "id": 16,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "derivatives",
+   "reason_fa": "MSTR plunge reflects BTC crash; treasury-company stress could add pressure"
+  },
+  {
+   "title": "Apple, Google and OpenAI Back NSA’s Urgent Push for Post-Quantum Encryption",
+   "summary": "Bitcoin Magazine\n\nApple, Google and OpenAI Back NSA&#8217;s Urgent Push for Post-Quantum Encryption\nAmazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed a U.S. government call to move to post-quantum cryptograph",
+   "source": "bitcoinmagazine.com",
+   "published": "12-03 12:46",
+   "id": 17,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Big Tech PQC push is the existing catalyst; mostly priced in"
+  },
+  {
+   "title": "Quantum fears flare as 650 BTC moves after nearly 17 years of dormancy",
+   "summary": "Whale Alert flagged 13 addresses holding 50 BTC each, and analysts said some transfers may have been a precaution against future quantum attacks.",
+   "source": "cointelegraph.com",
+   "published": "12-03 11:23",
+   "id": 27,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Old wallets moving coins fuels quantum fear; supply overhang possible"
+  },
+  {
+   "title": "Bitcoin OG addresses wake up from decade-plus dormancy as analysts link activity to AI-quantum concerns",
+   "summary": "Analysts linked the wave of transfers to the ongoing discussions of a potential AI-quantum computing threat to crypto.",
+   "source": "theblock.co",
+   "published": "12-03 09:55",
+   "id": 35,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Dormant OG wallets moving; possible supply and sentiment pressure"
+  },
+  {
+   "title": "Anthropic, Google, Microsoft join US push for post-quantum cryptography",
+   "summary": "Eight tech companies backed a faster rollout of US cryptography standards after federal agencies said AI discoveries affect some systems in use.",
+   "source": "cointelegraph.com",
+   "published": "12-03 09:13",
+   "id": 37,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Big Tech PQC backing; same quantum narrative already priced in"
+  },
+  {
+   "title": "Four wallets dormant for 17 years move 50 BTC each after NSA quantum alert",
+   "summary": "Four Satoshi-era wallets moved 200 BTC into modern SegWit addresses on Thursday, shifting the coins out of early formats vulnerable to quantum computing right after an NSA warning on quantum-resistant tech.",
+   "source": "coindesk.com",
+   "published": "12-03 08:56",
+   "id": 38,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Satoshi-era coin movement feeds quantum fear; partially priced in"
+  },
+  {
+   "title": "Upbit co-founder to resign over ‘excessive’ regulations blocking innovation in South Korea: report",
+   "summary": "He also cited the South Korean government's proposal to cap major shareholders' stake in crypto exchanges as another reason for his departure.",
+   "source": "theblock.co",
+   "published": "12-03 11:03",
+   "id": 30,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Korean regulatory pressure on exchanges; modest bearish sentiment"
+  },
+  {
+   "title": "Crypto teams set timelines for quantum defenses after NSA warning",
+   "summary": "Solana is targeting March 2027 for quantum-resistant recovery keys, while Injective plans to adopt NIST-standardized, lattice-based cryptography.",
+   "source": "cointelegraph.com",
+   "published": "12-03 13:46",
+   "id": 0,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Quantum migration timelines by individual projects; long-term, minimal near-term BTC impact"
+  },
+  {
+   "title": "Stocks try to shrug off November’s AI scare — but bonds are still stressed out",
+   "summary": "“Credit needs to stay calm,” says one strategist. “Otherwise, the Fed becomes the Grinch as it relates to markets.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 13:04",
+   "id": 13,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Bond stress and Fed uncertainty; indirect risk-asset impact"
+  },
+  {
+   "title": "Zcash moves closer to quantum-safe transactions with new upgrade targeted in weeks",
+   "summary": "Zcash developers say their new quantum-resistant signature system can approve transactions on a hardware wallet in just 24 seconds, compared with nearly 11 minutes for an existing alternative. They aim to bring it to the network within week",
+   "source": "coindesk.com",
+   "published": "12-03 12:10",
+   "id": 23,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Zcash quantum-safe upgrade; positive narrative but ZEC-specific"
+  },
+  {
+   "title": "Ethereum's Vitalik Buterin Criticizes 'Vagueposting' Over AI Threats to Cryptography",
+   "summary": "The Ethereum co-founder said researchers should publish their findings openly, or at least say which algorithms are affected.",
+   "source": "decrypt.co",
+   "published": "12-03 11:28",
+   "id": 26,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Vitalik calls for transparency; mild, not a directional driver"
+  },
+  {
+   "title": "South Korea delays crypto income tax for fourth time",
+   "summary": "Investors have two more tax-free years and a new rule letting them carry annual net losses forward for three years once the 22% levy takes effect in 2029.",
+   "source": "coindesk.com",
+   "published": "12-03 11:18",
+   "id": 28,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Korean tax delay is mildly positive but far-dated and expected"
+  },
+  {
+   "title": "Elon Musk says Bitcoin is safe ‘for now’ as cryptography concerns spread",
+   "summary": "Elon Musk says Bitcoin remains safe \"for now\" after U.S. officials and tech giants urge faster post-quantum upgrades.",
+   "source": "theblock.co",
+   "published": "12-03 10:45",
+   "id": 31,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Musk reassurance is hedged; limited effect on price"
+  },
+  {
+   "title": "Polygon brings payments to rival Base, even though its POL token gets no fees",
+   "summary": "CEO Marc Boiron says Polygon Labs can earn revenue on transfers and currency conversions regardless of the underlying blockchain.",
+   "source": "coindesk.com",
+   "published": "12-03 13:45",
+   "id": 1,
+   "sentiment": 0,
+   "importance": 1,
+   "publishing": null,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Polygon payments strategy; not BTC-relevant"
+  },
+  {
+   "title": "I have a $700,000 investment account. My adviser wants me to sell my mutual funds and start tax-loss harvesting. Is that wise?",
+   "summary": "“I’ve read that this strategy is not always as successful as it sounds.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 13:45",
+   "id": 3,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Personal finance column; no crypto relevance"
+  },
+  {
+   "title": "‘He wants to play golf’: My husband broke his promise to retire by the ocean. Do I go to battle over this?",
+   "summary": "“He said I’m treating a conversation we had 10 years ago as a contract.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 13:30",
+   "id": 5,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Personal advice column; no market relevance"
+  },
+  {
+   "title": "Social Security’s full retirement age is now 67 for everyone — and it may need to change again",
+   "summary": "The trust funds that support Social Security are expected to run out of money within the next six years.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 13:30",
+   "id": 6,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Social Security policy; no meaningful BTC impact"
+  },
+  {
+   "title": "Warren Buffett found 3 ‘magic beans’ to grow your wealth. I find them invaluable.",
+   "summary": "The Oracle of Omaha famously liked fast food, but he took a slow approach to finance.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 13:30",
+   "id": 7,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Generic personal finance opinion; no market impact"
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph.com",
+   "published": "12-03 13:15",
+   "id": 10,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Generic daily recap; no new information"
+  },
+  {
+   "title": "‘I’m appalled’: Why were people so mean to this 66-year-old nurse with just $500 to her name?",
+   "summary": "“The paucity of her personal details makes it impossible to stand in judgment.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 13:15",
+   "id": 11,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Personal finance story; no crypto relevance"
+  },
+  {
+   "title": "Will home prices and mortgage rates fall in 2027? This is your new real-estate playbook.",
+   "summary": "Most experts expect housing-market conditions to improve in 2027, but buyers and sellers will continue to face some familiar pressures.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 13:01",
+   "id": 14,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Housing outlook; no direct BTC impact"
+  },
+  {
+   "title": "As bitcoin wilts, there’s one crypto-market sector that’s forging ahead",
+   "summary": "Your day-ahead look for Dec. 3, 2026",
+   "source": "coindesk.com",
+   "published": "12-03 12:38",
+   "id": 19,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Day-ahead sector look; no clear BTC direction"
+  },
+  {
+   "title": "Nvidia’s boardroom drama heads to the Senate. This time, the cameras are on.",
+   "summary": "Jensen Huang’s Capitol Hill testimony could be the main event for Thursday. Earnings are out from big software names and a question on tax-loss harvesting.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 12:28",
+   "id": 20,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Nvidia and equities news; minimal direct BTC relevance"
+  },
+  {
+   "title": "The S&P 500 faces a bumpy road to 8,300 next year — and cyclical stocks are ready to take the lead, says Citigroup",
+   "summary": "Of the major  Wall Street investment banks, Bank of America’s index target for 2027 is the most conservative, while Jefferies and Deutsche Bank are the most bullish.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-03 12:11",
+   "id": 22,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Equity index forecasts for 2027; no near-term BTC impact"
+  },
+  {
+   "title": "Algorand Rallies Double-Digits as Fears of AI Threat to Encryption Rattle Crypto",
+   "summary": "ALGO rallied against a falling market after U.S. agencies and tech giants urged a faster switch to quantum-resistant cryptography.",
+   "source": "decrypt.co",
+   "published": "12-03 11:11",
+   "id": 29,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "ALGO-specific rally; no meaningful BTC implication"
+  },
+  {
+   "title": "'You Did This to Yourself': Four Brits Charged Over LA-Area Crypto Kidnapping",
+   "summary": "Prosecutors say the men pistol-whipped and tased a cash-for-crypto dealer, then raided his home. One is a fugitive believed to be in the UK.",
+   "source": "decrypt.co",
+   "published": "12-03 09:20",
+   "id": 36,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Crime story about crypto dealer; no market impact"
+  }
+ ],
+ "news_features": {
+  "news_n": 40,
+  "news_n_important": 9,
+  "news_pos": 1,
+  "news_neg": 20,
+  "news_weighted": -97.0,
+  "news_weighted_fresh": 1.0,
+  "news_max_importance": 4.0,
+  "news_priced_in_share": 0.525,
+  "news_etf_flows_n": 0,
+  "news_etf_flows_score": 0.0,
+  "news_macro_fed_n": 4,
+  "news_macro_fed_score": 0.0,
+  "news_regulation_n": 5,
+  "news_regulation_score": -8.0,
+  "news_whales_onchain_n": 3,
+  "news_whales_onchain_score": -9.0,
+  "news_exchange_hack_n": 0,
+  "news_exchange_hack_score": 0.0,
+  "news_adoption_n": 0,
+  "news_adoption_score": 0.0,
+  "news_derivatives_n": 4,
+  "news_derivatives_score": -23.0,
+  "news_mining_n": 1,
+  "news_mining_score": -3.0,
+  "news_geopolitics_n": 0,
+  "news_geopolitics_score": 0.0,
+  "news_altcoins_n": 4,
+  "news_altcoins_score": 0.0,
+  "news_other_n": 19,
+  "news_other_score": -54.0
+ },
+ "llm_output": {
+  "bias": "bearish",
+  "confidence": "low",
+  "headline_fa": "BTC is in a capitulation crash near 52.6K, so a volatile, wide range is likely and a sell-the-bounce bias is only weak.",
+  "base_case": {
+   "low": 50855,
+   "high": 55130,
+   "probability_pct": 50,
+   "text_fa": "Choppy, high-volatility trade between the London low and the 55130 resistance is the most likely outcome."
+  },
+  "bull_case": {
+   "trigger": 55130,
+   "targets": [
+    57300,
+    57873
+   ],
+   "invalidation": 53440,
+   "probability_pct": 20,
+   "text_fa": "A short-squeeze bounce from deeply oversold levels needs a reclaim of 55130, and it fails below 53440."
+  },
+  "bear_case": {
+   "trigger": 50855,
+   "targets": [
+    49257,
+    45306
+   ],
+   "invalidation": 52956,
+   "probability_pct": 30,
+   "text_fa": "Losing the London low at 50855 could extend the cascade, and it fails on a reclaim of 52956."
+  },
+  "open_playbook_fa": "Watch whether price sweeps the 50855 London low and reclaims it, or stalls at 55130; ISM Services is at 15:00 UTC, shortly after the NY open at 14:30 UTC. Expect wide, thin swings after $2B in liquidations.",
+  "trade": {
+   "action": "short",
+   "entry_type": "limit",
+   "entry": 55130,
+   "stop": 56600,
+   "targets": [
+    50855,
+    49257
+   ],
+   "rr": [
+    2.91,
+    4.0
+   ],
+   "risk_pct": 2.67,
+   "rationale_fa": "Sell a relief bounce into 55130 resistance with the stop above the London high; void if not filled by 16:00 NY."
+  },
+  "key_levels": [
+   {
+    "price": 55130,
+    "type": "resistance",
+    "note_fa": "First bounce resistance"
+   },
+   {
+    "price": 56477,
+    "type": "resistance",
+    "note_fa": "London high"
+   },
+   {
+    "price": 56827,
+    "type": "other",
+    "note_fa": "Volume profile VAL"
+   },
+   {
+    "price": 58935,
+    "type": "supply",
+    "note_fa": "Supply zone 58935-59640"
+   },
+   {
+    "price": 50855,
+    "type": "support",
+    "note_fa": "London low, crash extreme"
+   },
+   {
+    "price": 49257,
+    "type": "support",
+    "note_fa": "68% range low"
+   }
+  ],
+  "drivers_fa": [
+   "Quantum-security fears triggered a 15% crash and over $2B in liquidations.",
+   "Price is far below all daily EMAs, RSI is deeply oversold, and Coinbase premium is negative.",
+   "DVOL jumped to 75.9 and Fear & Greed is 13, so volatility is elevated and bounces are possible."
+  ],
+  "warnings_fa": [
+   "NFP and unemployment data Fri 13:30 UTC; ISM Services Thu 15:00 UTC.",
+   "Directional edge is unproven; oversold squeeze risk is high."
+  ]
+ },
+ "report_text": "<b>₿ 52,643</b> (-10.7%) | 🔴 Bearish | Confidence low\n<i>BTC is in a capitulation crash near 52.6K, so a volatile, wide range is likely and a sell-the-bounce bias is only weak.</i>\n<code>NY open: Thu 03 Dec 14:30 London time</code>\n\n📊 <b>Base range (50%):</b> 50,855 – 55,130\n📈 <b>Above 55,130</b> → 57,300 / 57,873 <i>(invalidation 53,440)</i>\n📉 <b>Below 50,855</b> → 49,257 / 45,306 <i>(invalidation 52,956)</i>\nDaily σ 4.29% | 95% range: 45,306–59,979\n\n💼 <b>Trade idea: 🔴 SHORT</b> · limit order\nEntry <b>55,130</b> | Stop <b>56,600</b> (risk 2.67%)\nTargets: 50,855 (2.91R) / 49,257 (4.0R)\n<i>Sell a relief bounce into 55130 resistance with the stop above the London high; void if not filled by 16:00 NY.</i>\n⏱ valid until 16:00 NY (21:00 London time)\n\n🕗 <b>NY open:</b> Watch whether price sweeps the 50855 London low and reclaims it, or stalls at 55130; ISM Services is at 15:00 UTC, shortly after the NY open at 14:30 UTC. Expect wide, thin swings after $2B in liquidations.\n\n🎯 <b>Levels:</b>\n58,935 · Supply zone 58935-59640\n56,827 · Volume profile VAL\n56,477 · London high\n55,130 · First bounce resistance\n50,855 · London low, crash extreme\n49,257 · 68% range low\n\n⚠️ NFP and unemployment data Fri 13:30 UTC; ISM Services Thu 15:00 UTC.\n⚠️ Directional edge is unproven; oversold squeeze risk is high.\n📒 Track record (2d): range 0% | bias 0%\n<i>Probabilistic analysis, not financial advice.</i>"
+}

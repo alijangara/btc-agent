@@ -1,29 +1,29 @@
-<b>₿ 59,822</b> (+0.2%) | 🔴 Bearish | Confidence low
-<i>BTC is stuck under $60k with a weak tape, so the range is more reliable than direction.</i>
-<code>NY open: Wed 02 Dec 14:30 London time</code>
+<b>₿ 52,643</b> (-10.7%) | 🔴 Bearish | Confidence low
+<i>BTC is in a capitulation crash near 52.6K, so a volatile, wide range is likely and a sell-the-bounce bias is only weak.</i>
+<code>NY open: Thu 03 Dec 14:30 London time</code>
 
-📊 <b>Base range (55%):</b> 58,832 – 60,998
-📈 <b>Above 60,998</b> → 61,561 / 61,663 <i>(invalidation 60,386)</i>
-📉 <b>Below 59,501</b> → 58,832 / 58,640 <i>(invalidation 60,386)</i>
-Daily σ 2.63% | 95% range: 55,339–64,304
+📊 <b>Base range (50%):</b> 50,855 – 55,130
+📈 <b>Above 55,130</b> → 57,300 / 57,873 <i>(invalidation 53,440)</i>
+📉 <b>Below 50,855</b> → 49,257 / 45,306 <i>(invalidation 52,956)</i>
+Daily σ 4.29% | 95% range: 45,306–59,979
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>60,386</b> | Stop <b>61,050</b> (risk 1.1%)
-Targets: 58,832 (2.34R) / 58,237 (3.24R)
-<i>Sell a rally into 60386 resistance with the stop above the 60998 double-touch level, as the trend, ETF outflows and Coinbase premium are weak.</i>
+Entry <b>55,130</b> | Stop <b>56,600</b> (risk 2.67%)
+Targets: 50,855 (2.91R) / 49,257 (4.0R)
+<i>Sell a relief bounce into 55130 resistance with the stop above the London high; void if not filled by 16:00 NY.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the London high at 60751 or low at 59586, and whether it is reclaimed or accepted. No high-impact US release is listed for today&#x27;s open.
+🕗 <b>NY open:</b> Watch whether price sweeps the 50855 London low and reclaims it, or stalls at 55130; ISM Services is at 15:00 UTC, shortly after the NY open at 14:30 UTC. Expect wide, thin swings after $2B in liquidations.
 
 🎯 <b>Levels:</b>
-61,663 · Untested supply zone
-60,998 · Double-touch resistance
-60,386 · Short entry level
-60,011 · 30-day POC
-59,501 · Asia low
-58,832 · Triple-touch support
+58,935 · Supply zone 58935-59640
+56,827 · Volume profile VAL
+56,477 · London high
+55,130 · First bounce resistance
+50,855 · London low, crash extreme
+49,257 · 68% range low
 
-⚠️ ISM Services PMI is due Thu 15:00 UTC (medium impact).
-⚠️ Direction has no proven edge; trade idea is void after 21:00 UTC.
-📒 Track record (1d): range 0% | bias 0%
+⚠️ NFP and unemployment data Fri 13:30 UTC; ISM Services Thu 15:00 UTC.
+⚠️ Directional edge is unproven; oversold squeeze risk is high.
+📒 Track record (2d): range 0% | bias 0%
 <i>Probabilistic analysis, not financial advice.</i>
