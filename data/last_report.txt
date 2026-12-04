@@ -1,29 +1,29 @@
-<b>₿ 52,643</b> (-10.7%) | 🔴 Bearish | Confidence low
-<i>BTC is in a capitulation crash near 52.6K, so a volatile, wide range is likely and a sell-the-bounce bias is only weak.</i>
-<code>NY open: Thu 03 Dec 14:30 London time</code>
+<b>₿ 51,822</b> (-1.9%) | 🔴 Bearish | Confidence low
+<i>BTC is deeply oversold near 51.8K with a slight bearish tilt, but bounce risk is high and NFP lands at 13:30 UTC.</i>
+<code>NY open: Fri 04 Dec 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 50,855 – 55,130
-📈 <b>Above 55,130</b> → 57,300 / 57,873 <i>(invalidation 53,440)</i>
-📉 <b>Below 50,855</b> → 49,257 / 45,306 <i>(invalidation 52,956)</i>
-Daily σ 4.29% | 95% range: 45,306–59,979
+📊 <b>Base range (50%):</b> 50,100 – 53,638
+📈 <b>Above 53,638</b> → 55,130 / 57,300 <i>(invalidation 52,550)</i>
+📉 <b>Below 50,100</b> → 49,069 / 45,743 <i>(invalidation 50,855)</i>
+Daily σ 4.43% | 95% range: 45,743–57,902
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>55,130</b> | Stop <b>56,600</b> (risk 2.67%)
-Targets: 50,855 (2.91R) / 49,257 (4.0R)
-<i>Sell a relief bounce into 55130 resistance with the stop above the London high; void if not filled by 16:00 NY.</i>
+Entry <b>53,638</b> | Stop <b>55,300</b> (risk 3.1%)
+Targets: 50,855 (1.67R) / 49,069 (2.75R)
+<i>Sell a rally into the Asia high within a bearish tilt, with the stop above the 55130 resistance; void if not filled by 16:00 NY.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch whether price sweeps the 50855 London low and reclaims it, or stalls at 55130; ISM Services is at 15:00 UTC, shortly after the NY open at 14:30 UTC. Expect wide, thin swings after $2B in liquidations.
+🕗 <b>NY open:</b> NFP, wages and unemployment print at 13:30 UTC (08:30 NY), about 30 minutes before the open, so expect volatility. Watch for sweeps of the London high 52550 or low 50100 and Asia high 53638 before a direction emerges.
 
 🎯 <b>Levels:</b>
-58,935 · Supply zone 58935-59640
-56,827 · Volume profile VAL
-56,477 · London high
-55,130 · First bounce resistance
-50,855 · London low, crash extreme
-49,257 · 68% range low
+58,935 · Supply zone low edge
+55,130 · Nearest swing resistance
+53,638 · Asia session high
+52,550 · London high so far
+50,855 · Prior day low
+50,100 · London session low
 
-⚠️ NFP and unemployment data Fri 13:30 UTC; ISM Services Thu 15:00 UTC.
-⚠️ Directional edge is unproven; oversold squeeze risk is high.
-📒 Track record (2d): range 0% | bias 0%
+⚠️ NFP at 13:30 UTC: expect a volatility spike.
+⚠️ Directional edge is unproven; the range matters more.
+📒 Track record (3d): range 0% | bias 33%
 <i>Probabilistic analysis, not financial advice.</i>
