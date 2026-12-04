@@ -1,0 +1,454 @@
+[
+ {
+  "n": 1,
+  "breakout": "2024-02-27 16:00:00+00:00",
+  "dir": "long",
+  "node": [
+   0.5672,
+   0.5756
+  ],
+  "node_pos_in_candle": 0.35,
+  "entry": 0.5756,
+  "stop": 0.5665954431885399,
+  "risk_pct": 1.56,
+  "obstacle": 0.6405,
+  "room_R": 7.21,
+  "target": 0.5936091136229201,
+  "decision": "TRADE",
+  "result": "BE after 1R",
+  "r": 0.5,
+  "fill": "2024-02-28 06:00:00+00:00",
+  "exit": "2024-02-28 11:45:00+00:00"
+ },
+ {
+  "n": 2,
+  "breakout": "2024-03-11 12:00:00+00:00",
+  "dir": "long",
+  "node": [
+   0.6159,
+   0.6282
+  ],
+  "node_pos_in_candle": 0.08,
+  "entry": 0.6282,
+  "stop": 0.6151782914155668,
+  "risk_pct": 2.07,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 0.6542434171688664,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2024-03-15 03:15:00+00:00",
+  "exit": "2024-03-15 03:15:00+00:00"
+ },
+ {
+  "n": 3,
+  "breakout": "2024-04-13 16:00:00+00:00",
+  "dir": "short",
+  "node": [
+   0.5124,
+   0.5303
+  ],
+  "node_pos_in_candle": 0.69,
+  "entry": 0.5124,
+  "stop": 0.5310675181866215,
+  "risk_pct": 3.64,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 0.475064963626757,
+  "decision": "TRADE",
+  "result": "target",
+  "r": 1.5,
+  "fill": "2024-04-15 06:15:00+00:00",
+  "exit": "2024-04-17 15:30:00+00:00"
+ },
+ {
+  "n": 4,
+  "breakout": "2024-07-13 04:00:00+00:00",
+  "dir": "long",
+  "node": [
+   0.5042,
+   0.5133
+  ],
+  "node_pos_in_candle": 0.7,
+  "entry": 0.5133,
+  "stop": 0.5036199300298808,
+  "risk_pct": 1.89,
+  "obstacle": 0.5571,
+  "room_R": 4.52,
+  "target": 0.5326601399402383,
+  "decision": "TRADE",
+  "result": "target",
+  "r": 1.5,
+  "fill": "2024-07-13 08:00:00+00:00",
+  "exit": "2024-07-13 15:15:00+00:00"
+ },
+ {
+  "n": 5,
+  "breakout": "2024-09-29 12:00:00+00:00",
+  "dir": "long",
+  "node": [
+   0.6211,
+   0.6328
+  ],
+  "node_pos_in_candle": 0.13,
+  "entry": 0.6328,
+  "stop": 0.6204691264174502,
+  "risk_pct": 1.95,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 0.6574617471650996,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2024-09-30 10:00:00+00:00",
+  "exit": "2024-09-30 15:00:00+00:00"
+ },
+ {
+  "n": 6,
+  "breakout": "2024-10-02 20:00:00+00:00",
+  "dir": "short",
+  "node": [
+   0.5358,
+   0.5481
+  ],
+  "node_pos_in_candle": 0.3,
+  "entry": 0.5358,
+  "stop": 0.5491816626317056,
+  "risk_pct": 2.5,
+  "obstacle": 0.5026,
+  "room_R": 2.48,
+  "target": 0.5090366747365889,
+  "decision": "TRADE",
+  "result": "target",
+  "r": 1.5,
+  "fill": "2024-10-03 00:00:00+00:00",
+  "exit": "2024-10-03 09:00:00+00:00"
+ },
+ {
+  "n": 7,
+  "breakout": "2024-11-14 16:00:00+00:00",
+  "dir": "long",
+  "node": [
+   0.7547,
+   0.7774
+  ],
+  "node_pos_in_candle": 0.64,
+  "entry": 0.7774,
+  "stop": 0.7525460534872468,
+  "risk_pct": 3.2,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 0.8271078930255064,
+  "decision": "TRADE",
+  "result": "target",
+  "r": 1.5,
+  "fill": "2024-11-14 20:00:00+00:00",
+  "exit": "2024-11-14 21:30:00+00:00"
+ },
+ {
+  "n": 8,
+  "breakout": "2024-11-22 00:00:00+00:00",
+  "dir": "long",
+  "node": [
+   1.359,
+   1.3985
+  ],
+  "node_pos_in_candle": 0.81,
+  "entry": 1.3985,
+  "stop": 1.355456870322859,
+  "risk_pct": 3.08,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 1.484586259354282,
+  "decision": "TRADE",
+  "result": "target",
+  "r": 1.5,
+  "fill": "2024-11-22 04:00:00+00:00",
+  "exit": "2024-11-22 12:00:00+00:00"
+ },
+ {
+  "n": 9,
+  "breakout": "2024-12-01 16:00:00+00:00",
+  "dir": "long",
+  "node": [
+   1.881,
+   1.9475
+  ],
+  "node_pos_in_candle": 0.13,
+  "entry": 1.9475,
+  "stop": 1.8773226705932395,
+  "risk_pct": 3.6,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 2.087854658813521,
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 10,
+  "breakout": "2025-01-15 00:00:00+00:00",
+  "dir": "long",
+  "node": [
+   2.6492,
+   2.6898
+  ],
+  "node_pos_in_candle": 0.09,
+  "entry": 2.6898,
+  "stop": 2.6456085197138504,
+  "risk_pct": 1.64,
+  "obstacle": 2.9092,
+  "room_R": 4.96,
+  "target": 2.778182960572299,
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 11,
+  "breakout": "2025-06-22 12:00:00+00:00",
+  "dir": "short",
+  "node": [
+   2.0,
+   2.0294
+  ],
+  "node_pos_in_candle": 0.86,
+  "entry": 2.0,
+  "stop": 2.031746017134627,
+  "risk_pct": 1.59,
+  "obstacle": 1.6134,
+  "room_R": 12.18,
+  "target": 1.9365079657307458,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2025-06-22 22:30:00+00:00",
+  "exit": "2025-06-23 00:45:00+00:00"
+ },
+ {
+  "n": 12,
+  "breakout": "2025-07-10 16:00:00+00:00",
+  "dir": "long",
+  "node": [
+   2.4819,
+   2.5
+  ],
+  "node_pos_in_candle": 0.68,
+  "entry": 2.5,
+  "stop": 2.479738869611341,
+  "risk_pct": 0.81,
+  "obstacle": 2.6549,
+  "room_R": 7.65,
+  "target": 2.540522260777318,
+  "decision": "TRADE",
+  "result": "target",
+  "r": 1.5,
+  "fill": "2025-07-10 20:00:00+00:00",
+  "exit": "2025-07-10 21:15:00+00:00"
+ },
+ {
+  "n": 13,
+  "breakout": "2026-01-02 16:00:00+00:00",
+  "dir": "long",
+  "node": [
+   1.9693,
+   1.998
+  ],
+  "node_pos_in_candle": 0.83,
+  "entry": 1.998,
+  "stop": 1.9677390668102757,
+  "risk_pct": 1.51,
+  "obstacle": 2.6975,
+  "room_R": 23.12,
+  "target": 2.058521866379449,
+  "decision": "TRADE",
+  "result": "BE after 1R",
+  "r": 0.5,
+  "fill": "2026-01-02 20:00:00+00:00",
+  "exit": "2026-01-03 07:15:00+00:00"
+ },
+ {
+  "n": 14,
+  "breakout": "2026-01-05 16:00:00+00:00",
+  "dir": "long",
+  "node": [
+   2.1645,
+   2.1966
+  ],
+  "node_pos_in_candle": 0.14,
+  "entry": 2.1966,
+  "stop": 2.16225580634633,
+  "risk_pct": 1.56,
+  "obstacle": 2.6975,
+  "room_R": 14.58,
+  "target": 2.26528838730734,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2026-01-07 15:15:00+00:00",
+  "exit": "2026-01-07 23:00:00+00:00"
+ },
+ {
+  "n": 15,
+  "breakout": "2026-01-25 16:00:00+00:00",
+  "dir": "short",
+  "node": [
+   1.8257,
+   1.8528
+  ],
+  "node_pos_in_candle": 0.37,
+  "entry": 1.8257,
+  "stop": 1.8539359401915283,
+  "risk_pct": 1.55,
+  "obstacle": 1.7711,
+  "room_R": 1.93,
+  "target": 1.7711,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2026-01-25 20:00:00+00:00",
+  "exit": "2026-01-26 00:45:00+00:00"
+ },
+ {
+  "n": 16,
+  "breakout": "2026-01-31 12:00:00+00:00",
+  "dir": "short",
+  "node": [
+   1.685,
+   1.7022
+  ],
+  "node_pos_in_candle": 0.9,
+  "entry": 1.685,
+  "stop": 1.7042195452553228,
+  "risk_pct": 1.14,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 1.6465609094893545,
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 17,
+  "breakout": "2026-02-05 00:00:00+00:00",
+  "dir": "short",
+  "node": [
+   1.4922,
+   1.5154
+  ],
+  "node_pos_in_candle": 0.85,
+  "entry": 1.4922,
+  "stop": 1.5181415276045669,
+  "risk_pct": 1.74,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 1.4403169447908661,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2026-02-06 15:30:00+00:00",
+  "exit": "2026-02-06 15:30:00+00:00"
+ },
+ {
+  "n": 18,
+  "breakout": "2026-05-28 00:00:00+00:00",
+  "dir": "short",
+  "node": [
+   1.2979,
+   1.3083
+  ],
+  "node_pos_in_candle": 0.77,
+  "entry": 1.2979,
+  "stop": 1.3092613930723682,
+  "risk_pct": 0.88,
+  "obstacle": 1.27,
+  "room_R": 2.46,
+  "target": 1.2751772138552637,
+  "decision": "TRADE",
+  "result": "BE after 1R",
+  "r": 0.5,
+  "fill": "2026-05-28 13:00:00+00:00",
+  "exit": "2026-05-28 14:15:00+00:00"
+ },
+ {
+  "n": 19,
+  "breakout": "2026-06-02 12:00:00+00:00",
+  "dir": "short",
+  "node": [
+   1.2591,
+   1.2686
+  ],
+  "node_pos_in_candle": 0.91,
+  "entry": 1.2591,
+  "stop": 1.2695654092211761,
+  "risk_pct": 0.83,
+  "obstacle": null,
+  "room_R": "open",
+  "target": 1.238169181557648,
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 20,
+  "breakout": "2026-06-24 12:00:00+00:00",
+  "dir": "short",
+  "node": [
+   1.0734,
+   1.0876
+  ],
+  "node_pos_in_candle": 0.61,
+  "entry": 1.0734,
+  "stop": 1.0884034092680428,
+  "risk_pct": 1.4,
+  "obstacle": 1.0501,
+  "room_R": 1.55,
+  "target": 1.0501,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2026-06-24 20:30:00+00:00",
+  "exit": "2026-06-25 06:15:00+00:00"
+ },
+ {
+  "n": 21,
+  "breakout": "2026-08-20 08:00:00+00:00",
+  "dir": "long",
+  "node": [
+   1.1458,
+   1.1698
+  ],
+  "node_pos_in_candle": 0.55,
+  "entry": 1.1698,
+  "stop": 1.1443251629952664,
+  "risk_pct": 2.18,
+  "obstacle": 1.5496,
+  "room_R": 14.91,
+  "target": 1.220749674009467,
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 22,
+  "breakout": "2026-10-08 12:00:00+00:00",
+  "dir": "short",
+  "node": [
+   1.3875,
+   1.4074
+  ],
+  "node_pos_in_candle": 0.83,
+  "entry": 1.3875,
+  "stop": 1.408602412498359,
+  "risk_pct": 1.52,
+  "obstacle": 1.2468,
+  "room_R": 6.67,
+  "target": 1.345295175003282,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2026-10-08 22:15:00+00:00",
+  "exit": "2026-10-10 01:45:00+00:00"
+ }
+]
