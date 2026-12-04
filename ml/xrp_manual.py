@@ -60,7 +60,7 @@ with PdfPages('data/ml/xrpusdt_manual.pdf') as pdf:
         fig,ax=plt.subplots(figsize=(11.7,8.3))
         t0=bt-pd.Timedelta(hours=96); t1=(pd.Timestamp(r['exit'])+pd.Timedelta(hours=12)) if r.get('exit') else ce+pd.Timedelta(days=3)
         draw(ax,h1.loc[t0:t1],0.03); ax.axvline(ce,color='gray',ls=':')
-        if n in D:
+        if 'leg' in r:
             ls,le,nf,nt=map(T,D[n])
             ax.plot([ls,le],r['leg'],color='royalblue',lw=2.5)
             ax.add_patch(Rectangle((nf,r['node'][0]),nt+pd.Timedelta('1h')-nf,r['node'][1]-r['node'][0],color='gold',alpha=.35))
