@@ -1,0 +1,323 @@
+[
+ {
+  "n": 1,
+  "dir": "long",
+  "leg": [
+   0.5288,
+   0.5976
+  ],
+  "node": [
+   0.5499,
+   0.5652
+  ],
+  "frac": 0.42,
+  "entry": 0.5652,
+  "stop": 0.5493,
+  "risk_pct": 2.8,
+  "obstacle": 0.6405,
+  "room": 4.73,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2024-02-28 17:30:00+00:00",
+  "exit": "2024-02-28 17:30:00+00:00"
+ },
+ {
+  "n": 2,
+  "decision": "NO - fast"
+ },
+ {
+  "n": 3,
+  "decision": "NO - fast"
+ },
+ {
+  "n": 4,
+  "decision": "NO - slow"
+ },
+ {
+  "n": 5,
+  "dir": "long",
+  "leg": [
+   0.5856,
+   0.6649
+  ],
+  "node": [
+   0.5961,
+   0.6327
+  ],
+  "frac": 0.36,
+  "entry": 0.6327,
+  "stop": 0.5955,
+  "risk_pct": 5.9,
+  "obstacle": null,
+  "room": "open",
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2024-09-30 10:00:00+00:00",
+  "exit": "2024-10-01 15:00:00+00:00"
+ },
+ {
+  "n": 6,
+  "dir": "short",
+  "leg": [
+   0.6649,
+   0.5232
+  ],
+  "node": [
+   0.5762,
+   0.6274
+  ],
+  "frac": 0.45,
+  "entry": 0.5762,
+  "stop": 0.6285,
+  "risk_pct": 9.1,
+  "obstacle": 0.5026,
+  "room": 1.41,
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 7,
+  "dir": "long",
+  "leg": [
+   0.6555,
+   0.8398
+  ],
+  "node": [
+   0.6687,
+   0.7548
+  ],
+  "frac": 0.31,
+  "entry": 0.7548,
+  "stop": 0.6665,
+  "risk_pct": 11.7,
+  "obstacle": null,
+  "room": "open",
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 8,
+  "decision": "NO - fast"
+ },
+ {
+  "n": 9,
+  "dir": "long",
+  "leg": [
+   1.4292,
+   2.4977
+  ],
+  "node": [
+   1.8185,
+   1.9575
+  ],
+  "frac": 0.43,
+  "entry": 1.9575,
+  "stop": 1.8148,
+  "risk_pct": 7.3,
+  "obstacle": null,
+  "room": "open",
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 10,
+  "dir": "long",
+  "leg": [
+   2.3297,
+   2.8928
+  ],
+  "node": [
+   2.5126,
+   2.7
+  ],
+  "frac": 0.49,
+  "entry": 2.7,
+  "stop": 2.509,
+  "risk_pct": 7.1,
+  "obstacle": 2.9092,
+  "room": 1.1,
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 11,
+  "dir": "short",
+  "leg": [
+   2.1797,
+   1.9246
+  ],
+  "node": [
+   2.0136,
+   2.0898
+  ],
+  "frac": 0.5,
+  "entry": 2.0136,
+  "stop": 2.0921,
+  "risk_pct": 3.9,
+  "obstacle": 1.6134,
+  "room": 5.1,
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2025-06-22 22:45:00+00:00",
+  "exit": "2025-06-23 20:15:00+00:00"
+ },
+ {
+  "n": 12,
+  "decision": "NO - slow"
+ },
+ {
+  "n": 13,
+  "decision": "NO - node not mid-leg"
+ },
+ {
+  "n": 14,
+  "decision": "NO - slow"
+ },
+ {
+  "n": 15,
+  "decision": "NO - node at top of leg (frac 0.2)"
+ },
+ {
+  "n": 16,
+  "dir": "short",
+  "leg": [
+   1.9325,
+   1.5028
+  ],
+  "node": [
+   1.7107,
+   1.8131
+  ],
+  "frac": 0.4,
+  "entry": 1.7107,
+  "stop": 1.8151,
+  "risk_pct": 6.1,
+  "obstacle": null,
+  "room": "open",
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 17,
+  "decision": "NO - choppy, no clean leg"
+ },
+ {
+  "n": 18,
+  "dir": "short",
+  "leg": [
+   1.3656,
+   1.2677
+  ],
+  "node": [
+   1.3175,
+   1.3437
+  ],
+  "frac": 0.36,
+  "entry": 1.3175,
+  "stop": 1.3447,
+  "risk_pct": 2.1,
+  "obstacle": null,
+  "room": "open",
+  "decision": "TRADE",
+  "result": "stop",
+  "r": -1.0,
+  "fill": "2026-05-28 16:15:00+00:00",
+  "exit": "2026-05-30 00:45:00+00:00"
+ },
+ {
+  "n": 19,
+  "dir": "short",
+  "leg": [
+   1.3425,
+   1.207
+  ],
+  "node": [
+   1.2572,
+   1.3053
+  ],
+  "frac": 0.45,
+  "entry": 1.2572,
+  "stop": 1.3063,
+  "risk_pct": 3.9,
+  "obstacle": null,
+  "room": "open",
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 20,
+  "dir": "short",
+  "leg": [
+   1.1639,
+   1.0462
+  ],
+  "node": [
+   1.0823,
+   1.1155
+  ],
+  "frac": 0.55,
+  "entry": 1.0823,
+  "stop": 1.1163,
+  "risk_pct": 3.1,
+  "obstacle": null,
+  "room": "open",
+  "decision": "TRADE",
+  "result": "target",
+  "r": 1.5,
+  "fill": "2026-06-25 04:45:00+00:00",
+  "exit": "2026-06-25 13:45:00+00:00"
+ },
+ {
+  "n": 21,
+  "dir": "long",
+  "leg": [
+   1.0155,
+   1.2467
+  ],
+  "node": [
+   1.0879,
+   1.1561
+  ],
+  "frac": 0.46,
+  "entry": 1.1561,
+  "stop": 1.0864,
+  "risk_pct": 6.0,
+  "obstacle": 1.5496,
+  "room": 5.65,
+  "decision": "TRADE",
+  "result": "not filled",
+  "r": 0.0
+ },
+ {
+  "n": 22,
+  "dir": "short",
+  "leg": [
+   1.524,
+   1.3189
+  ],
+  "node": [
+   1.3875,
+   1.4526
+  ],
+  "frac": 0.51,
+  "entry": 1.3875,
+  "stop": 1.4538,
+  "risk_pct": 4.8,
+  "obstacle": 1.2468,
+  "room": 2.12,
+  "decision": "TRADE",
+  "result": "BE after 1R",
+  "r": 0.5,
+  "fill": "2026-10-08 22:15:00+00:00",
+  "exit": "2026-10-21 14:45:00+00:00"
+ }
+]
