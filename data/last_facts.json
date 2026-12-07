@@ -1,57 +1,57 @@
 {
- "generated_utc": "2026-12-04T13:04+00:00",
+ "generated_utc": "2026-12-07T12:56+00:00",
  "window": {
-  "ny_open_utc": "2026-12-04T14:30:00+00:00",
-  "start_utc": "2026-12-04T14:30:00+00:00",
-  "end_utc": "2026-12-05T14:30:00+00:00",
-  "trade_valid_until_utc": "2026-12-04T21:00:00+00:00",
-  "ny_open_london_time": "Fri 04 Dec 14:30",
+  "ny_open_utc": "2026-12-07T14:30:00+00:00",
+  "start_utc": "2026-12-07T14:30:00+00:00",
+  "end_utc": "2026-12-08T14:30:00+00:00",
+  "trade_valid_until_utc": "2026-12-07T21:00:00+00:00",
+  "ny_open_london_time": "Mon 07 Dec 14:30",
   "ny_close_london_time": "21:00",
-  "now_london_time": "13:04",
-  "is_monday": false
+  "now_london_time": "12:56",
+  "is_monday": true
  },
  "indicators": {
-  "price": 51822.3,
-  "ema20_d": 60890.3,
-  "ema50_d": 67724.7,
-  "ema200_d": 73302.5,
-  "rsi14_d": 16.9,
-  "rsi14_4h": 34.2,
-  "macd_hist_d": -217.9,
-  "macd_hist_4h": -652.1,
-  "atr14_d": 3215.4,
-  "atr14_4h": 1864.6,
-  "chg_24h_pct": -1.95,
-  "chg_7d_pct": -13.52
+  "price": 46891.7,
+  "ema20_d": 56476.4,
+  "ema50_d": 64993.3,
+  "ema200_d": 72363.5,
+  "rsi14_d": 23.9,
+  "rsi14_4h": 42.9,
+  "macd_hist_d": -981.5,
+  "macd_hist_4h": 808.4,
+  "atr14_d": 3849.4,
+  "atr14_4h": 1896.8,
+  "chg_24h_pct": 1.0,
+  "chg_7d_pct": -21.34
  },
  "sessions": {
-  "asia_high": 53638,
-  "asia_low": 50192,
-  "london_high_so_far": 52550,
-  "london_low_so_far": 50100,
-  "prev_day_high": 59640,
-  "prev_day_low": 50855,
-  "week_open": 60013,
-  "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  "asia_high": 48468,
+  "asia_low": 45868,
+  "london_high_so_far": 48767,
+  "london_low_so_far": 46793,
+  "prev_day_high": 47314,
+  "prev_day_low": 42939,
+  "week_open": 46428,
+  "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report.",
+  "weekend": {
+   "cme_friday_close_approx": 46019,
+   "cme_sunday_open_approx": 46429,
+   "cme_gap_pct": 0.89,
+   "weekend_high": 47314,
+   "weekend_low": 40833,
+   "note": "CME gap between Friday close and Sunday open often (not always) gets filled."
+  }
  },
  "levels": {
   "supports": [
    {
-    "price": 50855.0,
+    "price": 42000.0,
     "touches": 1
    }
   ],
   "resistances": [
    {
-    "price": 55130.0,
-    "touches": 1
-   },
-   {
-    "price": 57300.0,
-    "touches": 1
-   },
-   {
-    "price": 57873.0,
+    "price": 50855.0,
     "touches": 1
    }
   ]
@@ -59,6 +59,12 @@
  "zones": {
   "demand": [],
   "supply": [
+   {
+    "low": 51119,
+    "high": 52762,
+    "tests": 0,
+    "formed": "12-04 12:00"
+   },
    {
     "low": 58935,
     "high": 59640,
@@ -70,389 +76,347 @@
     "high": 62249,
     "tests": 0,
     "formed": "11-27 08:00"
-   },
-   {
-    "low": 68900,
-    "high": 69134,
-    "tests": 0,
-    "formed": "11-13 16:00"
    }
   ]
  },
  "volume_profile": {
   "days": 30,
-  "poc": 60080,
-  "vah": 75046,
-  "val": 56837,
+  "poc": 44621,
+  "vah": 61690,
+  "val": 42914,
   "low_volume_nodes": [
-   51350,
-   53595,
-   56588,
-   66066,
-   66565,
-   67812
+   42630,
+   56569,
+   65957,
+   66526,
+   67949,
+   70793
   ]
  },
  "derivatives": {
   "hyperliquid": {
-   "funding_hourly": 1.25e-05,
-   "funding_annualized_pct": 10.95,
-   "open_interest_btc": 47216.99336,
-   "open_interest_usd": 2447540068,
-   "mark_price": 51836.0,
-   "day_volume_usd": 12587290999.180826
+   "funding_hourly": -2.6329e-06,
+   "funding_annualized_pct": -2.31,
+   "open_interest_btc": 47289.88004,
+   "open_interest_usd": 2216334808,
+   "mark_price": 46867.0,
+   "day_volume_usd": 4198865632.4578023
   },
   "deribit_perp": {
-   "funding_8h": -0.00033714,
-   "funding_annualized_pct": -36.92,
-   "open_interest_usd": 919431810
+   "funding_8h": -5.951e-05,
+   "funding_annualized_pct": -6.52,
+   "open_interest_usd": 851168060
   },
   "options": {
-   "put_call_oi_ratio": 0.846,
+   "put_call_oi_ratio": 0.756,
    "key_expiry": "2026-12-11",
-   "key_expiry_oi_btc": 24498,
-   "max_pain": 59000.0
+   "key_expiry_oi_btc": 31281,
+   "max_pain": 55000.0
   },
   "dvol": {
-   "dvol": 78.75,
-   "dvol_7d_avg": 55.29,
-   "dvol_24h_change": 3.51
+   "dvol": 83.62,
+   "dvol_7d_avg": 70.26,
+   "dvol_24h_change": -0.8
   },
-  "funding_annualized_pct_avg": -12.99,
-  "hl_oi_btc": 47216.99336
+  "funding_annualized_pct_avg": -4.42,
+  "hl_oi_btc": 47289.88004
  },
  "coinbase_premium": {
-  "premium_now_pct": -0.1659,
-  "premium_24h_avg_pct": -0.1848
+  "premium_now_pct": -0.0699,
+  "premium_24h_avg_pct": -0.0716
  },
  "macro": {
   "DXY": {
-   "last": 105.192,
-   "chg_1d_pct": 0.145,
-   "chg_5d_pct": 1.136,
-   "corr_30d_with_btc": -0.07,
-   "as_of": "2026-12-04"
+   "last": 104.644,
+   "chg_1d_pct": -0.244,
+   "chg_5d_pct": 0.243,
+   "corr_30d_with_btc": 0.01,
+   "as_of": "2026-12-07"
   },
   "Nasdaq100_fut": {
-   "last": 27246.75,
-   "chg_1d_pct": -1.482,
-   "chg_5d_pct": 1.8,
-   "corr_30d_with_btc": 0.42,
-   "as_of": "2026-12-04"
+   "last": 26649.0,
+   "chg_1d_pct": -1.072,
+   "chg_5d_pct": -1.666,
+   "corr_30d_with_btc": 0.41,
+   "as_of": "2026-12-07"
   },
   "SP500_fut": {
-   "last": 7380.5,
-   "chg_1d_pct": -0.472,
-   "chg_5d_pct": 0.989,
-   "corr_30d_with_btc": 0.46,
-   "as_of": "2026-12-04"
+   "last": 7276.5,
+   "chg_1d_pct": -0.39,
+   "chg_5d_pct": -1.013,
+   "corr_30d_with_btc": 0.44,
+   "as_of": "2026-12-07"
   },
   "Gold": {
-   "last": 3674.7,
-   "chg_1d_pct": -2.551,
-   "chg_5d_pct": 0.964,
-   "corr_30d_with_btc": 0.16,
-   "as_of": "2026-12-04"
+   "last": 3783.1001,
+   "chg_1d_pct": -0.005,
+   "chg_5d_pct": 3.2,
+   "corr_30d_with_btc": 0.09,
+   "as_of": "2026-12-07"
   },
   "US10Y": {
-   "last": 5.076,
-   "chg_1d_pct": 0.0,
-   "chg_5d_pct": 4.703,
-   "corr_30d_with_btc": 0.17,
-   "as_of": "2026-12-03"
+   "last": 5.022,
+   "chg_1d_pct": -1.064,
+   "chg_5d_pct": 1.742,
+   "corr_30d_with_btc": 0.21,
+   "as_of": "2026-12-04"
   },
   "USDJPY": {
-   "last": 161.034,
-   "chg_1d_pct": 0.284,
-   "chg_5d_pct": 1.101,
-   "corr_30d_with_btc": 0.18,
-   "as_of": "2026-12-04"
+   "last": 160.428,
+   "chg_1d_pct": -0.315,
+   "chg_5d_pct": 0.543,
+   "corr_30d_with_btc": 0.04,
+   "as_of": "2026-12-07"
   }
  },
  "fear_greed": {
   "value": 6,
   "label": "Extreme Fear",
-  "week_ago": 10
+  "week_ago": 12
  },
- "calendar": [
-  {
-   "time_utc": "Fri 13:30",
-   "event": "Average Hourly Earnings m/m",
-   "impact": "High",
-   "forecast": "0.3%",
-   "previous": "0.4%"
-  },
-  {
-   "time_utc": "Fri 13:30",
-   "event": "Non-Farm Employment Change",
-   "impact": "High",
-   "forecast": "92K",
-   "previous": "165K"
-  },
-  {
-   "time_utc": "Fri 13:30",
-   "event": "Unemployment Rate",
-   "impact": "High",
-   "forecast": "4.1%",
-   "previous": "4.1%"
-  },
-  {
-   "time_utc": "Fri 15:00",
-   "event": "Prelim UoM Consumer Sentiment",
-   "impact": "Medium",
-   "forecast": "53.4",
-   "previous": "51.0"
-  },
-  {
-   "time_utc": "Fri 15:00",
-   "event": "Prelim UoM Inflation Expectations",
-   "impact": "Medium",
-   "forecast": "",
-   "previous": "4.3%"
-  }
- ],
+ "calendar": [],
  "signals": {
   "trend": {
    "score": -1.8,
    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
   },
   "momentum": {
-   "score": -1.29,
-   "why": "RSI 4h=34.2، MACD 4h منفی"
+   "score": 0.14,
+   "why": "RSI 4h=42.9، MACD 4h مثبت"
   },
   "funding": {
-   "score": 1.0,
-   "why": "فاندینگ سالانه ≈ -12.99٪"
+   "score": 0.4,
+   "why": "فاندینگ سالانه ≈ -4.42٪"
   },
   "open_interest": {
    "score": 0.0,
-   "why": "OI تقریباً ثابت؛ تغییر OI -1.3٪ از اجرای قبل"
+   "why": "OI تقریباً ثابت؛ تغییر OI +0.2٪ از اجرای قبل"
   },
   "fear_greed": {
    "score": 1.0,
    "why": "شاخص ترس و طمع 6 (Extreme Fear)"
   },
   "dxy": {
-   "score": -0.48,
-   "why": "DXY روز قبل +0.14٪"
+   "score": 0.81,
+   "why": "DXY روز قبل -0.24٪"
   },
   "nasdaq": {
-   "score": -1.24,
-   "why": "نزدک فیوچرز -1.48٪، همبستگی ۳۰ روزه 0.42"
+   "score": -0.88,
+   "why": "نزدک فیوچرز -1.07٪، همبستگی ۳۰ روزه 0.41"
   },
   "coinbase_premium": {
-   "score": -2.0,
-   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.185٪"
+   "score": -1.43,
+   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.072٪"
   },
   "news": {
-   "score": -0.56,
-   "why": "امتیاز وزنی اخبار -0.56"
+   "score": -0.41,
+   "why": "امتیاز وزنی اخبار -0.41"
   }
  },
- "composite_score": -0.77,
+ "composite_score": -0.43,
  "bias": "bearish",
  "range": {
-  "sigma_pct": 4.43,
-  "sigma_iv_pct": 4.12,
-  "sigma_atr_pct": 3.88,
-  "event_multiplier": 1.1,
-  "k68": 1.2,
-  "k95": 2.65,
-  "center": 51822,
+  "sigma_pct": 4.68,
+  "sigma_iv_pct": 4.38,
+  "sigma_atr_pct": 5.13,
+  "event_multiplier": 1.0,
+  "k68": 1.5,
+  "k95": 2.8,
+  "center": 46892,
   "range_68": [
-   49069,
-   54575
+   43601,
+   50182
   ],
   "range_95": [
-   45743,
-   57902
+   40749,
+   53034
   ],
   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
  },
  "news_scored": [
   {
-   "title": "Bitcoin ETFs shed $716 million as volume spikes amid ‘largest capitulation day ever’",
-   "source": "theblock.co",
-   "published": "12-04 11:31",
+   "title": "Bitcoin ETF assets plunge 21% in a week amid quantum, AI scare",
+   "source": "cointelegraph.com",
+   "published": "12-07 08:40",
    "sentiment": -2,
-   "importance": 5,
-   "priced_in": false,
+   "importance": 4,
+   "priced_in": true,
    "category": "etf_flows",
-   "reason_fa": "$716M ETF outflows and record volume signal heavy capitulation selling."
+   "reason_fa": "ETF assets down 21% weekly; large outflows, largely already priced in"
   },
   {
-   "title": "Bitcoin price tags $50K as developers pledge January quantum ‘proposals’",
-   "source": "cointelegraph.com",
-   "published": "12-04 10:54",
+   "title": "Spot bitcoin ETFs shed $1.8 billion in second-largest weekly outflow on record",
+   "source": "theblock.co",
+   "published": "12-07 06:11",
    "sentiment": -2,
-   "importance": 5,
-   "priced_in": false,
-   "category": "derivatives",
-   "reason_fa": "BTC breaks $50K, record realized losses; strong bearish momentum signal."
-  },
-  {
-   "title": "Metaplanet Opens Door to Selling 15% of Its Bitcoin, Drops 100,000 BTC Goal",
-   "source": "bitcoinmagazine.com",
-   "published": "12-04 13:02",
-   "sentiment": -1,
    "importance": 4,
-   "priced_in": false,
-   "category": "whales_onchain",
-   "reason_fa": "Metaplanet may sell 15% of BTC; treasury-selling overhang, mildly bearish."
+   "priced_in": true,
+   "category": "etf_flows",
+   "reason_fa": "$1.8B weekly ETF outflows, second-largest on record; already reflected"
   },
   {
-   "title": "Metaplanet Could Sell 15% of Its Bitcoin, Ditches 100,000 BTC Target",
+   "title": "The dollar is breaking out ahead of the Fed and key inflation data. Should the stock market worry?",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-07 12:06",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Strong dollar at 2025 highs is a mild headwind for risk assets"
+  },
+  {
+   "title": "UK's Smarter Web Company Sells Over a Quarter of Its Bitcoin to Repay Coinbase Loan",
    "source": "decrypt.co",
-   "published": "12-04 12:27",
+   "published": "12-07 11:28",
    "sentiment": -1,
-   "importance": 4,
+   "importance": 3,
    "priced_in": false,
    "category": "whales_onchain",
-   "reason_fa": "Duplicate of Metaplanet sell-option story; treasury overhang, bearish."
+   "reason_fa": "Treasury company forced sale of 805 BTC at a loss; mild sell pressure"
   },
   {
-   "title": "Metaplanet drops 100K Bitcoin target, may sell about 15% of holdings",
+   "title": "Smarter Web sells 805 BTC, cutting bitcoin treasury by 28% to clear Coinbase debt",
+   "source": "theblock.co",
+   "published": "12-07 11:03",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Same Smarter Web 805 BTC sale; forced seller adds mild pressure"
+  },
+  {
+   "title": "NSA Weighs Security Clearances for AI Cryptography Research: Report",
+   "source": "decrypt.co",
+   "published": "12-07 10:40",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "NSA crypto curbs proposal raises security-fear sentiment, still speculative"
+  },
+  {
+   "title": "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
    "source": "cointelegraph.com",
-   "published": "12-04 07:52",
-   "sentiment": -1,
-   "importance": 4,
-   "priced_in": true,
-   "category": "whales_onchain",
-   "reason_fa": "Duplicate Metaplanet target cut and possible sales; already reacted."
-  },
-  {
-   "title": "Metaplanet opens door to sell 15% of bitcoin holdings, scraps year-end 100,000 BTC target",
-   "source": "theblock.co",
-   "published": "12-04 07:25",
-   "sentiment": -1,
-   "importance": 4,
-   "priced_in": true,
-   "category": "whales_onchain",
-   "reason_fa": "Metaplanet scraps BTC targets; duplicate, largely digested already."
-  },
-  {
-   "title": "JPMorgan sees bitcoin short covering, crypto leaders address post-quantum fears, and more",
-   "source": "theblock.co",
-   "published": "12-04 06:00",
+   "published": "12-07 10:36",
    "sentiment": 1,
    "importance": 3,
-   "priced_in": false,
+   "priced_in": true,
    "category": "derivatives",
-   "reason_fa": "JPMorgan sees short covering after extreme bearish positioning; mild bounce."
+   "reason_fa": "Rebound from low already occurred; recap of recovery to $50K"
   },
   {
-   "title": "Satoshi-era Bitcoin awakenings hit 2.9K BTC amid ‘cryptographic war mode’",
+   "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
    "source": "cointelegraph.com",
-   "published": "12-04 04:52",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "whales_onchain",
-   "reason_fa": "Dormant pre-2011 coins moved; possible sell pressure, quantum fear amplifier."
-  },
-  {
-   "title": "NSA Asked OpenAI and Anthropic to Pause Cryptography Research: Report",
-   "source": "bitcoinmagazine.com",
-   "published": "12-04 03:25",
+   "published": "12-07 00:57",
    "sentiment": -1,
    "importance": 3,
    "priced_in": true,
    "category": "regulation",
-   "reason_fa": "NSA cryptography report feeds quantum fear; already widely circulated."
+   "reason_fa": "NSA crypto restriction report, follow-up to earlier coverage"
   },
   {
-   "title": "Metaplanet expands to US and plunges 15%, Nvidia’s Chinese chips: Asia Express",
+   "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
    "source": "cointelegraph.com",
-   "published": "12-03 22:27",
+   "published": "12-06 23:49",
    "sentiment": -1,
    "importance": 3,
    "priced_in": true,
    "category": "other",
-   "reason_fa": "Metaplanet plunge and BTC new lows; roundup of already-known events."
+   "reason_fa": "EF warning on Tornado Cash cryptography; already widely reported"
   },
   {
-   "title": "'Code Red': Coinbase CEO Orders Employees to Accelerate Post-Quantum Protections",
-   "source": "decrypt.co",
-   "published": "12-03 21:16",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Coinbase quantum security push; known fear, reinforces existing caution."
-  },
-  {
-   "title": "Coinbase declares ‘Code Red’ as quantum fears could reshape crypto investing",
-   "source": "cointelegraph.com",
-   "published": "12-03 21:09",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Duplicate Coinbase Code Red coverage; quantum fear already priced."
-  },
-  {
-   "title": "Bitcoin Price Slips Near $52,000 as Quantum Fears Sink Crypto Stocks",
-   "source": "bitcoinmagazine.com",
-   "published": "12-03 20:58",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "BTC slips to 52K on quantum fears; reflects already-occurred move."
-  },
-  {
-   "title": "JPMorgan says bitcoin short covering has begun after ‘extreme’ bearish positioning",
+   "title": "NSA weighs restrictions on AI-powered cryptography research as Google, OpenAI and Anthropic pause work: Reuters",
    "source": "theblock.co",
-   "published": "12-03 20:46",
-   "sentiment": 1,
+   "published": "12-06 21:53",
+   "sentiment": -1,
    "importance": 3,
-   "priced_in": false,
-   "category": "derivatives",
-   "reason_fa": "JPMorgan sees short covering and easing ETF outflows; near-term bounce potential."
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Duplicate NSA crypto restriction report; already priced in"
   },
   {
-   "title": "Bitcoin Developers Make Post-Quantum Signatures Top Priority, Target January Proposals",
-   "source": "bitcoinmagazine.com",
-   "published": "12-04 02:39",
+   "title": "Vitalik Buterin says cryptography behind Ethereum’s validators is ‘no longer comfortably safe’",
+   "source": "theblock.co",
+   "published": "12-06 20:13",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Buterin quantum/ECC concern, already circulating; sentiment drag"
+  },
+  {
+   "title": "Ethereum Foundation says widely used cryptography is weak, urges Tornado Cash users to withdraw funds",
+   "source": "theblock.co",
+   "published": "12-06 17:14",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "EF cryptography warning; Tornado users withdrawing, mostly known"
+  },
+  {
+   "title": "Tornado Cash Users Told to 'Calmly' Withdraw Funds as Ethereum Foundation Flags BN254 Flaw",
+   "source": "decrypt.co",
+   "published": "12-06 15:18",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "EF BN254 flaw warning; already widely reported security fear"
+  },
+  {
+   "title": "AI-Found Cryptography Weaknesses Not an 'Immediate Threat,' Say Anthropic and OpenAI",
+   "source": "decrypt.co",
+   "published": "12-06 11:37",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AI firms say threat not immediate; partly reassuring, follow-up coverage"
+  },
+  {
+   "title": "Nvidia missed its filing deadline. Its next one falls on the day the Fed decides rates.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-07 12:31",
    "sentiment": 0,
    "importance": 3,
    "priced_in": false,
-   "category": "other",
-   "reason_fa": "Developers target January post-quantum proposals; long-term, neutral short term."
+   "category": "macro_fed",
+   "reason_fa": "Fed decision Wednesday is a key rate event; direction unknown"
   }
  ],
  "news_features": {
   "news_n": 40,
-  "news_n_important": 6,
-  "news_pos": 4,
+  "news_n_important": 2,
+  "news_pos": 5,
   "news_neg": 17,
-  "news_weighted": -53.0,
-  "news_weighted_fresh": -29.0,
-  "news_max_importance": 5.0,
-  "news_priced_in_share": 0.6,
-  "news_etf_flows_n": 1,
-  "news_etf_flows_score": -10.0,
+  "news_weighted": -45.0,
+  "news_weighted_fresh": -10.0,
+  "news_max_importance": 4.0,
+  "news_priced_in_share": 0.65,
+  "news_etf_flows_n": 2,
+  "news_etf_flows_score": -16.0,
   "news_macro_fed_n": 2,
-  "news_macro_fed_score": -4.0,
-  "news_regulation_n": 4,
-  "news_regulation_score": -3.0,
-  "news_whales_onchain_n": 5,
-  "news_whales_onchain_score": -19.0,
-  "news_adoption_n": 4,
-  "news_adoption_score": 4.0,
+  "news_macro_fed_score": -3.0,
+  "news_regulation_n": 7,
+  "news_regulation_score": -7.0,
+  "news_whales_onchain_n": 3,
+  "news_whales_onchain_score": -6.0,
+  "news_exchange_hack_n": 1,
+  "news_exchange_hack_score": -3.0,
+  "news_adoption_n": 3,
+  "news_adoption_score": 2.0,
   "news_derivatives_n": 3,
-  "news_derivatives_score": -4.0,
-  "news_geopolitics_n": 1,
-  "news_altcoins_n": 1,
+  "news_derivatives_score": 5.0,
   "news_other_n": 19,
   "news_other_score": -17.0
  },
  "track_record": {
-  "n": 3,
+  "n": 5,
   "range_hit_pct": 0,
-  "close_in_range_pct": 67,
-  "in_95_pct": 67,
-  "bias_hit_pct": 33
+  "close_in_range_pct": 60,
+  "in_95_pct": 60,
+  "bias_hit_pct": 60
  },
  "data_status": {
   "binance_1h": "ok",

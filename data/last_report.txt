@@ -1,29 +1,29 @@
-<b>₿ 51,822</b> (-1.9%) | 🔴 Bearish | Confidence low
-<i>BTC is deeply oversold near 51.8K with a slight bearish tilt, but bounce risk is high and NFP lands at 13:30 UTC.</i>
-<code>NY open: Fri 04 Dec 14:30 London time</code>
+<b>₿ 46,892</b> (+1.0%) | ⚪️ Neutral | Confidence low
+<i>Oversold bounce stalls under London high; ranging 45.9K–48.8K likely before the NY open, with a mild bearish lean.</i>
+<code>NY open: Mon 07 Dec 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 50,100 – 53,638
-📈 <b>Above 53,638</b> → 55,130 / 57,300 <i>(invalidation 52,550)</i>
-📉 <b>Below 50,100</b> → 49,069 / 45,743 <i>(invalidation 50,855)</i>
-Daily σ 4.43% | 95% range: 45,743–57,902
+📊 <b>Base range (55%):</b> 45,868 – 48,767
+📈 <b>Above 48,767</b> → 50,855 / 51,119 <i>(invalidation 47,314)</i>
+📉 <b>Below 45,868</b> → 44,621 / 42,914 <i>(invalidation 46,793)</i>
+Daily σ 4.68% | 95% range: 40,749–53,034
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>53,638</b> | Stop <b>55,300</b> (risk 3.1%)
-Targets: 50,855 (1.67R) / 49,069 (2.75R)
-<i>Sell a rally into the Asia high within a bearish tilt, with the stop above the 55130 resistance; void if not filled by 16:00 NY.</i>
+Entry <b>48,600</b> | Stop <b>49,300</b> (risk 1.44%)
+Targets: 46,793 (2.58R) / 44,621 (5.68R)
+<i>Sell a rally into the Asia/London highs in a bearish-leaning, sub-EMA market, with the stop above the London high.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> NFP, wages and unemployment print at 13:30 UTC (08:30 NY), about 30 minutes before the open, so expect volatility. Watch for sweeps of the London high 52550 or low 50100 and Asia high 53638 before a direction emerges.
+🕗 <b>NY open:</b> Watch for a sweep of the London high (48767) or low (46793) around the NY open, then a reversal or acceptance. No calendar events are listed, but the Fed decision on Wednesday may keep volatility elevated.
 
 🎯 <b>Levels:</b>
-58,935 · Supply zone low edge
-55,130 · Nearest swing resistance
-53,638 · Asia session high
-52,550 · London high so far
-50,855 · Prior day low
-50,100 · London session low
+50,855 · Swing resistance
+48,767 · London high
+46,793 · London low
+45,868 · Asia low
+44,621 · 30-day POC
+42,914 · Value area low
 
-⚠️ NFP at 13:30 UTC: expect a volatility spike.
-⚠️ Directional edge is unproven; the range matters more.
-📒 Track record (3d): range 0% | bias 33%
+⚠️ Directional edge is unproven; volatility is elevated (DVOL 83.6).
+⚠️ The Fed decision on Wednesday could drive volatility.
+📒 Track record (5d): range 0% | bias 60%
 <i>Probabilistic analysis, not financial advice.</i>
