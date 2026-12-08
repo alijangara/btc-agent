@@ -1,29 +1,29 @@
-<b>₿ 46,892</b> (+1.0%) | ⚪️ Neutral | Confidence low
-<i>Oversold bounce stalls under London high; ranging 45.9K–48.8K likely before the NY open, with a mild bearish lean.</i>
-<code>NY open: Mon 07 Dec 14:30 London time</code>
+<b>₿ 47,579</b> (+0.3%) | 🔴 Bearish | Confidence low
+<i>BTC is in a downtrend but oversold, so a range between 46,550 and 48,767 is most likely before Wednesday&#x27;s FOMC.</i>
+<code>NY open: Tue 08 Dec 14:30 London time</code>
 
-📊 <b>Base range (55%):</b> 45,868 – 48,767
-📈 <b>Above 48,767</b> → 50,855 / 51,119 <i>(invalidation 47,314)</i>
-📉 <b>Below 45,868</b> → 44,621 / 42,914 <i>(invalidation 46,793)</i>
-Daily σ 4.68% | 95% range: 40,749–53,034
+📊 <b>Base range (45%):</b> 46,550 – 48,767
+📈 <b>Above 48,767</b> → 50,855 / 51,119 <i>(invalidation 47,258)</i>
+📉 <b>Below 46,550</b> → 45,868 / 44,621 <i>(invalidation 47,752)</i>
+Daily σ 4.71% | 95% range: 41,304–53,854
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>48,600</b> | Stop <b>49,300</b> (risk 1.44%)
-Targets: 46,793 (2.58R) / 44,621 (5.68R)
-<i>Sell a rally into the Asia/London highs in a bearish-leaning, sub-EMA market, with the stop above the London high.</i>
+Entry <b>48,767</b> | Stop <b>49,500</b> (risk 1.5%)
+Targets: 46,550 (3.02R) / 44,621 (5.66R)
+<i>Sell a rally into the previous day high, which is resistance in a bearish daily trend, with a stop above it.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the London high (48767) or low (46793) around the NY open, then a reversal or acceptance. No calendar events are listed, but the Fed decision on Wednesday may keep volatility elevated.
+🕗 <b>NY open:</b> Watch for a sweep of the London high (48,168) or the Asia low (46,550) around the NY open. No US data is listed at 08:30 NY today, but FOMC risk is building.
 
 🎯 <b>Levels:</b>
 50,855 · Swing resistance
-48,767 · London high
-46,793 · London low
-45,868 · Asia low
+48,767 · Previous day high
+48,168 · London high
+46,550 · Asia low
+45,868 · Previous day low
 44,621 · 30-day POC
-42,914 · Value area low
 
-⚠️ Directional edge is unproven; volatility is elevated (DVOL 83.6).
-⚠️ The Fed decision on Wednesday could drive volatility.
+⚠️ FOMC decision Wed 19:00 UTC, press conference 19:30 UTC.
+⚠️ Directional edge is unproven; volatility is elevated (DVOL 74.6).
 📒 Track record (5d): range 0% | bias 60%
 <i>Probabilistic analysis, not financial advice.</i>
