@@ -1,29 +1,29 @@
-<b>₿ 47,579</b> (+0.3%) | 🔴 Bearish | Confidence low
-<i>BTC is in a downtrend but oversold, so a range between 46,550 and 48,767 is most likely before Wednesday&#x27;s FOMC.</i>
-<code>NY open: Tue 08 Dec 14:30 London time</code>
+<b>₿ 49,574</b> (+4.7%) | ⚪️ Neutral | Confidence low
+<i>BTC is bouncing into resistance at 50,855 before tonight&#x27;s FOMC, and a range-bound session looks most likely.</i>
+<code>NY open: Wed 09 Dec 14:30 London time</code>
 
-📊 <b>Base range (45%):</b> 46,550 – 48,767
-📈 <b>Above 48,767</b> → 50,855 / 51,119 <i>(invalidation 47,258)</i>
-📉 <b>Below 46,550</b> → 45,868 / 44,621 <i>(invalidation 47,752)</i>
-Daily σ 4.71% | 95% range: 41,304–53,854
+📊 <b>Base range (50%):</b> 47,990 – 50,855
+📈 <b>Above 50,855</b> → 52,762 / 55,130 <i>(invalidation 48,767)</i>
+📉 <b>Below 48,767</b> → 48,168 / 46,831 <i>(invalidation 49,887)</i>
+Daily σ 4.61% | 95% range: 43,056–56,091
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>48,767</b> | Stop <b>49,500</b> (risk 1.5%)
-Targets: 46,550 (3.02R) / 44,621 (5.66R)
-<i>Sell a rally into the previous day high, which is resistance in a bearish daily trend, with a stop above it.</i>
+Entry <b>50,855</b> | Stop <b>51,700</b> (risk 1.66%)
+Targets: 48,767 (2.47R) / 48,168 (3.18R)
+<i>Sell a rally into 50,855 resistance, just below untested supply at 51,119, targeting the 48,767 support.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the London high (48,168) or the Asia low (46,550) around the NY open. No US data is listed at 08:30 NY today, but FOMC risk is building.
+🕗 <b>NY open:</b> Watch for a sweep of the London high at 49,887 or the London low at 47,990 around the open. FOMC is at 19:00 UTC, after the open, so expect choppy and thin positioning into it.
 
 🎯 <b>Levels:</b>
+51,119 · Supply zone low
 50,855 · Swing resistance
-48,767 · Previous day high
-48,168 · London high
-46,550 · Asia low
-45,868 · Previous day low
-44,621 · 30-day POC
+49,887 · London high
+48,767 · Nearest support
+47,990 · London low
+46,831 · Asia low
 
-⚠️ FOMC decision Wed 19:00 UTC, press conference 19:30 UTC.
-⚠️ Directional edge is unproven; volatility is elevated (DVOL 74.6).
-📒 Track record (5d): range 0% | bias 60%
+⚠️ FOMC 19:00 UTC (press conference 19:30); CPI Thu 13:30 UTC.
+⚠️ Bias has no proven edge; the idea is void if not filled by 21:00 UTC.
+📒 Track record (6d): range 17% | bias 50%
 <i>Probabilistic analysis, not financial advice.</i>

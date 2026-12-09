@@ -1,0 +1,948 @@
+{
+ "facts": {
+  "generated_utc": "2026-12-09T13:17+00:00",
+  "window": {
+   "ny_open_utc": "2026-12-09T14:30:00+00:00",
+   "start_utc": "2026-12-09T14:30:00+00:00",
+   "end_utc": "2026-12-10T14:30:00+00:00",
+   "trade_valid_until_utc": "2026-12-09T21:00:00+00:00",
+   "ny_open_london_time": "Wed 09 Dec 14:30",
+   "ny_close_london_time": "21:00",
+   "now_london_time": "13:17",
+   "is_monday": false
+  },
+  "indicators": {
+   "price": 49573.6,
+   "ema20_d": 55072.5,
+   "ema50_d": 63742.4,
+   "ema200_d": 71846.9,
+   "rsi14_d": 32.2,
+   "rsi14_4h": 57.8,
+   "macd_hist_d": -400.4,
+   "macd_hist_4h": 527.4,
+   "atr14_d": 3668.6,
+   "atr14_4h": 1493.2,
+   "chg_24h_pct": 4.74,
+   "chg_7d_pct": -15.88
+  },
+  "sessions": {
+   "asia_high": 48577,
+   "asia_low": 46831,
+   "london_high_so_far": 49887,
+   "london_low_so_far": 47990,
+   "prev_day_high": 48168,
+   "prev_day_low": 46191,
+   "week_open": 46428,
+   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  },
+  "levels": {
+   "supports": [
+    {
+     "price": 48767.0,
+     "touches": 1
+    },
+    {
+     "price": 48168.0,
+     "touches": 1
+    },
+    {
+     "price": 46191.0,
+     "touches": 1
+    }
+   ],
+   "resistances": [
+    {
+     "price": 50855.0,
+     "touches": 1
+    },
+    {
+     "price": 55130.0,
+     "touches": 1
+    }
+   ]
+  },
+  "zones": {
+   "demand": [],
+   "supply": [
+    {
+     "low": 51119,
+     "high": 52762,
+     "tests": 0,
+     "formed": "12-04 12:00"
+    },
+    {
+     "low": 58935,
+     "high": 59640,
+     "tests": 0,
+     "formed": "12-03 00:00"
+    },
+    {
+     "low": 61663,
+     "high": 62249,
+     "tests": 0,
+     "formed": "11-27 08:00"
+    }
+   ]
+  },
+  "volume_profile": {
+   "days": 30,
+   "poc": 44560,
+   "vah": 60968,
+   "val": 42892,
+   "low_volume_nodes": [
+    42614,
+    57630,
+    65973,
+    66529,
+    67920,
+    70701
+   ]
+  },
+  "derivatives": {
+   "hyperliquid": {
+    "funding_hourly": 5.5205e-06,
+    "funding_annualized_pct": 4.84,
+    "open_interest_btc": 44664.1186999999,
+    "open_interest_usd": 2213285738,
+    "mark_price": 49554.0,
+    "day_volume_usd": 3093386516.1251187
+   },
+   "deribit_perp": {
+    "funding_8h": -1.86e-06,
+    "funding_annualized_pct": -0.2,
+    "open_interest_usd": 809586460
+   },
+   "options": {
+    "put_call_oi_ratio": 0.777,
+    "key_expiry": "2026-12-11",
+    "key_expiry_oi_btc": 34799,
+    "max_pain": 54000.0
+   },
+   "dvol": {
+    "dvol": 74.62,
+    "dvol_7d_avg": 76.53,
+    "dvol_24h_change": -0.59
+   },
+   "funding_annualized_pct_avg": 2.32,
+   "hl_oi_btc": 44664.1186999999
+  },
+  "coinbase_premium": {
+   "premium_now_pct": -0.0061,
+   "premium_24h_avg_pct": -0.0712
+  },
+  "macro": {
+   "DXY": {
+    "last": 104.632,
+    "chg_1d_pct": -0.103,
+    "chg_5d_pct": -0.198,
+    "corr_30d_with_btc": -0.06,
+    "as_of": "2026-12-09"
+   },
+   "Nasdaq100_fut": {
+    "last": 26582.75,
+    "chg_1d_pct": -0.488,
+    "chg_5d_pct": -3.036,
+    "corr_30d_with_btc": 0.36,
+    "as_of": "2026-12-09"
+   },
+   "SP500_fut": {
+    "last": 7242.25,
+    "chg_1d_pct": -0.265,
+    "chg_5d_pct": -2.326,
+    "corr_30d_with_btc": 0.38,
+    "as_of": "2026-12-09"
+   },
+   "Gold": {
+    "last": 3796.8,
+    "chg_1d_pct": -0.008,
+    "chg_5d_pct": 3.188,
+    "corr_30d_with_btc": 0.08,
+    "as_of": "2026-12-09"
+   },
+   "US10Y": {
+    "last": 5.004,
+    "chg_1d_pct": 0.0,
+    "chg_5d_pct": -0.989,
+    "corr_30d_with_btc": 0.18,
+    "as_of": "2026-12-08"
+   },
+   "USDJPY": {
+    "last": 161.193,
+    "chg_1d_pct": 0.537,
+    "chg_5d_pct": 0.301,
+    "corr_30d_with_btc": 0.08,
+    "as_of": "2026-12-09"
+   }
+  },
+  "fear_greed": {
+   "value": 5,
+   "label": "Extreme Fear",
+   "week_ago": 13
+  },
+  "calendar": [
+   {
+    "time_utc": "Wed 19:00",
+    "event": "Federal Funds Rate",
+    "impact": "High",
+    "forecast": "4.25%",
+    "previous": "4.00%"
+   },
+   {
+    "time_utc": "Wed 19:00",
+    "event": "FOMC Economic Projections",
+    "impact": "High",
+    "forecast": "",
+    "previous": ""
+   },
+   {
+    "time_utc": "Wed 19:00",
+    "event": "FOMC Statement",
+    "impact": "High",
+    "forecast": "",
+    "previous": ""
+   },
+   {
+    "time_utc": "Wed 19:30",
+    "event": "FOMC Press Conference",
+    "impact": "High",
+    "forecast": "",
+    "previous": ""
+   },
+   {
+    "time_utc": "Thu 13:30",
+    "event": "Core CPI m/m",
+    "impact": "High",
+    "forecast": "0.2%",
+    "previous": "0.3%"
+   },
+   {
+    "time_utc": "Thu 13:30",
+    "event": "Core CPI y/y",
+    "impact": "High",
+    "forecast": "2.9%",
+    "previous": "2.6%"
+   },
+   {
+    "time_utc": "Thu 13:30",
+    "event": "CPI m/m",
+    "impact": "High",
+    "forecast": "-0.1%",
+    "previous": "0.4%"
+   },
+   {
+    "time_utc": "Thu 13:30",
+    "event": "CPI y/y",
+    "impact": "High",
+    "forecast": "3.7%",
+    "previous": "3.7%"
+   }
+  ],
+  "signals": {
+   "trend": {
+    "score": -1.8,
+    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
+   },
+   "momentum": {
+    "score": 0.89,
+    "why": "RSI 4h=57.8، MACD 4h مثبت"
+   },
+   "funding": {
+    "score": 0.0,
+    "why": "فاندینگ سالانه ≈ 2.32٪"
+   },
+   "open_interest": {
+    "score": 0.0,
+    "why": "OI تقریباً ثابت؛ تغییر OI -2.7٪ از اجرای قبل"
+   },
+   "fear_greed": {
+    "score": 1.0,
+    "why": "شاخص ترس و طمع 5 (Extreme Fear)"
+   },
+   "dxy": {
+    "score": 0.34,
+    "why": "DXY روز قبل -0.10٪"
+   },
+   "nasdaq": {
+    "score": -0.35,
+    "why": "نزدک فیوچرز -0.49٪، همبستگی ۳۰ روزه 0.36"
+   },
+   "coinbase_premium": {
+    "score": -1.42,
+    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.071٪"
+   },
+   "news": {
+    "score": 0.15,
+    "why": "امتیاز وزنی اخبار +0.15"
+   }
+  },
+  "composite_score": -0.314,
+  "bias": "neutral",
+  "range": {
+   "sigma_pct": 4.61,
+   "sigma_iv_pct": 3.91,
+   "sigma_atr_pct": 4.63,
+   "event_multiplier": 1.1,
+   "k68": 1.4,
+   "k95": 2.85,
+   "center": 49574,
+   "range_68": [
+    46372,
+    52775
+   ],
+   "range_95": [
+    43056,
+    56091
+   ],
+   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
+  },
+  "news_features": {
+   "news_n": 40,
+   "news_n_important": 2,
+   "news_pos": 8,
+   "news_neg": 7,
+   "news_weighted": 3.0,
+   "news_weighted_fresh": 14.0,
+   "news_max_importance": 4.0,
+   "news_priced_in_share": 0.275,
+   "news_etf_flows_n": 2,
+   "news_etf_flows_score": 8.0,
+   "news_macro_fed_n": 1,
+   "news_regulation_n": 4,
+   "news_regulation_score": 5.0,
+   "news_whales_onchain_n": 6,
+   "news_whales_onchain_score": -10.0,
+   "news_exchange_hack_n": 1,
+   "news_adoption_n": 2,
+   "news_adoption_score": 4.0,
+   "news_derivatives_n": 1,
+   "news_geopolitics_n": 2,
+   "news_other_n": 21,
+   "news_other_score": -4.0
+  },
+  "track_record": {
+   "n": 6,
+   "range_hit_pct": 17,
+   "close_in_range_pct": 67,
+   "in_95_pct": 67,
+   "bias_hit_pct": 50
+  },
+  "data_status": {
+   "binance_1h": "ok",
+   "binance_1d": "ok",
+   "coinbase_premium": "ok",
+   "hyperliquid": "ok",
+   "deribit_perp": "ok",
+   "deribit_dvol": "ok",
+   "deribit_options": "ok",
+   "macro_yahoo": "ok",
+   "fear_greed": "ok",
+   "calendar": "ok",
+   "news": "ok",
+   "news_llm": "ok"
+  }
+ },
+ "news_all_scored": [
+  {
+   "title": "Spot bitcoin ETFs scoop up $418 million in biggest daily inflow in over a month",
+   "summary": "US spot bitcoin ETFs attracted $418 million as Fidelity's and BlackRock's ETFs led the inflows amid bitcoin price volatility.",
+   "source": "theblock.co",
+   "published": "12-09 09:16",
+   "id": 20,
+   "sentiment": 1,
+   "importance": 4,
+   "priced_in": false,
+   "category": "etf_flows",
+   "reason_fa": "Largest ETF inflow in over a month; supports near-term demand"
+  },
+  {
+   "title": "Bitcoin ETFs draw $632M after six weeks of $7.8B in outflows",
+   "summary": "US spot Bitcoin ETFs returned to inflows for two consecutive days, with Fidelity attracting roughly $639 million as Bitcoin recovered from a weekend low.",
+   "source": "cointelegraph.com",
+   "published": "12-09 08:20",
+   "id": 23,
+   "sentiment": 1,
+   "importance": 4,
+   "priced_in": false,
+   "category": "etf_flows",
+   "reason_fa": "Two days of ETF inflows after $7.8B outflows; a modest reversal"
+  },
+  {
+   "title": "Morning Minute: Labor Department Opens the 401(k) Door to Crypto",
+   "summary": "The market likes it, with Bitcoin rallying on the back of the news alongside a two-day streak of ETF inflows.",
+   "source": "decrypt.co",
+   "published": "12-09 13:02",
+   "id": 1,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "401(k) crypto access is bullish; rally already occurred"
+  },
+  {
+   "title": "GameStop Sells $329M in Bitcoin, Exiting the Treasury It Built for $500M",
+   "summary": "GameStop has offloaded all of its Bitcoin, a quarterly filing shows, ending a treasury bet it began with a $500 million purchase in 2025.",
+   "source": "decrypt.co",
+   "published": "12-09 09:49",
+   "id": 19,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Corporate treasury exit at a loss; bearish sentiment, largely known"
+  },
+  {
+   "title": "GameStop empties bitcoin treasury, selling 3,858 BTC at $85,200 per coin",
+   "summary": "The video game retailer liquidated its entire bitcoin treasury during the quarter ended Oct. 31, selling roughly 3,858 BTC for $328.7 million.",
+   "source": "theblock.co",
+   "published": "12-09 04:14",
+   "id": 27,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "GameStop full BTC sale; duplicate of already-reported news"
+  },
+  {
+   "title": "Strategy says Bitcoin quantum upgrade could take until mid-2027 as dormant coins pose challenge: Mizuho",
+   "summary": "Strategy CEO told Mizuho a Bitcoin quantum fix could be agreed in weeks, but migrating exchanges and wallets may take until Q2 2027 at best.",
+   "source": "theblock.co",
+   "published": "12-08 22:16",
+   "id": 34,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Quantum upgrade timeline may take until 2027; long-term overhang"
+  },
+  {
+   "title": "Google Researchers Say Cracking a Bitcoin Key in 21 Seconds Would Take 13 Quantum Computers That Don’t Exist Yet",
+   "summary": "Bitcoin Magazine\n\nGoogle Researchers Say Cracking a Bitcoin Key in 21 Seconds Would Take 13 Quantum Computers That Don&#8217;t Exist Yet\nGoogle Quantum AI researchers estimated that up to 13 linked quantum computers could recover a pending",
+   "source": "bitcoinmagazine.com",
+   "published": "12-09 13:06",
+   "id": 0,
+   "sentiment": 0,
+   "importance": 3,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Quantum threat research; long-term narrative, minimal 24h impact"
+  },
+  {
+   "title": "Bitcoin’s realized price fell for a month before crash to $40.8K",
+   "summary": "Bitcoin’s realized price began falling in early November, a month before BTC plunged to its lowest level in nearly three years.",
+   "source": "cointelegraph.com",
+   "published": "12-09 11:05",
+   "id": 12,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Realized price decline is backward-looking; crash already happened"
+  },
+  {
+   "title": "Broadridge tokenizes its own shares, claiming S&P 500 first",
+   "summary": "Broadridge tokenized its own common stock in an employee pilot that preserves shareholder rights, including onchain voting.",
+   "source": "theblock.co",
+   "published": "12-09 11:01",
+   "id": 13,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "adoption",
+   "reason_fa": "Tokenized equity pilot; modest institutional adoption signal"
+  },
+  {
+   "title": "Cboe taps Ondo to explore US trading venue for tokenized stocks",
+   "summary": "Cboe and Ondo are also weighing plans to bring US-listed stocks and exchange-traded funds onchain for eligible investors overseas.",
+   "source": "cointelegraph.com",
+   "published": "12-09 10:01",
+   "id": 18,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "adoption",
+   "reason_fa": "Tokenized stock venture exploration; early-stage, modest positive"
+  },
+  {
+   "title": "CFTC Chair Selig signals more crypto regulation ahead, pledges protections for software developers",
+   "summary": "CFTC Chair Michael Selig said the agency plans to finalize ongoing rules while also putting in place a software developer framework.",
+   "source": "theblock.co",
+   "published": "12-09 03:29",
+   "id": 28,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "CFTC signals friendlier crypto rules and developer protections"
+  },
+  {
+   "title": "GameStop empties Bitcoin holdings less than 18 months after first buy",
+   "summary": "GameStop CEO Ryan Cohen previously described Bitcoin as a hedge against inflation and global money printing.",
+   "source": "cointelegraph.com",
+   "published": "12-08 23:35",
+   "id": 31,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Repeat coverage of GameStop BTC exit; already priced in"
+  },
+  {
+   "title": "GameStop (GME) Sells 3,858 Bitcoin, Exits Treasury Strategy at 20% Below Cost",
+   "summary": "Bitcoin Magazine\n\nGameStop (GME) Sells 3,858 Bitcoin, Exits Treasury Strategy at 20% Below Cost\nGameStop (GME) sold about 3,858 BTC for $328.7 million and delivered another 864 BTC to settle covered calls last quarter, leaving it with no bi",
+   "source": "bitcoinmagazine.com",
+   "published": "12-08 23:23",
+   "id": 32,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Repeat GameStop sale coverage; loss angle already known"
+  },
+  {
+   "title": "Bitcoin: The Whales Have Arrived",
+   "summary": "&#9654;Bitcoin Magazine\n\nBitcoin: The Whales Have Arrived\nDid whales really buy the Bitcoin crash?\nThis post Bitcoin: The Whales Have Arrived first appeared on Bitcoin Magazine and is written by Patrick Green.",
+   "source": "bitcoinmagazine.com",
+   "published": "12-08 23:15",
+   "id": 33,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Speculative whale buying claim; promotional, weak evidence"
+  },
+  {
+   "title": "'Can You Shut Up Already?': Crypto World Turns on Cloudflare's 'Serial Vagueposter' Over Another Bitcoin Warning",
+   "summary": "Matthew Prince reignited the debate over Bitcoin’s cryptographic security, drawing criticism from industry figures over his vague warnings and prompting a Community Note questioning the evidence behind his latest claim.",
+   "source": "decrypt.co",
+   "published": "12-08 21:46",
+   "id": 36,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Cloudflare CEO quantum warning; debated, already widely discussed"
+  },
+  {
+   "title": "Why the Dow and S&P 500 are on ‘death cross’ watch on Fed decision day",
+   "summary": "Plus, why Michael Burry is betting against two cybersecurity winners and what it could cost to pay off a $300,000 mortgage with an inherited IRA.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 12:27",
+   "id": 7,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Fed decision day; equity technicals may spill into risk assets"
+  },
+  {
+   "title": "Binance Hack Pushed Crypto 'Up the Agenda,' Says Global Watchdog FATF",
+   "summary": "FATF President Giles Thomson said the watchdog has launched a \"short, sharp review\" of countries yet to implement its crypto standard.",
+   "source": "decrypt.co",
+   "published": "12-09 12:06",
+   "id": 9,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "FATF review of crypto standard implementation; mostly known"
+  },
+  {
+   "title": "Hyperliquid weekly fees hit record $39M as HYPE price falls",
+   "summary": "Hyperliquid generated a record $39 million in weekly fees despite a broader crypto market sell-off that dragged its native HYPE token down nearly 10% over seven days.",
+   "source": "cointelegraph.com",
+   "published": "12-09 10:51",
+   "id": 15,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "derivatives",
+   "reason_fa": "Record HYPE fees but token falling; mixed, mostly altcoin-specific"
+  },
+  {
+   "title": "Senate defense bill seeks to bar military, intelligence personnel from insider trading on prediction markets",
+   "summary": "The Senate version of the bill includes markets tied to sports, military actions, and elections in its prediction market definition.",
+   "source": "theblock.co",
+   "published": "12-09 10:45",
+   "id": 16,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Prediction market insider trading bill; limited BTC relevance"
+  },
+  {
+   "title": "Stanford’s David Tse says new encryption scheme could let Bitcoin enforce complex rules without soft forks",
+   "summary": "Tse says Praxis could potentially replace Bitcoin's challenge games in bridges and covenants with a single ordinary transaction.",
+   "source": "theblock.co",
+   "published": "12-09 09:01",
+   "id": 21,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Research on covenant encryption scheme; long-term, no near-term effect"
+  },
+  {
+   "title": "Ethereum Foundation declares ‘war mode’ to fast-track quantum security",
+   "summary": "The Ethereum Foundation is targeting a first-quarter Hegotá release in 2027 to secure the network’s execution layer against quantum and AI threats.",
+   "source": "cointelegraph.com",
+   "published": "12-09 08:56",
+   "id": 22,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Ethereum quantum roadmap; long-term, Ethereum-specific"
+  },
+  {
+   "title": "Anthropic bars Claude from cryptography-breaking work, Bitcoin developers outline post-quantum plan, and more",
+   "summary": "In today's newsletter, Anthropic bans use of Claude to develop new ways to break cryptography; Bitcoin developers outline post-quantum upgrade plans; and more.",
+   "source": "theblock.co",
+   "published": "12-09 05:25",
+   "id": 26,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Newsletter roundup; quantum-related items, limited direct impact"
+  },
+  {
+   "title": "Megaport confirms 5 Latitude.sh servers breached amid crypto theft claims",
+   "summary": "Megaport acquired Latitude.sh, a major infrastructure provider for Solana validators, in November 2025 in a deal worth up to $300 million.",
+   "source": "cointelegraph.com",
+   "published": "12-09 03:20",
+   "id": 29,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Infrastructure breach hitting Solana validators; mainly altcoin-specific"
+  },
+  {
+   "title": "Anthropic restricts frontier AI models from code-breaking research",
+   "summary": "The restrictions also apply to vetted cybersecurity professionals and come days after Anthropic and OpenAI pledged to strengthen safeguards across their commercial and internal models.",
+   "source": "cointelegraph.com",
+   "published": "12-09 01:27",
+   "id": 30,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "AI lab code-breaking limits; tangential to BTC price"
+  },
+  {
+   "title": "Nexo eyes 2 crypto exchange deals before year-end as funding tightens",
+   "summary": "The crypto lender is looking to buy businesses with established users and infrastructure as Bitcoin’s downturn squeezes the industry.",
+   "source": "cointelegraph.com",
+   "published": "12-08 21:19",
+   "id": 38,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Lender M&A plans amid downturn; sector-specific, limited BTC effect"
+  },
+  {
+   "title": "TD Cowen’s Lance Vitanza: Bitcoin is BETTER Off After Quantum Test",
+   "summary": "&#9654;Bitcoin Magazine\n\nTD Cowen’s Lance Vitanza: Bitcoin is BETTER Off After Quantum Test\nTD Cowen's Lance Vitanza says the quantum threat to Bitcoin hasn't changed, only the urgency around it.\nThis post TD Cowen’s Lance Vitanza: Bitcoin",
+   "source": "bitcoinmagazine.com",
+   "published": "12-08 21:30",
+   "id": 37,
+   "sentiment": 1,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Analyst opinion piece; promotional and low impact"
+  },
+  {
+   "title": "Washington needs to restrict imports of Chinese tech products — to help American companies succeed",
+   "summary": "FCC chairman to discuss agency’s new national security mandate today.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 13:00",
+   "id": 2,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "geopolitics",
+   "reason_fa": "Trade and tech import policy, not crypto-specific"
+  },
+  {
+   "title": "AI anxiety and housing costs push young US adults toward speculation",
+   "summary": "Rising barriers to homeownership and AI-driven job uncertainty may be making speculative bets more appealing to young Americans.",
+   "source": "cointelegraph.com",
+   "published": "12-09 12:59",
+   "id": 3,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Sentiment piece on young investors; no direct price effect"
+  },
+  {
+   "title": "Microsoft security chief says frontier AI labs won’t win the cybersecurity battle",
+   "summary": "Frontier artificial-intelligence labs aren’t going to win on cybersecurity, according to Microsoft’s top cybersecurity official, because they lack the understanding and ability to fully protect corporate networks.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 12:57",
+   "id": 4,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "AI cybersecurity opinion; no crypto price relevance"
+  },
+  {
+   "title": "The surprise loser of the Nvidia scandal could be Europe’s most valuable company",
+   "summary": "The Dutch government has pushed against Washington  for its MATCH Act, which pushes allies to align their export controls with the U.S.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 12:56",
+   "id": 5,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "geopolitics",
+   "reason_fa": "Chip export controls affecting European stocks; no crypto link"
+  },
+  {
+   "title": "Strip out Nvidia and struggling tech stocks, and the S&P 500 actually looks fine this quarter",
+   "summary": "S&P 500’s tech sector has plunged this quarter as scrutiny of Nvidia, chip smuggling and the AI trade grows",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 12:28",
+   "id": 6,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Equity market tech sector commentary; no direct crypto impact"
+  },
+  {
+   "title": "My husband’s family cut us out of his grandmother’s will and ghosted us. How can we get justice?",
+   "summary": "“We tried emailing his uncle to ask why we didn’t get our money, but he won’t call or email us back.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 12:15",
+   "id": 8,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Personal finance advice column; irrelevant to BTC"
+  },
+  {
+   "title": "Cybersecurity stocks are having a banner year. Here’s why Michael Burry is betting against two of the biggest winners.",
+   "summary": "The famed investor says postquantum fears may not be so great for cybersecurity stocks either.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 11:24",
+   "id": 10,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Equity short thesis on cybersecurity stocks; no BTC impact"
+  },
+  {
+   "title": "I’m 55, inherited an $850,000 IRA and owe $300,000 on my house at 5.5%. Should I pay off my mortgage?",
+   "summary": "“This is a luxury problem, I know, but I don’t want to blow this opportunity.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 11:15",
+   "id": 11,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Personal finance question; irrelevant to BTC"
+  },
+  {
+   "title": "Nvidia’s delayed 10-Q is due today. Here’s what’s at stake.",
+   "summary": "If Nvidia misses the Wednesday deadline to file its 10-Q , the company will be found in noncompliance, an expert says",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 11:00",
+   "id": 14,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Nvidia filing compliance; no direct crypto link"
+  },
+  {
+   "title": "I’m 68, retired and live on $98,000 a year. Would a $400,000 lump-sum settlement kill me in taxes?",
+   "summary": "“I haven’t converted my traditional IRA to a Roth IRA, even though I had savings that could have helped pay the tax.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-09 10:15",
+   "id": 17,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Personal tax question; irrelevant to BTC"
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph.com",
+   "published": "12-09 06:00",
+   "id": 24,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Generic daily recap; no new information"
+  },
+  {
+   "title": "Ethereum’s post-quantum testnet hums along 18 hours after launch",
+   "summary": "Developers are testing whether the network can handle larger quantum-resistant validator signatures without slowing down block finalization.",
+   "source": "cointelegraph.com",
+   "published": "12-09 05:44",
+   "id": 25,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Ethereum testnet progress; no BTC impact"
+  },
+  {
+   "title": "Circle defeats medtech company’s bid to recover $1 million in USDC lost to a typo",
+   "summary": "The USDC remains untouched at an Ethereum address that CelaCare claims nobody controls.",
+   "source": "theblock.co",
+   "published": "12-08 22:04",
+   "id": 35,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Individual USDC lawsuit; negligible market impact"
+  },
+  {
+   "title": "Architect of $62 Million Crypto and Binary Options Fraud Scheme Pleads Guilty to Wire Fraud Conspiracy",
+   "summary": "Bitcoin Magazine\n\nArchitect of $62 Million Crypto and Binary Options Fraud Scheme Pleads Guilty to Wire Fraud Conspiracy\nU.S. prosecutors said Tuesday that ringleader Kristijan Krstic agreed to pay at least $62 million in restitution to vic",
+   "source": "bitcoinmagazine.com",
+   "published": "12-08 21:15",
+   "id": 39,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Old fraud case guilty plea; no market relevance"
+  }
+ ],
+ "news_features": {
+  "news_n": 40,
+  "news_n_important": 2,
+  "news_pos": 8,
+  "news_neg": 7,
+  "news_weighted": 3.0,
+  "news_weighted_fresh": 14.0,
+  "news_max_importance": 4.0,
+  "news_priced_in_share": 0.275,
+  "news_etf_flows_n": 2,
+  "news_etf_flows_score": 8.0,
+  "news_macro_fed_n": 1,
+  "news_macro_fed_score": 0.0,
+  "news_regulation_n": 4,
+  "news_regulation_score": 5.0,
+  "news_whales_onchain_n": 6,
+  "news_whales_onchain_score": -10.0,
+  "news_exchange_hack_n": 1,
+  "news_exchange_hack_score": 0.0,
+  "news_adoption_n": 2,
+  "news_adoption_score": 4.0,
+  "news_derivatives_n": 1,
+  "news_derivatives_score": 0.0,
+  "news_mining_n": 0,
+  "news_mining_score": 0.0,
+  "news_geopolitics_n": 2,
+  "news_geopolitics_score": 0.0,
+  "news_altcoins_n": 0,
+  "news_altcoins_score": 0.0,
+  "news_other_n": 21,
+  "news_other_score": -4.0
+ },
+ "llm_output": {
+  "bias": "neutral",
+  "confidence": "low",
+  "headline_fa": "BTC is bouncing into resistance at 50,855 before tonight's FOMC, and a range-bound session looks most likely.",
+  "base_case": {
+   "low": 47990,
+   "high": 50855,
+   "probability_pct": 50,
+   "text_fa": "Chop between the London low and the 50,855 resistance is the most likely outcome."
+  },
+  "bull_case": {
+   "trigger": 50855,
+   "targets": [
+    52762,
+    55130
+   ],
+   "invalidation": 48767,
+   "probability_pct": 25,
+   "text_fa": "A hold above 50,855 could open a squeeze into the 51,119-52,762 supply zone."
+  },
+  "bear_case": {
+   "trigger": 48767,
+   "targets": [
+    48168,
+    46831
+   ],
+   "invalidation": 49887,
+   "probability_pct": 25,
+   "text_fa": "Losing 48,767 could send price back toward the prior-day high and the Asia low."
+  },
+  "open_playbook_fa": "Watch for a sweep of the London high at 49,887 or the London low at 47,990 around the open. FOMC is at 19:00 UTC, after the open, so expect choppy and thin positioning into it.",
+  "trade": {
+   "action": "short",
+   "entry_type": "limit",
+   "entry": 50855,
+   "stop": 51700,
+   "targets": [
+    48767,
+    48168
+   ],
+   "rr": [
+    2.47,
+    3.18
+   ],
+   "risk_pct": 1.66,
+   "rationale_fa": "Sell a rally into 50,855 resistance, just below untested supply at 51,119, targeting the 48,767 support."
+  },
+  "key_levels": [
+   {
+    "price": 50855,
+    "type": "resistance",
+    "note_fa": "Swing resistance"
+   },
+   {
+    "price": 51119,
+    "type": "supply",
+    "note_fa": "Supply zone low"
+   },
+   {
+    "price": 49887,
+    "type": "other",
+    "note_fa": "London high"
+   },
+   {
+    "price": 48767,
+    "type": "support",
+    "note_fa": "Nearest support"
+   },
+   {
+    "price": 47990,
+    "type": "other",
+    "note_fa": "London low"
+   },
+   {
+    "price": 46831,
+    "type": "other",
+    "note_fa": "Asia low"
+   }
+  ],
+  "drivers_fa": [
+   "Spot ETF inflows returned ($418M), but the daily trend is still bearish below all EMAs.",
+   "Extreme Fear (5) and negative Coinbase premium give mixed signals.",
+   "FOMC tonight and CPI tomorrow keep volatility elevated."
+  ],
+  "warnings_fa": [
+   "FOMC 19:00 UTC (press conference 19:30); CPI Thu 13:30 UTC.",
+   "Bias has no proven edge; the idea is void if not filled by 21:00 UTC."
+  ]
+ },
+ "report_text": "<b>₿ 49,574</b> (+4.7%) | ⚪️ Neutral | Confidence low\n<i>BTC is bouncing into resistance at 50,855 before tonight&#x27;s FOMC, and a range-bound session looks most likely.</i>\n<code>NY open: Wed 09 Dec 14:30 London time</code>\n\n📊 <b>Base range (50%):</b> 47,990 – 50,855\n📈 <b>Above 50,855</b> → 52,762 / 55,130 <i>(invalidation 48,767)</i>\n📉 <b>Below 48,767</b> → 48,168 / 46,831 <i>(invalidation 49,887)</i>\nDaily σ 4.61% | 95% range: 43,056–56,091\n\n💼 <b>Trade idea: 🔴 SHORT</b> · limit order\nEntry <b>50,855</b> | Stop <b>51,700</b> (risk 1.66%)\nTargets: 48,767 (2.47R) / 48,168 (3.18R)\n<i>Sell a rally into 50,855 resistance, just below untested supply at 51,119, targeting the 48,767 support.</i>\n⏱ valid until 16:00 NY (21:00 London time)\n\n🕗 <b>NY open:</b> Watch for a sweep of the London high at 49,887 or the London low at 47,990 around the open. FOMC is at 19:00 UTC, after the open, so expect choppy and thin positioning into it.\n\n🎯 <b>Levels:</b>\n51,119 · Supply zone low\n50,855 · Swing resistance\n49,887 · London high\n48,767 · Nearest support\n47,990 · London low\n46,831 · Asia low\n\n⚠️ FOMC 19:00 UTC (press conference 19:30); CPI Thu 13:30 UTC.\n⚠️ Bias has no proven edge; the idea is void if not filled by 21:00 UTC.\n📒 Track record (6d): range 17% | bias 50%\n<i>Probabilistic analysis, not financial advice.</i>"
+}
