@@ -1,0 +1,928 @@
+{
+ "facts": {
+  "generated_utc": "2026-12-10T13:26+00:00",
+  "window": {
+   "ny_open_utc": "2026-12-10T14:30:00+00:00",
+   "start_utc": "2026-12-10T14:30:00+00:00",
+   "end_utc": "2026-12-11T14:30:00+00:00",
+   "trade_valid_until_utc": "2026-12-10T21:00:00+00:00",
+   "ny_open_london_time": "Thu 10 Dec 14:30",
+   "ny_close_london_time": "21:00",
+   "now_london_time": "13:26",
+   "is_monday": false
+  },
+  "indicators": {
+   "price": 48465.1,
+   "ema20_d": 54517.3,
+   "ema50_d": 63175.7,
+   "ema200_d": 71576.2,
+   "rsi14_d": 31.8,
+   "rsi14_4h": 49.8,
+   "macd_hist_d": -149.2,
+   "macd_hist_4h": 192.4,
+   "atr14_d": 3696.2,
+   "atr14_4h": 1417.4,
+   "chg_24h_pct": -3.9,
+   "chg_7d_pct": -8.3
+  },
+  "sessions": {
+   "asia_high": 50435,
+   "asia_low": 48392,
+   "london_high_so_far": 48644,
+   "london_low_so_far": 47505,
+   "prev_day_high": 51100,
+   "prev_day_low": 46831,
+   "week_open": 46428,
+   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  },
+  "levels": {
+   "supports": [
+    {
+     "price": 48168.0,
+     "touches": 1
+    },
+    {
+     "price": 46191.0,
+     "touches": 1
+    }
+   ],
+   "resistances": [
+    {
+     "price": 48767.0,
+     "touches": 1
+    },
+    {
+     "price": 50978.0,
+     "touches": 2
+    }
+   ]
+  },
+  "zones": {
+   "demand": [
+    {
+     "low": 47339,
+     "high": 48268,
+     "tests": 2,
+     "formed": "12-09 04:00"
+    }
+   ],
+   "supply": [
+    {
+     "low": 51119,
+     "high": 52762,
+     "tests": 0,
+     "formed": "12-04 12:00"
+    },
+    {
+     "low": 58935,
+     "high": 59640,
+     "tests": 0,
+     "formed": "12-03 00:00"
+    },
+    {
+     "low": 61663,
+     "high": 62249,
+     "tests": 0,
+     "formed": "11-27 08:00"
+    }
+   ]
+  },
+  "volume_profile": {
+   "days": 30,
+   "poc": 44505,
+   "vah": 60844,
+   "val": 42599,
+   "low_volume_nodes": [
+    42327,
+    56760,
+    66019,
+    66563,
+    67925,
+    68469
+   ]
+  },
+  "derivatives": {
+   "hyperliquid": {
+    "funding_hourly": 1.25e-05,
+    "funding_annualized_pct": 10.95,
+    "open_interest_btc": 43186.82602,
+    "open_interest_usd": 2092488094,
+    "mark_price": 48452.0,
+    "day_volume_usd": 5041501496.490786
+   },
+   "deribit_perp": {
+    "funding_8h": -0.00016279,
+    "funding_annualized_pct": -17.83,
+    "open_interest_usd": 755952750
+   },
+   "options": {
+    "put_call_oi_ratio": 0.783,
+    "key_expiry": "2026-12-18",
+    "key_expiry_oi_btc": 25003,
+    "max_pain": 53000.0
+   },
+   "dvol": {
+    "dvol": 69.96,
+    "dvol_7d_avg": 79.47,
+    "dvol_24h_change": -4.7
+   },
+   "funding_annualized_pct_avg": -3.44,
+   "hl_oi_btc": 43186.82602
+  },
+  "coinbase_premium": {
+   "premium_now_pct": -0.0469,
+   "premium_24h_avg_pct": -0.0309
+  },
+  "macro": {
+   "DXY": {
+    "last": 104.898,
+    "chg_1d_pct": 0.237,
+    "chg_5d_pct": -0.135,
+    "corr_30d_with_btc": -0.06,
+    "as_of": "2026-12-10"
+   },
+   "Nasdaq100_fut": {
+    "last": 26720.75,
+    "chg_1d_pct": -0.608,
+    "chg_5d_pct": -3.383,
+    "corr_30d_with_btc": 0.37,
+    "as_of": "2026-12-10"
+   },
+   "SP500_fut": {
+    "last": 7233.0,
+    "chg_1d_pct": -0.43,
+    "chg_5d_pct": -2.461,
+    "corr_30d_with_btc": 0.38,
+    "as_of": "2026-12-10"
+   },
+   "Gold": {
+    "last": 3813.6001,
+    "chg_1d_pct": 0.31,
+    "chg_5d_pct": 1.132,
+    "corr_30d_with_btc": 0.08,
+    "as_of": "2026-12-10"
+   },
+   "US10Y": {
+    "last": 4.937,
+    "chg_1d_pct": -1.339,
+    "chg_5d_pct": -2.738,
+    "corr_30d_with_btc": 0.08,
+    "as_of": "2026-12-09"
+   },
+   "USDJPY": {
+    "last": 161.16,
+    "chg_1d_pct": 0.265,
+    "chg_5d_pct": 0.362,
+    "corr_30d_with_btc": 0.0,
+    "as_of": "2026-12-10"
+   }
+  },
+  "fear_greed": {
+   "value": 5,
+   "label": "Extreme Fear",
+   "week_ago": 6
+  },
+  "calendar": [
+   {
+    "time_utc": "Thu 13:30",
+    "event": "Core CPI m/m",
+    "impact": "High",
+    "forecast": "0.2%",
+    "previous": "0.3%"
+   },
+   {
+    "time_utc": "Thu 13:30",
+    "event": "Core CPI y/y",
+    "impact": "High",
+    "forecast": "2.9%",
+    "previous": "2.6%"
+   },
+   {
+    "time_utc": "Thu 13:30",
+    "event": "CPI m/m",
+    "impact": "High",
+    "forecast": "-0.1%",
+    "previous": "0.4%"
+   },
+   {
+    "time_utc": "Thu 13:30",
+    "event": "CPI y/y",
+    "impact": "High",
+    "forecast": "3.7%",
+    "previous": "3.7%"
+   },
+   {
+    "time_utc": "Fri 19:00",
+    "event": "FOMC Member Waller Speaks",
+    "impact": "Medium",
+    "forecast": "",
+    "previous": ""
+   }
+  ],
+  "signals": {
+   "trend": {
+    "score": -1.8,
+    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
+   },
+   "momentum": {
+    "score": 0.49,
+    "why": "RSI 4h=49.8، MACD 4h مثبت"
+   },
+   "funding": {
+    "score": 0.4,
+    "why": "فاندینگ سالانه ≈ -3.44٪"
+   },
+   "open_interest": {
+    "score": 0.0,
+    "why": "قیمت↓ و OI↓ (لیکوییدیشن لانگ‌ها/تخلیه)؛ تغییر OI -3.3٪ از اجرای قبل"
+   },
+   "fear_greed": {
+    "score": 1.0,
+    "why": "شاخص ترس و طمع 5 (Extreme Fear)"
+   },
+   "dxy": {
+    "score": -0.79,
+    "why": "DXY روز قبل +0.24٪"
+   },
+   "nasdaq": {
+    "score": -0.45,
+    "why": "نزدک فیوچرز -0.61٪، همبستگی ۳۰ روزه 0.37"
+   },
+   "coinbase_premium": {
+    "score": -0.62,
+    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.031٪"
+   },
+   "news": {
+    "score": -0.38,
+    "why": "امتیاز وزنی اخبار -0.38"
+   }
+  },
+  "composite_score": -0.393,
+  "bias": "bearish",
+  "range": {
+   "sigma_pct": 4.51,
+   "sigma_iv_pct": 3.66,
+   "sigma_atr_pct": 4.77,
+   "event_multiplier": 1.1,
+   "k68": 1.5,
+   "k95": 3.25,
+   "center": 48465,
+   "range_68": [
+    45183,
+    51747
+   ],
+   "range_95": [
+    41355,
+    55575
+   ],
+   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
+  },
+  "news_features": {
+   "news_n": 40,
+   "news_n_important": 3,
+   "news_pos": 3,
+   "news_neg": 7,
+   "news_weighted": -27.0,
+   "news_weighted_fresh": -14.0,
+   "news_max_importance": 5.0,
+   "news_priced_in_share": 0.675,
+   "news_macro_fed_n": 5,
+   "news_macro_fed_score": -25.0,
+   "news_regulation_n": 10,
+   "news_regulation_score": 6.0,
+   "news_whales_onchain_n": 1,
+   "news_whales_onchain_score": -2.0,
+   "news_exchange_hack_n": 1,
+   "news_adoption_n": 2,
+   "news_derivatives_n": 1,
+   "news_altcoins_n": 1,
+   "news_other_n": 19,
+   "news_other_score": -6.0
+  },
+  "track_record": {
+   "n": 7,
+   "range_hit_pct": 14,
+   "close_in_range_pct": 57,
+   "in_95_pct": 71,
+   "bias_hit_pct": 43
+  },
+  "data_status": {
+   "binance_1h": "ok",
+   "binance_1d": "ok",
+   "coinbase_premium": "ok",
+   "hyperliquid": "ok",
+   "deribit_perp": "ok",
+   "deribit_dvol": "ok",
+   "deribit_options": "ok",
+   "macro_yahoo": "ok",
+   "fear_greed": "ok",
+   "calendar": "ok",
+   "news": "ok",
+   "news_llm": "ok"
+  }
+ },
+ "news_all_scored": [
+  {
+   "title": "One more Fed rate hike or three? Today’s inflation report could be the first test.",
+   "summary": "The CPI report is in focus. Plus, Jensen Huang’s new $1 salary at Nvidia, Broadcom’s AI chip-sales boom and a “mega backdoor” Roth strategy for high earners.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 12:27",
+   "id": 11,
+   "sentiment": -2,
+   "importance": 5,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Hot CPI could confirm further Fed hikes, bearish for risk assets."
+  },
+  {
+   "title": "Bitcoin loses $50K as ‘all hawkish’ Fed meeting weighs on stock futures",
+   "summary": "Bitcoin faced renewed selling pressure near its realized price and risks a record streak of 10 consecutive weekly losses if it closes below $46,400.",
+   "source": "cointelegraph.com",
+   "published": "12-10 11:34",
+   "id": 16,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "BTC fell below $50K on hawkish Fed; bearish momentum, streak risk."
+  },
+  {
+   "title": "One more rate hike, two or three? Wall Street economists split after Kevin Warsh’s Fed press conference.",
+   "summary": "Leading Wall Street economists were divided Thursday in how to react to the press conference from Federal Reserve Chairman Kevin Warsh after the central bank hiked interest rates and pointed toward two more rate increases next year.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 12:01",
+   "id": 13,
+   "sentiment": -1,
+   "importance": 4,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Hawkish Warsh presser signals more hikes; mostly already reacted."
+  },
+  {
+   "title": "Dolomite’s USD1 pool has less than a cent available for withdrawals",
+   "summary": "World Liberty Financial repaid about 88% of its USD1 debt, but lenders withdrew funds within seconds of each repayment, according to Bitquery.",
+   "source": "cointelegraph.com",
+   "published": "12-10 12:49",
+   "id": 6,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "DeFi lending pool liquidity crunch tied to WLFI; contagion risk."
+  },
+  {
+   "title": "Anthropic’s elliptic curve attack could cost ‘hundreds of millions to billions’",
+   "summary": "Cryptographer Nadim Kobeissi said the estimated cost would put such an attack beyond the reach of ordinary attackers but within the reach of nation-states.",
+   "source": "cointelegraph.com",
+   "published": "12-10 01:03",
+   "id": 30,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Quantum-related attack cost estimate; fear-driven, long-dated risk."
+  },
+  {
+   "title": "AI Productivity Gains Won’t Prevent More Rate Hikes, Fed Chair Says",
+   "summary": "Federal Reserve Chair Kevin Warsh is bullish on artificial intelligence's long-term economic potential, but warned that its productivity gains may have little bearing on monetary policy in the coming quarters.",
+   "source": "decrypt.co",
+   "published": "12-09 21:36",
+   "id": 38,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Warsh signals more rate hikes despite AI productivity; hawkish."
+  },
+  {
+   "title": "Fed’s Warsh holds hawkish line as inflation outlook shows signs of relief",
+   "summary": "The Fed chair pointed to falling commodity prices and a stronger US dollar as encouraging inflation signals, while Bitcoin recovered some of its losses.",
+   "source": "cointelegraph.com",
+   "published": "12-09 22:23",
+   "id": 35,
+   "sentiment": 0,
+   "importance": 3,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Warsh hawkish but sees inflation relief; mixed, already reacted."
+  },
+  {
+   "title": "Dormant bitcoin whale moves $28 million in BTC for first time in over 15 years",
+   "summary": "The early miner whale appeared to move the bitcoin into a Fidelity custody account, according to onchain analysts.",
+   "source": "theblock.co",
+   "published": "12-10 12:31",
+   "id": 8,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Dormant whale moved $28M to Fidelity custody; ambiguous, possibly sell-side."
+  },
+  {
+   "title": "Hong Kong passes crypto tax break bill for private funds and family offices",
+   "summary": "The bill extends existing tax exemptions for eligible private funds and family offices to profits from qualifying crypto investments.",
+   "source": "theblock.co",
+   "published": "12-10 09:37",
+   "id": 25,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Hong Kong tax break for crypto funds; mildly supportive institutional signal."
+  },
+  {
+   "title": "SEC’s Trading and Markets Division to prioritize framework for self-custodial wallets",
+   "summary": "SEC's Jamie Selway says the division will prioritize establishing a framework distinguishing self-custodial wallets from brokerage activity.",
+   "source": "theblock.co",
+   "published": "12-10 03:17",
+   "id": 28,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "SEC plans self-custody wallet framework; mildly positive regulatory clarity."
+  },
+  {
+   "title": "Hong Kong passes crypto tax break, courting funds and family offices",
+   "summary": "The legislation comes as Hong Kong’s single-family office sector has grown 25% in two years to an estimated 3,384 firms.",
+   "source": "cointelegraph.com",
+   "published": "12-10 03:03",
+   "id": 29,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Duplicate of Hong Kong crypto tax break; mildly positive, already known."
+  },
+  {
+   "title": "Broadcom’s stock rises as the chip maker projects doubling of revenue and analysts weigh in on mystery client",
+   "summary": "Broadcom issued an upbeat forecast that comes on the heels of 245% growth in its AI-chip revenue for the latest quarter.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 13:07",
+   "id": 4,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Broadcom AI chip earnings; equity news with weak direct BTC link."
+  },
+  {
+   "title": "EU Strikes Deal to Create Digital Euro, Ban 'No Cash' Signs",
+   "summary": "EU lawmakers and member states have agreed on rules for a central bank digital currency, with the ECB expected to run a pilot in 2027.",
+   "source": "decrypt.co",
+   "published": "12-10 11:41",
+   "id": 15,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Digital euro deal; CBDC policy, mostly expected, limited BTC effect."
+  },
+  {
+   "title": "Upbit moves bitcoin holdings to new cold wallets in preemptive security measure against cryptographic threats",
+   "summary": "Upbit said it holds more than 99% of users' digital assets by value in cold wallets disconnected from the internet.",
+   "source": "theblock.co",
+   "published": "12-10 10:51",
+   "id": 19,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Upbit cold-wallet migration is precautionary; slight positive security signal."
+  },
+  {
+   "title": "EU institutions reach digital euro deal, paving way for 2027 pilot",
+   "summary": "The European Parliament and Council have agreed on a legal framework for the creation of the digital euro.",
+   "source": "theblock.co",
+   "published": "12-10 10:09",
+   "id": 23,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Duplicate of digital euro deal; already reported, limited impact."
+  },
+  {
+   "title": "EU Council and Parliament reach agreement on digital euro rules",
+   "summary": "EU lawmakers agreed on how digital euro holding limits and payment processing fees will be determined, with formal legislative approval still pending.",
+   "source": "cointelegraph.com",
+   "published": "12-10 09:54",
+   "id": 24,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Duplicate digital euro rules story; formal approval still pending."
+  },
+  {
+   "title": "CryptoQuant says Bitcoin’s quantum upgrade could take all of 2027 or longer, 83 crypto firms join forces on post-quantum security, and more",
+   "summary": "In today's newsletter, CryptoQuant says Bitcoin's quantum-resistant upgrade could take all of 2027 or longer; 83 crypto firms join forces on post-quantum security; and more.",
+   "source": "theblock.co",
+   "published": "12-10 05:20",
+   "id": 27,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Quantum-upgrade timeline newsletter; long-dated, largely known."
+  },
+  {
+   "title": "Outgoing Sen. Lummis Introduces HOLD Act Requiring Spot ETFs to Hold Forked Assets for 180 Days",
+   "summary": "Bitcoin Magazine\n\nOutgoing Sen. Lummis Introduces HOLD Act Requiring Spot ETFs to Hold Forked Assets for 180 Days\nSenator Cynthia Lummis introduced a bill that would require single-asset spot crypto ETPs to disclose their fork rules in adva",
+   "source": "bitcoinmagazine.com",
+   "published": "12-10 00:45",
+   "id": 31,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Introduced bill on forked assets; proposal stage, minimal near-term impact."
+  },
+  {
+   "title": "Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
+   "summary": "&#9654;Bitcoin Magazine\n\nJoshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?\nHas Bitcoin bottomed?\nThis post Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next? first appeared on Bitcoin Magazine and is written by Patrick Green.",
+   "source": "bitcoinmagazine.com",
+   "published": "12-09 23:48",
+   "id": 32,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "derivatives",
+   "reason_fa": "Analyst short-squeeze speculation; opinion, not a catalyst."
+  },
+  {
+   "title": "Jack Mallers Tells AI Labs to ‘Prove You Broke Cryptography or Shut Up’",
+   "summary": "Bitcoin Magazine\n\nJack Mallers Tells AI Labs to ‘Prove You Broke Cryptography or Shut Up’\nStrike founder and CEO Jack Mallers said the quantum scare is “largely overblown” and praised the cryptography upgrade design that Bitcoin developers",
+   "source": "bitcoinmagazine.com",
+   "published": "12-09 23:45",
+   "id": 33,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Quantum threat dismissed by Strike CEO; opinion, minor sentiment effect."
+  },
+  {
+   "title": "Sen. Lummis pushes crypto ETF protections amid warnings over future quantum threats",
+   "summary": "Amid concerns about cryptographic threats, outgoing Sen. Cynthia Lummis introduced a bill that would protect customers' assets in  crypto ETFs",
+   "source": "theblock.co",
+   "published": "12-09 22:20",
+   "id": 36,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Lummis ETF customer protection bill; proposal, limited near-term effect."
+  },
+  {
+   "title": "Blockchain Association Leads 83 Crypto Organizations in Joint Commitment to Post-Quantum Security",
+   "summary": "Bitcoin Magazine\n\nBlockchain Association Leads 83 Crypto Organizations in Joint Commitment to Post-Quantum Security\nThe Blockchain Association released a joint letter signed by 83 organizations, including crypto-adjacent organizations like",
+   "source": "bitcoinmagazine.com",
+   "published": "12-09 21:27",
+   "id": 39,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Industry post-quantum commitment letter; symbolic, largely known."
+  },
+  {
+   "title": "Crypto Regulation Explained",
+   "summary": "Crypto Regulation 101 explains how rules apply to digital assets. It covers why regulation matters, how assets are classified, the Howey Test, exchanges and stablecoins, CBDCs, DeFi and NFTs, taxes and compliance, mining policy, and interna",
+   "source": "theblock.co",
+   "published": "12-10 13:26",
+   "id": 0,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Generic educational explainer; no new market information."
+  },
+  {
+   "title": "Ethereum Foundation sets first Kernel funding review for Q2 2027",
+   "summary": "The Ethereum Kernel identifies what it takes to keep the network running, how much that work costs and what funders should pay for first.",
+   "source": "cointelegraph.com",
+   "published": "12-10 13:20",
+   "id": 1,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Ethereum funding review schedule; internal governance, minimal BTC relevance."
+  },
+  {
+   "title": "‘I work full-time’: I’m 69, have a $4,000-a-month income and $146,000 in debt. How do I recover?",
+   "summary": "“I have $164,000 in equity in my home and own a piece of land valued at $60,000.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 13:15",
+   "id": 2,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance advice; unrelated to crypto markets."
+  },
+  {
+   "title": "‘I’m tired of being gouged’: Buying an SUV could break my ‘rate lock’ and double my $1,700 car insurance. What can I do?",
+   "summary": "“We have been under a rate lock with a major car-insurance company for a couple of years.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 13:15",
+   "id": 3,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal car insurance question; unrelated to crypto markets."
+  },
+  {
+   "title": "BitGo launches AI-assisted security service for businesses in and beyond crypto",
+   "summary": "BitGo launched Managed Security, offering businesses AI-assisted reviews of code and infrastructure backed by its security engineers.",
+   "source": "theblock.co",
+   "published": "12-10 13:01",
+   "id": 5,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Minor product launch by custody firm; promotional, negligible impact."
+  },
+  {
+   "title": "Is AI finally catching up to Photoshop? Adobe’s weak 2027 revenue outlook sends the stock lower.",
+   "summary": "Software maker’s revenue projections, growth rate are red flags for investors.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 12:47",
+   "id": 7,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Adobe software guidance; no meaningful crypto market impact."
+  },
+  {
+   "title": "I’m 55, inherited an $850,000 IRA and owe $300,000 on my house at 5.5%. Should I pay off my mortgage?",
+   "summary": "“This is a luxury problem, I know, but I don’t want to blow this opportunity.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 12:30",
+   "id": 9,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance question; unrelated to crypto markets."
+  },
+  {
+   "title": "COVID cases are spiking as a new ‘perijove’ variant looks ‘primed to infect more people’",
+   "summary": "COVID, flu and RSV cases are all increasing right as the holiday season begins",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 12:30",
+   "id": 10,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "COVID variant health news; no crypto market relevance."
+  },
+  {
+   "title": "US bill targets anonymous access to foreign AI hacking tools",
+   "summary": "The bipartisan bill would require platforms such as GitHub and Hugging Face to identify users accessing certain AI tools developed by foreign adversaries.",
+   "source": "cointelegraph.com",
+   "published": "12-10 12:06",
+   "id": 12,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Proposed AI access bill; limited direct bitcoin price effect."
+  },
+  {
+   "title": "A $44.6 billion AI deal with Anthropic is on the line as Nvidia-backed Nscale pauses data-center construction",
+   "summary": "Nscale announced that it would be delaying construction of the major data center in West Virginia.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 11:50",
+   "id": 14,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AI data center delay; equity-focused, minimal BTC impact."
+  },
+  {
+   "title": "Wall Street’s longer trading hours won’t erase crypto’s edge: Analysts",
+   "summary": "Bitwise and CoinShares analysts say longer US stock trading hours cannot match crypto’s settlement speeds, weekend access and onchain liquidity.",
+   "source": "cointelegraph.com",
+   "published": "12-10 11:11",
+   "id": 17,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Analyst opinion on trading hours; no actionable price catalyst."
+  },
+  {
+   "title": "Securitize partners with Finstreet, Hanwha to expand tokenization across Middle East and Asia",
+   "summary": "The partnership will explore new distribution channels for tokenized investment products across the Middle East and Asia.",
+   "source": "theblock.co",
+   "published": "12-10 11:02",
+   "id": 18,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "adoption",
+   "reason_fa": "Tokenization partnership announcement; incremental, promotional."
+  },
+  {
+   "title": "Gold has plunged a third from its record high. Why Morgan Stanley and the World Gold Council still see potential for a rebound.",
+   "summary": "Central bank buying, cleaner positioning and government debt concerns all favor gold, say Morgan Stanley commodity strategists.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-10 10:42",
+   "id": 20,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Gold outlook article; indirect and already-known macro context."
+  },
+  {
+   "title": "Nvidia Cuts Jensen Huang's Pay to $1, Warns of Possible 'Material' Fines Over Taiwan Deliveries",
+   "summary": "Nvidia's delayed quarterly filing reveals a grand jury subpoena over Megaspeed and a review of chip deliveries to a Taiwanese customer.",
+   "source": "decrypt.co",
+   "published": "12-10 10:39",
+   "id": 21,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Nvidia compensation and export fines; equity-focused, low BTC impact."
+  },
+  {
+   "title": "DeepSeek eyes $250B IPO valuation with February filing target: Report",
+   "summary": "DeepSeek could list in Shanghai by mid-2027 at nearly three times its October valuation as it seeks to boost revenue through higher AI model prices.",
+   "source": "cointelegraph.com",
+   "published": "12-10 10:26",
+   "id": 22,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "DeepSeek IPO plans; AI equity news, no BTC link."
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph.com",
+   "published": "12-10 06:00",
+   "id": 26,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Daily recap newsletter; no new information."
+  },
+  {
+   "title": "Broadridge pilots stock tokenization for employee shareholders",
+   "summary": "The fintech company plans to extend the pilot to all registered shareholders, allowing them to tokenize their shares without losing ownership or voting rights.",
+   "source": "cointelegraph.com",
+   "published": "12-09 23:10",
+   "id": 34,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": false,
+   "category": "adoption",
+   "reason_fa": "Broadridge equity tokenization pilot; incremental, limited BTC relevance."
+  },
+  {
+   "title": "Bitcoin Fires Back at Cloudflare CEO with “Reported” Widespread Outages",
+   "summary": "&#9654;Bitcoin Magazine\n\nBitcoin Fires Back at Cloudflare CEO with “Reported” Widespread Outages\nLast week Cloudflare CEO Matthew Prince posted \"Yes, we were briefed on something.\nThis post Bitcoin Fires Back at Cloudflare CEO with “Reporte",
+   "source": "bitcoinmagazine.com",
+   "published": "12-09 21:55",
+   "id": 37,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Social media spat over outages; noise, no market impact."
+  }
+ ],
+ "news_features": {
+  "news_n": 40,
+  "news_n_important": 3,
+  "news_pos": 3,
+  "news_neg": 7,
+  "news_weighted": -27.0,
+  "news_weighted_fresh": -14.0,
+  "news_max_importance": 5.0,
+  "news_priced_in_share": 0.675,
+  "news_etf_flows_n": 0,
+  "news_etf_flows_score": 0.0,
+  "news_macro_fed_n": 5,
+  "news_macro_fed_score": -25.0,
+  "news_regulation_n": 10,
+  "news_regulation_score": 6.0,
+  "news_whales_onchain_n": 1,
+  "news_whales_onchain_score": -2.0,
+  "news_exchange_hack_n": 1,
+  "news_exchange_hack_score": 0.0,
+  "news_adoption_n": 2,
+  "news_adoption_score": 0.0,
+  "news_derivatives_n": 1,
+  "news_derivatives_score": 0.0,
+  "news_mining_n": 0,
+  "news_mining_score": 0.0,
+  "news_geopolitics_n": 0,
+  "news_geopolitics_score": 0.0,
+  "news_altcoins_n": 1,
+  "news_altcoins_score": 0.0,
+  "news_other_n": 19,
+  "news_other_score": -6.0
+ },
+ "llm_output": {
+  "bias": "neutral",
+  "confidence": "low",
+  "headline_fa": "BTC is near 48.5K, oversold but under hawkish Fed pressure, and CPI lands at 13:30 UTC (08:30 NY), so expect a volatile open.",
+  "base_case": {
+   "low": 46831,
+   "high": 50435,
+   "probability_pct": 50,
+   "text_fa": "Chop between the previous day low and the Asia high is most likely."
+  },
+  "bull_case": {
+   "trigger": 50435,
+   "targets": [
+    50978,
+    52762
+   ],
+   "invalidation": 48767,
+   "probability_pct": 25,
+   "text_fa": "A hold above the Asia high could squeeze toward the 51K supply."
+  },
+  "bear_case": {
+   "trigger": 47339,
+   "targets": [
+    46831,
+    46191
+   ],
+   "invalidation": 48268,
+   "probability_pct": 25,
+   "text_fa": "A break below the demand zone opens a retest of the prior low."
+  },
+  "open_playbook_fa": "CPI (Core CPI, CPI m/m and y/y) is released at 13:30 UTC, which is 08:30 NY and right before the open, so wait for the first reaction. Watch for a sweep of the London low 47505 or the Asia high 50435 followed by a reclaim.",
+  "trade": {
+   "action": "long",
+   "entry_type": "limit",
+   "entry": 47400,
+   "stop": 46650,
+   "targets": [
+    48767,
+    50435
+   ],
+   "rr": [
+    1.82,
+    4.05
+   ],
+   "risk_pct": 1.58,
+   "rationale_fa": "Buy a dip into the 47339-48268 demand zone with the stop under the prior day low; void if not filled by 16:00 NY."
+  },
+  "key_levels": [
+   {
+    "price": 50978,
+    "type": "resistance",
+    "note_fa": "Double-touch resistance"
+   },
+   {
+    "price": 50435,
+    "type": "other",
+    "note_fa": "Asia high"
+   },
+   {
+    "price": 48767,
+    "type": "resistance",
+    "note_fa": "Nearby swing resistance"
+   },
+   {
+    "price": 47339,
+    "type": "demand",
+    "note_fa": "Demand zone low"
+   },
+   {
+    "price": 46831,
+    "type": "support",
+    "note_fa": "Previous day low"
+   },
+   {
+    "price": 51119,
+    "type": "supply",
+    "note_fa": "Supply zone base"
+   }
+  ],
+  "drivers_fa": [
+   "CPI release at 13:30 UTC with hawkish Fed backdrop",
+   "Daily trend bearish below all EMAs; RSI 31.8 oversold",
+   "Extreme Fear (5) and negative funding allow a squeeze"
+  ],
+  "warnings_fa": [
+   "CPI at 13:30 UTC (08:30 NY): spikes likely",
+   "Directional edge unproven; trust the range, not the bias"
+  ]
+ },
+ "report_text": "<b>₿ 48,465</b> (-3.9%) | ⚪️ Neutral | Confidence low\n<i>BTC is near 48.5K, oversold but under hawkish Fed pressure, and CPI lands at 13:30 UTC (08:30 NY), so expect a volatile open.</i>\n<code>NY open: Thu 10 Dec 14:30 London time</code>\n\n📊 <b>Base range (50%):</b> 46,831 – 50,435\n📈 <b>Above 50,435</b> → 50,978 / 52,762 <i>(invalidation 48,767)</i>\n📉 <b>Below 47,339</b> → 46,831 / 46,191 <i>(invalidation 48,268)</i>\nDaily σ 4.51% | 95% range: 41,355–55,575\n\n💼 <b>Trade idea: 🟢 LONG</b> · limit order\nEntry <b>47,400</b> | Stop <b>46,650</b> (risk 1.58%)\nTargets: 48,767 (1.82R) / 50,435 (4.05R)\n<i>Buy a dip into the 47339-48268 demand zone with the stop under the prior day low; void if not filled by 16:00 NY.</i>\n⏱ valid until 16:00 NY (21:00 London time)\n\n🕗 <b>NY open:</b> CPI (Core CPI, CPI m/m and y/y) is released at 13:30 UTC, which is 08:30 NY and right before the open, so wait for the first reaction. Watch for a sweep of the London low 47505 or the Asia high 50435 followed by a reclaim.\n\n🎯 <b>Levels:</b>\n51,119 · Supply zone base\n50,978 · Double-touch resistance\n50,435 · Asia high\n48,767 · Nearby swing resistance\n47,339 · Demand zone low\n46,831 · Previous day low\n\n⚠️ CPI at 13:30 UTC (08:30 NY): spikes likely\n⚠️ Directional edge unproven; trust the range, not the bias\n📒 Track record (7d): range 14% | bias 43%\n<i>Probabilistic analysis, not financial advice.</i>"
+}

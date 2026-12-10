@@ -1,29 +1,29 @@
-<b>₿ 49,574</b> (+4.7%) | ⚪️ Neutral | Confidence low
-<i>BTC is bouncing into resistance at 50,855 before tonight&#x27;s FOMC, and a range-bound session looks most likely.</i>
-<code>NY open: Wed 09 Dec 14:30 London time</code>
+<b>₿ 48,465</b> (-3.9%) | ⚪️ Neutral | Confidence low
+<i>BTC is near 48.5K, oversold but under hawkish Fed pressure, and CPI lands at 13:30 UTC (08:30 NY), so expect a volatile open.</i>
+<code>NY open: Thu 10 Dec 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 47,990 – 50,855
-📈 <b>Above 50,855</b> → 52,762 / 55,130 <i>(invalidation 48,767)</i>
-📉 <b>Below 48,767</b> → 48,168 / 46,831 <i>(invalidation 49,887)</i>
-Daily σ 4.61% | 95% range: 43,056–56,091
+📊 <b>Base range (50%):</b> 46,831 – 50,435
+📈 <b>Above 50,435</b> → 50,978 / 52,762 <i>(invalidation 48,767)</i>
+📉 <b>Below 47,339</b> → 46,831 / 46,191 <i>(invalidation 48,268)</i>
+Daily σ 4.51% | 95% range: 41,355–55,575
 
-💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>50,855</b> | Stop <b>51,700</b> (risk 1.66%)
-Targets: 48,767 (2.47R) / 48,168 (3.18R)
-<i>Sell a rally into 50,855 resistance, just below untested supply at 51,119, targeting the 48,767 support.</i>
+💼 <b>Trade idea: 🟢 LONG</b> · limit order
+Entry <b>47,400</b> | Stop <b>46,650</b> (risk 1.58%)
+Targets: 48,767 (1.82R) / 50,435 (4.05R)
+<i>Buy a dip into the 47339-48268 demand zone with the stop under the prior day low; void if not filled by 16:00 NY.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the London high at 49,887 or the London low at 47,990 around the open. FOMC is at 19:00 UTC, after the open, so expect choppy and thin positioning into it.
+🕗 <b>NY open:</b> CPI (Core CPI, CPI m/m and y/y) is released at 13:30 UTC, which is 08:30 NY and right before the open, so wait for the first reaction. Watch for a sweep of the London low 47505 or the Asia high 50435 followed by a reclaim.
 
 🎯 <b>Levels:</b>
-51,119 · Supply zone low
-50,855 · Swing resistance
-49,887 · London high
-48,767 · Nearest support
-47,990 · London low
-46,831 · Asia low
+51,119 · Supply zone base
+50,978 · Double-touch resistance
+50,435 · Asia high
+48,767 · Nearby swing resistance
+47,339 · Demand zone low
+46,831 · Previous day low
 
-⚠️ FOMC 19:00 UTC (press conference 19:30); CPI Thu 13:30 UTC.
-⚠️ Bias has no proven edge; the idea is void if not filled by 21:00 UTC.
-📒 Track record (6d): range 17% | bias 50%
+⚠️ CPI at 13:30 UTC (08:30 NY): spikes likely
+⚠️ Directional edge unproven; trust the range, not the bias
+📒 Track record (7d): range 14% | bias 43%
 <i>Probabilistic analysis, not financial advice.</i>
