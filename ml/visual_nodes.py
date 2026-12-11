@@ -4,7 +4,8 @@
 مرحلهٔ ۲ (--final): انتخاب‌ها از data/ml/visual_<coin>_picks.json خوانده می‌شود: هر گره = بازهٔ تاریخ + جهت لگ
    + شروع و پایان لگ. جعبهٔ گره با کندل‌های همان بازه دقیق می‌شود (بالاترین سقف / پایین‌ترین کف).
    تأیید عددی:
-     line: خط 108 در بازهٔ گره تا ۱۵ روز بعد دست‌کم ۵ روز صاف بوده و سطحش داخل جعبه یا ≤ 1 ATR از آن است
+     line: بخشی از خط 108 که ≥۵ روز صاف است، از ۲۰ روز قبل تا ۲۰ روز بعد از گره، در سطح قیمت گره
+           (داخل جعبه یا ≤ 0.5 ATR از لبه) — لازم نیست از درون گره بگذرد
      inside: لبه‌های جعبه دست‌کم ۱۵٪ اندازهٔ لگ از سر و تهِ لگ فاصله دارند
      continued: قیمت بعد از گره دست‌کم ۱ برابر ارتفاع گره در جهت لگ از لبهٔ دور گره جلو رفته
    خروجی: data/ml/visual_<coin>.pdf و visual_<coin>.json
@@ -79,14 +80,17 @@ def confirm(d, a, M, runs, nd):
     p1 = d.high.iloc[w0:w1 + 1].max() if sign == 1 else d.low.iloc[w0:w1 + 1].min()
     size = abs(p1 - p0)
     A = a.iat[j]
+    # خط «حمایت» می‌کند: بخشی صاف (≥۵ روز) در سطح قیمت گره (داخل جعبه یا ≤ 0.5 ATR از لبه‌ها)، از ۲۰ روز قبل
+    # تا ۲۰ روز بعد از گره؛ لازم نیست از درون گره رد شود (اصلاح کاربر روی BNB)
     best = None
     for ra, rb, m in runs:
-        if rb < i or ra > j + 15:
+        if rb < i - 20 or ra > j + 20:
             continue
         gap = 0.0 if lo <= m <= hi else min(abs(m - lo), abs(m - hi)) / A
-        if best is None or gap < best[0]:
-            best = (gap, ra, rb, m)
-    line_ok = best is not None and best[0] <= 1.0
+        dt = 0 if not (rb < i or ra > j) else (i - rb if rb < i else ra - j)
+        if gap <= 0.5 and (best is None or (dt, gap) < (best[4], best[0])):
+            best = (gap, ra, rb, m, dt)
+    line_ok = best is not None
     inside = min(lo, hi) - min(p0, p1) >= 0.15 * size and max(p0, p1) - max(lo, hi) >= 0.15 * size
     far = hi if sign == 1 else lo
     after = d.iloc[j + 1:min(len(d), j + 61)]
@@ -134,8 +138,8 @@ def main():
                 "Picking (by eye): find the leg (a clear one-direction move), then the pause INSIDE it where price\n"
                 "slowed down before continuing; the flat Ichimoku-108 line should sit at or next to the pause.\n\n"
                 "Checks (numbers):\n"
-                "  line      - the 108 line is flat >= 5 days during the pause or up to 15 days after, at a level\n"
-                "              inside the box or within 1 ATR of it\n"
+                "  line      - a flat (>= 5 days) part of the 108 line at the node's price level (inside the box or\n"
+                "              within 0.5 ATR), from 20 days before to 20 days after the node (need not pass through it)\n"
                 "  inside    - the box is at least 15% of the leg away from both ends of the leg\n"
                 "  continued - after the pause price went on in the leg direction by at least one box height\n\n"
                 "Green box = passes all checks. Grey box = fails at least one (failed checks are written on it).\n"

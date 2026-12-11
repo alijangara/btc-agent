@@ -1,0 +1,496 @@
+[
+ {
+  "name": "ADA-1",
+  "dir": "down",
+  "from": "2018-10-11",
+  "to": "2018-11-13",
+  "leg": [
+   "2018-08-01",
+   "2018-12-14"
+  ],
+  "lo": 0.06773,
+  "hi": 0.08547,
+  "line": 0.07281,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P1"
+ },
+ {
+  "name": "ADA-2",
+  "dir": "up",
+  "from": "2019-03-25",
+  "to": "2019-04-01",
+  "leg": [
+   "2019-03-05",
+   "2019-04-03"
+  ],
+  "lo": 0.0562,
+  "hi": 0.07338,
+  "line": 0.067575,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P2 short pause in a fast leg"
+ },
+ {
+  "name": "ADA-3",
+  "dir": "down",
+  "from": "2019-06-30",
+  "to": "2019-07-10",
+  "leg": [
+   "2019-06-26",
+   "2019-07-16"
+  ],
+  "lo": 0.06947,
+  "hi": 0.09077,
+  "line": 0.07836,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P2"
+ },
+ {
+  "name": "ADA-4",
+  "dir": "down",
+  "from": "2019-11-27",
+  "to": "2019-12-14",
+  "leg": [
+   "2019-11-15",
+   "2019-12-17"
+  ],
+  "lo": 0.03512,
+  "hi": 0.04212,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P3"
+ },
+ {
+  "name": "ADA-5",
+  "dir": "up",
+  "from": "2020-01-13",
+  "to": "2020-01-25",
+  "leg": [
+   "2020-01-03",
+   "2020-02-14"
+  ],
+  "lo": 0.0367,
+  "hi": 0.04684,
+  "line": 0.03828,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "P3"
+ },
+ {
+  "name": "ADA-6",
+  "dir": "down",
+  "from": "2020-02-26",
+  "to": "2020-03-08",
+  "leg": [
+   "2020-02-14",
+   "2020-03-13"
+  ],
+  "lo": 0.04232,
+  "hi": 0.05667,
+  "line": 0.051315,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P4"
+ },
+ {
+  "name": "ADA-7",
+  "dir": "up",
+  "from": "2020-04-27",
+  "to": "2020-05-26",
+  "leg": [
+   "2020-03-13",
+   "2020-07-27"
+  ],
+  "lo": 0.0425,
+  "hi": 0.0576,
+  "line": 0.04498,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P4"
+ },
+ {
+  "name": "ADA-8",
+  "dir": "up",
+  "from": "2020-06-02",
+  "to": "2020-06-29",
+  "leg": [
+   "2020-03-13",
+   "2020-07-27"
+  ],
+  "lo": 0.0693,
+  "hi": 0.09039,
+  "line": 0.083285,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P4"
+ },
+ {
+  "name": "ADA-9",
+  "dir": "up",
+  "from": "2020-11-22",
+  "to": "2020-12-28",
+  "leg": [
+   "2020-09-23",
+   "2021-02-27"
+  ],
+  "lo": 0.1123,
+  "hi": 0.183,
+  "line": 0.129225,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "P5"
+ },
+ {
+  "name": "ADA-10",
+  "dir": "up",
+  "from": "2021-01-06",
+  "to": "2021-01-14",
+  "leg": [
+   "2020-09-23",
+   "2021-02-27"
+  ],
+  "lo": 0.2288,
+  "hi": 0.3553,
+  "line": 0.221615,
+  "line_gap_atr": 0.14,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "P5 short pause in a fast leg"
+ },
+ {
+  "name": "ADA-11",
+  "dir": "down",
+  "from": "2021-05-24",
+  "to": "2021-06-10",
+  "leg": [
+   "2021-05-16",
+   "2021-07-20"
+  ],
+  "lo": 1.2476,
+  "hi": 1.8897,
+  "line": 1.5778,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P6"
+ },
+ {
+  "name": "ADA-12",
+  "dir": "up",
+  "from": "2021-08-15",
+  "to": "2021-08-20",
+  "leg": [
+   "2021-07-20",
+   "2021-09-02"
+  ],
+  "lo": 1.87,
+  "hi": 2.5817,
+  "line": 1.9860000000000002,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P7 short pause in a fast leg"
+ },
+ {
+  "name": "ADA-13",
+  "dir": "down",
+  "from": "2021-09-20",
+  "to": "2021-11-10",
+  "leg": [
+   "2021-09-02",
+   "2022-01-24"
+  ],
+  "lo": 1.804,
+  "hi": 2.459,
+  "line": 2.05055,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P7"
+ },
+ {
+  "name": "ADA-14",
+  "dir": "down",
+  "from": "2022-04-27",
+  "to": "2022-05-06",
+  "leg": [
+   "2022-04-04",
+   "2022-05-12"
+  ],
+  "lo": 0.7351,
+  "hi": 0.9058,
+  "line": 0.8324499999999999,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P8"
+ },
+ {
+  "name": "ADA-15",
+  "dir": "up",
+  "from": "2023-01-13",
+  "to": "2023-01-19",
+  "leg": [
+   "2022-12-30",
+   "2023-02-16"
+  ],
+  "lo": 0.3237,
+  "hi": 0.3697,
+  "line": 0.3396,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P9"
+ },
+ {
+  "name": "ADA-16",
+  "dir": "up",
+  "from": "2023-03-20",
+  "to": "2023-04-11",
+  "leg": [
+   "2023-03-10",
+   "2023-04-16"
+  ],
+  "lo": 0.3291,
+  "hi": 0.413,
+  "line": 0.33025,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P10"
+ },
+ {
+  "name": "ADA-17",
+  "dir": "down",
+  "from": "2023-05-03",
+  "to": "2023-06-04",
+  "leg": [
+   "2023-04-16",
+   "2023-06-10"
+  ],
+  "lo": 0.3485,
+  "hi": 0.397,
+  "line": 0.37965,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P10"
+ },
+ {
+  "name": "ADA-18",
+  "dir": "up",
+  "from": "2023-11-07",
+  "to": "2023-12-01",
+  "leg": [
+   "2023-10-19",
+   "2023-12-13"
+  ],
+  "lo": 0.3335,
+  "hi": 0.4095,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "P11"
+ },
+ {
+  "name": "ADA-19",
+  "dir": "up",
+  "from": "2024-02-13",
+  "to": "2024-02-27",
+  "leg": [
+   "2024-01-23",
+   "2024-03-14"
+  ],
+  "lo": 0.5338,
+  "hi": 0.6414,
+  "line": 0.58395,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P12"
+ },
+ {
+  "name": "ADA-20",
+  "dir": "down",
+  "from": "2024-03-19",
+  "to": "2024-04-11",
+  "leg": [
+   "2024-03-14",
+   "2024-07-05"
+  ],
+  "lo": 0.5572,
+  "hi": 0.6837,
+  "line": 0.62905,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P12"
+ },
+ {
+  "name": "ADA-21",
+  "dir": "up",
+  "from": "2024-11-13",
+  "to": "2024-11-17",
+  "leg": [
+   "2024-11-04",
+   "2024-12-03"
+  ],
+  "lo": 0.5192,
+  "hi": 0.8193,
+  "line": 0.7287999999999999,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P13 short pause in a fast leg"
+ },
+ {
+  "name": "ADA-22",
+  "dir": "up",
+  "from": "2025-07-10",
+  "to": "2025-07-16",
+  "leg": [
+   "2025-06-22",
+   "2025-07-21"
+  ],
+  "lo": 0.6173,
+  "hi": 0.7849,
+  "line": 0.6871499999999999,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P14"
+ },
+ {
+  "name": "ADA-23",
+  "dir": "down",
+  "from": "2025-10-11",
+  "to": "2025-10-30",
+  "leg": [
+   "2025-10-06",
+   "2025-11-21"
+  ],
+  "lo": 0.5864,
+  "hi": 0.736,
+  "line": 0.6465000000000001,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P15"
+ },
+ {
+  "name": "ADA-24",
+  "dir": "down",
+  "from": "2026-05-18",
+  "to": "2026-06-01",
+  "leg": [
+   "2026-05-11",
+   "2026-06-08"
+  ],
+  "lo": 0.2254,
+  "hi": 0.2546,
+  "line": 0.2311,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P16"
+ },
+ {
+  "name": "ADA-25",
+  "dir": "up",
+  "from": "2026-08-22",
+  "to": "2026-09-18",
+  "leg": [
+   "2026-08-17",
+   "2026-10-05"
+  ],
+  "lo": 0.1894,
+  "hi": 0.2584,
+  "line": 0.21345,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P17"
+ },
+ {
+  "name": "ADA-26",
+  "dir": "down",
+  "from": "2026-10-14",
+  "to": "2026-10-25",
+  "leg": [
+   "2026-10-05",
+   "2026-12-03"
+  ],
+  "lo": 0.2005,
+  "hi": 0.2391,
+  "line": 0.21785,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P17"
+ }
+]
