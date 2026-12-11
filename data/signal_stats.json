@@ -1,33 +1,33 @@
 {
   "trend": {
-    "n": 7,
-    "hits": 4,
-    "hit_rate_pct": 57.1
+    "n": 8,
+    "hits": 5,
+    "hit_rate_pct": 62.5
   },
   "momentum": {
-    "n": 6,
-    "hits": 3,
-    "hit_rate_pct": 50.0
-  },
-  "fear_greed": {
     "n": 7,
     "hits": 3,
     "hit_rate_pct": 42.9
   },
-  "dxy": {
-    "n": 5,
+  "fear_greed": {
+    "n": 8,
     "hits": 3,
-    "hit_rate_pct": 60.0
+    "hit_rate_pct": 37.5
+  },
+  "dxy": {
+    "n": 6,
+    "hits": 3,
+    "hit_rate_pct": 50.0
   },
   "nasdaq": {
-    "n": 7,
-    "hits": 5,
-    "hit_rate_pct": 71.4
+    "n": 8,
+    "hits": 6,
+    "hit_rate_pct": 75.0
   },
   "coinbase_premium": {
-    "n": 7,
-    "hits": 4,
-    "hit_rate_pct": 57.1
+    "n": 8,
+    "hits": 5,
+    "hit_rate_pct": 62.5
   },
   "open_interest": {
     "n": 2,

@@ -1,29 +1,29 @@
-<b>₿ 48,465</b> (-3.9%) | ⚪️ Neutral | Confidence low
-<i>BTC is near 48.5K, oversold but under hawkish Fed pressure, and CPI lands at 13:30 UTC (08:30 NY), so expect a volatile open.</i>
-<code>NY open: Thu 10 Dec 14:30 London time</code>
+<b>₿ 46,762</b> (-0.3%) | 🔴 Bearish | Confidence low
+<i>BTC sits near 46.8k in a downtrend, so a range between 46.2k and 48.2k is most likely, with a slight bearish lean.</i>
+<code>NY open: Fri 11 Dec 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 46,831 – 50,435
-📈 <b>Above 50,435</b> → 50,978 / 52,762 <i>(invalidation 48,767)</i>
-📉 <b>Below 47,339</b> → 46,831 / 46,191 <i>(invalidation 48,268)</i>
-Daily σ 4.51% | 95% range: 41,355–55,575
+📊 <b>Base range (45%):</b> 46,191 – 48,168
+📈 <b>Above 48,168</b> → 48,767 / 50,978 <i>(invalidation 47,141)</i>
+📉 <b>Below 46,191</b> → 44,505 / 42,599 <i>(invalidation 47,141)</i>
+Daily σ 4.19% | 95% range: 41,568–51,956
 
-💼 <b>Trade idea: 🟢 LONG</b> · limit order
-Entry <b>47,400</b> | Stop <b>46,650</b> (risk 1.58%)
-Targets: 48,767 (1.82R) / 50,435 (4.05R)
-<i>Buy a dip into the 47339-48268 demand zone with the stop under the prior day low; void if not filled by 16:00 NY.</i>
+💼 <b>Trade idea: 🔴 SHORT</b> · limit order
+Entry <b>48,168</b> | Stop <b>48,900</b> (risk 1.52%)
+Targets: 46,266 (2.6R) / 44,505 (5.0R)
+<i>Selling a rally into 48,168 resistance in a bearish trend gives reward:risk of about 2.6 with a stop above 48,767; the idea is void if not filled by 16:00 NY.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> CPI (Core CPI, CPI m/m and y/y) is released at 13:30 UTC, which is 08:30 NY and right before the open, so wait for the first reaction. Watch for a sweep of the London low 47505 or the Asia high 50435 followed by a reclaim.
+🕗 <b>NY open:</b> Watch for a sweep of the London high (47,141) or low (46,266) and whether it gets reclaimed. No major data is due at 08:30 NY, and Waller speaks at 19:00 UTC.
 
 🎯 <b>Levels:</b>
-51,119 · Supply zone base
 50,978 · Double-touch resistance
-50,435 · Asia high
-48,767 · Nearby swing resistance
-47,339 · Demand zone low
-46,831 · Previous day low
+48,168 · Nearest resistance, trade entry
+47,141 · London high so far
+46,266 · London low, Asia low
+46,191 · Key swing support
+44,505 · 30-day volume POC
 
-⚠️ CPI at 13:30 UTC (08:30 NY): spikes likely
-⚠️ Directional edge unproven; trust the range, not the bias
-📒 Track record (7d): range 14% | bias 43%
+⚠️ Directional signals have shown no proven edge; the bias is weak.
+⚠️ Waller speaks 19:00 UTC; the track record is weak.
+📒 Track record (8d): range 12% | bias 38% | 1 trades: win 100%, avg R +2.47
 <i>Probabilistic analysis, not financial advice.</i>
