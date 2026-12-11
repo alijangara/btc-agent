@@ -1,0 +1,12 @@
+[
+ {"from":"2018-06-26 20:00","to":"2018-06-28 22:00","dir":"down","note":"W1"},
+ {"from":"2018-08-02 18:00","to":"2018-08-07 18:00","dir":"down","note":"W2/W3"},
+ {"from":"2018-08-09 12:00","to":"2018-08-11 02:00","dir":"down","note":"W3"},
+ {"from":"2020-07-16 10:00","to":"2020-07-24 20:00","dir":"up","note":"W4"},
+ {"from":"2020-08-19 08:00","to":"2020-08-21 12:00","dir":"down","note":"W5"},
+ {"from":"2020-08-22 00:00","to":"2020-08-25 10:00","dir":"down","note":"W5"},
+ {"from":"2020-11-21 16:00","to":"2020-11-22 06:00","dir":"up","note":"W7 short pause in a fast rally"},
+ {"from":"2026-12-05 19:00","to":"2026-12-06 10:00","dir":"up","note":"RECENT pause in the bounce"},
+ {"from":"2026-12-06 18:00","to":"2026-12-10 18:00","dir":"?","note":"RECENT range under the daily resistance"},
+ {"from":"2026-12-10 20:00","to":"2026-12-11 18:00","dir":"?","note":"RECENT pause price is in now (still forming)"}
+]

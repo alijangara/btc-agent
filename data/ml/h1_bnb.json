@@ -1,0 +1,192 @@
+[
+ {
+  "name": "BNB-h1",
+  "from": "2021-04-09 18:00",
+  "to": "2021-04-10 20:00",
+  "lo": 434.7104,
+  "hi": 487.4062,
+  "line_ok": false,
+  "line": null,
+  "note": "W1 pause in the Apr-2021 rally"
+ },
+ {
+  "name": "BNB-h2",
+  "from": "2021-04-19 08:00",
+  "to": "2021-04-20 14:00",
+  "lo": 470.207,
+  "hi": 541.5465,
+  "line_ok": true,
+  "line": 492.45,
+  "note": "W1 pause after the 18 Apr dip"
+ },
+ {
+  "name": "BNB-h3",
+  "from": "2021-08-20 22:00",
+  "to": "2021-08-22 18:00",
+  "lo": 437.77,
+  "hi": 460.0,
+  "line_ok": true,
+  "line": 448.805,
+  "note": "W2"
+ },
+ {
+  "name": "BNB-h4",
+  "from": "2021-08-24 06:00",
+  "to": "2021-08-25 22:00",
+  "lo": 461.12,
+  "hi": 507.0,
+  "line_ok": true,
+  "line": 465.775,
+  "note": "W2"
+ },
+ {
+  "name": "BNB-h5",
+  "from": "2021-10-14 06:00",
+  "to": "2021-10-18 12:00",
+  "lo": 423.0,
+  "hi": 484.7,
+  "line_ok": true,
+  "line": 435.95,
+  "note": "W4"
+ },
+ {
+  "name": "BNB-h6",
+  "from": "2021-10-21 18:00",
+  "to": "2021-10-27 06:00",
+  "lo": 467.8,
+  "hi": 498.0,
+  "line_ok": true,
+  "line": 480.04999999999995,
+  "note": "W4"
+ },
+ {
+  "name": "BNB-h7",
+  "from": "2021-10-27 08:00",
+  "to": "2021-10-28 14:00",
+  "lo": 435.3,
+  "hi": 485.0,
+  "line_ok": true,
+  "line": 462.55,
+  "note": "W4 pause after the dip"
+ },
+ {
+  "name": "BNB-h8",
+  "from": "2022-01-06 00:00",
+  "to": "2022-01-07 08:00",
+  "lo": 437.5,
+  "hi": 481.3,
+  "line_ok": false,
+  "line": null,
+  "note": "W5"
+ },
+ {
+  "name": "BNB-h9",
+  "from": "2022-01-07 12:00",
+  "to": "2022-01-08 12:00",
+  "lo": 438.2,
+  "hi": 459.7,
+  "line_ok": false,
+  "line": null,
+  "note": "W5"
+ },
+ {
+  "name": "BNB-h10",
+  "from": "2022-01-12 12:00",
+  "to": "2022-01-14 12:00",
+  "lo": 466.5,
+  "hi": 490.0,
+  "line_ok": false,
+  "line": null,
+  "note": "W5"
+ },
+ {
+  "name": "BNB-h11",
+  "from": "2022-01-17 08:00",
+  "to": "2022-01-20 18:00",
+  "lo": 453.7,
+  "hi": 485.8,
+  "line_ok": true,
+  "line": 483.15,
+  "note": "W5"
+ },
+ {
+  "name": "BNB-h12",
+  "from": "2022-03-28 00:00",
+  "to": "2022-03-31 12:00",
+  "lo": 425.5,
+  "hi": 452.3,
+  "line_ok": true,
+  "line": 430.1,
+  "note": "W7"
+ },
+ {
+  "name": "BNB-h13",
+  "from": "2022-04-07 00:00",
+  "to": "2022-04-10 20:00",
+  "lo": 416.2,
+  "hi": 450.0,
+  "line_ok": true,
+  "line": 438.1,
+  "note": "W8"
+ },
+ {
+  "name": "BNB-h14",
+  "from": "2024-03-07 14:00",
+  "to": "2024-03-08 08:00",
+  "lo": 440.9,
+  "hi": 477.2,
+  "line_ok": false,
+  "line": null,
+  "note": "W9 fast rally"
+ },
+ {
+  "name": "BNB-h15",
+  "from": "2024-03-08 16:00",
+  "to": "2024-03-10 08:00",
+  "lo": 462.5,
+  "hi": 514.2,
+  "line_ok": true,
+  "line": 461.55,
+  "note": "W9 fast rally"
+ },
+ {
+  "name": "BNB-h16",
+  "from": "2024-08-05 22:00",
+  "to": "2024-08-08 08:00",
+  "lo": 463.1,
+  "hi": 497.7,
+  "line_ok": true,
+  "line": 488.85,
+  "note": "W11 after the 5 Aug crash"
+ },
+ {
+  "name": "BNB-h17",
+  "from": "2024-09-07 00:00",
+  "to": "2024-09-10 00:00",
+  "lo": 482.9,
+  "hi": 525.7,
+  "line_ok": true,
+  "line": 504.85,
+  "note": "W12"
+ },
+ {
+  "name": "BNB-h18",
+  "from": "2026-12-04 05:00",
+  "to": "2026-12-04 15:00",
+  "lo": 494.1,
+  "hi": 516.47,
+  "line_ok": false,
+  "line": null,
+  "note": "RECENT pause in the 4 Dec drop"
+ },
+ {
+  "name": "BNB-h19",
+  "from": "2026-12-07 12:00",
+  "to": "2026-12-11 18:00",
+  "lo": 433.1,
+  "hi": 467.0,
+  "line_ok": true,
+  "line": 463.91499999999996,
+  "note": "RECENT range price is in now (still forming)"
+ }
+]
