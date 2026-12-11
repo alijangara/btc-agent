@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-10 close",
+ "BNBUSDT": [
+  {
+   "role": "R",
+   "name": "BNB R: 2026-11 pause",
+   "from": "2026-11-15",
+   "to": "2026-12-02",
+   "dir": "down",
+   "leg": [
+    "2026-10-04",
+    "2026-12-04"
+   ],
+   "note": "pause inside the Oct-Dec 2026 drop; the flat 108 line (604) now sits on its top"
+  },
+  {
+   "role": "S",
+   "name": "BNB S: 2024-03 pause",
+   "from": "2024-02-26",
+   "to": "2024-03-04",
+   "dir": "up",
+   "leg": [
+    "2023-10-10",
+    "2024-03-14"
+   ],
+   "note": "pause inside the 2024 rally; flat 108 line 435 just above it (Mar 2024); the 4 Dec 2026 crash low (399) stopped inside it"
+  }
+ ],
+ "ADAUSDT": [
+  {
+   "role": "R",
+   "name": "ADA R: 2026-11 pause",
+   "from": "2026-11-15",
+   "to": "2026-12-02",
+   "dir": "down",
+   "leg": [
+    "2026-10-05",
+    "2026-12-04"
+   ],
+   "note": "pause inside the Oct-Dec 2026 drop; same price zone as the Dec 2020 node (ADA-9), whose flat 108 line was 0.129 (2020 node ADA-9: bodies 0.133-0.176, flat 108 line 0.129)"
+  },
+  {
+   "role": "S",
+   "name": "ADA S: 2020-10/11 base",
+   "from": "2020-10-01",
+   "to": "2020-11-19",
+   "dir": "up",
+   "leg": [
+    "2020-09-23",
+    "2021-02-27"
+   ],
+   "note": "pause inside the 2020-21 rally; flat 108 line 0.114-0.115 on its top; the 4 Dec 2026 crash low (0.110) stopped at its top"
+  }
+ ]
+}
