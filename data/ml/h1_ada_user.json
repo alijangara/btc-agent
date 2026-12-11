@@ -1,0 +1,81 @@
+{
+ "loops": [
+  {
+   "page": 2,
+   "sym": "ADAUSDT",
+   "from": "2018-06-21 20:10",
+   "to": "2018-06-23 02:12",
+   "lo": 0.14380060211876913,
+   "hi": 0.14981195343568912
+  },
+  {
+   "page": 4,
+   "sym": "ADAUSDT",
+   "from": "2018-08-12 20:34",
+   "to": "2018-08-14 15:47",
+   "lo": 0.10036647218102338,
+   "hi": 0.10815582881703235
+  },
+  {
+   "page": 4,
+   "sym": "ADAUSDT",
+   "from": "2018-08-27 07:18",
+   "to": "2018-08-28 08:30",
+   "lo": 0.09443978778406001,
+   "hi": 0.09884246762180422
+  },
+  {
+   "page": 5,
+   "sym": "ADAUSDT",
+   "from": "2020-07-24 20:39",
+   "to": "2020-07-26 03:00",
+   "lo": 0.13000045419304324,
+   "hi": 0.13999094119587674
+  },
+  {
+   "page": 5,
+   "sym": "ADAUSDT",
+   "from": "2020-07-06 06:38",
+   "to": "2020-07-08 06:59",
+   "lo": 0.10299227322775603,
+   "hi": 0.1189093203170162
+  },
+  {
+   "page": 8,
+   "sym": "ADAUSDT",
+   "from": "2020-11-20 11:38",
+   "to": "2020-11-22 21:12",
+   "lo": 0.11757178008868054,
+   "hi": 0.1388520492905306
+  }
+ ],
+ "marks": [
+  {
+   "page": 4,
+   "kind": "check",
+   "node": "ADA-h2",
+   "dist_px": 107
+  },
+  {
+   "page": 6,
+   "kind": "check",
+   "node": "ADA-h6",
+   "dist_px": 46
+  },
+  {
+   "page": 7,
+   "kind": "check",
+   "node": null,
+   "dist_px": null
+  }
+ ],
+ "review": {
+  "ticked": [
+   "ADA-h2",
+   "ADA-h6",
+   "ADA-h7"
+  ],
+  "note": "ADA-h7 enlarged to ~0.117-0.140; all gold (strict) nodes were ticked; other grey nodes left unmarked; circles = missed nodes: short (median ~12-18h) pauses inside fast legs, often inside the daily S/R zones too",
+  "read_by": "eye + digitizer (MIN_HOLE=200)"
+ }
+}

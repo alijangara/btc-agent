@@ -143,6 +143,7 @@ def main():
     for k, nd in enumerate(nodes, 1):
         nd["name"] = f"{coin.upper()}-h{k}"
     t = h.index
+    meta = []
     with PdfPages(OUT / f"h1_{coin}.pdf") as pp:
         fig, ax = plt.subplots(figsize=(11.7, 8.3))
         ax.axis("off")
@@ -183,6 +184,9 @@ def main():
                             color="black" if nd["confirmed"] else "dimgrey")
             fig.tight_layout()
             pp.savefig(fig)
+            b = ax.get_position()
+            meta.append({"page": k + 1, "sym": sym, "xlim": list(ax.get_xlim()), "ylim": list(ax.get_ylim()),
+                         "pos": [b.x0, b.y0, b.x1, b.y1]})
             plt.close(fig)
         # خلاصه: همهٔ گره‌ها روی یک محور + چند گره هر سطح قیمت را پوشانده (سطح‌های هم‌راستا)
         fig, (ax, axh) = plt.subplots(1, 2, figsize=(16.5, 8.3), gridspec_kw={"width_ratios": [4, 1]}, sharey=True)
@@ -216,6 +220,7 @@ def main():
         fig.tight_layout()
         pp.savefig(fig)
         plt.close(fig)
+    (OUT / f"h1_{coin}_pages.json").write_text(json.dumps(meta))
     grid = np.linspace(S["lo"], R["hi"], 400)
     cnt = np.array([sum(n["lo"] <= g <= n["hi"] for n in nodes if n["confirmed"]) for g in grid])
     print("aligned levels:", [(round(a_, 4), round(b_, 4)) for a_, b_ in levels(grid, cnt)], "max", cnt.max())

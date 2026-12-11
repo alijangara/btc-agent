@@ -18,6 +18,8 @@ from skimage.morphology import skeletonize
 
 from .digitize_ichi2 import W, H, junctions, to_data, to_px
 
+MIN_HOLE = int(__import__('os').environ.get('MIN_HOLE', 1500))
+
 
 def overlays(pdf):
     tmp = Path(tempfile.mkdtemp())
@@ -52,7 +54,7 @@ def main():
         bxs = []
         for h in range(1, nh + 1):
             ys, xs = np.nonzero(holes == h)
-            if len(xs) >= 1500:
+            if len(xs) >= MIN_HOLE:
                 bxs.append([xs.min(), ys.min(), xs.max(), ys.max()])
         merged = True
         while merged:
@@ -69,8 +71,8 @@ def main():
                     break
         for x0, y0, x1, y1 in bxs:
             (t0, p_hi), (t1, p_lo) = to_data(meta, x0, y0), to_data(meta, x1, y1)
-            res["loops"].append({"page": page, "sym": meta["sym"], "from": str(num2date(t0).date()),
-                                 "to": str(num2date(t1).date()), "lo": p_lo, "hi": p_hi})
+            res["loops"].append({"page": page, "sym": meta["sym"], "from": num2date(t0).strftime("%Y-%m-%d %H:%M"),
+                                 "to": num2date(t1).strftime("%Y-%m-%d %H:%M"), "lo": p_lo, "hi": p_hi})
         lab, n = ndi.label(dil)
         for c in range(1, n + 1):
             comp = lab == c
