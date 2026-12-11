@@ -104,6 +104,7 @@ def find_nodes(d, a, M):
 
 def main():
     key = {}
+    meta = []
     with PdfPages(OUT / "ichi_nodes2.pdf") as pdf:
         fig, ax = plt.subplots(figsize=(11.7, 8.3))
         ax.axis("off")
@@ -155,9 +156,13 @@ def main():
                           "(thick = flat part confirming a node) | gold = node left upward, pink = left downward")
                 fig.tight_layout()
                 pdf.savefig(fig)
+                b = ax.get_position()
+                meta.append({"page": len(meta) + 2, "sym": sym, "xlim": list(ax.get_xlim()), "ylim": list(ax.get_ylim()),
+                             "pos": [b.x0, b.y0, b.x1, b.y1]})
                 plt.close(fig)
             print(sym, len(nodes), "nodes")
     (OUT / "ichi_nodes2.json").write_text(json.dumps(key, indent=1))
+    (OUT / "ichi_nodes2_pages.json").write_text(json.dumps(meta))
 
 
 if __name__ == "__main__":
