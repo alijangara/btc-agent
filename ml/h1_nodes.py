@@ -95,7 +95,27 @@ def confirm(h, a, runs, nd):
         dt = 0 if not (rb < i or ra > j) else (i - rb if rb < i else ra - j)
         if gap <= 0.5 and (best is None or (dt, gap) < (best[4], best[0])):
             best = (gap, ra, rb, m, dt)
-    return {**nd, "i": int(i), "j": int(j), "lo": lo, "hi": hi, "line_ok": best is not None,
+    # حالت سخت‌گیرانه (مثل روزانه): لگ خودکار = دورترین نقطهٔ مخالف در LEG_H کندل قبل و دورترین نقطه در جهت گره
+    # در LEG_H کندل بعد؛ inside = جعبه دست‌کم ۱۵٪ لگ از دو سر آن فاصله دارد؛ continued = بعد از گره دست‌کم یک
+    # ارتفاع گره در جهت لگ ادامه داده. گره در حال شکل‌گیری (هنوز تمام نشده) = continued غلط.
+    LEG_H = 72
+    sign = {"up": 1, "down": -1}.get(nd.get("dir"))
+    if sign is None:
+        c0 = h.close.iat[max(0, i - 24)]
+        sign = -1 if h.close.iat[i] < c0 else 1
+    pre = h.iloc[max(0, i - LEG_H):i]
+    post = h.iloc[j + 1:j + 1 + LEG_H]
+    p0 = (pre.low.min() if sign == 1 else pre.high.max()) if len(pre) else (lo if sign == 1 else hi)
+    p1 = (post.high.max() if sign == 1 else post.low.min()) if len(post) else (hi if sign == 1 else lo)
+    size = abs(p1 - p0)
+    inside = size > 0 and min(lo, hi) - min(p0, p1) >= 0.15 * size and max(p0, p1) - max(lo, hi) >= 0.15 * size
+    far = hi if sign == 1 else lo
+    forming = j >= len(h) - 3
+    continued = (not forming) and sign * (p1 - far) >= (hi - lo)
+    line_ok = best is not None
+    return {**nd, "i": int(i), "j": int(j), "lo": lo, "hi": hi, "line_ok": line_ok, "dir_used": "up" if sign == 1 else "down",
+            "inside": bool(inside), "continued": bool(continued), "forming": bool(forming),
+            "confirmed": bool(line_ok and inside and continued),
             "line": None if best is None else float(best[3]), "flat": None if best is None else [int(best[1]), int(best[2])]}
 
 
@@ -132,34 +152,44 @@ def main():
                 "Nodes picked by eye on 1h (pause inside a leg), recent ones first, then every past period when price\n"
                 "traded in this range. Check: a flat (>= 5 candles) part of the 1h Ichimoku-108 line at the node's level\n"
                 "(inside the box or within 0.5 ATR), from 20 candles before to 20 after.\n"
-                "Gold box = passes the line check, grey = does not. Thick blue = the flat line used.\n\n"
+                "STRICT mode (same three checks as the daily nodes): line + inside the leg (box >= 15% of the leg from both\n"
+                "ends; leg = farthest opposite extreme in the 72 candles before and farthest extreme in the 72 after) +\n"
+                "continued (price went on >= one box height beyond the node). Gold = passes all; dark grey dashed =\n"
+                "fails at least one (named on the box); a node still forming counts as grey.\n"
+                "Thick blue = the flat line used. Aligned levels on the last page use gold nodes only.\n\n"
                 "Last page: all nodes on one price axis, to see which levels line up over time.\n\n"
                 "Please: tick right nodes, cross wrong ones, circle missed ones.", va="top", fontsize=11)
         pp.savefig(fig)
         plt.close(fig)
         for k, (a0, b0) in enumerate(wins, 1):
             fig, ax = plt.subplots(figsize=(16.5, 8.3))
-            draw(ax, h, M, R, S, a0, b0, f"{sym} 1h W{k} {a0.date()}..{b0.date()} | gold = node (line ok), grey = "
-                                         "no flat line at its level | thick blue = flat 108 line")
+            draw(ax, h, M, R, S, a0, b0, f"{sym} 1h W{k} {a0.date()}..{b0.date()} | STRICT: gold = passes line + inside + continued, "
+                                         "grey = fails (reason on box) | thick blue = flat 108 line")
             for nd in nodes:
                 if t[nd["j"]] < a0 or t[nd["i"]] > b0:
                     continue
                 x0, x1 = t[nd["i"]] - pd.Timedelta("30min"), t[nd["j"]] + pd.Timedelta("30min")
                 ax.add_patch(Rectangle((x0, nd["lo"]), x1 - x0, nd["hi"] - nd["lo"],
-                                       color="gold" if nd["line_ok"] else "grey", alpha=.5, zorder=2))
+                                       color="gold" if nd["confirmed"] else "dimgrey", alpha=.55 if nd["confirmed"] else .45,
+                                       zorder=2, ec="black" if not nd["confirmed"] else None, ls="--", lw=.8))
                 if nd["flat"]:
                     ax.plot([t[nd["flat"][0]], t[nd["flat"][1]]], [nd["line"]] * 2, color="#2962FF", lw=3.2, alpha=.8)
-                ax.annotate(nd["name"], (x0, nd["hi"]), fontsize=8, fontweight="bold", xytext=(0, 3),
-                            textcoords="offset points")
+                fails = [k for k, v in (("line", nd["line_ok"]), ("inside", nd["inside"]),
+                                         ("continued", nd["continued"])) if not v]
+                if nd["forming"]:
+                    fails = ["forming"] + [f for f in fails if f != "continued"]
+                ax.annotate(nd["name"] + ("" if nd["confirmed"] else " (" + ", ".join(fails) + ")"), (x0, nd["hi"]),
+                            fontsize=8, fontweight="bold", xytext=(0, 3), textcoords="offset points",
+                            color="black" if nd["confirmed"] else "dimgrey")
             fig.tight_layout()
             pp.savefig(fig)
             plt.close(fig)
         # خلاصه: همهٔ گره‌ها روی یک محور + چند گره هر سطح قیمت را پوشانده (سطح‌های هم‌راستا)
         fig, (ax, axh) = plt.subplots(1, 2, figsize=(16.5, 8.3), gridspec_kw={"width_ratios": [4, 1]}, sharey=True)
         grid = np.linspace(S["lo"], R["hi"], 400)
-        cnt = np.array([sum(n["lo"] <= g <= n["hi"] for n in nodes) for g in grid])
+        cnt = np.array([sum(n["lo"] <= g <= n["hi"] for n in nodes if n["confirmed"]) for g in grid])
         axh.barh(grid, cnt, height=grid[1] - grid[0], color="goldenrod")
-        axh.set_title("nodes covering each price", fontsize=8)
+        axh.set_title("gold (confirmed) nodes covering each price", fontsize=8)
         axh.grid(alpha=.25)
         for g0, g1 in levels(grid, cnt):
             for a_ in (ax, axh):
@@ -168,10 +198,11 @@ def main():
         for nd in nodes:
             y = t[nd["i"]].year + t[nd["i"]].dayofyear / 366
             ax.add_patch(Rectangle((y - .02, nd["lo"]), .04, nd["hi"] - nd["lo"],
-                                   color="gold" if nd["line_ok"] else "grey", alpha=.7))
+                                   color="gold" if nd["confirmed"] else "grey", alpha=.7))
             ax.annotate(nd["name"].split("-")[1], (y, nd["hi"]), fontsize=7, ha="center", xytext=(0, 2),
                         textcoords="offset points")
-            ax.axhspan(nd["lo"], nd["hi"], color="gold" if nd["line_ok"] else "grey", alpha=.05)
+            if nd["confirmed"]:
+                ax.axhspan(nd["lo"], nd["hi"], color="gold", alpha=.05)
         for nd, c in ((R, "tomato"), (S, "mediumseagreen")):
             ax.axhspan(nd["lo"], nd["hi"], color=c, alpha=.15)
         yrs = [t[n["i"]].year + t[n["i"]].dayofyear / 366 for n in nodes]
@@ -186,12 +217,14 @@ def main():
         pp.savefig(fig)
         plt.close(fig)
     grid = np.linspace(S["lo"], R["hi"], 400)
-    cnt = np.array([sum(n["lo"] <= g <= n["hi"] for n in nodes) for g in grid])
+    cnt = np.array([sum(n["lo"] <= g <= n["hi"] for n in nodes if n["confirmed"]) for g in grid])
     print("aligned levels:", [(round(a_, 4), round(b_, 4)) for a_, b_ in levels(grid, cnt)], "max", cnt.max())
-    keep = ["name", "from", "to", "lo", "hi", "line_ok", "line", "note"]
+    keep = ["name", "from", "to", "dir_used", "lo", "hi", "line_ok", "inside", "continued", "forming", "confirmed",
+            "line", "note"]
     (OUT / f"h1_{coin}.json").write_text(json.dumps([{k: n.get(k) for k in keep} for n in nodes], indent=1))
     for n in nodes:
-        print(n["name"], n["from"], n["to"], f"{n['lo']:.4g}-{n['hi']:.4g}", "line", n["line_ok"])
+        print(n["name"], n["from"], n["to"], n["dir_used"], f"{n['lo']:.4g}-{n['hi']:.4g}", "line", n["line_ok"],
+              "inside", n["inside"], "cont", n["continued"], "forming" if n["forming"] else "", "OK" if n["confirmed"] else "grey")
 
 
 if __name__ == "__main__":
