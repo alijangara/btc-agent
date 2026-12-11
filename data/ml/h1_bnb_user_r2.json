@@ -1,0 +1,411 @@
+{
+ "loops": [
+  {
+   "page": 2,
+   "sym": "BNBUSDT",
+   "from": "2021-04-20 02:49",
+   "to": "2021-04-21 12:42",
+   "lo": 517.0426513780696,
+   "hi": 541.4419559920472
+  },
+  {
+   "page": 4,
+   "sym": "BNBUSDT",
+   "from": "2021-09-06 09:24",
+   "to": "2021-09-08 15:13",
+   "lo": 457.8273876663416,
+   "hi": 484.63221798909166
+  },
+  {
+   "page": 7,
+   "sym": "BNBUSDT",
+   "from": "2022-02-08 06:13",
+   "to": "2022-02-08 14:13",
+   "lo": 422.18254915131985,
+   "hi": 428.88354590030474
+  },
+  {
+   "page": 10,
+   "sym": "BNBUSDT",
+   "from": "2024-03-07 14:33",
+   "to": "2024-03-10 15:17",
+   "lo": 461.54093648693384,
+   "hi": 499.3464524272727
+  },
+  {
+   "page": 11,
+   "sym": "BNBUSDT",
+   "from": "2024-07-03 03:30",
+   "to": "2024-07-04 07:10",
+   "lo": 547.6246619555226,
+   "hi": 569.3361191156966
+  },
+  {
+   "page": 11,
+   "sym": "BNBUSDT",
+   "from": "2024-07-03 23:29",
+   "to": "2024-07-05 06:43",
+   "lo": 516.5317109607055,
+   "hi": 541.727722973747
+  },
+  {
+   "page": 12,
+   "sym": "BNBUSDT",
+   "from": "2024-08-04 11:52",
+   "to": "2024-08-05 05:28",
+   "lo": 489.7251357504141,
+   "hi": 510.3648550989316
+  },
+  {
+   "page": 12,
+   "sym": "BNBUSDT",
+   "from": "2024-08-08 15:47",
+   "to": "2024-08-08 20:57",
+   "lo": 500.1790195762867,
+   "hi": 509.56071018924916
+  },
+  {
+   "page": 13,
+   "sym": "BNBUSDT",
+   "from": "2024-09-16 00:38",
+   "to": "2024-09-16 14:35",
+   "lo": 542.5306514862316,
+   "hi": 551.6442937959666
+  },
+  {
+   "page": 13,
+   "sym": "BNBUSDT",
+   "from": "2024-09-11 13:59",
+   "to": "2024-09-12 01:27",
+   "lo": 529.1282363248566,
+   "hi": 535.5613956023167
+  },
+  {
+   "page": 13,
+   "sym": "BNBUSDT",
+   "from": "2024-09-03 15:37",
+   "to": "2024-09-03 22:35",
+   "lo": 518.9424008022116,
+   "hi": 525.3755600796717
+  }
+ ],
+ "marks": [
+  {
+   "page": 2,
+   "kind": "check",
+   "node": "BNB-h4",
+   "dist_px": 0
+  },
+  {
+   "page": 2,
+   "kind": "check",
+   "node": "BNB-h3",
+   "dist_px": 24
+  },
+  {
+   "page": 2,
+   "kind": "check",
+   "node": "BNB-h2",
+   "dist_px": 39
+  },
+  {
+   "page": 2,
+   "kind": "check",
+   "node": "BNB-h1",
+   "dist_px": 44
+  },
+  {
+   "page": 3,
+   "kind": "X",
+   "node": "BNB-h5",
+   "dist_px": 17
+  },
+  {
+   "page": 5,
+   "kind": "check",
+   "node": "BNB-h10",
+   "dist_px": 51
+  },
+  {
+   "page": 5,
+   "kind": "check",
+   "node": "BNB-h9",
+   "dist_px": 37
+  },
+  {
+   "page": 5,
+   "kind": "check",
+   "node": "BNB-h8",
+   "dist_px": 40
+  },
+  {
+   "page": 6,
+   "kind": "X",
+   "node": "BNB-h13",
+   "dist_px": 83
+  },
+  {
+   "page": 6,
+   "kind": "check",
+   "node": "BNB-h14",
+   "dist_px": 25
+  },
+  {
+   "page": 6,
+   "kind": "check",
+   "node": "BNB-h11",
+   "dist_px": 47
+  },
+  {
+   "page": 6,
+   "kind": "check",
+   "node": "BNB-h12",
+   "dist_px": 43
+  },
+  {
+   "page": 6,
+   "kind": "check",
+   "node": "BNB-h15",
+   "dist_px": 15
+  },
+  {
+   "page": 7,
+   "kind": "X",
+   "node": "BNB-h17",
+   "dist_px": 45
+  },
+  {
+   "page": 7,
+   "kind": "check",
+   "node": "BNB-h18",
+   "dist_px": 2
+  },
+  {
+   "page": 7,
+   "kind": "X",
+   "node": "BNB-h19",
+   "dist_px": 37
+  },
+  {
+   "page": 7,
+   "kind": "check",
+   "node": "BNB-h16",
+   "dist_px": 29
+  },
+  {
+   "page": 8,
+   "kind": "check",
+   "node": "BNB-h20",
+   "dist_px": 90
+  },
+  {
+   "page": 8,
+   "kind": "check",
+   "node": "BNB-h19",
+   "dist_px": 39
+  },
+  {
+   "page": 9,
+   "kind": "check",
+   "node": "BNB-h21",
+   "dist_px": 63
+  },
+  {
+   "page": 10,
+   "kind": "check",
+   "node": "BNB-h24",
+   "dist_px": 32
+  },
+  {
+   "page": 11,
+   "kind": "check",
+   "node": "BNB-h29",
+   "dist_px": 8
+  },
+  {
+   "page": 11,
+   "kind": "check",
+   "node": "BNB-h30",
+   "dist_px": 24
+  },
+  {
+   "page": 11,
+   "kind": "X",
+   "node": "BNB-h31",
+   "dist_px": 0
+  },
+  {
+   "page": 12,
+   "kind": "check",
+   "node": "BNB-h35",
+   "dist_px": 0
+  },
+  {
+   "page": 12,
+   "kind": "X",
+   "node": "BNB-h34",
+   "dist_px": 27
+  },
+  {
+   "page": 12,
+   "kind": "check",
+   "node": "BNB-h30",
+   "dist_px": 12
+  },
+  {
+   "page": 12,
+   "kind": "check",
+   "node": "BNB-h33",
+   "dist_px": 55
+  },
+  {
+   "page": 12,
+   "kind": "check",
+   "node": "BNB-h31",
+   "dist_px": 0
+  },
+  {
+   "page": 12,
+   "kind": "X",
+   "node": "BNB-h36",
+   "dist_px": 0
+  },
+  {
+   "page": 12,
+   "kind": "check",
+   "node": "BNB-h36",
+   "dist_px": 11
+  },
+  {
+   "page": 12,
+   "kind": "X",
+   "node": "BNB-h36",
+   "dist_px": 0
+  },
+  {
+   "page": 12,
+   "kind": "check",
+   "node": "BNB-h33",
+   "dist_px": 69
+  },
+  {
+   "page": 13,
+   "kind": "X",
+   "node": "BNB-h42",
+   "dist_px": 57
+  },
+  {
+   "page": 13,
+   "kind": "check",
+   "node": "BNB-h36",
+   "dist_px": 11
+  },
+  {
+   "page": 13,
+   "kind": "check",
+   "node": "BNB-h36",
+   "dist_px": 12
+  },
+  {
+   "page": 13,
+   "kind": "check",
+   "node": "BNB-h37",
+   "dist_px": 2
+  },
+  {
+   "page": 13,
+   "kind": "check",
+   "node": "BNB-h39",
+   "dist_px": 29
+  },
+  {
+   "page": 13,
+   "kind": "X",
+   "node": "BNB-h38",
+   "dist_px": 11
+  },
+  {
+   "page": 14,
+   "kind": "X",
+   "node": "BNB-h43",
+   "dist_px": 28
+  },
+  {
+   "page": 14,
+   "kind": "X",
+   "node": "BNB-h44",
+   "dist_px": 35
+  },
+  {
+   "page": 14,
+   "kind": "check",
+   "node": "BNB-h45",
+   "dist_px": 14
+  },
+  {
+   "page": 14,
+   "kind": "check",
+   "node": "BNB-h46",
+   "dist_px": 0
+  }
+ ],
+ "review_by_eye": {
+  "ok": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h8",
+   "h9",
+   "h10",
+   "h11",
+   "h12",
+   "h13",
+   "h14",
+   "h15",
+   "h16",
+   "h18",
+   "h19",
+   "h20",
+   "h21",
+   "h24",
+   "h26",
+   "h27",
+   "h29",
+   "h30",
+   "h32",
+   "h33",
+   "h34",
+   "h35",
+   "h39",
+   "h42",
+   "h43",
+   "h44",
+   "h45",
+   "h46"
+  ],
+  "wrong": [
+   "h36",
+   "h38"
+  ],
+  "conflicting": [
+   "h31"
+  ],
+  "resized": {
+   "h25": "circled bigger ~465-500 (Mar 7-10 2024)",
+   "h32": "circled bigger",
+   "h26": "circled",
+   "h27": "circled"
+  },
+  "stats": {
+   "picked": 46,
+   "gold": 26,
+   "gold_ticked": 22,
+   "gold_wrong": 2,
+   "grey": 20,
+   "grey_ticked": 11,
+   "grey_wrong": 0
+  }
+ }
+}
