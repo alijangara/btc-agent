@@ -1,0 +1,7 @@
+{"source":"data/ml/review/visual_ada_user_marked.pdf (read by eye)",
+ "ok":["ADA-1","ADA-2","ADA-3","ADA-5","ADA-6","ADA-7","ADA-8","ADA-9","ADA-12","ADA-13","ADA-14","ADA-15","ADA-16","ADA-17","ADA-18","ADA-19","ADA-20","ADA-21","ADA-23","ADA-24","ADA-26"],
+ "not_sure":["ADA-22"],
+ "wrong":[],
+ "unmarked":["ADA-4","ADA-10","ADA-11","ADA-25"],
+ "resized":{"ADA-8":"box extended right to the breakout (~2020-07-03) and up to ~0.105"},
+ "note":"Grey nodes the user ticked (numeric check too strict): ADA-5 and ADA-9 (inside), ADA-12 and ADA-16 (continued), ADA-18 (line). User: 'you are picking very well; this method worked great.'"}
