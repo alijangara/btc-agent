@@ -1,0 +1,2830 @@
+{
+ "BTCUSDT": [
+  {
+   "dir": "up",
+   "from": "2024-02-13",
+   "to": "2024-02-23",
+   "leg": [
+    "2024-01-23",
+    "2024-03-14"
+   ],
+   "level": 48984.740000000005,
+   "zone": [
+    "2024-02-12",
+    "2024-02-12"
+   ],
+   "lo": 48300.95,
+   "hi": 52985.0,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "BTC-Z1"
+  },
+  {
+   "dir": "up",
+   "from": "2024-03-05",
+   "to": "2024-03-10",
+   "leg": [
+    "2024-01-23",
+    "2024-03-14"
+   ],
+   "level": 59365.46000000001,
+   "zone": [
+    "2024-02-28",
+    "2024-02-28"
+   ],
+   "lo": 59005.0,
+   "hi": 69990.0,
+   "line_ok": false,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "BTC-Z2"
+  },
+  {
+   "dir": "down",
+   "from": "2025-02-05",
+   "to": "2025-02-23",
+   "leg": [
+    "2025-01-20",
+    "2025-02-28"
+   ],
+   "level": 99531.505,
+   "zone": [
+    "2025-02-02",
+    "2025-02-04"
+   ],
+   "lo": 93388.09,
+   "hi": 100137.99,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BTC-Z3"
+  },
+  {
+   "dir": "down",
+   "from": "2025-11-05",
+   "to": "2025-11-13",
+   "leg": [
+    "2025-10-27",
+    "2025-11-21"
+   ],
+   "level": 99531.505,
+   "zone": [
+    "2025-11-14",
+    "2025-11-14"
+   ],
+   "lo": 98000.4,
+   "hi": 107500.0,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BTC-Z4"
+  },
+  {
+   "dir": "down",
+   "from": "2026-05-23",
+   "to": "2026-05-28",
+   "leg": [
+    "2026-05-06",
+    "2026-06-05"
+   ],
+   "level": 73913.5,
+   "zone": [
+    "2026-05-28",
+    "2026-05-28"
+   ],
+   "lo": 72582.82,
+   "hi": 78080.0,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BTC-Z5"
+  },
+  {
+   "dir": "down",
+   "from": "2026-11-06",
+   "to": "2026-11-09",
+   "leg": [
+    "2026-09-21",
+    "2026-12-05"
+   ],
+   "level": 73913.5,
+   "zone": [
+    "2026-11-10",
+    "2026-11-12"
+   ],
+   "lo": 73510.0,
+   "hi": 76416.24,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BTC-Z6"
+  },
+  {
+   "dir": "down",
+   "from": "2026-11-22",
+   "to": "2026-12-02",
+   "leg": [
+    "2026-09-21",
+    "2026-12-05"
+   ],
+   "level": 59365.46000000001,
+   "zone": [
+    "2026-12-02",
+    "2026-12-02"
+   ],
+   "lo": 57300.38,
+   "hi": 64603.12,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BTC-Z7"
+  }
+ ],
+ "ETHUSDT": [
+  {
+   "dir": "up",
+   "from": "2023-10-24",
+   "to": "2023-11-02",
+   "leg": [
+    "2023-10-12",
+    "2024-01-12"
+   ],
+   "level": 1751.0,
+   "zone": [
+    "2023-10-23",
+    "2023-10-23"
+   ],
+   "lo": 1744.66,
+   "hi": 1875.0,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ETH-Z1"
+  },
+  {
+   "dir": "up",
+   "from": "2024-02-16",
+   "to": "2024-02-23",
+   "leg": [
+    "2024-01-23",
+    "2024-03-12"
+   ],
+   "level": 2813.5,
+   "zone": [
+    "2024-02-15",
+    "2024-02-18"
+   ],
+   "lo": 2719.01,
+   "hi": 3036.02,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z2"
+  },
+  {
+   "dir": "up",
+   "from": "2024-02-29",
+   "to": "2024-03-02",
+   "leg": [
+    "2024-01-23",
+    "2024-03-12"
+   ],
+   "level": 3435.0,
+   "zone": [
+    "2024-03-03",
+    "2024-03-03"
+   ],
+   "lo": 3300.0,
+   "hi": 3522.81,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z3"
+  },
+  {
+   "dir": "down",
+   "from": "2024-03-21",
+   "to": "2024-04-07",
+   "leg": [
+    "2024-03-12",
+    "2024-05-01"
+   ],
+   "level": 3435.0,
+   "zone": [
+    "2024-03-19",
+    "2024-04-12"
+   ],
+   "lo": 3202.79,
+   "hi": 3678.86,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ETH-Z4"
+  },
+  {
+   "dir": "up",
+   "from": "2024-11-10",
+   "to": "2024-11-26",
+   "leg": [
+    "2024-11-04",
+    "2024-12-16"
+   ],
+   "level": 3435.0,
+   "zone": [
+    "2024-11-27",
+    "2024-11-27"
+   ],
+   "lo": 3014.5,
+   "hi": 3546.66,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ETH-Z5"
+  },
+  {
+   "dir": "down",
+   "from": "2025-01-18",
+   "to": "2025-01-31",
+   "leg": [
+    "2025-01-17",
+    "2025-02-03"
+   ],
+   "level": 3435.0,
+   "zone": [
+    "2024-12-19",
+    "2025-01-18"
+   ],
+   "lo": 3020.01,
+   "hi": 3494.39,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z6"
+  },
+  {
+   "dir": "down",
+   "from": "2025-02-05",
+   "to": "2025-02-23",
+   "leg": [
+    "2025-02-04",
+    "2025-04-09"
+   ],
+   "level": 2813.5,
+   "zone": [
+    "2025-02-23",
+    "2025-02-24"
+   ],
+   "lo": 2520.02,
+   "hi": 2857.64,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z7"
+  },
+  {
+   "dir": "down",
+   "from": "2025-03-04",
+   "to": "2025-03-15",
+   "leg": [
+    "2025-02-04",
+    "2025-04-09"
+   ],
+   "level": 2114.245,
+   "zone": [
+    "2025-03-09",
+    "2025-03-09"
+   ],
+   "lo": 1754.28,
+   "hi": 2319.99,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ETH-Z8"
+  },
+  {
+   "dir": "down",
+   "from": "2025-03-30",
+   "to": "2025-04-05",
+   "leg": [
+    "2025-02-04",
+    "2025-04-09"
+   ],
+   "level": 1751.0,
+   "zone": [
+    "2025-04-06",
+    "2025-04-06"
+   ],
+   "lo": 1750.0,
+   "hi": 1957.0,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z9"
+  },
+  {
+   "dir": "up",
+   "from": "2025-04-23",
+   "to": "2025-05-07",
+   "leg": [
+    "2025-04-09",
+    "2025-06-11"
+   ],
+   "level": 1751.0,
+   "zone": [
+    "2025-04-22",
+    "2025-04-22"
+   ],
+   "lo": 1722.9,
+   "hi": 1873.17,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z10"
+  },
+  {
+   "dir": "up",
+   "from": "2025-07-18",
+   "to": "2025-08-02",
+   "leg": [
+    "2025-06-22",
+    "2025-08-24"
+   ],
+   "level": 3435.0,
+   "zone": [
+    "2025-07-17",
+    "2025-07-17"
+   ],
+   "lo": 3368.29,
+   "hi": 3941.0,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z11"
+  },
+  {
+   "dir": "up",
+   "from": "2025-08-10",
+   "to": "2025-08-21",
+   "leg": [
+    "2025-06-22",
+    "2025-08-24"
+   ],
+   "level": 4093.92,
+   "zone": [
+    "2025-08-09",
+    "2025-08-20"
+   ],
+   "lo": 4060.0,
+   "hi": 4788.0,
+   "line_ok": false,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "ETH-Z12"
+  },
+  {
+   "dir": "down",
+   "from": "2025-10-16",
+   "to": "2025-10-30",
+   "leg": [
+    "2025-10-13",
+    "2025-11-21"
+   ],
+   "level": 4093.92,
+   "zone": [
+    "2025-10-10",
+    "2025-10-15"
+   ],
+   "lo": 3674.5,
+   "hi": 4253.72,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z13"
+  },
+  {
+   "dir": "down",
+   "from": "2025-11-05",
+   "to": "2025-11-17",
+   "leg": [
+    "2025-10-13",
+    "2025-11-21"
+   ],
+   "level": 3435.0,
+   "zone": [
+    "2025-11-04",
+    "2025-11-11"
+   ],
+   "lo": 2959.46,
+   "hi": 3658.98,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ETH-Z14"
+  },
+  {
+   "dir": "down",
+   "from": "2026-01-21",
+   "to": "2026-01-29",
+   "leg": [
+    "2026-01-14",
+    "2026-02-06"
+   ],
+   "level": 2813.5,
+   "zone": [
+    "2026-01-30",
+    "2026-01-30"
+   ],
+   "lo": 2754.53,
+   "hi": 3069.07,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ETH-Z15"
+  },
+  {
+   "dir": "down",
+   "from": "2026-02-02",
+   "to": "2026-02-04",
+   "leg": [
+    "2026-01-14",
+    "2026-02-06"
+   ],
+   "level": 2114.245,
+   "zone": [
+    "2026-02-05",
+    "2026-02-05"
+   ],
+   "lo": 2076.68,
+   "hi": 2396.62,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ETH-Z16"
+  },
+  {
+   "dir": "down",
+   "from": "2026-05-23",
+   "to": "2026-06-01",
+   "leg": [
+    "2026-04-17",
+    "2026-06-06"
+   ],
+   "level": 2114.245,
+   "zone": [
+    "2026-05-19",
+    "2026-05-24"
+   ],
+   "lo": 1956.04,
+   "hi": 2149.95,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ETH-Z17"
+  },
+  {
+   "dir": "down",
+   "from": "2026-11-15",
+   "to": "2026-11-27",
+   "leg": [
+    "2026-11-04",
+    "2026-12-05"
+   ],
+   "level": 1751.0,
+   "zone": [
+    "2026-11-20",
+    "2026-11-20"
+   ],
+   "lo": 1538.0,
+   "hi": 1866.89,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ETH-Z18"
+  }
+ ],
+ "BNBUSDT": [
+  {
+   "dir": "down",
+   "from": "2024-06-12",
+   "to": "2024-06-22",
+   "leg": [
+    "2024-06-06",
+    "2024-07-05"
+   ],
+   "level": 618.5,
+   "zone": [
+    "2024-06-03",
+    "2024-06-13"
+   ],
+   "lo": 575.0,
+   "hi": 635.4,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BNB-Z1"
+  },
+  {
+   "dir": "up",
+   "from": "2024-08-09",
+   "to": "2024-08-18",
+   "leg": [
+    "2024-08-05",
+    "2024-08-23"
+   ],
+   "level": 505.375,
+   "zone": [
+    "2024-08-04",
+    "2024-08-12"
+   ],
+   "lo": 498.7,
+   "hi": 547.7,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BNB-Z2"
+  },
+  {
+   "dir": "up",
+   "from": "2024-11-10",
+   "to": "2024-11-30",
+   "leg": [
+    "2024-11-04",
+    "2024-12-04"
+   ],
+   "level": 618.5,
+   "zone": [
+    "2024-11-09",
+    "2024-11-27"
+   ],
+   "lo": 593.05,
+   "hi": 687.75,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BNB-Z3"
+  },
+  {
+   "dir": "up",
+   "from": "2025-02-04",
+   "to": "2025-02-11",
+   "leg": [
+    "2025-02-03",
+    "2025-02-13"
+   ],
+   "level": 618.5,
+   "zone": [
+    "2025-02-02",
+    "2025-02-10"
+   ],
+   "lo": 557.88,
+   "hi": 648.13,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "BNB-Z4"
+  },
+  {
+   "dir": "down",
+   "from": "2025-02-25",
+   "to": "2025-03-08",
+   "leg": [
+    "2025-02-13",
+    "2025-03-11"
+   ],
+   "level": 618.5,
+   "zone": [
+    "2025-02-24",
+    "2025-03-03"
+   ],
+   "lo": 546.83,
+   "hi": 635.01,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "BNB-Z5"
+  },
+  {
+   "dir": "up",
+   "from": "2025-08-13",
+   "to": "2025-09-02",
+   "leg": [
+    "2025-08-03",
+    "2025-10-07"
+   ],
+   "level": 860.605,
+   "zone": [
+    "2025-08-20",
+    "2025-09-06"
+   ],
+   "lo": 812.57,
+   "hi": 900.71,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "BNB-Z6"
+  },
+  {
+   "dir": "down",
+   "from": "2026-01-21",
+   "to": "2026-01-30",
+   "leg": [
+    "2025-10-13",
+    "2026-07-01"
+   ],
+   "level": 860.605,
+   "zone": [
+    "2026-01-30",
+    "2026-01-30"
+   ],
+   "lo": 831.83,
+   "hi": 909.43,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "BNB-Z7"
+  },
+  {
+   "dir": "up",
+   "from": "2026-08-08",
+   "to": "2026-08-18",
+   "leg": [
+    "2026-07-01",
+    "2026-10-05"
+   ],
+   "level": 618.5,
+   "zone": [
+    "2026-08-19",
+    "2026-08-19"
+   ],
+   "lo": 590.65,
+   "hi": 620.55,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "BNB-Z8"
+  },
+  {
+   "dir": "down",
+   "from": "2026-10-09",
+   "to": "2026-10-27",
+   "leg": [
+    "2026-10-05",
+    "2026-12-04"
+   ],
+   "level": 728.0450000000001,
+   "zone": [
+    "2026-10-16",
+    "2026-10-29"
+   ],
+   "lo": 705.86,
+   "hi": 758.44,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "BNB-Z9"
+  },
+  {
+   "dir": "down",
+   "from": "2026-11-25",
+   "to": "2026-12-03",
+   "leg": [
+    "2026-10-05",
+    "2026-12-04"
+   ],
+   "level": 505.375,
+   "zone": [
+    "2026-12-04",
+    "2026-12-04"
+   ],
+   "lo": 500.01,
+   "hi": 574.35,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "BNB-Z10"
+  }
+ ],
+ "ADAUSDT": [
+  {
+   "dir": "up",
+   "from": "2023-11-09",
+   "to": "2023-11-27",
+   "leg": [
+    "2023-10-19",
+    "2023-12-14"
+   ],
+   "level": 0.4004,
+   "zone": [
+    "2023-12-04",
+    "2023-12-04"
+   ],
+   "lo": 0.34,
+   "hi": 0.4095,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z1"
+  },
+  {
+   "dir": "up",
+   "from": "2024-01-27",
+   "to": "2024-02-07",
+   "leg": [
+    "2024-01-23",
+    "2024-03-04"
+   ],
+   "level": 0.5103,
+   "zone": [
+    "2024-01-07",
+    "2024-02-08"
+   ],
+   "lo": 0.4727,
+   "hi": 0.5367,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z2"
+  },
+  {
+   "dir": "up",
+   "from": "2024-02-27",
+   "to": "2024-02-29",
+   "leg": [
+    "2024-01-23",
+    "2024-03-04"
+   ],
+   "level": 0.6821,
+   "zone": [
+    "2024-03-01",
+    "2024-03-01"
+   ],
+   "lo": 0.5961,
+   "hi": 0.7088,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ADA-Z3"
+  },
+  {
+   "dir": "down",
+   "from": "2024-03-17",
+   "to": "2024-03-29",
+   "leg": [
+    "2024-03-14",
+    "2024-07-05"
+   ],
+   "level": 0.6821,
+   "zone": [
+    "2024-03-16",
+    "2024-03-16"
+   ],
+   "lo": 0.5689,
+   "hi": 0.699,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ADA-Z4"
+  },
+  {
+   "dir": "down",
+   "from": "2024-04-14",
+   "to": "2024-04-27",
+   "leg": [
+    "2024-03-14",
+    "2024-07-05"
+   ],
+   "level": 0.5103,
+   "zone": [
+    "2024-04-12",
+    "2024-04-23"
+   ],
+   "lo": 0.4227,
+   "hi": 0.5225,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ADA-Z5"
+  },
+  {
+   "dir": "down",
+   "from": "2024-06-18",
+   "to": "2024-07-01",
+   "leg": [
+    "2024-03-14",
+    "2024-07-05"
+   ],
+   "level": 0.4004,
+   "zone": [
+    "2024-06-18",
+    "2024-06-18"
+   ],
+   "lo": 0.3575,
+   "hi": 0.4086,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z6"
+  },
+  {
+   "dir": "up",
+   "from": "2024-07-07",
+   "to": "2024-07-11",
+   "leg": [
+    "2024-07-05",
+    "2024-07-17"
+   ],
+   "level": 0.4004,
+   "zone": [
+    "2024-07-01",
+    "2024-07-12"
+   ],
+   "lo": 0.3301,
+   "hi": 0.405,
+   "line_ok": false,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "ADA-Z7"
+  },
+  {
+   "dir": "down",
+   "from": "2024-07-19",
+   "to": "2024-07-30",
+   "leg": [
+    "2024-07-17",
+    "2024-08-05"
+   ],
+   "level": 0.4004,
+   "zone": [
+    "2024-07-25",
+    "2024-07-31"
+   ],
+   "lo": 0.3816,
+   "hi": 0.4504,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z8"
+  },
+  {
+   "dir": "up",
+   "from": "2024-08-06",
+   "to": "2024-08-15",
+   "leg": [
+    "2024-08-05",
+    "2024-08-24"
+   ],
+   "level": 0.3141,
+   "zone": [
+    "2024-08-05",
+    "2024-08-06"
+   ],
+   "lo": 0.3114,
+   "hi": 0.3566,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z9"
+  },
+  {
+   "dir": "down",
+   "from": "2024-12-04",
+   "to": "2024-12-16",
+   "leg": [
+    "2024-12-03",
+    "2024-12-20"
+   ],
+   "level": 1.17045,
+   "zone": [
+    "2024-12-02",
+    "2024-12-09"
+   ],
+   "lo": 0.91,
+   "hi": 1.2445,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z10"
+  },
+  {
+   "dir": "up",
+   "from": "2024-12-21",
+   "to": "2025-01-02",
+   "leg": [
+    "2024-12-20",
+    "2025-01-07"
+   ],
+   "level": 0.87005,
+   "zone": [
+    "2024-12-26",
+    "2025-01-01"
+   ],
+   "lo": 0.8296,
+   "hi": 0.9979,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ADA-Z11"
+  },
+  {
+   "dir": "down",
+   "from": "2025-01-21",
+   "to": "2025-01-31",
+   "leg": [
+    "2025-01-17",
+    "2025-02-03"
+   ],
+   "level": 0.87005,
+   "zone": [
+    "2025-02-02",
+    "2025-02-02"
+   ],
+   "lo": 0.8568,
+   "hi": 1.0288,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ADA-Z12"
+  },
+  {
+   "dir": "up",
+   "from": "2025-02-11",
+   "to": "2025-02-24",
+   "leg": [
+    "2025-02-03",
+    "2025-03-03"
+   ],
+   "level": 0.6821,
+   "zone": [
+    "2025-02-09",
+    "2025-02-10"
+   ],
+   "lo": 0.67,
+   "hi": 0.8309,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ADA-Z13"
+  },
+  {
+   "dir": "down",
+   "from": "2025-03-04",
+   "to": "2025-03-15",
+   "leg": [
+    "2025-03-03",
+    "2025-04-07"
+   ],
+   "level": 0.87005,
+   "zone": [
+    "2025-03-02",
+    "2025-03-07"
+   ],
+   "lo": 0.6471,
+   "hi": 1.0278,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ADA-Z14"
+  },
+  {
+   "dir": "up",
+   "from": "2025-04-23",
+   "to": "2025-05-07",
+   "leg": [
+    "2025-04-07",
+    "2025-05-12"
+   ],
+   "level": 0.6821,
+   "zone": [
+    "2025-04-23",
+    "2025-05-08"
+   ],
+   "lo": 0.6426,
+   "hi": 0.746,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z15"
+  },
+  {
+   "dir": "down",
+   "from": "2025-05-30",
+   "to": "2025-06-11",
+   "leg": [
+    "2025-05-12",
+    "2025-06-22"
+   ],
+   "level": 0.6821,
+   "zone": [
+    "2025-06-04",
+    "2025-06-12"
+   ],
+   "lo": 0.6186,
+   "hi": 0.7315,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ADA-Z16"
+  },
+  {
+   "dir": "down",
+   "from": "2025-10-04",
+   "to": "2025-10-08",
+   "leg": [
+    "2025-10-03",
+    "2025-10-10"
+   ],
+   "level": 0.87005,
+   "zone": [
+    "2025-09-10",
+    "2025-10-07"
+   ],
+   "lo": 0.8079,
+   "hi": 0.8826,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z17"
+  },
+  {
+   "dir": "down",
+   "from": "2025-10-16",
+   "to": "2025-10-29",
+   "leg": [
+    "2025-10-13",
+    "2025-12-01"
+   ],
+   "level": 0.6821,
+   "zone": [
+    "2025-10-10",
+    "2025-10-15"
+   ],
+   "lo": 0.5923,
+   "hi": 0.6938,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ADA-Z18"
+  },
+  {
+   "dir": "down",
+   "from": "2025-11-05",
+   "to": "2025-11-16",
+   "leg": [
+    "2025-10-13",
+    "2025-12-01"
+   ],
+   "level": 0.5103,
+   "zone": [
+    "2025-11-14",
+    "2025-11-14"
+   ],
+   "lo": 0.4735,
+   "hi": 0.6069,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ADA-Z19"
+  },
+  {
+   "dir": "down",
+   "from": "2025-12-15",
+   "to": "2025-12-20",
+   "leg": [
+    "2025-12-09",
+    "2025-12-31"
+   ],
+   "level": 0.4004,
+   "zone": [
+    "2025-12-14",
+    "2025-12-14"
+   ],
+   "lo": 0.3466,
+   "hi": 0.4077,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z20"
+  },
+  {
+   "dir": "down",
+   "from": "2026-01-08",
+   "to": "2026-01-17",
+   "leg": [
+    "2026-01-06",
+    "2026-02-06"
+   ],
+   "level": 0.4004,
+   "zone": [
+    "2026-01-04",
+    "2026-01-15"
+   ],
+   "lo": 0.3788,
+   "hi": 0.4273,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z21"
+  },
+  {
+   "dir": "down",
+   "from": "2026-05-23",
+   "to": "2026-05-31",
+   "leg": [
+    "2026-05-10",
+    "2026-06-25"
+   ],
+   "level": 0.23245,
+   "zone": [
+    "2026-06-01",
+    "2026-06-01"
+   ],
+   "lo": 0.228,
+   "hi": 0.2508,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ADA-Z22"
+  },
+  {
+   "dir": "up",
+   "from": "2026-06-27",
+   "to": "2026-07-01",
+   "leg": [
+    "2026-06-25",
+    "2026-07-04"
+   ],
+   "level": 0.15435,
+   "zone": [
+    "2026-06-23",
+    "2026-07-02"
+   ],
+   "lo": 0.1412,
+   "hi": 0.1581,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z23"
+  },
+  {
+   "dir": "up",
+   "from": "2026-09-20",
+   "to": "2026-10-03",
+   "leg": [
+    "2026-08-30",
+    "2026-10-06"
+   ],
+   "level": 0.23245,
+   "zone": [
+    "2026-09-21",
+    "2026-09-21"
+   ],
+   "lo": 0.2183,
+   "hi": 0.2654,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "ADA-Z24"
+  },
+  {
+   "dir": "down",
+   "from": "2026-10-09",
+   "to": "2026-10-18",
+   "leg": [
+    "2026-10-06",
+    "2026-12-04"
+   ],
+   "level": 0.23245,
+   "zone": [
+    "2026-10-08",
+    "2026-10-14"
+   ],
+   "lo": 0.2111,
+   "hi": 0.2595,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "ADA-Z25"
+  },
+  {
+   "dir": "down",
+   "from": "2026-10-25",
+   "to": "2026-11-04",
+   "leg": [
+    "2026-10-06",
+    "2026-12-04"
+   ],
+   "level": 0.19014999999999999,
+   "zone": [
+    "2026-11-02",
+    "2026-11-05"
+   ],
+   "lo": 0.182,
+   "hi": 0.2101,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "ADA-Z26"
+  },
+  {
+   "dir": "down",
+   "from": "2026-11-15",
+   "to": "2026-12-03",
+   "leg": [
+    "2026-10-06",
+    "2026-12-04"
+   ],
+   "level": 0.15435,
+   "zone": [
+    "2026-11-14",
+    "2026-11-18"
+   ],
+   "lo": 0.1323,
+   "hi": 0.1567,
+   "line_ok": false,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "ADA-Z27"
+  }
+ ],
+ "LINKUSDT": [
+  {
+   "dir": "up",
+   "from": "2023-09-26",
+   "to": "2023-10-13",
+   "leg": [
+    "2023-08-17",
+    "2024-03-11"
+   ],
+   "level": 7.972,
+   "zone": [
+    "2023-10-21",
+    "2023-10-21"
+   ],
+   "lo": 7.1,
+   "hi": 8.276,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z1"
+  },
+  {
+   "dir": "up",
+   "from": "2023-10-24",
+   "to": "2023-11-04",
+   "leg": [
+    "2023-08-17",
+    "2024-03-11"
+   ],
+   "level": 10.09,
+   "zone": [
+    "2023-10-22",
+    "2023-10-22"
+   ],
+   "lo": 9.661,
+   "hi": 12.026,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z2"
+  },
+  {
+   "dir": "up",
+   "from": "2023-11-14",
+   "to": "2023-12-01",
+   "leg": [
+    "2023-08-17",
+    "2024-03-11"
+   ],
+   "level": 12.91,
+   "zone": [
+    "2023-11-06",
+    "2023-11-06"
+   ],
+   "lo": 12.853,
+   "hi": 15.393,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "LINK-Z3"
+  },
+  {
+   "dir": "up",
+   "from": "2024-01-10",
+   "to": "2024-01-26",
+   "leg": [
+    "2023-08-17",
+    "2024-03-11"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2024-01-17",
+    "2024-01-30"
+   ],
+   "lo": 13.506,
+   "hi": 16.61,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z4"
+  },
+  {
+   "dir": "up",
+   "from": "2024-02-20",
+   "to": "2024-02-27",
+   "leg": [
+    "2023-08-17",
+    "2024-03-11"
+   ],
+   "level": 17.672,
+   "zone": [
+    "2024-02-02",
+    "2024-02-04"
+   ],
+   "lo": 17.56,
+   "hi": 19.883,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z5"
+  },
+  {
+   "dir": "down",
+   "from": "2024-03-12",
+   "to": "2024-03-14",
+   "leg": [
+    "2024-03-11",
+    "2024-04-13"
+   ],
+   "level": 20.7965,
+   "zone": [
+    "2024-03-02",
+    "2024-03-15"
+   ],
+   "lo": 19.516,
+   "hi": 21.949,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z6"
+  },
+  {
+   "dir": "down",
+   "from": "2024-03-16",
+   "to": "2024-03-25",
+   "leg": [
+    "2024-03-11",
+    "2024-04-13"
+   ],
+   "level": 17.672,
+   "zone": [
+    "2024-04-05",
+    "2024-04-09"
+   ],
+   "lo": 16.244,
+   "hi": 19.829,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z7"
+  },
+  {
+   "dir": "up",
+   "from": "2024-04-21",
+   "to": "2024-04-29",
+   "leg": [
+    "2024-04-13",
+    "2024-05-29"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2024-05-16",
+    "2024-05-16"
+   ],
+   "lo": 13.714,
+   "hi": 16.039,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z8"
+  },
+  {
+   "dir": "down",
+   "from": "2024-05-31",
+   "to": "2024-06-05",
+   "leg": [
+    "2024-05-29",
+    "2024-07-05"
+   ],
+   "level": 17.672,
+   "zone": [
+    "2024-05-27",
+    "2024-06-06"
+   ],
+   "lo": 17.461,
+   "hi": 18.74,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z9"
+  },
+  {
+   "dir": "down",
+   "from": "2024-06-14",
+   "to": "2024-06-20",
+   "leg": [
+    "2024-05-29",
+    "2024-07-05"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2024-06-11",
+    "2024-06-13"
+   ],
+   "lo": 12.931,
+   "hi": 15.462,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z10"
+  },
+  {
+   "dir": "down",
+   "from": "2024-07-25",
+   "to": "2024-08-01",
+   "leg": [
+    "2024-07-21",
+    "2024-08-05"
+   ],
+   "level": 12.91,
+   "zone": [
+    "2024-07-31",
+    "2024-07-31"
+   ],
+   "lo": 12.12,
+   "hi": 13.91,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z11"
+  },
+  {
+   "dir": "up",
+   "from": "2024-08-07",
+   "to": "2024-08-20",
+   "leg": [
+    "2024-08-05",
+    "2024-08-26"
+   ],
+   "level": 10.09,
+   "zone": [
+    "2024-08-05",
+    "2024-08-19"
+   ],
+   "lo": 9.34,
+   "hi": 10.84,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z12"
+  },
+  {
+   "dir": "up",
+   "from": "2024-11-09",
+   "to": "2024-11-21",
+   "leg": [
+    "2024-11-04",
+    "2024-12-13"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2024-11-22",
+    "2024-11-22"
+   ],
+   "lo": 12.71,
+   "hi": 16.0,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z13"
+  },
+  {
+   "dir": "up",
+   "from": "2024-11-25",
+   "to": "2024-12-01",
+   "leg": [
+    "2024-11-04",
+    "2024-12-13"
+   ],
+   "level": 17.672,
+   "zone": [
+    "2024-11-24",
+    "2024-11-27"
+   ],
+   "lo": 16.18,
+   "hi": 19.441,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z14"
+  },
+  {
+   "dir": "up",
+   "from": "2024-12-03",
+   "to": "2024-12-12",
+   "leg": [
+    "2024-11-04",
+    "2024-12-13"
+   ],
+   "level": 20.7965,
+   "zone": [
+    "2024-12-02",
+    "2024-12-02"
+   ],
+   "lo": 19.56,
+   "hi": 29.45,
+   "line_ok": true,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "LINK-Z15"
+  },
+  {
+   "dir": "down",
+   "from": "2025-02-03",
+   "to": "2025-02-13",
+   "leg": [
+    "2025-01-22",
+    "2025-04-07"
+   ],
+   "level": 20.7965,
+   "zone": [
+    "2025-02-02",
+    "2025-02-04"
+   ],
+   "lo": 15.4,
+   "hi": 22.05,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "LINK-Z16"
+  },
+  {
+   "dir": "down",
+   "from": "2025-02-25",
+   "to": "2025-03-09",
+   "leg": [
+    "2025-01-22",
+    "2025-04-07"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2025-02-24",
+    "2025-03-08"
+   ],
+   "lo": 13.08,
+   "hi": 17.67,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "LINK-Z17"
+  },
+  {
+   "dir": "up",
+   "from": "2025-04-10",
+   "to": "2025-04-21",
+   "leg": [
+    "2025-04-07",
+    "2025-05-12"
+   ],
+   "level": 12.91,
+   "zone": [
+    "2025-04-02",
+    "2025-04-19"
+   ],
+   "lo": 11.68,
+   "hi": 13.7,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z18"
+  },
+  {
+   "dir": "up",
+   "from": "2025-04-23",
+   "to": "2025-05-06",
+   "leg": [
+    "2025-04-07",
+    "2025-05-12"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2025-05-08",
+    "2025-05-08"
+   ],
+   "lo": 13.2,
+   "hi": 15.36,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z19"
+  },
+  {
+   "dir": "down",
+   "from": "2025-05-13",
+   "to": "2025-05-28",
+   "leg": [
+    "2025-05-12",
+    "2025-06-05"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2025-05-29",
+    "2025-05-29"
+   ],
+   "lo": 14.84,
+   "hi": 17.81,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z20"
+  },
+  {
+   "dir": "up",
+   "from": "2025-06-25",
+   "to": "2025-07-07",
+   "leg": [
+    "2025-06-22",
+    "2025-07-21"
+   ],
+   "level": 12.91,
+   "zone": [
+    "2025-06-20",
+    "2025-07-02"
+   ],
+   "lo": 12.73,
+   "hi": 14.08,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z21"
+  },
+  {
+   "dir": "up",
+   "from": "2025-07-11",
+   "to": "2025-07-14",
+   "leg": [
+    "2025-06-22",
+    "2025-07-21"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2025-07-11",
+    "2025-07-13"
+   ],
+   "lo": 14.7,
+   "hi": 16.47,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z22"
+  },
+  {
+   "dir": "down",
+   "from": "2025-10-18",
+   "to": "2025-11-02",
+   "leg": [
+    "2025-10-13",
+    "2026-02-06"
+   ],
+   "level": 17.672,
+   "zone": [
+    "2025-10-10",
+    "2025-10-30"
+   ],
+   "lo": 16.32,
+   "hi": 19.19,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z23"
+  },
+  {
+   "dir": "down",
+   "from": "2025-11-05",
+   "to": "2025-11-17",
+   "leg": [
+    "2025-10-13",
+    "2026-02-06"
+   ],
+   "level": 15.277999999999999,
+   "zone": [
+    "2025-11-03",
+    "2025-11-12"
+   ],
+   "lo": 13.08,
+   "hi": 16.8,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "LINK-Z24"
+  },
+  {
+   "dir": "down",
+   "from": "2025-12-25",
+   "to": "2026-01-01",
+   "leg": [
+    "2025-10-13",
+    "2026-02-06"
+   ],
+   "level": 12.91,
+   "zone": [
+    "2026-01-19",
+    "2026-01-19"
+   ],
+   "lo": 11.99,
+   "hi": 13.03,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z25"
+  },
+  {
+   "dir": "down",
+   "from": "2026-05-14",
+   "to": "2026-05-21",
+   "leg": [
+    "2026-05-10",
+    "2026-06-06"
+   ],
+   "level": 10.09,
+   "zone": [
+    "2026-05-08",
+    "2026-05-15"
+   ],
+   "lo": 9.31,
+   "hi": 10.77,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z26"
+  },
+  {
+   "dir": "up",
+   "from": "2026-09-19",
+   "to": "2026-09-23",
+   "leg": [
+    "2026-09-16",
+    "2026-09-29"
+   ],
+   "level": 12.91,
+   "zone": [
+    "2026-09-21",
+    "2026-09-24"
+   ],
+   "lo": 11.901,
+   "hi": 13.29,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "LINK-Z27"
+  },
+  {
+   "dir": "down",
+   "from": "2026-10-09",
+   "to": "2026-10-21",
+   "leg": [
+    "2026-09-29",
+    "2026-12-05"
+   ],
+   "level": 12.91,
+   "zone": [
+    "2026-10-08",
+    "2026-10-12"
+   ],
+   "lo": 11.531,
+   "hi": 13.506,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z28"
+  },
+  {
+   "dir": "down",
+   "from": "2026-10-30",
+   "to": "2026-11-11",
+   "leg": [
+    "2026-09-29",
+    "2026-12-05"
+   ],
+   "level": 10.09,
+   "zone": [
+    "2026-11-13",
+    "2026-11-13"
+   ],
+   "lo": 10.02,
+   "hi": 11.963,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "LINK-Z29"
+  },
+  {
+   "dir": "down",
+   "from": "2026-11-15",
+   "to": "2026-11-27",
+   "leg": [
+    "2026-09-29",
+    "2026-12-05"
+   ],
+   "level": 7.972,
+   "zone": [
+    "2026-12-04",
+    "2026-12-04"
+   ],
+   "lo": 7.972,
+   "hi": 9.718,
+   "line_ok": false,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "LINK-Z30"
+  }
+ ],
+ "SOLUSDT": [
+  {
+   "dir": "up",
+   "from": "2023-11-12",
+   "to": "2023-11-28",
+   "leg": [
+    "2023-10-12",
+    "2023-12-25"
+   ],
+   "level": 64.45500000000001,
+   "zone": [
+    "2023-12-07",
+    "2023-12-07"
+   ],
+   "lo": 51.12,
+   "hi": 68.2,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z1"
+  },
+  {
+   "dir": "up",
+   "from": "2023-12-08",
+   "to": "2023-12-19",
+   "leg": [
+    "2023-10-12",
+    "2023-12-25"
+   ],
+   "level": 76.09,
+   "zone": [
+    "2023-12-20",
+    "2023-12-20"
+   ],
+   "lo": 63.67,
+   "hi": 79.5,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z2"
+  },
+  {
+   "dir": "down",
+   "from": "2023-12-28",
+   "to": "2024-01-16",
+   "leg": [
+    "2023-12-25",
+    "2024-01-23"
+   ],
+   "level": 98.41,
+   "zone": [
+    "2024-01-06",
+    "2024-01-18"
+   ],
+   "lo": 85.0,
+   "hi": 116.95,
+   "line_ok": false,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "SOL-Z3"
+  },
+  {
+   "dir": "up",
+   "from": "2024-01-27",
+   "to": "2024-02-06",
+   "leg": [
+    "2024-01-23",
+    "2024-02-14"
+   ],
+   "level": 98.41,
+   "zone": [
+    "2024-01-29",
+    "2024-02-07"
+   ],
+   "lo": 90.68,
+   "hi": 106.49,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "SOL-Z4"
+  },
+  {
+   "dir": "down",
+   "from": "2024-03-21",
+   "to": "2024-04-06",
+   "leg": [
+    "2024-03-18",
+    "2024-04-13"
+   ],
+   "level": 188.89,
+   "zone": [
+    "2024-03-17",
+    "2024-04-02"
+   ],
+   "lo": 167.57,
+   "hi": 204.46,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "SOL-Z5"
+  },
+  {
+   "dir": "up",
+   "from": "2024-05-07",
+   "to": "2024-05-16",
+   "leg": [
+    "2024-04-13",
+    "2024-05-21"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2024-05-17",
+    "2024-05-17"
+   ],
+   "lo": 137.78,
+   "hi": 164.79,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "SOL-Z6"
+  },
+  {
+   "dir": "down",
+   "from": "2024-05-25",
+   "to": "2024-06-09",
+   "leg": [
+    "2024-05-21",
+    "2024-06-24"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2024-06-08",
+    "2024-06-10"
+   ],
+   "lo": 152.92,
+   "hi": 175.6,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z7"
+  },
+  {
+   "dir": "up",
+   "from": "2024-07-16",
+   "to": "2024-07-18",
+   "leg": [
+    "2024-07-05",
+    "2024-07-29"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2024-07-19",
+    "2024-07-19"
+   ],
+   "lo": 152.57,
+   "hi": 163.8,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z8"
+  },
+  {
+   "dir": "up",
+   "from": "2024-10-20",
+   "to": "2024-11-03",
+   "leg": [
+    "2024-08-05",
+    "2024-11-22"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2024-10-20",
+    "2024-10-20"
+   ],
+   "lo": 157.58,
+   "hi": 183.38,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z9"
+  },
+  {
+   "dir": "down",
+   "from": "2025-02-02",
+   "to": "2025-02-14",
+   "leg": [
+    "2025-01-19",
+    "2025-02-28"
+   ],
+   "level": 188.89,
+   "zone": [
+    "2025-02-16",
+    "2025-02-16"
+   ],
+   "lo": 175.89,
+   "hi": 219.97,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z10"
+  },
+  {
+   "dir": "up",
+   "from": "2025-04-10",
+   "to": "2025-04-15",
+   "leg": [
+    "2025-04-07",
+    "2025-05-23"
+   ],
+   "level": 120.0,
+   "zone": [
+    "2025-04-02",
+    "2025-04-11"
+   ],
+   "lo": 108.21,
+   "hi": 136.13,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "SOL-Z11"
+  },
+  {
+   "dir": "up",
+   "from": "2025-05-09",
+   "to": "2025-05-21",
+   "leg": [
+    "2025-04-07",
+    "2025-05-23"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2025-05-08",
+    "2025-05-08"
+   ],
+   "lo": 159.44,
+   "hi": 184.88,
+   "line_ok": false,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "SOL-Z12"
+  },
+  {
+   "dir": "down",
+   "from": "2025-06-12",
+   "to": "2025-06-15",
+   "leg": [
+    "2025-06-11",
+    "2025-06-22"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2025-05-30",
+    "2025-06-12"
+   ],
+   "lo": 140.21,
+   "hi": 161.28,
+   "line_ok": true,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "SOL-Z13"
+  },
+  {
+   "dir": "up",
+   "from": "2025-07-11",
+   "to": "2025-07-15",
+   "leg": [
+    "2025-06-22",
+    "2025-07-22"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2025-07-10",
+    "2025-07-13"
+   ],
+   "lo": 157.23,
+   "hi": 168.65,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z14"
+  },
+  {
+   "dir": "up",
+   "from": "2025-08-03",
+   "to": "2025-08-05",
+   "leg": [
+    "2025-08-02",
+    "2025-08-14"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2025-08-02",
+    "2025-08-03"
+   ],
+   "lo": 156.28,
+   "hi": 171.73,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "SOL-Z15"
+  },
+  {
+   "dir": "up",
+   "from": "2025-08-23",
+   "to": "2025-09-07",
+   "leg": [
+    "2025-08-19",
+    "2025-09-18"
+   ],
+   "level": 188.89,
+   "zone": [
+    "2025-08-12",
+    "2025-08-26"
+   ],
+   "lo": 185.33,
+   "hi": 218.0,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "SOL-Z16"
+  },
+  {
+   "dir": "down",
+   "from": "2025-10-18",
+   "to": "2025-11-02",
+   "leg": [
+    "2025-10-06",
+    "2026-06-06"
+   ],
+   "level": 188.89,
+   "zone": [
+    "2025-10-10",
+    "2025-10-30"
+   ],
+   "lo": 177.04,
+   "hi": 205.33,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z17"
+  },
+  {
+   "dir": "down",
+   "from": "2025-11-05",
+   "to": "2025-11-13",
+   "leg": [
+    "2025-10-06",
+    "2026-06-06"
+   ],
+   "level": 160.89,
+   "zone": [
+    "2025-11-04",
+    "2025-11-11"
+   ],
+   "lo": 141.04,
+   "hi": 171.94,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "SOL-Z18"
+  },
+  {
+   "dir": "down",
+   "from": "2026-01-21",
+   "to": "2026-01-28",
+   "leg": [
+    "2025-10-06",
+    "2026-06-06"
+   ],
+   "level": 120.0,
+   "zone": [
+    "2026-01-25",
+    "2026-01-29"
+   ],
+   "lo": 117.15,
+   "hi": 132.17,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "SOL-Z19"
+  },
+  {
+   "dir": "up",
+   "from": "2026-07-17",
+   "to": "2026-07-31",
+   "leg": [
+    "2026-06-06",
+    "2026-09-27"
+   ],
+   "level": 76.09,
+   "zone": [
+    "2026-08-09",
+    "2026-08-18"
+   ],
+   "lo": 72.32,
+   "hi": 78.88,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z20"
+  },
+  {
+   "dir": "up",
+   "from": "2026-08-29",
+   "to": "2026-09-17",
+   "leg": [
+    "2026-06-06",
+    "2026-09-27"
+   ],
+   "level": 98.41,
+   "zone": [
+    "2026-08-24",
+    "2026-08-26"
+   ],
+   "lo": 95.82,
+   "hi": 107.48,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z21"
+  },
+  {
+   "dir": "down",
+   "from": "2026-09-28",
+   "to": "2026-10-06",
+   "leg": [
+    "2026-09-27",
+    "2026-12-04"
+   ],
+   "level": 120.0,
+   "zone": [
+    "2026-09-25",
+    "2026-10-07"
+   ],
+   "lo": 116.32,
+   "hi": 123.76,
+   "line_ok": false,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "SOL-Z22"
+  },
+  {
+   "dir": "down",
+   "from": "2026-10-30",
+   "to": "2026-11-04",
+   "leg": [
+    "2026-09-27",
+    "2026-12-04"
+   ],
+   "level": 98.41,
+   "zone": [
+    "2026-10-29",
+    "2026-10-29"
+   ],
+   "lo": 89.86,
+   "hi": 98.59,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "SOL-Z23"
+  },
+  {
+   "dir": "down",
+   "from": "2026-11-15",
+   "to": "2026-11-27",
+   "leg": [
+    "2026-09-27",
+    "2026-12-04"
+   ],
+   "level": 76.09,
+   "zone": [
+    "2026-11-14",
+    "2026-11-14"
+   ],
+   "lo": 64.87,
+   "hi": 78.48,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "SOL-Z24"
+  }
+ ],
+ "XRPUSDT": [
+  {
+   "dir": "up",
+   "from": "2023-10-10",
+   "to": "2023-10-18",
+   "leg": [
+    "2023-08-17",
+    "2023-11-13"
+   ],
+   "level": 0.48565,
+   "zone": [
+    "2023-10-12",
+    "2023-10-14"
+   ],
+   "lo": 0.4729,
+   "hi": 0.5109,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "XRP-Z1"
+  },
+  {
+   "dir": "up",
+   "from": "2023-10-25",
+   "to": "2023-10-30",
+   "leg": [
+    "2023-08-17",
+    "2023-11-13"
+   ],
+   "level": 0.5714,
+   "zone": [
+    "2023-10-30",
+    "2023-10-30"
+   ],
+   "lo": 0.5325,
+   "hi": 0.5843,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z2"
+  },
+  {
+   "dir": "down",
+   "from": "2023-12-10",
+   "to": "2023-12-14",
+   "leg": [
+    "2023-11-13",
+    "2024-01-03"
+   ],
+   "level": 0.6586,
+   "zone": [
+    "2023-12-08",
+    "2023-12-11"
+   ],
+   "lo": 0.5925,
+   "hi": 0.6715,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z3"
+  },
+  {
+   "dir": "up",
+   "from": "2024-02-15",
+   "to": "2024-02-26",
+   "leg": [
+    "2024-01-31",
+    "2024-03-11"
+   ],
+   "level": 0.5714,
+   "zone": [
+    "2024-02-27",
+    "2024-02-27"
+   ],
+   "lo": 0.5251,
+   "hi": 0.5791,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "XRP-Z4"
+  },
+  {
+   "dir": "down",
+   "from": "2024-03-16",
+   "to": "2024-04-01",
+   "leg": [
+    "2024-03-11",
+    "2024-04-13"
+   ],
+   "level": 0.6586,
+   "zone": [
+    "2024-03-11",
+    "2024-03-15"
+   ],
+   "lo": 0.5681,
+   "hi": 0.6686,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z5"
+  },
+  {
+   "dir": "down",
+   "from": "2024-06-08",
+   "to": "2024-06-20",
+   "leg": [
+    "2024-04-22",
+    "2024-07-05"
+   ],
+   "level": 0.48565,
+   "zone": [
+    "2024-06-11",
+    "2024-06-23"
+   ],
+   "lo": 0.4601,
+   "hi": 0.5213,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z6"
+  },
+  {
+   "dir": "up",
+   "from": "2024-07-17",
+   "to": "2024-07-29",
+   "leg": [
+    "2024-07-05",
+    "2024-07-31"
+   ],
+   "level": 0.5714,
+   "zone": [
+    "2024-07-16",
+    "2024-07-19"
+   ],
+   "lo": 0.54,
+   "hi": 0.6378,
+   "line_ok": true,
+   "inside": false,
+   "continued": false,
+   "confirmed": false,
+   "name": "XRP-Z7"
+  },
+  {
+   "dir": "up",
+   "from": "2024-11-17",
+   "to": "2024-11-20",
+   "leg": [
+    "2024-10-25",
+    "2025-01-16"
+   ],
+   "level": 1.0518,
+   "zone": [
+    "2024-11-16",
+    "2024-11-16"
+   ],
+   "lo": 1.0026,
+   "hi": 1.1865,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z8"
+  },
+  {
+   "dir": "up",
+   "from": "2024-11-23",
+   "to": "2024-11-28",
+   "leg": [
+    "2024-10-25",
+    "2025-01-16"
+   ],
+   "level": 1.6101999999999999,
+   "zone": [
+    "2024-11-29",
+    "2024-11-29"
+   ],
+   "lo": 1.2775,
+   "hi": 1.63,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z9"
+  },
+  {
+   "dir": "up",
+   "from": "2024-12-04",
+   "to": "2024-12-17",
+   "leg": [
+    "2024-10-25",
+    "2025-01-16"
+   ],
+   "level": 2.0665,
+   "zone": [
+    "2024-12-01",
+    "2024-12-01"
+   ],
+   "lo": 1.9,
+   "hi": 2.7281,
+   "line_ok": false,
+   "inside": true,
+   "continued": false,
+   "confirmed": false,
+   "name": "XRP-Z10"
+  },
+  {
+   "dir": "up",
+   "from": "2024-12-19",
+   "to": "2025-01-01",
+   "leg": [
+    "2024-10-25",
+    "2025-01-16"
+   ],
+   "level": 2.0665,
+   "zone": [
+    "2024-12-30",
+    "2024-12-31"
+   ],
+   "lo": 1.9601,
+   "hi": 2.4317,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z11"
+  },
+  {
+   "dir": "up",
+   "from": "2025-01-12",
+   "to": "2025-01-14",
+   "leg": [
+    "2024-10-25",
+    "2025-01-16"
+   ],
+   "level": 2.6975,
+   "zone": [
+    "2025-01-15",
+    "2025-01-15"
+   ],
+   "lo": 2.3297,
+   "hi": 2.7,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "XRP-Z12"
+  },
+  {
+   "dir": "up",
+   "from": "2025-04-13",
+   "to": "2025-04-26",
+   "leg": [
+    "2025-04-07",
+    "2025-05-12"
+   ],
+   "level": 2.0665,
+   "zone": [
+    "2025-04-02",
+    "2025-04-19"
+   ],
+   "lo": 2.0355,
+   "hi": 2.301,
+   "line_ok": false,
+   "inside": true,
+   "continued": true,
+   "confirmed": false,
+   "name": "XRP-Z13"
+  },
+  {
+   "dir": "up",
+   "from": "2025-06-23",
+   "to": "2025-06-26",
+   "leg": [
+    "2025-06-22",
+    "2025-07-18"
+   ],
+   "level": 2.0665,
+   "zone": [
+    "2025-06-21",
+    "2025-06-23"
+   ],
+   "lo": 1.9615,
+   "hi": 2.2296,
+   "line_ok": true,
+   "inside": false,
+   "continued": true,
+   "confirmed": false,
+   "name": "XRP-Z14"
+  },
+  {
+   "dir": "down",
+   "from": "2025-11-24",
+   "to": "2025-12-11",
+   "leg": [
+    "2025-11-10",
+    "2025-12-19"
+   ],
+   "level": 2.0665,
+   "zone": [
+    "2025-11-20",
+    "2025-12-10"
+   ],
+   "lo": 1.9767,
+   "hi": 2.2868,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z15"
+  },
+  {
+   "dir": "down",
+   "from": "2026-01-09",
+   "to": "2026-01-17",
+   "leg": [
+    "2026-01-06",
+    "2026-02-06"
+   ],
+   "level": 2.0665,
+   "zone": [
+    "2026-01-04",
+    "2026-01-17"
+   ],
+   "lo": 2.0263,
+   "hi": 2.1924,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z16"
+  },
+  {
+   "dir": "down",
+   "from": "2026-05-20",
+   "to": "2026-05-31",
+   "leg": [
+    "2026-02-15",
+    "2026-06-06"
+   ],
+   "level": 1.2787,
+   "zone": [
+    "2026-06-02",
+    "2026-06-02"
+   ],
+   "lo": 1.2677,
+   "hi": 1.3862,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z17"
+  },
+  {
+   "dir": "down",
+   "from": "2026-10-13",
+   "to": "2026-10-28",
+   "leg": [
+    "2026-09-23",
+    "2026-12-04"
+   ],
+   "level": 1.2787,
+   "zone": [
+    "2026-10-29",
+    "2026-11-05"
+   ],
+   "lo": 1.2546,
+   "hi": 1.3992,
+   "line_ok": true,
+   "inside": true,
+   "continued": true,
+   "confirmed": true,
+   "name": "XRP-Z18"
+  }
+ ]
+}
