@@ -18,8 +18,14 @@ POINT = {"XAUUSD": 1000, "XAGUSD": 1000}
 
 
 def day(sess, sym, dt):
-    for k in range(4):
-        r = sess.get(URL.format(s=sym, y=dt.year, m=dt.month - 1, d=dt.day), timeout=30)
+    r = None
+    for k in range(10):
+        try:
+            r = sess.get(URL.format(s=sym, y=dt.year, m=dt.month - 1, d=dt.day), timeout=30)
+        except requests.RequestException as e:
+            print("retry", dt, type(e).__name__, flush=True)
+            time.sleep(3 * (k + 1))
+            continue
         if r.status_code == 404 or (r.ok and not r.content):
             return []
         if r.ok:
@@ -27,8 +33,8 @@ def day(sess, sym, dt):
             t0 = pd.Timestamp(dt, tz="UTC")
             return [(t0 + pd.Timedelta(seconds=t), o, h, l_, c, v)
                     for t, o, c, l_, h, v in struct.iter_unpack(">iiiiif", raw)]
-        time.sleep(2 * (k + 1))
-    raise RuntimeError(f"{sym} {dt} {r.status_code}")
+        time.sleep(3 * (k + 1))
+    raise RuntimeError(f"{sym} {dt} {getattr(r, 'status_code', None)}")
 
 
 def main():
@@ -39,7 +45,10 @@ def main():
     rows, dt = [], d0
     while dt < date.today():
         rows += day(sess, sym, dt)
+        if dt.day == 1:
+            print(dt, len(rows), flush=True)
         dt += timedelta(days=1)
+        time.sleep(0.2)
     m1 = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume"]).set_index("t")
     m1[["open", "high", "low", "close"]] /= POINT.get(sym, 1000)
     m1 = m1[m1.volume > 0]  # دقیقه‌های بدون معامله (تعطیلی) حذف
