@@ -44,6 +44,24 @@ def levels(piv, tol, gap, mintouch):
     return sorted(chosen, key=lambda x: -x[0])
 
 
+MERGE = 0.382  # برگشتی کمتر از ۳۸٪ لگ (لگاریتمی) جزو همان لگ است
+
+
+def legs(d):
+    pts = [(i, t, np.log(price(d, (i, t)))) for i, t in zigzag(d, atr(d))]
+    changed = True
+    while changed:
+        changed = False
+        for k in range(len(pts) - 3):
+            (_, _, p0), (_, _, p1), (_, _, p2), (_, _, p3) = pts[k:k + 4]
+            sign = 1 if p1 > p0 else -1
+            if abs(p1 - p2) < MERGE * abs(p1 - p0) and sign * (p3 - p1) > 0:
+                del pts[k + 1:k + 3]
+                changed = True
+                break
+    return [(pts[k][0], pts[k + 1][0], 1 if pts[k + 1][2] > pts[k][2] else -1) for k in range(len(pts) - 1)]
+
+
 def fmt(p):
     return f"{p:,.1f}" if p >= 100 else f"{p:.{max(2, 4 - int(np.floor(np.log10(p))) - 1)}f}"
 
@@ -53,7 +71,7 @@ def main():
     n, tol, gap, mt = [float(x) for x in (sys.argv[3:7] + ["10", "0.02", "0.08", "3"][len(sys.argv[3:7]):])]
     _, dall = load(sym)
     i0 = dall.index.searchsorted(pd.Timestamp(start, tz="UTC"))
-    lg = [(a - i0, b - i0, s) for a, b, s in legs_from(dall, zigzag(dall, atr(dall))) if b > i0]
+    lg = [(a - i0, b - i0, s) for a, b, s in legs(dall) if b > i0]
     d = dall.iloc[i0:]
     piv = pivots(d, int(n))
     lv = levels(piv, tol, gap, int(mt))
