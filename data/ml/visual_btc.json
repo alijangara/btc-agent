@@ -1,0 +1,439 @@
+[
+ {
+  "name": "BTC-1",
+  "dir": "up",
+  "from": "2020-05-10",
+  "to": "2020-07-26",
+  "leg": [
+   "2020-03-13",
+   "2020-08-17"
+  ],
+  "lo": 8117.0,
+  "hi": 10380.0,
+  "line": 8118.88,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-2",
+  "dir": "up",
+  "from": "2020-11-25",
+  "to": "2020-12-15",
+  "leg": [
+   "2020-09-08",
+   "2021-01-08"
+  ],
+  "lo": 16188.0,
+  "hi": 19888.0,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-3",
+  "dir": "up",
+  "from": "2021-01-10",
+  "to": "2021-02-07",
+  "leg": [
+   "2020-12-15",
+   "2021-04-14"
+  ],
+  "lo": 28850.0,
+  "hi": 41350.0,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-4",
+  "dir": "up",
+  "from": "2021-02-22",
+  "to": "2021-03-09",
+  "leg": [
+   "2021-01-22",
+   "2021-04-14"
+  ],
+  "lo": 43000.0,
+  "hi": 57508.47,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-5",
+  "dir": "up",
+  "from": "2021-08-07",
+  "to": "2021-09-06",
+  "leg": [
+   "2021-07-20",
+   "2021-11-10"
+  ],
+  "lo": 42446.41,
+  "hi": 52780.0,
+  "line": 44152.5,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-6",
+  "dir": "down",
+  "from": "2021-12-04",
+  "to": "2021-12-29",
+  "leg": [
+   "2021-11-10",
+   "2022-01-24"
+  ],
+  "lo": 42000.3,
+  "hi": 53859.1,
+  "line": 54300.0,
+  "line_gap_atr": 0.21,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-7",
+  "dir": "down",
+  "from": "2022-04-11",
+  "to": "2022-05-04",
+  "leg": [
+   "2022-03-28",
+   "2022-06-18"
+  ],
+  "lo": 37386.38,
+  "hi": 42976.0,
+  "line": 42502.585,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-8",
+  "dir": "down",
+  "from": "2022-05-12",
+  "to": "2022-06-10",
+  "leg": [
+   "2022-03-28",
+   "2022-06-18"
+  ],
+  "lo": 26700.0,
+  "hi": 32399.0,
+  "line": 32905.92,
+  "line_gap_atr": 0.35,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-9",
+  "dir": "down",
+  "from": "2022-08-19",
+  "to": "2022-11-06",
+  "leg": [
+   "2022-08-15",
+   "2022-11-21"
+  ],
+  "lo": 18125.98,
+  "hi": 23208.67,
+  "line": 21416.66,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-10",
+  "dir": "up",
+  "from": "2023-01-14",
+  "to": "2023-03-10",
+  "leg": [
+   "2022-12-30",
+   "2023-04-14"
+  ],
+  "lo": 19549.09,
+  "hi": 25250.0,
+  "line": 19865.5,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-11",
+  "dir": "up",
+  "from": "2023-10-24",
+  "to": "2023-12-03",
+  "leg": [
+   "2023-10-11",
+   "2024-03-14"
+  ],
+  "lo": 32832.34,
+  "hi": 40250.0,
+  "line": 34800.5,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-12",
+  "dir": "up",
+  "from": "2023-12-05",
+  "to": "2024-02-07",
+  "leg": [
+   "2023-10-11",
+   "2024-03-14"
+  ],
+  "lo": 38555.0,
+  "hi": 48969.48,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-13",
+  "dir": "up",
+  "from": "2024-02-15",
+  "to": "2024-02-26",
+  "leg": [
+   "2023-10-11",
+   "2024-03-14"
+  ],
+  "lo": 50521.0,
+  "hi": 54910.0,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-14",
+  "dir": "down",
+  "from": "2024-06-24",
+  "to": "2024-07-12",
+  "leg": [
+   "2024-06-07",
+   "2024-08-05"
+  ],
+  "lo": 53485.93,
+  "hi": 63861.76,
+  "line": 63141.96000000001,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-15",
+  "dir": "up",
+  "from": "2024-10-14",
+  "to": "2024-11-04",
+  "leg": [
+   "2024-09-06",
+   "2024-12-17"
+  ],
+  "lo": 62457.81,
+  "hi": 73620.12,
+  "line": 71132.82,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-16",
+  "dir": "up",
+  "from": "2024-11-12",
+  "to": "2024-11-20",
+  "leg": [
+   "2024-09-06",
+   "2024-12-17"
+  ],
+  "lo": 85072.0,
+  "hi": 94831.97,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-17",
+  "dir": "down",
+  "from": "2025-02-03",
+  "to": "2025-02-24",
+  "leg": [
+   "2025-01-20",
+   "2025-04-07"
+  ],
+  "lo": 91231.0,
+  "hi": 102500.01,
+  "line": 93923.26000000001,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-18",
+  "dir": "up",
+  "from": "2025-05-10",
+  "to": "2025-07-09",
+  "leg": [
+   "2025-04-07",
+   "2025-07-14"
+  ],
+  "lo": 98200.0,
+  "hi": 111999.79,
+  "line": 98863.0,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-19",
+  "dir": "down",
+  "from": "2025-11-21",
+  "to": "2026-01-20",
+  "leg": [
+   "2025-10-06",
+   "2026-02-05"
+  ],
+  "lo": 80600.0,
+  "hi": 97924.49,
+  "line": 98500.0,
+  "line_gap_atr": 0.24,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-20",
+  "dir": "down",
+  "from": "2026-05-21",
+  "to": "2026-06-01",
+  "leg": [
+   "2026-05-11",
+   "2026-06-29"
+  ],
+  "lo": 70686.68,
+  "hi": 78200.0,
+  "line": 71425.0,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-21",
+  "dir": "up",
+  "from": "2026-07-01",
+  "to": "2026-08-17",
+  "leg": [
+   "2026-06-29",
+   "2026-09-22"
+  ],
+  "lo": 57800.19,
+  "hi": 66956.15,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-22",
+  "dir": "up",
+  "from": "2026-08-20",
+  "to": "2026-09-18",
+  "leg": [
+   "2026-06-29",
+   "2026-09-22"
+  ],
+  "lo": 68902.22,
+  "hi": 82300.0,
+  "line": 70325.095,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "BTC-23",
+  "dir": "down",
+  "from": "2026-11-17",
+  "to": "2026-12-01",
+  "leg": [
+   "2026-10-06",
+   "2026-12-05"
+  ],
+  "lo": 55130.0,
+  "hi": 65447.0,
+  "line": 64114.270000000004,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ }
+]

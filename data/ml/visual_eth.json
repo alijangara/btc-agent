@@ -1,0 +1,553 @@
+[
+ {
+  "name": "ETH-1",
+  "dir": "up",
+  "from": "2020-06-01",
+  "to": "2020-07-20",
+  "leg": [
+   "2020-03-13",
+   "2020-09-02"
+  ],
+  "lo": 216.0,
+  "hi": 253.8,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-2",
+  "dir": "up",
+  "from": "2020-08-02",
+  "to": "2020-08-12",
+  "leg": [
+   "2020-03-13",
+   "2020-09-02"
+  ],
+  "lo": 325.0,
+  "hi": 415.85,
+  "line": 311.0,
+  "line_gap_atr": 0.47,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-3",
+  "dir": "up",
+  "from": "2020-11-24",
+  "to": "2020-12-22",
+  "leg": [
+   "2020-11-01",
+   "2021-02-19"
+  ],
+  "lo": 481.0,
+  "hi": 676.25,
+  "line": 492.33500000000004,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-4",
+  "dir": "up",
+  "from": "2021-01-10",
+  "to": "2021-02-03",
+  "leg": [
+   "2020-12-22",
+   "2021-05-12"
+  ],
+  "lo": 915.0,
+  "hi": 1669.35,
+  "line": 918.09,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-5",
+  "dir": "up",
+  "from": "2021-02-23",
+  "to": "2021-03-29",
+  "leg": [
+   "2020-12-22",
+   "2021-05-12"
+  ],
+  "lo": 1293.18,
+  "hi": 1944.3,
+  "line": 1286.385,
+  "line_gap_atr": 0.07,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-6",
+  "dir": "down",
+  "from": "2021-05-24",
+  "to": "2021-06-16",
+  "leg": [
+   "2021-05-12",
+   "2021-07-20"
+  ],
+  "lo": 2079.94,
+  "hi": 2910.0,
+  "line": 2832.9500000000003,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-7",
+  "dir": "up",
+  "from": "2021-08-06",
+  "to": "2021-08-28",
+  "leg": [
+   "2021-07-20",
+   "2021-11-10"
+  ],
+  "lo": 2720.06,
+  "hi": 3377.89,
+  "line": 3036.6000000000004,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-8",
+  "dir": "up",
+  "from": "2021-09-21",
+  "to": "2021-10-05",
+  "leg": [
+   "2021-07-20",
+   "2021-11-10"
+  ],
+  "lo": 2652.0,
+  "hi": 3545.0,
+  "line": 2864.1800000000003,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-9",
+  "dir": "down",
+  "from": "2021-12-10",
+  "to": "2021-12-28",
+  "leg": [
+   "2021-11-10",
+   "2022-01-24"
+  ],
+  "lo": 3643.73,
+  "hi": 4231.08,
+  "line": 3760.0,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-10",
+  "dir": "down",
+  "from": "2022-04-11",
+  "to": "2022-05-05",
+  "leg": [
+   "2022-04-03",
+   "2022-06-18"
+  ],
+  "lo": 2683.0,
+  "hi": 3213.63,
+  "line": 3029.865,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-11",
+  "dir": "down",
+  "from": "2022-05-12",
+  "to": "2022-06-09",
+  "leg": [
+   "2022-04-03",
+   "2022-06-18"
+  ],
+  "lo": 1703.0,
+  "hi": 2195.0,
+  "line": 2230.95,
+  "line_gap_atr": 0.34,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-12",
+  "dir": "down",
+  "from": "2022-08-20",
+  "to": "2022-09-13",
+  "leg": [
+   "2022-08-14",
+   "2022-11-09"
+  ],
+  "lo": 1422.08,
+  "hi": 1789.0,
+  "line": 1485.03,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-13",
+  "dir": "up",
+  "from": "2023-01-14",
+  "to": "2023-03-09",
+  "leg": [
+   "2022-12-30",
+   "2023-04-16"
+  ],
+  "lo": 1408.0,
+  "hi": 1742.97,
+  "line": 1408.25,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-14",
+  "dir": "up",
+  "from": "2023-11-10",
+  "to": "2023-12-03",
+  "leg": [
+   "2023-10-12",
+   "2024-03-12"
+  ],
+  "lo": 1904.0,
+  "hi": 2217.27,
+  "line": 1962.0,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-15",
+  "dir": "up",
+  "from": "2023-12-09",
+  "to": "2024-01-10",
+  "leg": [
+   "2023-10-12",
+   "2024-03-12"
+  ],
+  "lo": 2100.0,
+  "hi": 2643.1,
+  "line": 2119.16,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-16",
+  "dir": "up",
+  "from": "2024-01-12",
+  "to": "2024-02-07",
+  "leg": [
+   "2023-10-12",
+   "2024-03-12"
+  ],
+  "lo": 2168.07,
+  "hi": 2717.32,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-17",
+  "dir": "down",
+  "from": "2024-06-10",
+  "to": "2024-07-03",
+  "leg": [
+   "2024-05-27",
+   "2024-08-05"
+  ],
+  "lo": 3240.0,
+  "hi": 3713.67,
+  "line": 3455.46,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-18",
+  "dir": "up",
+  "from": "2024-11-12",
+  "to": "2024-11-21",
+  "leg": [
+   "2024-11-04",
+   "2024-12-16"
+  ],
+  "lo": 3014.5,
+  "hi": 3442.5,
+  "line": 3119.1400000000003,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-19",
+  "dir": "down",
+  "from": "2024-12-20",
+  "to": "2025-01-28",
+  "leg": [
+   "2024-12-16",
+   "2025-04-09"
+  ],
+  "lo": 2920.0,
+  "hi": 3744.83,
+  "line": 3129.175,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-20",
+  "dir": "down",
+  "from": "2025-02-04",
+  "to": "2025-02-24",
+  "leg": [
+   "2024-12-16",
+   "2025-04-09"
+  ],
+  "lo": 2470.33,
+  "hi": 2888.5,
+  "line": 2931.04,
+  "line_gap_atr": 0.27,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-21",
+  "dir": "down",
+  "from": "2025-03-11",
+  "to": "2025-03-26",
+  "leg": [
+   "2024-12-16",
+   "2025-04-09"
+  ],
+  "lo": 1754.28,
+  "hi": 2104.11,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-22",
+  "dir": "up",
+  "from": "2025-04-22",
+  "to": "2025-05-07",
+  "leg": [
+   "2025-04-09",
+   "2025-08-24"
+  ],
+  "lo": 1537.26,
+  "hi": 1873.17,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-23",
+  "dir": "up",
+  "from": "2025-05-10",
+  "to": "2025-07-08",
+  "leg": [
+   "2025-04-09",
+   "2025-08-24"
+  ],
+  "lo": 2111.89,
+  "hi": 2879.22,
+  "line": 2411.18,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-24",
+  "dir": "up",
+  "from": "2025-07-21",
+  "to": "2025-08-07",
+  "leg": [
+   "2025-04-09",
+   "2025-08-24"
+  ],
+  "lo": 3354.28,
+  "hi": 3941.0,
+  "line": 3270.0,
+  "line_gap_atr": 0.46,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-25",
+  "dir": "down",
+  "from": "2025-11-21",
+  "to": "2026-01-20",
+  "leg": [
+   "2025-10-06",
+   "2026-02-06"
+  ],
+  "lo": 2623.57,
+  "hi": 3447.44,
+  "line": 3000.76,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-26",
+  "dir": "down",
+  "from": "2026-05-20",
+  "to": "2026-05-29",
+  "leg": [
+   "2026-05-06",
+   "2026-06-08"
+  ],
+  "lo": 1967.0,
+  "hi": 2157.5,
+  "line": 2106.355,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-27",
+  "dir": "up",
+  "from": "2026-07-15",
+  "to": "2026-08-17",
+  "leg": [
+   "2026-06-29",
+   "2026-09-22"
+  ],
+  "lo": 1803.05,
+  "hi": 1981.24,
+  "line": 1964.71,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-28",
+  "dir": "up",
+  "from": "2026-08-20",
+  "to": "2026-09-15",
+  "leg": [
+   "2026-06-29",
+   "2026-09-22"
+  ],
+  "lo": 2221.54,
+  "hi": 2665.99,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "ETH-29",
+  "dir": "down",
+  "from": "2026-11-17",
+  "to": "2026-12-01",
+  "leg": [
+   "2026-10-06",
+   "2026-12-05"
+  ],
+  "lo": 1538.0,
+  "hi": 1845.07,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ }
+]

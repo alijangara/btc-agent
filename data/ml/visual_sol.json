@@ -1,0 +1,382 @@
+[
+ {
+  "name": "SOL-1",
+  "dir": "up",
+  "from": "2021-02-23",
+  "to": "2021-03-26",
+  "leg": [
+   "2021-01-01",
+   "2021-05-18"
+  ],
+  "lo": 11.417,
+  "hi": 18.2052,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-2",
+  "dir": "up",
+  "from": "2021-04-09",
+  "to": "2021-04-19",
+  "leg": [
+   "2021-01-01",
+   "2021-05-18"
+  ],
+  "lo": 21.1,
+  "hi": 36.095,
+  "line": 25.58675,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-3",
+  "dir": "up",
+  "from": "2021-08-23",
+  "to": "2021-08-27",
+  "leg": [
+   "2021-07-20",
+   "2021-09-09"
+  ],
+  "lo": 66.03,
+  "hi": 88.92,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-4",
+  "dir": "down",
+  "from": "2021-12-13",
+  "to": "2021-12-31",
+  "leg": [
+   "2021-11-06",
+   "2022-01-24"
+  ],
+  "lo": 148.04,
+  "hi": 204.75,
+  "line": 187.95,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-5",
+  "dir": "down",
+  "from": "2022-01-12",
+  "to": "2022-01-17",
+  "leg": [
+   "2021-11-06",
+   "2022-01-24"
+  ],
+  "lo": 137.02,
+  "hi": 157.8,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-6",
+  "dir": "down",
+  "from": "2022-05-14",
+  "to": "2022-06-01",
+  "leg": [
+   "2022-04-02",
+   "2022-06-14"
+  ],
+  "lo": 39.51,
+  "hi": 59.31,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-7",
+  "dir": "down",
+  "from": "2022-08-25",
+  "to": "2022-11-05",
+  "leg": [
+   "2022-08-14",
+   "2022-12-29"
+  ],
+  "lo": 26.84,
+  "hi": 39.01,
+  "line": 37.120000000000005,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-8",
+  "dir": "up",
+  "from": "2023-11-10",
+  "to": "2023-12-05",
+  "leg": [
+   "2023-10-01",
+   "2023-12-25"
+  ],
+  "lo": 45.05,
+  "hi": 68.2,
+  "line": 47.555,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-9",
+  "dir": "up",
+  "from": "2023-12-27",
+  "to": "2024-02-25",
+  "leg": [
+   "2023-10-01",
+   "2024-03-18"
+  ],
+  "lo": 79.0,
+  "hi": 118.69,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-10",
+  "dir": "up",
+  "from": "2024-03-04",
+  "to": "2024-03-11",
+  "leg": [
+   "2023-10-01",
+   "2024-03-18"
+  ],
+  "lo": 105.0,
+  "hi": 152.64,
+  "line": 136.925,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-11",
+  "dir": "up",
+  "from": "2024-10-11",
+  "to": "2024-10-21",
+  "leg": [
+   "2024-09-06",
+   "2024-11-22"
+  ],
+  "lo": 138.68,
+  "hi": 171.76,
+  "line": 151.99,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-12",
+  "dir": "up",
+  "from": "2024-11-07",
+  "to": "2024-11-17",
+  "leg": [
+   "2024-09-06",
+   "2024-11-22"
+  ],
+  "lo": 185.84,
+  "hi": 242.33,
+  "line": 192.195,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-13",
+  "dir": "down",
+  "from": "2025-02-03",
+  "to": "2025-02-20",
+  "leg": [
+   "2025-01-19",
+   "2025-04-07"
+  ],
+  "lo": 160.88,
+  "hi": 219.97,
+  "line": 225.47,
+  "line_gap_atr": 0.46,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-14",
+  "dir": "up",
+  "from": "2025-07-23",
+  "to": "2025-08-07",
+  "leg": [
+   "2025-06-22",
+   "2025-09-18"
+  ],
+  "lo": 155.83,
+  "hi": 205.75,
+  "line": 166.15,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-15",
+  "dir": "up",
+  "from": "2025-08-25",
+  "to": "2025-09-08",
+  "leg": [
+   "2025-06-22",
+   "2025-09-18"
+  ],
+  "lo": 185.33,
+  "hi": 218.0,
+  "line": 189.755,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-16",
+  "dir": "down",
+  "from": "2025-11-17",
+  "to": "2026-01-20",
+  "leg": [
+   "2025-10-06",
+   "2026-02-06"
+  ],
+  "lo": 116.88,
+  "hi": 148.74,
+  "line": 136.41500000000002,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-17",
+  "dir": "down",
+  "from": "2026-05-15",
+  "to": "2026-05-31",
+  "leg": [
+   "2026-05-11",
+   "2026-06-05"
+  ],
+  "lo": 80.0,
+  "hi": 92.66,
+  "line": 87.02,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-18",
+  "dir": "up",
+  "from": "2026-06-30",
+  "to": "2026-08-17",
+  "leg": [
+   "2026-06-05",
+   "2026-09-26"
+  ],
+  "lo": 70.58,
+  "hi": 83.98,
+  "line": 79.27,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-19",
+  "dir": "up",
+  "from": "2026-08-24",
+  "to": "2026-09-17",
+  "leg": [
+   "2026-06-05",
+   "2026-09-26"
+  ],
+  "lo": 93.26,
+  "hi": 110.6,
+  "line": 94.495,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "SOL-20",
+  "dir": "down",
+  "from": "2026-11-17",
+  "to": "2026-12-02",
+  "leg": [
+   "2026-10-06",
+   "2026-12-05"
+  ],
+  "lo": 64.87,
+  "hi": 78.48,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ }
+]

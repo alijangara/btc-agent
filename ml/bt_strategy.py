@@ -241,7 +241,7 @@ def retest(h, start, lo, hi):
 
 
 NEAR, AWAY, REB, FAST_ATR, FAST_H = 0.4, 0.75, 0.75, 3.0, 3
-MAX_RET = 1  # فقط اولین برگشت (قانون کاربر)؛ عدد بزرگ‌تر فقط برای آزمایش
+MAX_RET = 2  # user 2026-12-12: second return allowed when the first missed the edge
 
 
 def first_return(h, start, lo, hi, armed_after=None):

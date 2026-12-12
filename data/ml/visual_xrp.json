@@ -1,0 +1,306 @@
+[
+ {
+  "name": "XRP-1",
+  "dir": "up",
+  "from": "2020-08-01",
+  "to": "2020-11-16",
+  "leg": [
+   "2020-03-13",
+   "2020-11-24"
+  ],
+  "lo": 0.21944,
+  "hi": 0.32689,
+  "line": 0.24764000000000003,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-2",
+  "dir": "up",
+  "from": "2021-02-13",
+  "to": "2021-04-04",
+  "leg": [
+   "2021-01-01",
+   "2021-04-14"
+  ],
+  "lo": 0.365,
+  "hi": 0.65155,
+  "line": 0.47709500000000005,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-3",
+  "dir": "down",
+  "from": "2021-05-24",
+  "to": "2021-06-20",
+  "leg": [
+   "2021-05-17",
+   "2021-06-22"
+  ],
+  "lo": 0.6968,
+  "hi": 1.1,
+  "line": 1.105385,
+  "line_gap_atr": 0.08,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-4",
+  "dir": "down",
+  "from": "2021-12-05",
+  "to": "2021-12-20",
+  "leg": [
+   "2021-11-10",
+   "2022-01-24"
+  ],
+  "lo": 0.7485,
+  "hi": 0.9361,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-5",
+  "dir": "down",
+  "from": "2022-05-12",
+  "to": "2022-06-10",
+  "leg": [
+   "2022-04-04",
+   "2022-06-18"
+  ],
+  "lo": 0.3361,
+  "hi": 0.4659,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-6",
+  "dir": "up",
+  "from": "2023-03-29",
+  "to": "2023-04-19",
+  "leg": [
+   "2023-03-10",
+   "2023-07-13"
+  ],
+  "lo": 0.471,
+  "hi": 0.585,
+  "line": 0.46614999999999995,
+  "line_gap_atr": 0.23,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-7",
+  "dir": "down",
+  "from": "2024-04-14",
+  "to": "2024-06-06",
+  "leg": [
+   "2024-03-11",
+   "2024-07-05"
+  ],
+  "lo": 0.4637,
+  "hi": 0.5715,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-8",
+  "dir": "up",
+  "from": "2024-11-16",
+  "to": "2024-11-26",
+  "leg": [
+   "2024-11-04",
+   "2024-12-03"
+  ],
+  "lo": 0.8778,
+  "hi": 1.63,
+  "line": 1.0579999999999998,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-9",
+  "dir": "up",
+  "from": "2024-12-03",
+  "to": "2025-01-11",
+  "leg": [
+   "2024-11-04",
+   "2025-01-16"
+  ],
+  "lo": 1.9,
+  "hi": 2.9092,
+  "line": 1.943,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-10",
+  "dir": "down",
+  "from": "2025-02-03",
+  "to": "2025-03-10",
+  "leg": [
+   "2025-01-16",
+   "2025-04-07"
+  ],
+  "lo": 1.7711,
+  "hi": 2.999,
+  "line": 1.943,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-11",
+  "dir": "up",
+  "from": "2025-07-01",
+  "to": "2025-07-10",
+  "leg": [
+   "2025-06-22",
+   "2025-07-18"
+  ],
+  "lo": 2.1475,
+  "hi": 2.5678,
+  "line": 2.13415,
+  "line_gap_atr": 0.14,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-12",
+  "dir": "down",
+  "from": "2025-10-11",
+  "to": "2025-11-03",
+  "leg": [
+   "2025-10-06",
+   "2026-02-06"
+  ],
+  "lo": 2.1901,
+  "hi": 2.6975,
+  "line": 2.4575,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-13",
+  "dir": "down",
+  "from": "2025-11-20",
+  "to": "2025-12-28",
+  "leg": [
+   "2025-10-06",
+   "2026-02-06"
+  ],
+  "lo": 1.7711,
+  "hi": 2.2868,
+  "line": 2.22005,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-14",
+  "dir": "down",
+  "from": "2026-05-22",
+  "to": "2026-06-01",
+  "leg": [
+   "2026-05-14",
+   "2026-06-29"
+  ],
+  "lo": 1.2677,
+  "hi": 1.3762,
+  "line": 1.3942999999999999,
+  "line_gap_atr": 0.42,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-15",
+  "dir": "down",
+  "from": "2026-10-12",
+  "to": "2026-10-30",
+  "leg": [
+   "2026-09-23",
+   "2026-12-05"
+  ],
+  "lo": 1.2002,
+  "hi": 1.4214,
+  "line": 1.3430499999999999,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "eye pick for backtest"
+ },
+ {
+  "name": "XRP-16",
+  "dir": "down",
+  "from": "2026-11-14",
+  "to": "2026-12-02",
+  "leg": [
+   "2026-09-23",
+   "2026-12-05"
+  ],
+  "lo": 0.86,
+  "hi": 1.026,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "eye pick for backtest"
+ }
+]
