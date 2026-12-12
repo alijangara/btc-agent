@@ -10,6 +10,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 from .daily_nodes import OUT, candles
 from .bt_strategy import load
 from .daily_nodes import atr, zigzag, legs_from, price
@@ -68,7 +69,8 @@ def fmt(p):
 
 def main():
     sym, start = sys.argv[1], sys.argv[2]
-    n, tol, gap, mt = [float(x) for x in (sys.argv[3:7] + ["10", "0.02", "0.08", "3"][len(sys.argv[3:7]):])]
+    args = [x for x in sys.argv if not x.startswith("--")]
+    n, tol, gap, mt = [float(x) for x in (args[3:7] + ["10", "0.02", "0.08", "3"][len(args[3:7]):])]
     _, dall = load(sym)
     i0 = dall.index.searchsorted(pd.Timestamp(start, tz="UTC"))
     lg = [(a - i0, b - i0, s) for a, b, s in legs(dall) if b > i0]
@@ -96,13 +98,54 @@ def main():
     for u in [float(x) for x in os.environ.get("USER_LINES", "").split(",") if x]:
         ax.axhline(u, color="#555", lw=1.2, ls="--")
         ax.text(t[0], u, f" your line {u:,.0f}", va="bottom", fontsize=8, color="#444")
+    if "--cross" in sys.argv:
+        A = atr(dall).iloc[i0:].values
+        boxes = []
+        for a, b, sg in lg:
+            a0 = max(a, 0)
+            pa = price(dall, (a + i0, -sg)); pb = price(dall, (b + i0, sg))
+            for p, c, both in lv:
+                lo_, hi_ = min(pa, pb), max(pa, pb)
+                if not (lo_ * (1 - tol) <= p <= hi_ * (1 + tol)):
+                    continue
+                # زمان برخورد روی خط لگ (لگاریتمی، مثل محاسبهٔ درصد)
+                f = 0.5 if pa == pb else np.clip((np.log(p) - np.log(pa)) / (np.log(pb) - np.log(pa)), 0, 1)
+                tc = int(round(a + f * (b - a)))
+                tc = min(max(tc, a0), b)
+                # کندل‌های پشت سر هم داخل لگ که سطح را لمس کرده‌اند، نزدیک‌ترین به نقطهٔ برخورد
+                hit = [k for k in range(a0, b + 1) if d.low.iat[k] <= p <= d.high.iat[k]]
+                if not hit:
+                    hit = [tc]
+                k0 = min(hit, key=lambda k: abs(k - tc))
+                i1 = i2 = k0
+                while i1 - 1 in hit:
+                    i1 -= 1
+                while i2 + 1 in hit:
+                    i2 += 1
+                boxes.append([p, i1, i2, A[k0]])
+        # حداقل عرض ۵ روز؛ جعبه‌های هم‌سطح که روی هم می‌افتند (پایان یک لگ و شروع لگ بعد) یکی می‌شوند
+        boxes = sorted([[p, min(i1, (i1 + i2) // 2 - 2), max(i2, (i1 + i2) // 2 + 2), h] for p, i1, i2, h in boxes])
+        merged = []
+        for bx in boxes:
+            if merged and merged[-1][0] == bx[0] and bx[1] <= merged[-1][2] + 1:
+                merged[-1][2] = max(merged[-1][2], bx[2]); merged[-1][3] = max(merged[-1][3], bx[3])
+            else:
+                merged.append(bx)
+        for p, i1, i2, h in merged:
+            i1, i2 = max(i1, 0), min(i2, len(t) - 1)
+            ax.add_patch(plt.Rectangle((mdates.date2num(t[i1] - pd.Timedelta("12h")), p - h), i2 - i1 + 1, 2 * h,
+                                       fill=True, fc="#ffb300", alpha=.35, ec="#e65100", lw=2, zorder=4))
+        nbox = len(merged)
+        print(nbox, "boxes")
     ax.set_xlim(t[0], t[-1] + pd.Timedelta("75D"))
     ax.set_title(f"{sym} 1D  {start} → {t[-1].date()} | green = lines through peaks (▼) and troughs (▲) | blue/red = up/down legs | "
                  f"pivot window {int(n)}d, tolerance {tol:.1%}", fontsize=11)
     ax.grid(alpha=.25)
     ax.yaxis.tick_right()
     fig.tight_layout()
-    f = OUT / f"levels_{sym[:-4].lower()}.png"
+    f = OUT / f"levels_{sym[:-4].lower()}{'_x' if '--cross' in sys.argv else ''}.png"
+    if "--cross" in sys.argv:
+        ax.set_title(ax.get_title() + " | orange boxes = leg crosses a line", fontsize=10)
     fig.savefig(f, dpi=110)
     print(f)
     for p, c, both in lv:
