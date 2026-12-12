@@ -12,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from .daily_nodes import OUT, candles
 from .bt_strategy import load
+from .daily_nodes import atr, zigzag, legs_from, price
 
 
 def pivots(d, n):
@@ -50,8 +51,10 @@ def fmt(p):
 def main():
     sym, start = sys.argv[1], sys.argv[2]
     n, tol, gap, mt = [float(x) for x in (sys.argv[3:7] + ["10", "0.02", "0.08", "3"][len(sys.argv[3:7]):])]
-    _, d = load(sym)
-    d = d[start:]
+    _, dall = load(sym)
+    i0 = dall.index.searchsorted(pd.Timestamp(start, tz="UTC"))
+    lg = [(a - i0, b - i0, s) for a, b, s in legs_from(dall, zigzag(dall, atr(dall))) if b > i0]
+    d = dall.iloc[i0:]
     piv = pivots(d, int(n))
     lv = levels(piv, tol, gap, int(mt))
     fig, ax = plt.subplots(figsize=(18, 8.5))
@@ -60,6 +63,14 @@ def main():
     for i, p, k in piv:
         ax.plot(t[i], p, marker="v" if k == 1 else "^", color="#d62728" if k == 1 else "#2ca02c", ms=5,
                 ls="none", alpha=.7)
+    for a, b, sg in lg:
+        pa = price(dall, (a + i0, -sg)); pb = price(dall, (b + i0, sg))
+        xa = t[max(a, 0)]
+        if a < 0:  # لگ از قبل از بازه شروع شده: از ابتدای نمودار
+            pa = pa + (pb - pa) * (-a) / (b - a)
+        ax.plot([xa, t[b]], [pa, pb], color="#1565c0" if sg == 1 else "#c62828", lw=2.4, alpha=.75, zorder=3)
+        ax.text(t[b], pb, f" {(pb / price(dall, (a + i0, -sg)) - 1):+.0%}", fontsize=8,
+                color="#1565c0" if sg == 1 else "#c62828", va="bottom" if sg == 1 else "top", fontweight="bold")
     for p, c, both in lv:
         ax.axhline(p, color="#00897b", lw=2.2)
         ax.text(t[-1] + pd.Timedelta("3D"), p, f" {fmt(p)}  ({c} touches)", va="center", fontsize=9, color="#00695c")
@@ -68,7 +79,7 @@ def main():
         ax.axhline(u, color="#555", lw=1.2, ls="--")
         ax.text(t[0], u, f" your line {u:,.0f}", va="bottom", fontsize=8, color="#444")
     ax.set_xlim(t[0], t[-1] + pd.Timedelta("75D"))
-    ax.set_title(f"{sym} 1D  {start} → {t[-1].date()} | horizontal lines through peaks (▼) and troughs (▲) | "
+    ax.set_title(f"{sym} 1D  {start} → {t[-1].date()} | green = lines through peaks (▼) and troughs (▲) | blue/red = up/down legs | "
                  f"pivot window {int(n)}d, tolerance {tol:.1%}", fontsize=11)
     ax.grid(alpha=.25)
     ax.yaxis.tick_right()
