@@ -161,10 +161,13 @@ def bars_from(h, i0, m1):
             yield i, h.open.iat[i], h.high.iat[i], h.low.iat[i], h.close.iat[i], True
 
 
+PART_R, PART_FRAC, BE_R, TRAIL_R = 1.0, 0.5, 0.3, 0.7  # مدیریت: بخشی در PART_R، استاپ به ورود+BE_R، متحرک TRAIL_R
+
+
 def simulate(h, i_fill, sign, E, S, T, m1, need):
     """از کندلی که سفارش در آن پر شده. خروجی: R خالص، وضعیت، ساعت خروج."""
     R = abs(E - S)
-    one = E + sign * R
+    one = E + sign * PART_R * R
     stop = S
     half = False
     best = E
@@ -172,6 +175,7 @@ def simulate(h, i_fill, sign, E, S, T, m1, need):
     ev = {"half_i": None}
     if T is None:
         T = float("inf") * sign
+    pf = PART_FRAC
     for i, o, hi, lo, c, coarse in bars_from(h, i_fill, m1):
         fav = hi if sign == 1 else lo
         adv = lo if sign == 1 else hi
@@ -179,7 +183,6 @@ def simulate(h, i_fill, sign, E, S, T, m1, need):
         if first and not coarse and not ((lo <= E) if sign == 1 else (hi >= E)):
             continue  # کندل ۱ دقیقه‌ای قبل از رسیدن قیمت به سفارش
         if first:
-            # کندل پر شدن: قیمت از سمت مقابل به E رسیده؛ رسیدن به ۱R یا هدف در همین کندل نامعلوم است
             first = False
             reach_one = (fav >= one) if sign == 1 else (fav <= one)
             if hit_stop and (reach_one and coarse):
@@ -194,21 +197,26 @@ def simulate(h, i_fill, sign, E, S, T, m1, need):
             need.add(str(h.index[i])[:13])
         if hit_stop:
             if not half:
-                return -1 - cost(E, R, stop=True), "stop", i, ev
-            ex = 0.5 * 1 + 0.5 * sign * (stop - E) / R
+                ex = sign * (stop - E) / R
+                return ex - cost(E, R, stop=True), "stop", i, ev
+            ex = pf * PART_R + (1 - pf) * sign * (stop - E) / R
             ev["exit_px"] = stop
-            return ex - cost(E, R, stop=True, half=True), "trail" if sign * (stop - E) > 0.3 * R + 1e-6 * R else "be+0.3", i, ev
+            return ex - cost(E, R, stop=True, half=True), \
+                "trail" if sign * (stop - E) > BE_R * R + 1e-6 * R else "be+0.3", i, ev
+        if not half and reach_t and not reach_one:
+            ev["exit_px"] = T
+            return sign * (T - E) / R - cost(E, R, stop=False), "target", i, ev
         if reach_one:
             half = True
             ev["half_i"] = i
-            stop = E + sign * 0.3 * R
+            stop = E + sign * BE_R * R
             best = one
         if half:
             best = max(best, hi) if sign == 1 else min(best, lo)
             if reach_t:
                 ev["exit_px"] = T
-                return 0.5 + 0.5 * sign * (T - E) / R - cost(E, R, stop=False, half=True), "target", i, ev
-            trail = best - sign * 0.7 * R
+                return pf * PART_R + (1 - pf) * sign * (T - E) / R - cost(E, R, stop=False, half=True), "target", i, ev
+            trail = best - sign * TRAIL_R * R
             stop = max(stop, trail) if sign == 1 else min(stop, trail)
     return None, "open", len(h) - 1, ev
 
@@ -217,7 +225,7 @@ def cost(E, R, stop, half=False):
     entry = FEE_LIM * E / R
     if not half:
         return entry + (FEE_STOP if stop else FEE_LIM) * E / R
-    return entry + 0.5 * FEE_LIM * E / R + 0.5 * (FEE_STOP if stop else FEE_LIM) * E / R
+    return entry + PART_FRAC * FEE_LIM * E / R + (1 - PART_FRAC) * (FEE_STOP if stop else FEE_LIM) * E / R
 
 
 # ---------- پیدا کردن معامله‌ها ----------

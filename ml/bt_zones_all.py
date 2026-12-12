@@ -26,6 +26,7 @@ START = "2023-10-01"
 N, TOL, GAP, MT = 24, 0.005, 0.025, 3
 SYMS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "ADAUSDT", "LINKUSDT", "SOLUSDT", "XRPUSDT"]
 BAND_K = 8.0  # مرز بنفش = ± BAND_K × ATR پنج‌دقیقه (انتخاب‌شده روی ۷ ارز؛ ثابت قبل از تست DOGE/AVAX/DOT)
+CONF_ATR, TREND_LB, MIN_ROOM, EXPIRY_H, TREND = 1.0, 24, 1.0, None, "h1_108"
 TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 
 
@@ -40,7 +41,9 @@ def run_coin(sym):
     a1h = atr(h)
     b5 = BAND_K * atr(m5).resample("1h").mean().rolling(24, min_periods=1).mean().reindex(h.index).ffill()
     M1 = (h.high.rolling(108).max() + h.low.rolling(108).min()) / 2
-    h1t = np.where((h.close > M1) & (M1 >= M1.shift(24)), 1, np.where((h.close < M1) & (M1 <= M1.shift(24)), -1, 0))
+    h1t = np.where((h.close > M1) & (M1 >= M1.shift(TREND_LB)), 1,
+                   np.where((h.close < M1) & (M1 <= M1.shift(TREND_LB)), -1, 0))
+    tstr = ((h.close - M1) / atr(h)).values  # فاصلهٔ قیمت از خط ۱۰۸ ساعتی بر حسب ATR
     C, H, L = h.close.values, h.high.values, h.low.values
     end = len(h) - 1
     allpiv = pivots(w, N)
@@ -52,7 +55,7 @@ def run_coin(sym):
             if not lo < p < hi:
                 continue
             idx = sorted(i for i, q, _ in piv if abs(q / p - 1) <= TOL)
-            lines.append({"p": p, "known": off + idx[MT - 1] + N})
+            lines.append({"p": p, "known": off + idx[min(MT, len(idx)) - 1] + N, "touches": c})
         zones.append({"lo": lo, "hi": hi, "lines": [x["p"] for x in lines]})
         for ln in lines:
             p = ln["p"]
@@ -70,7 +73,7 @@ def run_coin(sym):
                 for j in range(k + 1, end + 1):
                     if (L[j] <= edge) if s == 1 else (H[j] >= edge):
                         break
-                    if s * ((H[j] if s == 1 else L[j]) - edge) >= a1h.iat[k]:
+                    if s * ((H[j] if s == 1 else L[j]) - edge) >= CONF_ATR * a1h.iat[k]:
                         conf = j
                         break
                 if conf is None:
@@ -88,7 +91,12 @@ def run_coin(sym):
                 ft = hit[0]
                 fi = m5.index.get_loc(ft)
                 hk = h.index.get_loc(ft.floor("h"))
-                tr = int(h1t[hk - 1])
+                tr = int(h1t[hk - 1]) if TREND == "h1_108" else s
+                ext = (H[conf:hk].max() - edge) if s == 1 else (edge - L[conf:hk].min()) if hk > conf else 0
+                R_ = abs(E - S)
+                rec.update(wait_h=hk - k, ext_R=ext / R_, band_pct=2 * b / p * 100, tr_str=s * tstr[hk - 1],
+                           touches=ln.get("touches", 0), hour=ft.hour, line_age_d=(hk - ln["known"]) / 24,
+                           zone_pos=(p - lo) / (hi - lo), brk_close_R=s * (C[k] - edge) / R_)
                 known = [x["p"] for x in lines if x["known"] <= hk and x["p"] != p] + green
                 ahead = [q for q in known if s * (q - E) > 0]
                 T = None
@@ -96,9 +104,13 @@ def run_coin(sym):
                     q = min(ahead) if s == 1 else max(ahead)
                     T = q - s * b5.iat[hk]
                 rec.update(fill_t=ft, trend=tr, T=T)
-                if tr != s:
+                if T is not None:
+                    rec["room_R"] = s * (T - E) / abs(E - S)
+                if EXPIRY_H is not None and hk - conf > EXPIRY_H:
+                    rec["status"] = "expired"
+                elif tr != s:
                     rec["status"] = "against 1h trend"
-                elif T is not None and s * (T - E) < abs(E - S):
+                elif T is not None and s * (T - E) < MIN_ROOM * abs(E - S):
                     rec["status"] = "no room (<1R)"
                 else:
                     r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set())
