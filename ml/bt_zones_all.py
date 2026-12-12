@@ -31,6 +31,9 @@ TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 # گره روزانه (کاربر ۲۰۲۶-۱۲-۱۲): خط قرمزی که کمتر از یک نوار بنفش با خط سبز فاصله دارد معامله نمی‌شود؛
 # به‌جایش گره = خط سبز ± ۱ ATR یک‌ساعته (میانگین روز)، شکست = بسته‌شدن کندل روزانه بیرون گره،
 # ورود اولین برگشت به لبهٔ نزدیک، استاپ لبهٔ دور؛ بقیه (روند، هدف، حداقل جا، مدیریت) مثل خطوط قرمز.
+# مقیاس نوسان (کاربر ۲۰۲۶-۱۲-۱۲، برای طلا): فاصله‌های درصدی خطوط × (دامنهٔ روزانهٔ میانه ارز / ۵٫۸۳٪)
+# ۵٫۸۳٪ = میانهٔ دامنهٔ روزانهٔ ۱۰ ارز v2 از ۲۰۲۳-۱۰. خاموش = v2.
+VOL_SCALE, VOL_REF = False, 5.83
 NODE, NODE_K, NODE_TREND = False, 1.0, "h1"  # کاربر ۲۰۲۶-۱۲-۱۲: قانون گره روزانه حذف شد، برگشت به v2  # نیم‌پهنای گره = NODE_K × ATR یک‌ساعته
 
 
@@ -39,7 +42,12 @@ def run_coin(sym):
     m5 = pd.read_csv(OUT / "coin" / f"{sym}_5m.csv.gz", index_col=0, parse_dates=True)
     h = h[: m5.index[-1]]
     i0d = d.index.searchsorted(pd.Timestamp(START, tz="UTC"))
-    green = sorted(p for p, _, _ in levels(pivots(d.iloc[i0d:], 10), 0.015, 0.15, 2))
+    sc = 1.0
+    if VOL_SCALE:
+        x = h[START:]
+        sc = ((x.high.resample("D").max() / x.low.resample("D").min() - 1) * 100).median() / VOL_REF
+    tol, gap = TOL * sc, GAP * sc
+    green = sorted(p for p, _, _ in levels(pivots(d.iloc[i0d:], 10), 0.015 * sc, 0.15 * sc, 2))
     w = h[START:]
     off = h.index.get_loc(w.index[0])
     a1h = atr(h)
@@ -64,10 +72,10 @@ def run_coin(sym):
     for lo, hi in zip(green[:-1], green[1:]):
         piv = [x for x in allpiv if lo <= x[1] <= hi]
         lines = []
-        for p, c, _ in levels(piv, TOL, GAP, MT):
+        for p, c, _ in levels(piv, tol, gap, MT):
             if not lo < p < hi:
                 continue
-            idx = sorted(i for i, q, _ in piv if abs(q / p - 1) <= TOL)
+            idx = sorted(i for i, q, _ in piv if abs(q / p - 1) <= tol)
             lines.append({"p": p, "known": off + idx[min(MT, len(idx)) - 1] + N, "touches": c})
         zones.append({"lo": lo, "hi": hi, "lines": [x["p"] for x in lines]})
         allred += lines
