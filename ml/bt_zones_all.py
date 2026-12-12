@@ -31,7 +31,7 @@ TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 # گره روزانه (کاربر ۲۰۲۶-۱۲-۱۲): خط قرمزی که کمتر از یک نوار بنفش با خط سبز فاصله دارد معامله نمی‌شود؛
 # به‌جایش گره = خط سبز ± ۱ ATR یک‌ساعته (میانگین روز)، شکست = بسته‌شدن کندل روزانه بیرون گره،
 # ورود اولین برگشت به لبهٔ نزدیک، استاپ لبهٔ دور؛ بقیه (روند، هدف، حداقل جا، مدیریت) مثل خطوط قرمز.
-NODE, NODE_K, NODE_TREND = True, 1.0, "h1"  # نیم‌پهنای گره = NODE_K × ATR یک‌ساعته
+NODE, NODE_K, NODE_TREND = False, 1.0, "h1"  # کاربر ۲۰۲۶-۱۲-۱۲: قانون گره روزانه حذف شد، برگشت به v2  # نیم‌پهنای گره = NODE_K × ATR یک‌ساعته
 
 
 def run_coin(sym):
@@ -57,9 +57,9 @@ def run_coin(sym):
 
     def target(s, E, hk, known_red, skip=None):
         cand = [(q, q - s * b5.iat[hk]) for q in known_red] + \
-               [(g, g - s * NODE_K * Ah.iat[hk]) for g in green if g != skip]
-        ahead = [t for q, t in cand if s * (t - E) > 0]
-        return (min(ahead) if s == 1 else max(ahead)) if ahead else None
+               [(g, g - s * (NODE_K * Ah.iat[hk] if NODE else b5.iat[hk])) for g in green if g != skip]
+        ahead = [(q, t) for q, t in cand if s * (q - E) > 0]  # مثل v2: نزدیک‌ترین خطِ جلوتر از ورود
+        return (min(ahead) if s == 1 else max(ahead))[1] if ahead else None
 
     for lo, hi in zip(green[:-1], green[1:]):
         piv = [x for x in allpiv if lo <= x[1] <= hi]
