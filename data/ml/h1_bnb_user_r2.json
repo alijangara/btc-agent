@@ -383,15 +383,14 @@
    "h43",
    "h44",
    "h45",
-   "h46"
+   "h46",
+   "h31"
   ],
   "wrong": [
    "h36",
    "h38"
   ],
-  "conflicting": [
-   "h31"
-  ],
+  "conflicting": [],
   "resized": {
    "h25": "circled bigger ~465-500 (Mar 7-10 2024)",
    "h32": "circled bigger",
@@ -401,11 +400,12 @@
   "stats": {
    "picked": 46,
    "gold": 26,
-   "gold_ticked": 22,
+   "gold_ticked": 23,
    "gold_wrong": 2,
    "grey": 20,
    "grey_ticked": 11,
    "grey_wrong": 0
-  }
+  },
+  "note": "h31: user confirmed correct (2026-12-12)"
  }
 }
