@@ -25,6 +25,7 @@ from .swing_levels import fmt, levels, pivots  # noqa: E402
 START = "2023-10-01"
 N, TOL, GAP, MT = 24, 0.005, 0.025, 3
 SYMS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "ADAUSDT", "LINKUSDT", "SOLUSDT", "XRPUSDT"]
+BAND_K = 2.0  # مرز بنفش = ± BAND_K × ATR پنج‌دقیقه
 TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 
 
@@ -37,7 +38,7 @@ def run_coin(sym):
     w = h[START:]
     off = h.index.get_loc(w.index[0])
     a1h = atr(h)
-    b5 = 2 * atr(m5).resample("1h").mean().rolling(24, min_periods=1).mean().reindex(h.index).ffill()
+    b5 = BAND_K * atr(m5).resample("1h").mean().rolling(24, min_periods=1).mean().reindex(h.index).ffill()
     M1 = (h.high.rolling(108).max() + h.low.rolling(108).min()) / 2
     h1t = np.where((h.close > M1) & (M1 >= M1.shift(24)), 1, np.where((h.close < M1) & (M1 <= M1.shift(24)), -1, 0))
     C, H, L = h.close.values, h.high.values, h.low.values
