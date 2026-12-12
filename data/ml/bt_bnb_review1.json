@@ -36,5 +36,18 @@
  "unmarked": [
   "T1",
   "T4"
- ]
+ ],
+ "answers": {
+  "near_miss_first_return": "node is used, no trade",
+  "at_target": "close at target (as now)",
+  "too_fast": "skip if price moved > 3 ATR in last 3h into the node",
+  "T1_T4": "correct"
+ },
+ "rules_v2": {
+  "first_return": "touch of edge at any time after leaving = return; or, once price went >=0.75 box heights away, coming within 0.4 box heights; return ends when price rebounds 0.75 box heights from its closest point. Only the first return may fill; it must happen after the node is known.",
+  "merge": "same-direction boxes <=3h apart with overlapping price = one node",
+  "too_fast": "3 ATR in 3h",
+  "T19": "pick replaced by 2025-08-17 00..10 pause",
+  "fit_note": "thresholds chosen on these same 19 reviewed nodes: 14/19 agree"
+ }
 }

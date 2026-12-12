@@ -75,11 +75,29 @@ def daily_nodes(d, coin):
     return out
 
 
+def merge_adjacent(h, picks, gap_h=3):
+    """جعبه‌های هم‌جهت که پشت سر هم‌اند (فاصله ≤ ۳ کندل) و از نظر قیمت هم‌پوشانی دارند یک گره‌اند (بازبینی T7)."""
+    def rng(p):
+        w = h.loc[pd.Timestamp(p["from"], tz="UTC"):pd.Timestamp(p["to"], tz="UTC")]
+        return w.low.min(), w.high.max()
+    out = []
+    for p in sorted(picks, key=lambda x: x["from"]):
+        if out and out[-1]["dir"] == p["dir"]:
+            q = out[-1]
+            gap = (pd.Timestamp(p["from"]) - pd.Timestamp(q["to"])) / pd.Timedelta("1h")
+            (a0, a1), (b0, b1) = rng(q), rng(p)
+            if gap <= gap_h and a0 <= b1 and b0 <= a1:
+                out[-1] = {**q, "to": p["to"], "note": q.get("note", "") + " + " + p.get("note", "") + " (merged)"}
+                continue
+        out.append(dict(p))
+    return out
+
+
 def h1_gold(h, coin):
     a = atr(h)
     M = (h.high.rolling(N).max() + h.low.rolling(N).min()) / 2
     runs = flat_runs(M)
-    picks = json.loads((OUT / f"bt_{coin}_h1_picks.json").read_text())
+    picks = merge_adjacent(h, json.loads((OUT / f"bt_{coin}_h1_picks.json").read_text()))
     nodes = []
     for k, p in enumerate(picks, 1):
         c = confirm(h, a, runs, p)
@@ -222,6 +240,47 @@ def retest(h, start, lo, hi):
     return None, 0, None
 
 
+NEAR, AWAY, REB, FAST_ATR, FAST_H = 0.4, 0.75, 0.75, 3.0, 3
+
+
+def first_return(h, start, lo, hi, armed_after=None):
+    """اولین برگشت (بازبینی کاربر): بعد از جدا شدن، قیمت باید دست‌کم AWAY×ارتفاع گره از لبه دور شود؛ بعد اولین باری
+    که دوباره تا NEAR×ارتفاع به لبه نزدیک می‌شود «اولین برگشت» شروع می‌شود و تا وقتی قیمت از نزدیک‌ترین نقطه‌اش
+    REB×ارتفاع دور نشده ادامه دارد. اگر در این مدت به لبه رسید → پر شدن، وگرنه گره مصرف شده (معامله نمی‌شود). armed_after: سفارش فقط بعد از این کندل فعال است (گره باید تا آن موقع شناخته شده باشد)؛ اگر اولین
+    برگشت قبل از آن باشد گره مصرف شده.
+    خروجی: (سمت، کندل پر شدن یا None، دلیل)"""
+    dk, side, _ = retest(h, start, lo, hi)
+    if dk is None:
+        return 0, None, "never left"
+    H_, L_ = h.high.values, h.low.values
+    edge, hgt = (hi if side == 1 else lo), hi - lo
+    mx, inret, ext, k_ext = 0.0, False, None, None
+    for k in range(dk, len(h)):
+        adv = side * ((L_[k] if side == 1 else H_[k]) - edge)
+        fav = side * ((H_[k] if side == 1 else L_[k]) - edge)
+        if not inret and mx >= AWAY * hgt and adv <= NEAR * hgt:
+            inret, ext, k_ext = True, adv, k  # شروع اولین برگشت
+        if inret or adv <= 0:  # هر برخورد واقعی با لبه هم برگشت حساب می‌شود، حتی پیش از دور شدن کامل
+            if adv <= 0:
+                if armed_after is not None and k <= armed_after:
+                    return side, None, "first return before node known"
+                return side, k, "first return touched"
+            if adv < ext:
+                ext, k_ext = adv, k
+            elif k > k_ext and fav - ext >= REB * hgt:
+                # بعد از نزدیک‌ترین نقطه، قیمت دست‌کم REB×ارتفاع دور شد بی‌آنکه به لبه برسد → اولین برگشت تمام و گره مصرف شد
+                return side, None, "first return missed edge"
+        mx = max(mx, fav)
+    return side, None, "no return yet"
+
+
+def too_fast(h, a, k, sign, E):
+    """قیمت در FAST_H ساعت آخر بیش از FAST_ATR×ATR به سمت گره حرکت کرده (بازبینی T23)."""
+    k0 = max(0, k - FAST_H + 1)
+    move = sign * (h.open.iat[k0] - E)
+    return move > FAST_ATR * a.iat[max(0, k0 - 1)]
+
+
 def known_pit(h, x, runs, a):
     """اولین کندلی که هر سه شرط فقط با داده‌های تا همان لحظه برقرار است (بدون نگاه به آینده)."""
     i, j, lo, hi = x["i"], x["j"], x["lo"], x["hi"]
@@ -260,6 +319,7 @@ def run(sym, variant_list=VARIANTS, zone_gap=0.0):
     dn = daily_nodes(d, coin)
     gold = [n for n in h1_gold(h, coin) if n["confirmed"]]
     tv = trend_votes(d, dn)
+    a1 = atr(h)
     t = h.index
     day_of = d.index.get_indexer(t.floor("D"), method="ffill") - 1  # آخرین روز بسته‌شده
     need = set()
@@ -276,14 +336,17 @@ def run(sym, variant_list=VARIANTS, zone_gap=0.0):
         if k0 >= len(h):
             continue
         j_end = t.searchsorted(pd.Timestamp(x["to"], tz="UTC") + pd.Timedelta("1D"))
-        _, sign, k = retest(h, j_end, x["lo"], x["hi"])
-        if k is None or k < k0 or t[k] < START:
-            continue  # هرگز برنگشته، یا اولین برخورد قبل از شناخته‌شدن گره بوده (مصرف شده)
+        sign, k, why = first_return(h, j_end, x["lo"], x["hi"], armed_after=k0 - 1)
+        if k is None or t[k] < START:
+            continue
         E, S = (x["hi"], x["lo"]) if sign == 1 else (x["lo"], x["hi"])
         T = target_daily(sign, E, t[k])
+        fast = too_fast(h, a1, k, sign, E)
         rec = {"type": "A daily first touch", "node": f"{x['src']} {x['from']}..{x['to']}", "dir": sign,
                "fill_t": t[k], "E": E, "S": S, "T": T, "variant": "all"}
-        if T is not None and sign * (T - E) < abs(E - S):
+        if fast:
+            rec.update(r=None, status="too fast")
+        elif T is not None and sign * (T - E) < abs(E - S):
             rec.update(r=None, status="no room")
         else:  # بدون مانع = بدون سقف، فقط حد ضرر متحرک
             r, st, ie, ev = simulate(h, k, sign, E, S, T, m1, need)
@@ -295,9 +358,9 @@ def run(sym, variant_list=VARIANTS, zone_gap=0.0):
         for x in gold:
             if x["known_i"] is None:
                 continue
-            _, sign, ft = retest(h, x["j"] + 1, x["lo"], x["hi"])
-            if ft is None or ft <= x["known_i"] or t[ft] < START:
-                continue  # قبل از شناخته‌شدن لمس شده یا هرگز لمس نشده
+            sign, ft, why = first_return(h, x["j"] + 1, x["lo"], x["hi"], armed_after=x["known_i"])
+            if ft is None or t[ft] < START:
+                continue
             di = day_of[ft]
             tr = tv[var].iat[di] if di >= 0 else 0
             if tr != sign:
@@ -311,7 +374,9 @@ def run(sym, variant_list=VARIANTS, zone_gap=0.0):
             rec = {"type": "B 1h node", "node": f"{x['name']} {x['from']}..{x['to']}", "dir": sign, "fill_t": t[ft],
                    "E": E, "S": S, "T": T, "variant": var}
             rec["zone_gap"] = zone_gap
-            if T is not None and sign * (T - E) < abs(E - S):
+            if too_fast(h, a1, ft, sign, E):
+                rec.update(r=None, status="too fast")
+            elif T is not None and sign * (T - E) < abs(E - S):
                 rec.update(r=None, status="no room")
             else:
                 r, st, ie, ev = simulate(h, ft, sign, E, S, T, m1, need)
@@ -393,6 +458,10 @@ def pdf(sym, df, h, gold, dn):
             for dnode in dn:
                 if dnode["known_t"] <= t[int(r.fill_i)]:
                     ax.axhspan(dnode["lo"], dnode["hi"], color="red", alpha=.06, lw=0)
+            if pd.notna(r.get("node_i")) and r.node_i < a0:
+                ax.axhspan(min(E, S), max(E, S), color="#d4a017", alpha=.18, lw=0)
+                ax.text(t[a0], max(E, S), f"  traded node from {str(t[int(r.node_i)])[:16]} (off chart)",
+                        va="bottom", fontsize=9, color="#8a6d00", fontweight="bold")
             if pd.notna(r.get("node_i")):
                 ax.add_patch(plt.Rectangle((matplotlib.dates.date2num(t[int(r.node_i)]), min(E, S)),
                                            (r.node_j - r.node_i + 1) / 24, R, fill=False, ec="#d4a017", lw=2.5))
