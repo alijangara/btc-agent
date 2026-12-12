@@ -1,0 +1,19 @@
+{
+ "test": "blind end-to-end test on LINKUSDT (never seen before by user or Claude in this project)",
+ "registered_utc": "2026-12-12T00:08:49Z",
+ "files": {
+  "data/ml/visual_link_picks.json": "4ed12eeea54f62d27e2af9a6e45c7ddecdcbf08f41e55fd0c8ce080eaa4266a5",
+  "data/ml/visual_link.json": "61e254c590a62320c5b91bb5c7c2351927cc96637a3796ec7f70dc23af9c4ac7",
+  "data/ml/sr_today_picks.json": "aac7a06a20d68a93559177b7546cf5fd274e41b5b782f4ec9105211fc85f1e2a",
+  "data/ml/h1_link_picks.json": "e3e0fe25f43345015739e416a687e4dade956bded9946651d2cead3d74232664",
+  "data/ml/h1_link.json": "62ab4872b54c9f99a1f4ba348fa861a2f97efdabf3d257c0af496d00b78791d2"
+ },
+ "summary": {
+  "daily_nodes": 30,
+  "daily_green": 10,
+  "today_R": "LINK-30 2026-11-15..12-02 (7.97-9.72)",
+  "today_S": "LINK-16 2023-03-18..04-11 (6.75-7.72)",
+  "h1_nodes": 50,
+  "h1_gold": 33
+ }
+}

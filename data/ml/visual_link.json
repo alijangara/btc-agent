@@ -1,0 +1,572 @@
+[
+ {
+  "name": "LINK-1",
+  "dir": "up",
+  "from": "2019-05-24",
+  "to": "2019-06-12",
+  "leg": [
+   "2019-05-01",
+   "2019-06-29"
+  ],
+  "lo": 0.8368,
+  "hi": 1.4347,
+  "line": 0.93345,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "P1"
+ },
+ {
+  "name": "LINK-2",
+  "dir": "down",
+  "from": "2019-07-17",
+  "to": "2019-08-21",
+  "leg": [
+   "2019-06-29",
+   "2019-09-17"
+  ],
+  "lo": 1.9694,
+  "hi": 2.8094,
+  "line": 2.5033000000000003,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "P1"
+ },
+ {
+  "name": "LINK-3",
+  "dir": "down",
+  "from": "2019-11-23",
+  "to": "2019-12-11",
+  "leg": [
+   "2019-11-14",
+   "2019-12-17"
+  ],
+  "lo": 1.9583,
+  "hi": 2.4621,
+  "line": 2.3106,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P2"
+ },
+ {
+  "name": "LINK-4",
+  "dir": "up",
+  "from": "2020-01-14",
+  "to": "2020-02-05",
+  "leg": [
+   "2020-01-01",
+   "2020-02-16"
+  ],
+  "lo": 2.1792,
+  "hi": 2.9482,
+  "line": 2.3798,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P2"
+ },
+ {
+  "name": "LINK-5",
+  "dir": "up",
+  "from": "2020-07-16",
+  "to": "2020-08-02",
+  "leg": [
+   "2020-03-13",
+   "2020-08-16"
+  ],
+  "lo": 6.5101,
+  "hi": 8.8822,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": true,
+  "continued": true,
+  "confirmed": false,
+  "note": "P3"
+ },
+ {
+  "name": "LINK-6",
+  "dir": "down",
+  "from": "2020-09-03",
+  "to": "2020-09-13",
+  "leg": [
+   "2020-08-16",
+   "2020-09-23"
+  ],
+  "lo": 9.1,
+  "hi": 14.9989,
+  "line": 11.8831,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "P3"
+ },
+ {
+  "name": "LINK-7",
+  "dir": "up",
+  "from": "2021-01-17",
+  "to": "2021-02-03",
+  "leg": [
+   "2020-12-21",
+   "2021-02-15"
+  ],
+  "lo": 17.1269,
+  "hi": 25.7824,
+  "line": 16.9162,
+  "line_gap_atr": 0.07,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P4"
+ },
+ {
+  "name": "LINK-8",
+  "dir": "up",
+  "from": "2021-02-24",
+  "to": "2021-04-08",
+  "leg": [
+   "2020-12-21",
+   "2021-04-15"
+  ],
+  "lo": 22.8578,
+  "hi": 35.12,
+  "line": 22.49035,
+  "line_gap_atr": 0.14,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P4"
+ },
+ {
+  "name": "LINK-9",
+  "dir": "down",
+  "from": "2021-05-26",
+  "to": "2021-06-06",
+  "leg": [
+   "2021-05-10",
+   "2021-07-20"
+  ],
+  "lo": 23.7,
+  "hi": 35.334,
+  "line": 34.0,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P5"
+ },
+ {
+  "name": "LINK-10",
+  "dir": "up",
+  "from": "2021-08-10",
+  "to": "2021-08-31",
+  "leg": [
+   "2021-07-20",
+   "2021-09-06"
+  ],
+  "lo": 23.736,
+  "hi": 30.51,
+  "line": 24.857,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P5"
+ },
+ {
+  "name": "LINK-11",
+  "dir": "down",
+  "from": "2021-11-17",
+  "to": "2021-12-03",
+  "leg": [
+   "2021-11-10",
+   "2021-12-04"
+  ],
+  "lo": 22.44,
+  "hi": 29.74,
+  "line": 29.565,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P6"
+ },
+ {
+  "name": "LINK-12",
+  "dir": "down",
+  "from": "2022-01-11",
+  "to": "2022-01-17",
+  "leg": [
+   "2022-01-09",
+   "2022-01-24"
+  ],
+  "lo": 23.27,
+  "hi": 28.71,
+  "line": 26.815,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "P6"
+ },
+ {
+  "name": "LINK-13",
+  "dir": "down",
+  "from": "2022-08-19",
+  "to": "2022-08-24",
+  "leg": [
+   "2022-08-13",
+   "2022-08-28"
+  ],
+  "lo": 6.66,
+  "hi": 7.701,
+  "line": 7.470000000000001,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "P7"
+ },
+ {
+  "name": "LINK-14",
+  "dir": "up",
+  "from": "2023-01-25",
+  "to": "2023-02-14",
+  "leg": [
+   "2022-12-30",
+   "2023-02-20"
+  ],
+  "lo": 6.4,
+  "hi": 7.817,
+  "line": 7.4285,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P8"
+ },
+ {
+  "name": "LINK-15",
+  "dir": "down",
+  "from": "2023-02-25",
+  "to": "2023-03-07",
+  "leg": [
+   "2023-02-20",
+   "2023-03-10"
+  ],
+  "lo": 6.655,
+  "hi": 7.585,
+  "line": 6.8934999999999995,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P8"
+ },
+ {
+  "name": "LINK-16",
+  "dir": "up",
+  "from": "2023-03-18",
+  "to": "2023-04-11",
+  "leg": [
+   "2023-03-10",
+   "2023-04-18"
+  ],
+  "lo": 6.747,
+  "hi": 7.723,
+  "line": 6.8934999999999995,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P8"
+ },
+ {
+  "name": "LINK-17",
+  "dir": "up",
+  "from": "2023-06-25",
+  "to": "2023-07-12",
+  "leg": [
+   "2023-06-10",
+   "2023-07-20"
+  ],
+  "lo": 5.703,
+  "hi": 6.692,
+  "line": 6.7795000000000005,
+  "line_gap_atr": 0.3,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P9"
+ },
+ {
+  "name": "LINK-18",
+  "dir": "down",
+  "from": "2023-07-24",
+  "to": "2023-08-15",
+  "leg": [
+   "2023-07-20",
+   "2023-08-17"
+  ],
+  "lo": 6.8,
+  "hi": 8.145,
+  "line": 6.7795000000000005,
+  "line_gap_atr": 0.07,
+  "line_ok": true,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "P9"
+ },
+ {
+  "name": "LINK-19",
+  "dir": "up",
+  "from": "2023-10-03",
+  "to": "2023-10-20",
+  "leg": [
+   "2023-09-11",
+   "2023-11-15"
+  ],
+  "lo": 7.1,
+  "hi": 7.948,
+  "line": 7.032,
+  "line_gap_atr": 0.22,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "P9"
+ },
+ {
+  "name": "LINK-20",
+  "dir": "down",
+  "from": "2024-03-18",
+  "to": "2024-04-11",
+  "leg": [
+   "2024-03-11",
+   "2024-04-13"
+  ],
+  "lo": 16.244,
+  "hi": 20.737,
+  "line": 17.534,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P10"
+ },
+ {
+  "name": "LINK-21",
+  "dir": "down",
+  "from": "2024-06-13",
+  "to": "2024-07-29",
+  "leg": [
+   "2024-05-28",
+   "2024-08-05"
+  ],
+  "lo": 11.053,
+  "hi": 16.05,
+  "line": 15.895,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P11"
+ },
+ {
+  "name": "LINK-22",
+  "dir": "down",
+  "from": "2024-12-27",
+  "to": "2025-01-14",
+  "leg": [
+   "2024-12-13",
+   "2025-04-07"
+  ],
+  "lo": 17.83,
+  "hi": 24.78,
+  "line": 20.505000000000003,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P12"
+ },
+ {
+  "name": "LINK-23",
+  "dir": "down",
+  "from": "2025-02-04",
+  "to": "2025-02-21",
+  "leg": [
+   "2024-12-13",
+   "2025-04-07"
+  ],
+  "lo": 17.12,
+  "hi": 21.71,
+  "line": 20.505000000000003,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P12"
+ },
+ {
+  "name": "LINK-24",
+  "dir": "up",
+  "from": "2025-07-21",
+  "to": "2025-08-07",
+  "leg": [
+   "2025-06-22",
+   "2025-08-22"
+  ],
+  "lo": 15.43,
+  "hi": 20.28,
+  "line": 15.61,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P13"
+ },
+ {
+  "name": "LINK-25",
+  "dir": "down",
+  "from": "2025-10-11",
+  "to": "2025-11-03",
+  "leg": [
+   "2025-08-22",
+   "2026-02-06"
+  ],
+  "lo": 14.51,
+  "hi": 20.19,
+  "line": 17.885,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P13"
+ },
+ {
+  "name": "LINK-26",
+  "dir": "down",
+  "from": "2026-05-18",
+  "to": "2026-06-01",
+  "leg": [
+   "2026-05-10",
+   "2026-06-05"
+  ],
+  "lo": 8.762,
+  "hi": 10.034,
+  "line": 9.01,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P15"
+ },
+ {
+  "name": "LINK-27",
+  "dir": "up",
+  "from": "2026-07-14",
+  "to": "2026-08-12",
+  "leg": [
+   "2026-06-26",
+   "2026-09-28"
+  ],
+  "lo": 7.866,
+  "hi": 8.916,
+  "line": 8.933,
+  "line_gap_atr": 0.06,
+  "line_ok": true,
+  "inside": false,
+  "continued": true,
+  "confirmed": false,
+  "note": "P15"
+ },
+ {
+  "name": "LINK-28",
+  "dir": "up",
+  "from": "2026-08-21",
+  "to": "2026-09-18",
+  "leg": [
+   "2026-06-26",
+   "2026-09-28"
+  ],
+  "lo": 10.617,
+  "hi": 13.685,
+  "line": 10.3405,
+  "line_gap_atr": 0.37,
+  "line_ok": true,
+  "inside": true,
+  "continued": false,
+  "confirmed": false,
+  "note": "P15"
+ },
+ {
+  "name": "LINK-29",
+  "dir": "down",
+  "from": "2026-10-17",
+  "to": "2026-10-30",
+  "leg": [
+   "2026-09-28",
+   "2026-12-06"
+  ],
+  "lo": 10.273,
+  "hi": 12.809,
+  "line": 11.6495,
+  "line_gap_atr": 0.0,
+  "line_ok": true,
+  "inside": true,
+  "continued": true,
+  "confirmed": true,
+  "note": "P15"
+ },
+ {
+  "name": "LINK-30",
+  "dir": "down",
+  "from": "2026-11-15",
+  "to": "2026-12-02",
+  "leg": [
+   "2026-09-28",
+   "2026-12-06"
+  ],
+  "lo": 7.972,
+  "hi": 9.718,
+  "line": null,
+  "line_gap_atr": null,
+  "line_ok": false,
+  "inside": false,
+  "continued": false,
+  "confirmed": false,
+  "note": "P16 pause in the current drop"
+ }
+]

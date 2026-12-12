@@ -3,6 +3,7 @@
 python -m ml.sr_today [--local]
 """
 import json
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -22,9 +23,14 @@ COL = {"R": "tomato", "R2": "salmon", "S": "mediumseagreen"}
 def main():
     picks = json.loads((OUT / "sr_today_picks.json").read_text())
     out = {}
-    with PdfPages(OUT / "sr_today.pdf") as pp:
+    only = [a for a in sys.argv[1:] if a.endswith("USDT")]
+    if only:
+        old = json.loads((OUT / "sr_today.json").read_text()) if (OUT / "sr_today.json").exists() else {}
+        out.update(old)
+    name = "sr_today.pdf" if not only else f"sr_today_{only[0][:-4].lower()}.pdf"
+    with PdfPages(OUT / name) as pp:
         for sym, nodes in picks.items():
-            if sym == "date":
+            if sym in ("date", "user_review", "blind_test_LINK") or (only and sym not in only):
                 continue
             d = load(sym)
             M = (d.high.rolling(N).max() + d.low.rolling(N).min()) / 2

@@ -52,5 +52,32 @@
    "note": "pause inside the 2020-21 rally; flat 108 line 0.114-0.115 on its top; the 4 Dec 2026 crash low (0.110) stopped at its top"
   }
  ],
- "user_review": "2026-12-11: user confirmed all four (BNB R/S, ADA R/S) as correct."
+ "user_review": "2026-12-11: user confirmed all four (BNB R/S, ADA R/S) as correct.",
+ "LINKUSDT": [
+  {
+   "role": "R",
+   "name": "LINK R: 2026-11 pause",
+   "from": "2026-11-15",
+   "to": "2026-12-02",
+   "dir": "down",
+   "leg": [
+    "2026-09-28",
+    "2026-12-06"
+   ],
+   "note": "LINK-30, pause inside the Oct-Dec 2026 drop; same zone as LINK-27 (Jul-Aug 2026, 7.87-8.92, flat 108 line 8.95)"
+  },
+  {
+   "role": "S",
+   "name": "LINK S: 2023-03/04 node",
+   "from": "2023-03-18",
+   "to": "2023-04-11",
+   "dir": "up",
+   "leg": [
+    "2023-03-10",
+    "2023-04-18"
+   ],
+   "note": "LINK-16 (green); the Dec 2026 lows (6.86-6.93) held inside it; price is now in its upper half. Next support below: LINK-17 (Jun-Jul 2023, 5.70-6.69)"
+  }
+ ],
+ "blind_test_LINK": "picked by Claude without user input, 2026-12-12; pre-registered before review"
 }
