@@ -106,6 +106,11 @@ def main():
         fig.tight_layout()
         f = OUT / f"levels_{sym[:-4].lower()}_line.png"
         fig.savefig(f, dpi=110)
+        import json
+        b = ax.get_position()
+        (OUT / f"levels_{sym[:-4].lower()}_line_meta.json").write_text(json.dumps(
+            {"xlim": list(ax.get_xlim()), "ylim": list(ax.get_ylim()), "pos": [b.x0, b.y0, b.x1, b.y1],
+             "levels": [p for p, _, _ in lv]}))
         print(f)
         for p, c, both in lv:
             print(f"{fmt(p)}  touches={c}")
