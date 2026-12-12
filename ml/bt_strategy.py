@@ -241,6 +241,7 @@ def retest(h, start, lo, hi):
 
 
 NEAR, AWAY, REB, FAST_ATR, FAST_H = 0.4, 0.75, 0.75, 3.0, 3
+MAX_RET = 1  # فقط اولین برگشت (قانون کاربر)؛ عدد بزرگ‌تر فقط برای آزمایش
 
 
 def first_return(h, start, lo, hi, armed_after=None):
@@ -254,7 +255,7 @@ def first_return(h, start, lo, hi, armed_after=None):
         return 0, None, "never left"
     H_, L_ = h.high.values, h.low.values
     edge, hgt = (hi if side == 1 else lo), hi - lo
-    mx, inret, ext, k_ext = 0.0, False, None, None
+    mx, inret, ext, k_ext, n_ret = 0.0, False, None, None, 0
     for k in range(dk, len(h)):
         adv = side * ((L_[k] if side == 1 else H_[k]) - edge)
         fav = side * ((H_[k] if side == 1 else L_[k]) - edge)
@@ -269,7 +270,11 @@ def first_return(h, start, lo, hi, armed_after=None):
                 ext, k_ext = adv, k
             elif k > k_ext and fav - ext >= REB * hgt:
                 # بعد از نزدیک‌ترین نقطه، قیمت دست‌کم REB×ارتفاع دور شد بی‌آنکه به لبه برسد → اولین برگشت تمام و گره مصرف شد
-                return side, None, "first return missed edge"
+                n_ret += 1
+                if n_ret >= MAX_RET:
+                    return side, None, "first return missed edge"
+                inret, mx = False, fav  # آزمایشی: اجازهٔ برگشت بعدی
+                continue
         mx = max(mx, fav)
     return side, None, "no return yet"
 
@@ -362,8 +367,8 @@ def run(sym, variant_list=VARIANTS, zone_gap=0.0):
             if ft is None or t[ft] < START:
                 continue
             di = day_of[ft]
-            tr = tv[var].iat[di] if di >= 0 else 0
-            if tr != sign:
+            tr = (tv[var].iat[di] if di >= 0 else 0) if var != "none" else 0
+            if var != "none" and tr != sign:
                 continue
             E, S = (x["hi"], x["lo"]) if sign == 1 else (x["lo"], x["hi"])
             Rr = abs(E - S)
