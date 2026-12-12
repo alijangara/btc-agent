@@ -24,10 +24,14 @@ from .swing_levels import fmt, levels, pivots  # noqa: E402
 
 START = "2023-10-01"
 N, TOL, GAP, MT = 24, 0.005, 0.025, 3
-SYMS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "ADAUSDT", "LINKUSDT", "SOLUSDT", "XRPUSDT"]
+SYMS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "ADAUSDT", "LINKUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "AVAXUSDT", "DOTUSDT"]
 BAND_K = 8.0  # مرز بنفش = ± BAND_K × ATR پنج‌دقیقه (انتخاب‌شده روی ۷ ارز؛ ثابت قبل از تست DOGE/AVAX/DOT)
 CONF_ATR, TREND_LB, MIN_ROOM, EXPIRY_H, TREND = 1.0, 24, 1.5, None, "h1_108"  # MIN_ROOM ۱٫۵R (کاربر ۲۰۲۶-۱۲-۱۲)
 TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
+# گره روزانه (کاربر ۲۰۲۶-۱۲-۱۲): خط قرمزی که کمتر از یک نوار بنفش با خط سبز فاصله دارد معامله نمی‌شود؛
+# به‌جایش گره = خط سبز ± ۱ ATR یک‌ساعته (میانگین روز)، شکست = بسته‌شدن کندل روزانه بیرون گره،
+# ورود اولین برگشت به لبهٔ نزدیک، استاپ لبهٔ دور؛ بقیه (روند، هدف، حداقل جا، مدیریت) مثل خطوط قرمز.
+NODE, NODE_K, NODE_TREND = True, 1.0, "h1"  # نیم‌پهنای گره = NODE_K × ATR یک‌ساعته
 
 
 def run_coin(sym):
@@ -47,7 +51,16 @@ def run_coin(sym):
     C, H, L = h.close.values, h.high.values, h.low.values
     end = len(h) - 1
     allpiv = pivots(w, N)
-    trades, zones = [], []
+    trades, zones, allred = [], [], []
+    Aday = a1h.resample("1D").mean()
+    Ah = Aday.shift(1).reindex(h.index, method="ffill")  # ATR ساعتی میانگین روز قبل (معلوم در هر ساعت)
+
+    def target(s, E, hk, known_red, skip=None):
+        cand = [(q, q - s * b5.iat[hk]) for q in known_red] + \
+               [(g, g - s * NODE_K * Ah.iat[hk]) for g in green if g != skip]
+        ahead = [t for q, t in cand if s * (t - E) > 0]
+        return (min(ahead) if s == 1 else max(ahead)) if ahead else None
+
     for lo, hi in zip(green[:-1], green[1:]):
         piv = [x for x in allpiv if lo <= x[1] <= hi]
         lines = []
@@ -57,6 +70,7 @@ def run_coin(sym):
             idx = sorted(i for i, q, _ in piv if abs(q / p - 1) <= TOL)
             lines.append({"p": p, "known": off + idx[min(MT, len(idx)) - 1] + N, "touches": c})
         zones.append({"lo": lo, "hi": hi, "lines": [x["p"] for x in lines]})
+        allred += lines
         for ln in lines:
             p = ln["p"]
             last_out, k = 0, ln["known"]
@@ -68,6 +82,9 @@ def run_coin(sym):
                     k += 1
                     continue
                 last_out = s
+                if NODE and min(abs(p - lo), abs(p - hi)) < b:  # روی خط سبز → گره روزانه
+                    k += 1
+                    continue
                 edge = p + s * b
                 conf = None
                 for j in range(k + 1, end + 1):
@@ -82,7 +99,7 @@ def run_coin(sym):
                 E, S = edge, p - s * b
                 seg = m5[h.index[conf] + pd.Timedelta("1h"):]
                 hit = seg.index[(seg.low <= E) if s == 1 else (seg.high >= E)]
-                rec = {"sym": sym, "zone": f"{fmt(lo)}-{fmt(hi)}", "zlo": lo, "zhi": hi,
+                rec = {"kind": "red", "sym": sym, "zone": f"{fmt(lo)}-{fmt(hi)}", "zlo": lo, "zhi": hi,
                        "others": [x["p"] for x in lines if x["p"] != p], "line": p, "dir": s, "break_t": h.index[k],
                        "E": E, "S": S, "band": b}
                 if not len(hit):
@@ -98,12 +115,8 @@ def run_coin(sym):
                 rec.update(wait_h=hk - k, ext_R=ext / R_, band_pct=2 * b / p * 100, tr_str=s * tstr[hk - 1],
                            touches=ln.get("touches", 0), hour=ft.hour, line_age_d=(hk - ln["known"]) / 24,
                            zone_pos=(p - lo) / (hi - lo), brk_close_R=s * (C[k] - edge) / R_)
-                known = [x["p"] for x in lines if x["known"] <= hk and x["p"] != p] + green
-                ahead = [q for q in known if s * (q - E) > 0]
-                T = None
-                if ahead:
-                    q = min(ahead) if s == 1 else max(ahead)
-                    T = q - s * b5.iat[hk]
+                T = target(s, E, hk, [x["p"] for x in lines if x["known"] <= hk and x["p"] != p
+                                      and not (NODE and min(abs(x["p"] - lo), abs(x["p"] - hi)) < b5.iat[hk])])
                 rec.update(fill_t=ft, trend=tr, T=T)
                 if T is not None:
                     rec["room_R"] = s * (T - E) / abs(E - S)
@@ -119,6 +132,61 @@ def run_coin(sym):
                                half_i=ev["half_i"], exit_px=ev.get("exit_px"))
                 trades.append(rec)
                 k, last_out = hk + 1, 0
+    if NODE:
+        nd = int(NODE_TREND[1:]) if NODE_TREND.startswith("d") else 26
+        dM = (d.high.rolling(nd).max() + d.low.rolling(nd).min()) / 2
+        dtr = pd.Series(np.where(d.close > dM, 1, np.where(d.close < dM, -1, 0)), d.index)
+        dd = d.iloc[i0d:]
+        dd = dd[dd.index + pd.Timedelta("1D") <= h.index[-1]]
+        for gi, g in enumerate(green):
+            zlo = green[gi - 1] if gi else g
+            zhi = green[gi + 1] if gi + 1 < len(green) else g
+            last_out, k = 0, 0
+            while k < len(dd):
+                t = dd.index[k]
+                A = NODE_K * Aday.get(t, np.nan)
+                cl = dd.close.iat[k]
+                s = 1 if cl > g + A else -1 if cl < g - A else 0
+                if s == 0 or s == last_out or last_out == 0:
+                    last_out = s or last_out
+                    k += 1
+                    continue
+                last_out = s
+                E, S = g + s * A, g - s * A
+                seg = m5[t + pd.Timedelta("1D"):]
+                hit = seg.index[(seg.low <= E) if s == 1 else (seg.high >= E)]
+                bk = h.index.get_loc(t + pd.Timedelta("23h"))
+                rec = {"kind": "daily", "sym": sym, "zone": f"node {fmt(g)}", "zlo": zlo, "zhi": zhi,
+                       "others": [x["p"] for x in allred], "line": g, "dir": s, "break_t": t + pd.Timedelta("1D"),
+                       "E": E, "S": S, "band": A}
+                if not len(hit):
+                    rec["status"] = "no return yet"
+                    trades.append(rec)
+                    break
+                ft = hit[0]
+                fi = m5.index.get_loc(ft)
+                hk = h.index.get_loc(ft.floor("h"))
+                tr = int(h1t[hk - 1]) if NODE_TREND == "h1" else s if NODE_TREND == "none" else \
+                    int(dtr.get(ft.floor("D") - pd.Timedelta("1D"), 0))
+                R_ = abs(E - S)
+                rec.update(wait_h=hk - bk, band_pct=2 * A / g * 100, tr_str=s * tstr[hk - 1], hour=ft.hour,
+                           brk_close_R=s * (cl - E) / R_)
+                T = target(s, E, hk, [x["p"] for x in allred if x["known"] <= hk
+                                      and min(abs(x["p"] - q) for q in green) >= b5.iat[hk]], skip=g)
+                rec.update(fill_t=ft, trend=tr, T=T)
+                if T is not None:
+                    rec["room_R"] = s * (T - E) / R_
+                if tr != s:
+                    rec["status"] = "against 1h trend"
+                elif T is not None and s * (T - E) < MIN_ROOM * R_:
+                    rec["status"] = "no room (<1R)"
+                else:
+                    r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set())
+                    rec.update(r=r, status=st, exit_t=m5.index[ie], fill_i=int(fi), exit_i=int(ie),
+                               half_i=ev["half_i"], exit_px=ev.get("exit_px"))
+                trades.append(rec)
+                k = dd.index.searchsorted(ft.floor("D")) + 1
+                last_out = 0
     df = pd.DataFrame(trades)
     if len(df):
         df["tune"] = (df.sym == TUNE[0]) & (df.line > TUNE[1]) & (df.line < TUNE[2]) & \
@@ -160,8 +228,9 @@ def main():
             for q in r.others:
                 if yl0 * .97 < q < yl1 * 1.03:
                     ax.axhline(q, color="#d32f2f", lw=.8, alpha=.5)
-            ax.axhline(r.line, color="#d32f2f", lw=1.6)
-            ax.axhspan(r.line - r.band, r.line + r.band, color="#8e24aa", alpha=.12)
+            daily = r.get("kind") == "daily"
+            ax.axhline(r.line, color="#00897b" if daily else "#d32f2f", lw=2.6 if daily else 1.6)
+            ax.axhspan(r.line - r.band, r.line + r.band, color="#fb8c00" if daily else "#8e24aa", alpha=.18 if daily else .12)
             ax.axvline(r.break_t, color="#888", ls=":", lw=1)
             xs = [m5.index[fi], m5.index[ie]]
             R = abs(r.E - r.S)
@@ -174,7 +243,9 @@ def main():
             ex = r.exit_px if pd.notna(r.exit_px) else r.S
             ax.plot(m5.index[ie], ex, marker="X", ms=13, color="#2e7d32" if r.r > 0 else "#c62828")
             ax.legend(loc="upper left", fontsize=8)
-            ax.set_title(f"T{NT[0]} {sym} {'LONG' if r.dir == 1 else 'SHORT'} | zone {r.zone} | red line {fmt(r.line)} | break "
+            ax.set_title(f"T{NT[0]} {sym} {'LONG' if r.dir == 1 else 'SHORT'} | "
+                         + (f"DAILY NODE {fmt(r.line)} ±1 ATR1h" if daily else f"zone {r.zone} | red line {fmt(r.line)}")
+                         + " | break "
                          f"{str(r.break_t)[:16]} | fill {str(r.fill_t)[:16]} | {r.status} {r.r:+.2f}R"
                          + (" | (tuning period)" if r.tune else ""), fontsize=10)
             ax.yaxis.tick_right()
@@ -194,6 +265,7 @@ def main():
     rows += [[s, *stats(done[done.sym == s])] for s in syms]
     rows += [[str(y), *stats(done[done.year == y])] for y in sorted(done.year.unique())]
     rows += [["long", *stats(done[done.dir == 1])], ["short", *stats(done[done.dir == -1])]]
+    rows += [[f"kind {k}", *stats(done[done.kind == k])] for k in done.kind.unique()]
     tab = pd.DataFrame(rows, columns=["set", *cols])
     tab.to_csv(OUT / "bt_zones_all_summary.csv", index=False)
     print(tab.to_string(index=False))
