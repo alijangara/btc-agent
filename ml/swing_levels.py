@@ -83,7 +83,7 @@ def main():
     sym, start = sys.argv[1], sys.argv[2]
     args = [x for x in sys.argv if not x.startswith("--")]
     n, tol, gap, mt = [float(x) for x in (args[3:7] + ["10", "0.02", "0.08", "3"][len(args[3:7]):])]
-    _, dall = load(sym)
+    hall, dall = load(sym)
     i0 = dall.index.searchsorted(pd.Timestamp(start, tz="UTC"))
     lg = [(a - i0, b - i0, s) for a, b, s in legs(dall) if b > i0]
     d = dall.iloc[i0:]
@@ -99,12 +99,22 @@ def main():
             ax.axhline(p, color="#00897b", lw=2.2)
             ax.text(t[-1] + pd.Timedelta("3D"), p, f" {fmt(p)}", va="center", fontsize=10, color="#00695c",
                     fontweight="bold")
+            if "--atr" in sys.argv:  # خطوط ±۱ ATR تایم ۱ ساعته (کاربر)، که با ATR هر روز جابه‌جا می‌شوند
+                ah = atr(hall)
+                A = ah.resample("1D").mean().reindex(t, method="ffill").values  # میانگین ATR ساعتیِ هر روز
+                for sg in (1, -1):
+                    ax.plot(t, p + sg * A, color="#ef6c00", lw=1.2, alpha=.9)
         ax.set_xlim(t[0], t[-1] + pd.Timedelta("75D"))
-        ax.set_title(f"{sym} 1D close  {start} → {t[-1].date()} | horizontal lines through peaks and troughs", fontsize=12)
+        if "--atr" in sys.argv:
+            ax.set_title(f"{sym} 1D close  {start} → {t[-1].date()} | teal = peak/trough lines | "
+                         "orange = ±1 ATR of the 1h chart (daily average, changes day by day)", fontsize=12)
+        else:
+            ax.set_title(f"{sym} 1D close  {start} → {t[-1].date()} | horizontal lines through peaks and troughs",
+                         fontsize=12)
         ax.grid(alpha=.25)
         ax.yaxis.tick_right()
         fig.tight_layout()
-        f = OUT / f"levels_{sym[:-4].lower()}_line.png"
+        f = OUT / f"levels_{sym[:-4].lower()}_line{'_atr' if '--atr' in sys.argv else ''}.png"
         fig.savefig(f, dpi=110)
         import json
         b = ax.get_position()
