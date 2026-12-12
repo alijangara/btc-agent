@@ -59,7 +59,8 @@
    "gold_wrong": 0,
    "grey": 20,
    "grey_ok": 9,
-   "grey_wrong": 1
+   "grey_wrong": 1,
+   "grey_wrong_incl_unmarked": 11
   }
  },
  "today_sr": {
@@ -130,8 +131,10 @@
    "gold_wrong": 4,
    "grey": 17,
    "grey_ok": 9,
-   "grey_wrong": 0
+   "grey_wrong": 0,
+   "grey_wrong_incl_unmarked": 7
   }
  },
- "graded": "2026-12-12 by user (read by eye)"
+ "graded": "2026-12-12 by user (read by eye)",
+ "rule": "user 2026-12-12: an unmarked grey node means WRONG"
 }
