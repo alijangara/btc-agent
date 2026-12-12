@@ -478,8 +478,8 @@ def pdf(sym, df, h, gold, dn):
             ex = r.exit_px if pd.notna(r.exit_px) else S
             ax.plot([t[int(r.exit_i)]], [ex], marker="X", ms=13, color="#c62828" if r.r <= 0 else "#2e7d32")
             ys = [w.low.min(), w.high.max(), E, S]
-            if pd.notna(r["T"]):
-                ys.append(r["T"])
+            if pd.notna(r["T"]) and abs(r["T"] - E) <= 4 * R:
+                ys.append(r["T"])  # هدف خیلی دور نمودار را له می‌کند
             y0, y1 = min(ys), max(ys)
             ax.set_ylim(y0 - 0.04 * (y1 - y0), y1 + 0.04 * (y1 - y0))
             ax.set_xlim(t[a0], t[b0 - 1])
