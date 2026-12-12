@@ -158,6 +158,8 @@ def simulate(h, i_fill, sign, E, S, T, m1, need):
         fav = hi if sign == 1 else lo
         adv = lo if sign == 1 else hi
         hit_stop = (adv <= stop) if sign == 1 else (adv >= stop)
+        if first and not coarse and not ((lo <= E) if sign == 1 else (hi >= E)):
+            continue  # کندل ۱ دقیقه‌ای قبل از رسیدن قیمت به سفارش
         if first:
             # کندل پر شدن: قیمت از سمت مقابل به E رسیده؛ رسیدن به ۱R یا هدف در همین کندل نامعلوم است
             first = False
