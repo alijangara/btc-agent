@@ -1,0 +1,80 @@
+"""خطوط افقی روی قله‌ها و دره‌ها: سطح‌هایی که چند قله و دره (چه سقف چه کف) تقریباً روی یک قیمت افتاده‌اند.
+1) قله/دره = نقطه‌ای که در N روز قبل و بعد بالاترین سقف / پایین‌ترین کف است (فراکتال).
+2) برای هر قیمت کاندید، قله‌ها و دره‌هایی که در فاصلهٔ TOL (درصد) از آن هستند شمرده می‌شوند.
+3) سطح‌ها به‌ترتیب بیشترین برخورد انتخاب می‌شوند، با حداقل فاصلهٔ GAP درصد از هم.
+python -m ml.swing_levels BTCUSDT 2023-10-01 [N TOL GAP MINTOUCH]
+"""
+import sys
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from .daily_nodes import OUT, candles
+from .bt_strategy import load
+
+
+def pivots(d, n):
+    H, L = d.high.values, d.low.values
+    out = []
+    for i in range(len(d)):
+        a, b = max(0, i - n), min(len(d), i + n + 1)
+        if H[i] == H[a:b].max():
+            out.append((i, H[i], 1))
+        if L[i] == L[a:b].min():
+            out.append((i, L[i], -1))
+    return out
+
+
+def levels(piv, tol, gap, mintouch):
+    px = np.array([p for _, p, _ in piv])
+    cands = []
+    for c in px:
+        m = np.abs(px / c - 1) <= tol
+        kinds = {k for (_, _, k), ok in zip(piv, m) if ok}
+        cands.append((m.sum() + (1 if len(kinds) == 2 else 0), float(np.median(px[m])), m.sum(), len(kinds) == 2))
+    cands.sort(key=lambda x: -x[0])
+    chosen = []
+    for score, lv, n, both in cands:
+        if n < mintouch:
+            break
+        if all(abs(lv / c - 1) > gap for c, _, _ in chosen):
+            chosen.append((lv, n, both))
+    return sorted(chosen, key=lambda x: -x[0])
+
+
+def main():
+    sym, start = sys.argv[1], sys.argv[2]
+    n, tol, gap, mt = [float(x) for x in (sys.argv[3:7] + ["10", "0.02", "0.08", "3"][len(sys.argv[3:7]):])]
+    _, d = load(sym)
+    d = d[start:]
+    piv = pivots(d, int(n))
+    lv = levels(piv, tol, gap, int(mt))
+    fig, ax = plt.subplots(figsize=(18, 8.5))
+    candles(ax, d, 0.7)
+    t = d.index
+    for i, p, k in piv:
+        ax.plot(t[i], p, marker="v" if k == 1 else "^", color="#d62728" if k == 1 else "#2ca02c", ms=5,
+                ls="none", alpha=.7)
+    for p, c, both in lv:
+        ax.axhline(p, color="#00897b", lw=2.2)
+        ax.text(t[-1] + pd.Timedelta("3D"), p, f" {p:,.1f}  ({c} touches)", va="center", fontsize=9, color="#00695c")
+    import os
+    for u in [float(x) for x in os.environ.get("USER_LINES", "").split(",") if x]:
+        ax.axhline(u, color="#555", lw=1.2, ls="--")
+        ax.text(t[0], u, f" your line {u:,.0f}", va="bottom", fontsize=8, color="#444")
+    ax.set_xlim(t[0], t[-1] + pd.Timedelta("75D"))
+    ax.set_title(f"{sym} 1D  {start} → {t[-1].date()} | horizontal lines through peaks (▼) and troughs (▲) | "
+                 f"pivot window {int(n)}d, tolerance {tol:.1%}", fontsize=11)
+    ax.grid(alpha=.25)
+    ax.yaxis.tick_right()
+    fig.tight_layout()
+    f = OUT / f"levels_{sym[:-4].lower()}.png"
+    fig.savefig(f, dpi=110)
+    print(f)
+    for p, c, both in lv:
+        print(f"{p:,.1f}  touches={c}  highs+lows={both}")
+
+
+if __name__ == "__main__":
+    main()
