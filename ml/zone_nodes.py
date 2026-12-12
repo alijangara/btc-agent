@@ -24,6 +24,7 @@ from .swing_levels import fmt, legs, levels, pivots  # noqa: E402
 from .visual_nodes import base, confirm, flat_runs  # noqa: E402
 
 N = 108
+META = []
 PAD, MIN_D, MAX_D, H_ATR, NET = 25, 3, 30, 3.0, 0.4
 
 
@@ -127,9 +128,13 @@ def main():
                                 fontsize=8, fontweight="bold", xytext=(0, 3), textcoords="offset points")
                 fig.tight_layout()
                 pp.savefig(fig)
+                bb = ax.get_position()
+                META.append({"sym": sym, "xlim": list(ax.get_xlim()), "ylim": list(ax.get_ylim()),
+                             "pos": [bb.x0, bb.y0, bb.x1, bb.y1]})
                 plt.close(fig)
             print(sym, len(bo), "zones,", len(nodes), "nodes,", sum(n["confirmed"] for n in nodes), "green")
     (OUT / "zone_nodes_all.json").write_text(json.dumps(allnodes, indent=1))
+    (OUT / "zone_nodes_all_meta.json").write_text(json.dumps(META))
 
 
 if __name__ == "__main__":
