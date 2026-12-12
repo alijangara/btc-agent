@@ -43,6 +43,10 @@ def levels(piv, tol, gap, mintouch):
     return sorted(chosen, key=lambda x: -x[0])
 
 
+def fmt(p):
+    return f"{p:,.1f}" if p >= 100 else f"{p:.{max(2, 4 - int(np.floor(np.log10(p))) - 1)}f}"
+
+
 def main():
     sym, start = sys.argv[1], sys.argv[2]
     n, tol, gap, mt = [float(x) for x in (sys.argv[3:7] + ["10", "0.02", "0.08", "3"][len(sys.argv[3:7]):])]
@@ -58,7 +62,7 @@ def main():
                 ls="none", alpha=.7)
     for p, c, both in lv:
         ax.axhline(p, color="#00897b", lw=2.2)
-        ax.text(t[-1] + pd.Timedelta("3D"), p, f" {p:,.1f}  ({c} touches)", va="center", fontsize=9, color="#00695c")
+        ax.text(t[-1] + pd.Timedelta("3D"), p, f" {fmt(p)}  ({c} touches)", va="center", fontsize=9, color="#00695c")
     import os
     for u in [float(x) for x in os.environ.get("USER_LINES", "").split(",") if x]:
         ax.axhline(u, color="#555", lw=1.2, ls="--")
@@ -73,7 +77,7 @@ def main():
     fig.savefig(f, dpi=110)
     print(f)
     for p, c, both in lv:
-        print(f"{p:,.1f}  touches={c}  highs+lows={both}")
+        print(f"{fmt(p)}  touches={c}  highs+lows={both}")
 
 
 if __name__ == "__main__":
