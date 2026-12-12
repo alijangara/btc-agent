@@ -122,7 +122,7 @@ def main():
                     i1 -= 1
                 while i2 + 1 in hit:
                     i2 += 1
-                boxes.append([p, i1, i2, A[k0]])
+                boxes.append([p, i1, i2, min(0.5 * A[k0], 0.03 * p)])  # ارتفاع: نصف ATR، حداکثر ۳٪
         # حداقل عرض ۵ روز؛ جعبه‌های هم‌سطح که روی هم می‌افتند (پایان یک لگ و شروع لگ بعد) یکی می‌شوند
         boxes = sorted([[p, min(i1, (i1 + i2) // 2 - 2), max(i2, (i1 + i2) // 2 + 2), h] for p, i1, i2, h in boxes])
         merged = []
