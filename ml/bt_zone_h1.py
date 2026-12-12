@@ -47,7 +47,9 @@ def main():
     a1h = atr(h)
     b5 = 2 * atr(m5).resample("1h").mean().rolling(24, min_periods=1).mean().reindex(h.index).ffill()
     dn = daily_nodes(d, coin)
-    tv = trend_votes(d, dn)["node"]
+    tvd = trend_votes(d, dn)
+    M1 = (h.high.rolling(108).max() + h.low.rolling(108).min()) / 2
+    h1t = np.where((h.close > M1) & (M1 >= M1.shift(24)), 1, np.where((h.close < M1) & (M1 <= M1.shift(24)), -1, 0))
     day_of = d.index.get_indexer(h.index.floor("D"), method="ffill") - 1
     C, H, L = h.close.values, h.high.values, h.low.values
     end = h.index.get_loc(w.index[-1])
@@ -93,8 +95,9 @@ def main():
             hk = h.index.get_loc(ft.floor("h"))
             nxt = hk + 1
             di = day_of[hk]
-            tr = tv.iat[di] if di >= 0 else 0
-            rec.update(fill_t=str(ft)[:16], trend=int(tr))
+            trs = {v: int(tvd[v].iat[di]) for v in ("leg", "line", "node", "2of3")}
+            trs["h1_108"] = int(h1t[hk - 1])  # کندل ۱ ساعتهٔ بسته‌شدهٔ قبل از ورود
+            rec.update(fill_t=str(ft)[:16], **{f"tr_{k_}": v for k_, v in trs.items()})
             known = [x["p"] for x in lines if x["known"] <= hk and x["p"] != p] + green
             ahead = [q for q in known if s * (q - E) > 0]
             T = None
@@ -103,9 +106,7 @@ def main():
                 T = q - s * b5.iat[hk]
             rec["T"] = T
             R = abs(E - S)
-            if tr != s:
-                rec["status"] = "against daily trend"
-            elif T is not None and s * (T - E) < R:
+            if T is not None and s * (T - E) < R:
                 rec["status"] = "no room (<1R)"
             else:
                 r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set())
@@ -118,12 +119,18 @@ def main():
     trades.sort(key=lambda x: x["break_t"])
     df = pd.DataFrame(trades)
     df.to_csv(OUT / f"bt_zone_h1_{coin}.csv", index=False)
-    done = df[df.get("r").notna()] if "r" in df else df.iloc[0:0]
+    done = df[df.r.notna()].copy()
     print(f"lines {[round(x['p']) for x in lines]}")
     print(df.groupby("status").size().to_string())
-    if len(done):
-        print(f"trades {len(done)}  win {(done.r > 0).mean():.0%}  total R {done.r.sum():+.2f}  avg {done.r.mean():+.2f}")
-        print(done[["line", "dir", "fill_t", "E", "S", "T", "status", "r"]].round(2).to_string())
+    rows = []
+    for v in ["none", "node", "leg", "line", "2of3", "h1_108"]:
+        x = done if v == "none" else done[done[f"tr_{v}"] == done.dir]
+        rows.append((v, len(x), f"{(x.r > 0).mean():.0%}" if len(x) else "-", round(x.r.sum(), 2),
+                     round(x.r.mean(), 2) if len(x) else 0, int((x.dir == 1).sum()), int((x.dir == -1).sum())))
+    tab = pd.DataFrame(rows, columns=["trend", "trades", "win", "total R", "avg R", "long", "short"])
+    tab.to_csv(OUT / f"bt_zone_h1_{coin}_trend.csv", index=False)
+    print(tab.to_string(index=False))
+    print(done[["line", "dir", "fill_t", "status", "r", "tr_node", "tr_leg", "tr_line", "tr_h1_108"]].round(2).to_string())
     # PDF
     with PdfPages(OUT / f"bt_zone_h1_{coin}.pdf") as pp:
         fig, ax = plt.subplots(figsize=(18, 8.5))
@@ -139,7 +146,7 @@ def main():
             ax.annotate(f"{r.r:+.1f}R", (t0, r.E), xytext=(4, 8 * r.dir), textcoords="offset points", fontsize=9,
                         fontweight="bold")
         ax.set_title(f"{sym} 1h {a0}→{a1} | all trades (▲ long ▼ short, green = win) | total {done.r.sum():+.2f}R "
-                     f"in {len(done)} trades", fontsize=11)
+                     f"in {len(done)} trades (no trend filter)", fontsize=11)
         ax.yaxis.tick_right()
         ax.grid(alpha=.25)
         fig.tight_layout()
@@ -166,7 +173,8 @@ def main():
             ex = r.exit_px if pd.notna(r.exit_px) else r.S
             ax.plot(m5.index[ie], ex, marker="X", ms=13, color="#2e7d32" if r.r > 0 else "#c62828")
             ax.legend(loc="upper left", fontsize=8)
-            ax.set_title(f"T{n} {sym} {'LONG' if r.dir == 1 else 'SHORT'} on red line {fmt(r.line)} | break "
+            agree = ",".join(v for v in ("node", "leg", "line", "h1_108") if r[f"tr_{v}"] == r.dir) or "none"
+            ax.set_title(f"T{n} {sym} {'LONG' if r.dir == 1 else 'SHORT'} | trend agrees: {agree} | line {fmt(r.line)} | break "
                          f"{r.break_t} (dotted), confirmed {r.conf_t} (dashed) | fill {r.fill_t} | exit {r.exit_t} "
                          f"{r.status} {r.r:+.2f}R", fontsize=10)
             ax.yaxis.tick_right()
