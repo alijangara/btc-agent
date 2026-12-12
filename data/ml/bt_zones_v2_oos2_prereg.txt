@@ -1,0 +1,4 @@
+Pre-registration (2026-12-12): v2 setup frozen, no parameter changes.
+BAND_K=8, CONF_ATR=1, TREND=h1_108 (lookback 24h), MIN_ROOM=1.5R, management 1R half / trail 0.7R, NODE=False.
+New coins (not used in any tuning): LTCUSDT ETCUSDT BCHUSDT TRXUSDT XLMUSDT ATOMUSDT UNIUSDT FILUSDT NEARUSDT AAVEUSDT
+Period 2023-10-01 .. latest. Result reported as-is.
