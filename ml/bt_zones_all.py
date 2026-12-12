@@ -25,7 +25,7 @@ from .swing_levels import fmt, levels, pivots  # noqa: E402
 START = "2023-10-01"
 N, TOL, GAP, MT = 24, 0.005, 0.025, 3
 SYMS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "ADAUSDT", "LINKUSDT", "SOLUSDT", "XRPUSDT"]
-BAND_K = 2.0  # مرز بنفش = ± BAND_K × ATR پنج‌دقیقه
+BAND_K = 8.0  # مرز بنفش = ± BAND_K × ATR پنج‌دقیقه (انتخاب‌شده روی ۷ ارز؛ ثابت قبل از تست DOGE/AVAX/DOT)
 TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 
 
