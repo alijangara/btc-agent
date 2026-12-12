@@ -28,6 +28,18 @@ def pivots(d, n):
     return out
 
 
+def pivots_close(d, n):
+    C = d.close.values
+    out = []
+    for i in range(len(d)):
+        a, b = max(0, i - n), min(len(d), i + n + 1)
+        if C[i] == C[a:b].max():
+            out.append((i, C[i], 1))
+        if C[i] == C[a:b].min():
+            out.append((i, C[i], -1))
+    return out
+
+
 def levels(piv, tol, gap, mintouch):
     px = np.array([p for _, p, _ in piv])
     cands = []
@@ -77,9 +89,28 @@ def main():
     d = dall.iloc[i0:]
     piv = pivots(d, int(n))
     lv = levels(piv, tol, gap, int(mt))
+    line = "--line" in sys.argv
+    # نمودار خطی (قیمت بسته‌شدن) فقط برای نمایش است؛ خطوط همان خطوط قبلی (از سقف و کف کندل‌ها) هستند
     fig, ax = plt.subplots(figsize=(18, 8.5))
-    candles(ax, d, 0.7)
     t = d.index
+    if line:
+        ax.plot(t, d.close.values, color="#2962ff", lw=1.8)
+        for p, c, both in lv:
+            ax.axhline(p, color="#00897b", lw=2.2)
+            ax.text(t[-1] + pd.Timedelta("3D"), p, f" {fmt(p)}", va="center", fontsize=10, color="#00695c",
+                    fontweight="bold")
+        ax.set_xlim(t[0], t[-1] + pd.Timedelta("75D"))
+        ax.set_title(f"{sym} 1D close  {start} → {t[-1].date()} | horizontal lines through peaks and troughs", fontsize=12)
+        ax.grid(alpha=.25)
+        ax.yaxis.tick_right()
+        fig.tight_layout()
+        f = OUT / f"levels_{sym[:-4].lower()}_line.png"
+        fig.savefig(f, dpi=110)
+        print(f)
+        for p, c, both in lv:
+            print(f"{fmt(p)}  touches={c}")
+        return
+    candles(ax, d, 0.7)
     for i, p, k in piv:
         ax.plot(t[i], p, marker="v" if k == 1 else "^", color="#d62728" if k == 1 else "#2ca02c", ms=5,
                 ls="none", alpha=.7)
