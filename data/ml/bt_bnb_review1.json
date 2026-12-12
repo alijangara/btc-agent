@@ -1,0 +1,40 @@
+{
+ "source": "data/ml/review/bt_bnb_trades_1_user.pdf (read by eye)",
+ "ok": {
+  "T9": "It can happen",
+  "T12": "tick",
+  "T16": "tick",
+  "T17": "tick",
+  "T18": "tick",
+  "T20": "tick",
+  "T21": "tick",
+  "T22": "tick (node + next node)"
+ },
+ "not_first_return": {
+  "T2": "first return 01-24 (did not reach edge), fill = second",
+  "T3": "first 04-03",
+  "T5": "fill = 4th return",
+  "T11": "first 09-06, fill = second",
+  "T13": "first 12-10, fill = second",
+  "T14": "fill = 3rd",
+  "T15": "fill = 3rd",
+  "T24": "first 12-18 evening, fill = second"
+ },
+ "wrong_node": {
+  "T7": "node = both boxes merged (07-04 00:00..07-05 00:00)",
+  "T19": "X on box; real node = pause 08-17 ~843-853, trade there on 08-18 return"
+ },
+ "wrong_direction_or_unclear": {
+  "T8": "couldn't understand; should be SELL from 08-03 node box (first return 08-04)",
+  "T23": "too fast (crash into old node), X",
+  "T25": "couldn't understand"
+ },
+ "questions": {
+  "T10": "why close trade so soon (at target 545)?",
+  "T6": "not sure; fill = 2nd return"
+ },
+ "unmarked": [
+  "T1",
+  "T4"
+ ]
+}
