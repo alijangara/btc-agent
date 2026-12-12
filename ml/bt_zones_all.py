@@ -26,7 +26,7 @@ START = "2023-10-01"
 N, TOL, GAP, MT = 24, 0.005, 0.025, 3
 SYMS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "ADAUSDT", "LINKUSDT", "SOLUSDT", "XRPUSDT"]
 BAND_K = 8.0  # مرز بنفش = ± BAND_K × ATR پنج‌دقیقه (انتخاب‌شده روی ۷ ارز؛ ثابت قبل از تست DOGE/AVAX/DOT)
-CONF_ATR, TREND_LB, MIN_ROOM, EXPIRY_H, TREND = 1.0, 24, 1.0, None, "h1_108"
+CONF_ATR, TREND_LB, MIN_ROOM, EXPIRY_H, TREND = 1.0, 24, 1.5, None, "h1_108"  # MIN_ROOM ۱٫۵R (کاربر ۲۰۲۶-۱۲-۱۲)
 TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 
 
@@ -82,7 +82,8 @@ def run_coin(sym):
                 E, S = edge, p - s * b
                 seg = m5[h.index[conf] + pd.Timedelta("1h"):]
                 hit = seg.index[(seg.low <= E) if s == 1 else (seg.high >= E)]
-                rec = {"sym": sym, "zone": f"{fmt(lo)}-{fmt(hi)}", "line": p, "dir": s, "break_t": h.index[k],
+                rec = {"sym": sym, "zone": f"{fmt(lo)}-{fmt(hi)}", "zlo": lo, "zhi": hi,
+                       "others": [x["p"] for x in lines if x["p"] != p], "line": p, "dir": s, "break_t": h.index[k],
                        "E": E, "S": S, "band": b}
                 if not len(hit):
                     rec["status"] = "no return yet"
@@ -138,6 +139,7 @@ def main():
     syms = sys.argv[1:] or SYMS
     res = []
     pp = PdfPages(OUT / "bt_zones_all_trades.pdf")
+    NT = [0]
     for sym in syms:
         df, zones, h, m5 = run_coin(sym)
         res.append(df)
@@ -145,11 +147,19 @@ def main():
               int(df.r.notna().sum()) if "r" in df else 0, "trades", flush=True)
         done = df[df.r.notna()].sort_values("fill_t") if "r" in df else df.iloc[0:0]
         for _, r in done.iterrows():
+            NT[0] += 1
             fi, ie = int(r.fill_i), int(r.exit_i)
             t0, t1 = m5.index[fi] - pd.Timedelta("48h"), m5.index[ie] + pd.Timedelta("24h")
             x = h[t0:t1]
             fig, ax = plt.subplots(figsize=(16, 8.2))
             candles(ax, x, 0.7 / 24)
+            yl0, yl1 = x.low.min(), x.high.max()
+            for q in [r.zlo, r.zhi]:
+                if yl0 * .97 < q < yl1 * 1.03:
+                    ax.axhline(q, color="#00897b", lw=2.2)
+            for q in r.others:
+                if yl0 * .97 < q < yl1 * 1.03:
+                    ax.axhline(q, color="#d32f2f", lw=.8, alpha=.5)
             ax.axhline(r.line, color="#d32f2f", lw=1.6)
             ax.axhspan(r.line - r.band, r.line + r.band, color="#8e24aa", alpha=.12)
             ax.axvline(r.break_t, color="#888", ls=":", lw=1)
@@ -164,7 +174,7 @@ def main():
             ex = r.exit_px if pd.notna(r.exit_px) else r.S
             ax.plot(m5.index[ie], ex, marker="X", ms=13, color="#2e7d32" if r.r > 0 else "#c62828")
             ax.legend(loc="upper left", fontsize=8)
-            ax.set_title(f"{sym} {'LONG' if r.dir == 1 else 'SHORT'} | zone {r.zone} | red line {fmt(r.line)} | break "
+            ax.set_title(f"T{NT[0]} {sym} {'LONG' if r.dir == 1 else 'SHORT'} | zone {r.zone} | red line {fmt(r.line)} | break "
                          f"{str(r.break_t)[:16]} | fill {str(r.fill_t)[:16]} | {r.status} {r.r:+.2f}R"
                          + (" | (tuning period)" if r.tune else ""), fontsize=10)
             ax.yaxis.tick_right()
