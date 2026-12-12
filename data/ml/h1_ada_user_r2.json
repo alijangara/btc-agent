@@ -250,7 +250,9 @@
    "gold_wrong": 1,
    "grey": 11,
    "grey_ticked": 5,
-   "grey_wrong": 0
-  }
+   "grey_wrong": 0,
+   "grey_wrong_incl_unmarked": 6
+  },
+  "rule": "unmarked grey = wrong"
  }
 }

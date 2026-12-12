@@ -404,8 +404,10 @@
    "gold_wrong": 2,
    "grey": 20,
    "grey_ticked": 11,
-   "grey_wrong": 0
+   "grey_wrong": 0,
+   "grey_wrong_incl_unmarked": 9
   },
-  "note": "h31: user confirmed correct (2026-12-12)"
+  "note": "h31: user confirmed correct (2026-12-12)",
+  "rule": "unmarked grey = wrong"
  }
 }
