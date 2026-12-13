@@ -12,3 +12,5 @@ Silver/oil test (2026-12-13): frozen v2 (STEP off, VOL_SCALE off) on XAGUSD and 
 Universe test (2026-12-13): frozen v2 on all Binance USDT spot pairs by fixed rule (ml/universe.py: no stables/pegged/leveraged, 90d avg volume >= $1M (changed from $5M before any result: only 22 coins passed), listed <= 2024-06-01), excluding the 20 already tested. Period 2023-10..2026-12. Any subset chosen later must be picked on 2023-10..2025-06 and verified on 2025-07..2026-12.
 
 Exit/frequency test (2026-12-13): on all 115 coins, F0 base, F1 min room 1R, F2 second return, F3 both; exits M0..M7 re-simulated on F0 trades. Choose on 2023-10..2025-06 (A), verify on 2025-07..2026-12 (B).
+
+15m test (2026-12-13): orange 15m lines inside green zones (tol .25%, gap 1.25%, MT 3, N 24), trade only orange; band m15 (2xATR15m) or h1 (8xATR5m); trend t15 or t1h; no weekend entries; 53 old coins (listed<=2020). Compare with v2 F0 old coins weekday-only.
