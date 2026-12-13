@@ -14,3 +14,9 @@ Universe test (2026-12-13): frozen v2 on all Binance USDT spot pairs by fixed ru
 Exit/frequency test (2026-12-13): on all 115 coins, F0 base, F1 min room 1R, F2 second return, F3 both; exits M0..M7 re-simulated on F0 trades. Choose on 2023-10..2025-06 (A), verify on 2025-07..2026-12 (B).
 
 15m test (2026-12-13): orange 15m lines inside green zones (tol .25%, gap 1.25%, MT 3, N 24), trade only orange; band m15 (2xATR15m) or h1 (8xATR5m); trend t15 or t1h; no weekend entries; 53 old coins (listed<=2020). Compare with v2 F0 old coins weekday-only.
+
+Reviewer runs (2026-12-13, written before execution). v2 rules frozen; logging fields added only (verified: v2 and first-holdout files reproduce exactly).
+  Base rerun: all universe coins; data cut to the original run's end per coin (cut-off chosen as the candidate that reproduces every original row; reported per coin).
+  D1 "green lines removed from decisions": GREEN_TARGETS=False. Green lines still define zones; the room rule and targets use red lines only; no fixed target if no red line ahead. Nothing else changed.
+  D2 "frozen-origin green lines": GREEN_END=2025-06-30. Green lines built from daily data up to 30 Jun 2025 only (simple date cut-off; pivots in the last 10 days use incomplete windows). Only fills from 1 Jul 2025 are counted; compared with base second-half results on the same coins. Red lines unchanged (their prices still use full-period pivots).
+  Report for both: trades, win rate, avg R, exit mix, per-trade t, established and all coins.

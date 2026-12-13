@@ -36,6 +36,9 @@ TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 VOL_SCALE, VOL_REF = False, 5.83
 # گام حرکتی (کاربر ۲۰۲۶-۱۲-۱۳): خطوط جاافتاده در حرکت‌های تند با گام هر ارز به خطوط سبز اضافه می‌شوند (ml.step_levels)
 STEP = False
+# بازبینی (۲۰۲۶-۱۲-۱۳): دو اجرای پیش‌ثبت‌شده — GREEN_TARGETS=False: خطوط سبز در هدف و قانون جا نادیده؛
+# GREEN_END: خطوط سبز فقط از دادهٔ روزانه تا این تاریخ. پیش‌فرض‌ها = v2.
+GREEN_TARGETS, GREEN_END = True, None
 RET_MAX = 1  # تعداد برگشت مجاز بعد از هر شکست (۲ = برگشت دوم هم)
 NODE, NODE_K, NODE_TREND = False, 1.0, "h1"  # کاربر ۲۰۲۶-۱۲-۱۲: قانون گره روزانه حذف شد، برگشت به v2  # نیم‌پهنای گره = NODE_K × ATR یک‌ساعته
 
@@ -50,7 +53,8 @@ def run_coin(sym):
         x = h[START:]
         sc = ((x.high.resample("D").max() / x.low.resample("D").min() - 1) * 100).median() / VOL_REF
     tol, gap = TOL * sc, GAP * sc
-    green = sorted(p for p, _, _ in levels(pivots(d.iloc[i0d:], 10), 0.015 * sc, 0.15 * sc, 2))
+    i1d = len(d) if GREEN_END is None else d.index.searchsorted(pd.Timestamp(GREEN_END, tz="UTC") + pd.Timedelta("1D"))
+    green = sorted(p for p, _, _ in levels(pivots(d.iloc[i0d:i1d], 10), 0.015 * sc, 0.15 * sc, 2))
     if STEP:
         from .step_levels import add_steps
         green = add_steps(d.iloc[i0d:], green)[0]
@@ -70,10 +74,14 @@ def run_coin(sym):
     Ah = Aday.shift(1).reindex(h.index, method="ffill")  # ATR ساعتی میانگین روز قبل (معلوم در هر ساعت)
 
     def target(s, E, hk, known_red, skip=None):
-        cand = [(q, q - s * b5.iat[hk]) for q in known_red] + \
-               [(g, g - s * (NODE_K * Ah.iat[hk] if NODE else b5.iat[hk])) for g in green if g != skip]
-        ahead = [(q, t) for q, t in cand if s * (q - E) > 0]  # مثل v2: نزدیک‌ترین خطِ جلوتر از ورود
-        return (min(ahead) if s == 1 else max(ahead))[1] if ahead else None
+        cand = [(q, q - s * b5.iat[hk], "red") for q in known_red] + \
+               [(g, g - s * (NODE_K * Ah.iat[hk] if NODE else b5.iat[hk]), "green") for g in green
+                if g != skip and GREEN_TARGETS]
+        ahead = [c for c in cand if s * (c[0] - E) > 0]  # مثل v2: نزدیک‌ترین خطِ جلوتر از ورود
+        if not ahead:
+            return None, None
+        _, t_, src_ = min(ahead) if s == 1 else max(ahead)
+        return t_, src_
 
     for lo, hi in zip(green[:-1], green[1:]):
         piv = [x for x in allpiv if lo <= x[1] <= hi]
@@ -117,7 +125,8 @@ def run_coin(sym):
                     hit = seg.index[(seg.low <= E) if s == 1 else (seg.high >= E)]
                     rec = {"kind": "red", "sym": sym, "zone": f"{fmt(lo)}-{fmt(hi)}", "zlo": lo, "zhi": hi,
                            "others": [x["p"] for x in lines if x["p"] != p], "line": p, "dir": s, "break_t": h.index[kb],
-                           "E": E, "S": S, "band": b}
+                           "E": E, "S": S, "band": b, "conf_t": h.index[conf], "a1h_brk": a1h.iat[kb],
+                           "line_known_t": h.index[min(ln["known"], end)], "line_touches": ln.get("touches")}
                     if not len(hit):
                         if ret == 0:
                             rec["status"] = "no return yet"
@@ -133,9 +142,9 @@ def run_coin(sym):
                     rec.update(wait_h=hk - kb, ext_R=ext / R_, band_pct=2 * b / p * 100, tr_str=s * tstr[hk - 1],
                                touches=ln.get("touches", 0), hour=ft.hour, line_age_d=(hk - ln["known"]) / 24,
                                zone_pos=(p - lo) / (hi - lo), brk_close_R=s * (C[kb] - edge) / R_)
-                    T = target(s, E, hk, [x["p"] for x in lines if x["known"] <= hk and x["p"] != p
-                                          and not (NODE and min(abs(x["p"] - lo), abs(x["p"] - hi)) < b5.iat[hk])])
-                    rec.update(fill_t=ft, trend=tr, T=T, ret=ret + 1)
+                    T, T_src = target(s, E, hk, [x["p"] for x in lines if x["known"] <= hk and x["p"] != p
+                                                 and not (NODE and min(abs(x["p"] - lo), abs(x["p"] - hi)) < b5.iat[hk])])
+                    rec.update(fill_t=ft, trend=tr, T=T, ret=ret + 1, T_src=T_src)
                     if T is not None:
                         rec["room_R"] = s * (T - E) / abs(E - S)
                     if EXPIRY_H is not None and hk - conf > EXPIRY_H:
@@ -206,8 +215,8 @@ def run_coin(sym):
                 R_ = abs(E - S)
                 rec.update(wait_h=hk - bk, band_pct=2 * A / g * 100, tr_str=s * tstr[hk - 1], hour=ft.hour,
                            brk_close_R=s * (cl - E) / R_)
-                T = target(s, E, hk, [x["p"] for x in allred if x["known"] <= hk
-                                      and min(abs(x["p"] - q) for q in green) >= b5.iat[hk]], skip=g)
+                T, _ = target(s, E, hk, [x["p"] for x in allred if x["known"] <= hk
+                                         and min(abs(x["p"] - q) for q in green) >= b5.iat[hk]], skip=g)
                 rec.update(fill_t=ft, trend=tr, T=T)
                 if T is not None:
                     rec["room_R"] = s * (T - E) / R_
