@@ -1,0 +1,7 @@
+set,half,trades,reached_0.5R,reached_1R,reached_1.5R,reached_2R,reached_3R
+established,both,861,0.7305,0.5958,0.3148,0.137,0.0279
+established,first,452,0.7124,0.5841,0.3274,0.1416,0.0265
+established,second,409,0.7506,0.6088,0.3007,0.132,0.0293
+all,both,1679,0.7147,0.57,0.2924,0.1167,0.0244
+all,first,832,0.7175,0.5781,0.3113,0.1238,0.0216
+all,second,847,0.7119,0.562,0.2739,0.1098,0.0272

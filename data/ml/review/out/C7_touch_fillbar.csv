@@ -1,0 +1,13 @@
+set,half,group,trades,win_rate,avg_R,total_R,t
+established,both,touch-only (fill bar),71,0.5915,0.214,15.1917,1.65
+established,both,traded through,790,0.5924,0.1826,144.2387,4.96
+established,first,touch-only (fill bar),37,0.6216,0.3042,11.2549,1.66
+established,first,traded through,415,0.5783,0.1717,71.2662,3.31
+established,second,touch-only (fill bar),34,0.5588,0.1158,3.9368,0.63
+established,second,traded through,375,0.608,0.1946,72.9725,3.73
+all,both,touch-only (fill bar),139,0.5827,0.1809,25.1426,2.01
+all,both,traded through,1540,0.5656,0.1224,188.4552,4.66
+all,first,touch-only (fill bar),68,0.5735,0.1804,12.269,1.37
+all,first,traded through,764,0.5759,0.1555,118.7661,4.13
+all,second,touch-only (fill bar),71,0.5915,0.1813,12.8736,1.46
+all,second,traded through,776,0.5554,0.0898,69.6892,2.45

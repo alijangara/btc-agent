@@ -1,0 +1,13 @@
+run,set,trades,win_rate,avg_R,total_R,t,trail,stop,target,other_exit
+"v2 base, full period",established,861,0.5923,0.1852,159.4303,5.23,442,351,68,0
+"v2 base, full period",all,1679,0.567,0.1272,213.5978,5.04,831,727,121,0
+"D1 no green targets/room, full period",established,1564,0.5416,0.0854,133.6267,3.19,832,717,15,0
+"D1 no green targets/room, full period",all,3279,0.5203,0.0372,121.9146,2.03,1685,1573,21,0
+"v2 base, second half",established,409,0.6039,0.188,76.9093,3.75,221,162,26,0
+"v2 base, second half",all,847,0.5584,0.0975,82.5628,2.77,422,374,51,0
+"D1, second half",established,691,0.5485,0.0821,56.7046,2.07,372,312,7,0
+"D1, second half",all,1576,0.5146,0.0148,23.3106,0.56,800,765,11,0
+"D2 greens frozen 2025-06-30, fills from 2025-07-01",established,176,0.5341,0.0654,11.5048,0.81,87,82,7,0
+"D2 greens frozen 2025-06-30, fills from 2025-07-01",all,323,0.5542,0.0907,29.3024,1.57,167,144,12,0
+"v2 base second half, coins with D2 trades",established,344,0.6134,0.2085,71.7316,3.82,188,133,23,0
+"v2 base second half, coins with D2 trades",all,650,0.5708,0.1172,76.2124,2.95,334,279,37,0
