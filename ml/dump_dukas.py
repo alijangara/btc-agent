@@ -16,7 +16,7 @@ import requests
 from .zones_bo4h import OUT
 
 URL = "https://datafeed.dukascopy.com/datafeed/{s}/{y}/{m:02d}/{d:02d}/BID_candles_min_1.bi5"
-POINT = {"XAUUSD": 1000, "XAGUSD": 1000}
+POINT = {"XAUUSD": 1000, "XAGUSD": 1000, "LIGHTCMDUSD": 1000, "BRENTCMDUSD": 1000}
 
 
 def day(sess, sym, dt):
