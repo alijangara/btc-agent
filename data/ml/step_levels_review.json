@@ -1,0 +1,27 @@
+{
+ "good": [
+  "XAUUSD",
+  "BNBUSDT",
+  "ADAUSDT",
+  "LINKUSDT",
+  "SOLUSDT",
+  "XRPUSDT",
+  "DOGEUSDT",
+  "AVAXUSDT",
+  "DOTUSDT",
+  "LTCUSDT",
+  "ETCUSDT",
+  "BCHUSDT",
+  "TRXUSDT",
+  "XLMUSDT",
+  "ATOMUSDT",
+  "UNIUSDT",
+  "FILUSDT",
+  "NEARUSDT",
+  "AAVEUSDT"
+ ],
+ "missing_line_drawn": {
+  "BTCUSDT": "~86-87k (2024-09..2026-09), between 73,914 and 99,532",
+  "ETHUSDT": "~3,050-3,100 (2024-03..2026-02), between 2,814 and 3,435"
+ }
+}
