@@ -1,6 +1,6 @@
 """فهرست بازارهای ارز دیجیتال برای تست گسترده (قانون انتخاب از قبل ثابت، مستقل از نتیجهٔ بک‌تست):
 جفت‌های USDT اسپات بایننس در حال معامله؛ بدون استیبل‌کوین، توکن‌های پگ/رپ و اهرمی؛
-میانگین حجم روزانهٔ ۹۰ روز اخیر ≥ ۵ میلیون دلار؛ شروع معاملات ≤ ۲۰۲۴-۰۶-۰۱.
+میانگین حجم روزانهٔ ۹۰ روز اخیر ≥ ۱ میلیون دلار؛ شروع معاملات ≤ ۲۰۲۴-۰۶-۰۱.
 python -m ml.universe → data/ml/bt_univ_list.csv
 """
 import time
@@ -16,7 +16,7 @@ STABLE = {"USDC", "FDUSD", "TUSD", "BUSD", "DAI", "USDP", "EUR", "AEUR", "USDE",
           "EURI", "GBP", "TRY", "BRL", "PYUSD", "USDS", "UST", "USTC", "SUSD", "PAXG", "WBTC", "WBETH", "BETH", "BNSOL"}
 DONE = {"BTC", "ETH", "BNB", "ADA", "LINK", "SOL", "XRP", "DOGE", "AVAX", "DOT", "LTC", "ETC", "BCH", "TRX", "XLM",
         "ATOM", "UNI", "FIL", "NEAR", "AAVE"}
-MIN_VOL, LISTED_BY = 5e6, "2024-06-01"
+MIN_VOL, LISTED_BY = 1e6, "2024-06-01"
 
 
 def main():
