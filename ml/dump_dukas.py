@@ -21,7 +21,7 @@ POINT = {"XAUUSD": 1000, "XAGUSD": 1000}
 
 def day(sess, sym, dt):
     r = None
-    for k in range(10):
+    for k in range(14):
         try:
             r = sess.get(URL.format(s=sym, y=dt.year, m=dt.month - 1, d=dt.day), timeout=30)
         except requests.RequestException as e:
@@ -35,8 +35,10 @@ def day(sess, sym, dt):
             t0 = pd.Timestamp(dt, tz="UTC")
             return [(t0 + pd.Timedelta(seconds=t), o, h, l_, c, v)
                     for t, o, c, l_, h, v in struct.iter_unpack(">iiiiif", raw)]
-        time.sleep(3 * (k + 1))
-    raise RuntimeError(f"{sym} {dt} {getattr(r, 'status_code', None)}")
+        print("retry", dt, r.status_code, flush=True)
+        time.sleep(min(60, 5 * (k + 1)))
+    print("MISSING", dt, getattr(r, "status_code", None), flush=True)  # روز از دست رفته (گزارش می‌شود)
+    return []
 
 
 _tl = threading.local()
@@ -59,7 +61,7 @@ def main():
     d1 = date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else date.today()
     suf = sys.argv[4] if len(sys.argv) > 4 else ""
     days = [d0 + timedelta(days=i) for i in range((d1 - d0).days)]
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(2) as ex:
         rows = [r for part in ex.map(lambda x: fetch(sym, x), days) for r in part]
     m1 = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume"]).set_index("t")
     m1[["open", "high", "low", "close"]] /= POINT.get(sym, 1000)
