@@ -1,0 +1,10 @@
+set,trades,win,total R,avg R,max DD R,PF
+all,2,100%,1.6,0.78,0.0,inf
+all except tuning zone,2,100%,1.6,0.78,0.0,inf
+tuning zone only,0,-,0.0,0.0,0.0,-
+XAUUSD,2,100%,1.6,0.78,0.0,inf
+2024,1,100%,0.8,0.77,0.0,inf
+2025,1,100%,0.8,0.79,0.0,inf
+long,2,100%,1.6,0.78,0.0,inf
+short,0,-,0.0,0.0,0.0,-
+kind red,2,100%,1.6,0.78,0.0,inf
