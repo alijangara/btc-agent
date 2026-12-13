@@ -6,3 +6,5 @@ Period 2023-10-01 .. latest. Result reported as-is.
 Gold test (2026-12-12): same frozen v2 setup on PAXGUSDT (Binance, gold-backed token as XAU/USD proxy). No changes.
 
 Gold long test (2026-12-13): same frozen v2 setup on XAUUSD spot (Dukascopy) 2015-06..2026-12. 2023-10+ part already seen (6 trades).
+
+Silver/oil test (2026-12-13): frozen v2 (STEP off, VOL_SCALE off) on XAGUSD and LIGHTCMDUSD (Dukascopy) 2015-06..2026-12.
