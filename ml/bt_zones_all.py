@@ -34,6 +34,8 @@ TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 # مقیاس نوسان (کاربر ۲۰۲۶-۱۲-۱۲، برای طلا): فاصله‌های درصدی خطوط × (دامنهٔ روزانهٔ میانه ارز / ۵٫۸۳٪)
 # ۵٫۸۳٪ = میانهٔ دامنهٔ روزانهٔ ۱۰ ارز v2 از ۲۰۲۳-۱۰. خاموش = v2.
 VOL_SCALE, VOL_REF = False, 5.83
+# گام حرکتی (کاربر ۲۰۲۶-۱۲-۱۳): خطوط جاافتاده در حرکت‌های تند با گام هر ارز به خطوط سبز اضافه می‌شوند (ml.step_levels)
+STEP = False
 NODE, NODE_K, NODE_TREND = False, 1.0, "h1"  # کاربر ۲۰۲۶-۱۲-۱۲: قانون گره روزانه حذف شد، برگشت به v2  # نیم‌پهنای گره = NODE_K × ATR یک‌ساعته
 
 
@@ -48,6 +50,9 @@ def run_coin(sym):
         sc = ((x.high.resample("D").max() / x.low.resample("D").min() - 1) * 100).median() / VOL_REF
     tol, gap = TOL * sc, GAP * sc
     green = sorted(p for p, _, _ in levels(pivots(d.iloc[i0d:], 10), 0.015 * sc, 0.15 * sc, 2))
+    if STEP:
+        from .step_levels import add_steps
+        green = add_steps(d.iloc[i0d:], green)[0]
     w = h[START:]
     off = h.index.get_loc(w.index[0])
     a1h = atr(h)
