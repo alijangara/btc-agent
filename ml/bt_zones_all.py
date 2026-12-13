@@ -36,6 +36,7 @@ TUNE = ("BTCUSDT", 59365, 73914, "2026-02-01", "2026-08-26")
 VOL_SCALE, VOL_REF = False, 5.83
 # گام حرکتی (کاربر ۲۰۲۶-۱۲-۱۳): خطوط جاافتاده در حرکت‌های تند با گام هر ارز به خطوط سبز اضافه می‌شوند (ml.step_levels)
 STEP = False
+RET_MAX = 1  # تعداد برگشت مجاز بعد از هر شکست (۲ = برگشت دوم هم)
 NODE, NODE_K, NODE_TREND = False, 1.0, "h1"  # کاربر ۲۰۲۶-۱۲-۱۲: قانون گره روزانه حذف شد، برگشت به v2  # نیم‌پهنای گره = NODE_K × ATR یک‌ساعته
 
 
@@ -110,41 +111,62 @@ def run_coin(sym):
                     k += 1
                     continue
                 E, S = edge, p - s * b
-                seg = m5[h.index[conf] + pd.Timedelta("1h"):]
-                hit = seg.index[(seg.low <= E) if s == 1 else (seg.high >= E)]
-                rec = {"kind": "red", "sym": sym, "zone": f"{fmt(lo)}-{fmt(hi)}", "zlo": lo, "zhi": hi,
-                       "others": [x["p"] for x in lines if x["p"] != p], "line": p, "dir": s, "break_t": h.index[k],
-                       "E": E, "S": S, "band": b}
-                if not len(hit):
-                    rec["status"] = "no return yet"
+                ret, after, kb = 0, m5.index[0], k
+                while True:
+                    seg = m5[max(h.index[conf] + pd.Timedelta("1h"), after):]
+                    hit = seg.index[(seg.low <= E) if s == 1 else (seg.high >= E)]
+                    rec = {"kind": "red", "sym": sym, "zone": f"{fmt(lo)}-{fmt(hi)}", "zlo": lo, "zhi": hi,
+                           "others": [x["p"] for x in lines if x["p"] != p], "line": p, "dir": s, "break_t": h.index[kb],
+                           "E": E, "S": S, "band": b}
+                    if not len(hit):
+                        if ret == 0:
+                            rec["status"] = "no return yet"
+                            trades.append(rec)
+                        k = end + 1
+                        break
+                    ft = hit[0]
+                    fi = m5.index.get_loc(ft)
+                    hk = h.index.get_loc(ft.floor("h"))
+                    tr = int(h1t[hk - 1]) if TREND == "h1_108" else s
+                    ext = (H[conf:hk].max() - edge) if s == 1 else (edge - L[conf:hk].min()) if hk > conf else 0
+                    R_ = abs(E - S)
+                    rec.update(wait_h=hk - kb, ext_R=ext / R_, band_pct=2 * b / p * 100, tr_str=s * tstr[hk - 1],
+                               touches=ln.get("touches", 0), hour=ft.hour, line_age_d=(hk - ln["known"]) / 24,
+                               zone_pos=(p - lo) / (hi - lo), brk_close_R=s * (C[kb] - edge) / R_)
+                    T = target(s, E, hk, [x["p"] for x in lines if x["known"] <= hk and x["p"] != p
+                                          and not (NODE and min(abs(x["p"] - lo), abs(x["p"] - hi)) < b5.iat[hk])])
+                    rec.update(fill_t=ft, trend=tr, T=T, ret=ret + 1)
+                    if T is not None:
+                        rec["room_R"] = s * (T - E) / abs(E - S)
+                    if EXPIRY_H is not None and hk - conf > EXPIRY_H:
+                        rec["status"] = "expired"
+                    elif tr != s:
+                        rec["status"] = "against 1h trend"
+                    elif T is not None and s * (T - E) < MIN_ROOM * abs(E - S):
+                        rec["status"] = "no room (<1R)"
+                    else:
+                        r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set())
+                        rec.update(r=r, status=st, exit_t=m5.index[ie], fill_i=int(fi), exit_i=int(ie),
+                                   half_i=ev["half_i"], exit_px=ev.get("exit_px"))
                     trades.append(rec)
-                    break
-                ft = hit[0]
-                fi = m5.index.get_loc(ft)
-                hk = h.index.get_loc(ft.floor("h"))
-                tr = int(h1t[hk - 1]) if TREND == "h1_108" else s
-                ext = (H[conf:hk].max() - edge) if s == 1 else (edge - L[conf:hk].min()) if hk > conf else 0
-                R_ = abs(E - S)
-                rec.update(wait_h=hk - k, ext_R=ext / R_, band_pct=2 * b / p * 100, tr_str=s * tstr[hk - 1],
-                           touches=ln.get("touches", 0), hour=ft.hour, line_age_d=(hk - ln["known"]) / 24,
-                           zone_pos=(p - lo) / (hi - lo), brk_close_R=s * (C[k] - edge) / R_)
-                T = target(s, E, hk, [x["p"] for x in lines if x["known"] <= hk and x["p"] != p
-                                      and not (NODE and min(abs(x["p"] - lo), abs(x["p"] - hi)) < b5.iat[hk])])
-                rec.update(fill_t=ft, trend=tr, T=T)
-                if T is not None:
-                    rec["room_R"] = s * (T - E) / abs(E - S)
-                if EXPIRY_H is not None and hk - conf > EXPIRY_H:
-                    rec["status"] = "expired"
-                elif tr != s:
-                    rec["status"] = "against 1h trend"
-                elif T is not None and s * (T - E) < MIN_ROOM * abs(E - S):
-                    rec["status"] = "no room (<1R)"
-                else:
-                    r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set())
-                    rec.update(r=r, status=st, exit_t=m5.index[ie], fill_i=int(fi), exit_i=int(ie),
-                               half_i=ev["half_i"], exit_px=ev.get("exit_px"))
-                trades.append(rec)
-                k, last_out = hk + 1, 0
+                    k, last_out = hk + 1, 0
+                    ret += 1
+                    if ret >= RET_MAX:
+                        break
+                    # برگشت دوم: شکست هنوز معتبر (بسته‌شدن پشت مرز دور نداشته) و دوباره ≥ CONF_ATR دور شده
+                    j0 = hk + 1
+                    if "exit_t" in rec:
+                        after = rec["exit_t"]
+                        j0 = max(j0, h.index.searchsorted(after.floor("h")) + 1)
+                    conf = None
+                    for j in range(j0, end + 1):
+                        if s * (C[j] - S) < 0:
+                            break
+                        if s * ((H[j] if s == 1 else L[j]) - edge) >= CONF_ATR * a1h.iat[kb]:
+                            conf = j
+                            break
+                    if conf is None:
+                        break
     if NODE:
         nd = int(NODE_TREND[1:]) if NODE_TREND.startswith("d") else 26
         dM = (d.high.rolling(nd).max() + d.low.rolling(nd).min()) / 2

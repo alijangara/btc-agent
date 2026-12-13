@@ -10,3 +10,5 @@ Gold long test (2026-12-13): same frozen v2 setup on XAUUSD spot (Dukascopy) 201
 Silver/oil test (2026-12-13): frozen v2 (STEP off, VOL_SCALE off) on XAGUSD and LIGHTCMDUSD (Dukascopy) 2015-06..2026-12.
 
 Universe test (2026-12-13): frozen v2 on all Binance USDT spot pairs by fixed rule (ml/universe.py: no stables/pegged/leveraged, 90d avg volume >= $1M (changed from $5M before any result: only 22 coins passed), listed <= 2024-06-01), excluding the 20 already tested. Period 2023-10..2026-12. Any subset chosen later must be picked on 2023-10..2025-06 and verified on 2025-07..2026-12.
+
+Exit/frequency test (2026-12-13): on all 115 coins, F0 base, F1 min room 1R, F2 second return, F3 both; exits M0..M7 re-simulated on F0 trades. Choose on 2023-10..2025-06 (A), verify on 2025-07..2026-12 (B).
