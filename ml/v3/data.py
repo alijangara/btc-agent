@@ -172,7 +172,12 @@ def rel_upload(paths):
         _git("remote", "add", "origin", url)
         f = _git("fetch", "-q", "--filter=blob:none", "--depth=1", "origin", BRANCH, check=False)
         if f.returncode == 0:
-            _git("checkout", "-q", "-B", BRANCH, "FETCH_HEAD")
+            # index-only: no checkout, so no blob downloads of earlier files
+            _git("update-ref", f"refs/heads/{BRANCH}", "FETCH_HEAD")
+            _git("symbolic-ref", "HEAD", f"refs/heads/{BRANCH}")
+            if _git("read-tree", "FETCH_HEAD", check=False).returncode != 0:
+                time.sleep(random.uniform(2, 10))
+                continue
         else:
             _git("checkout", "-q", "--orphan", BRANCH)
         for p in paths:
