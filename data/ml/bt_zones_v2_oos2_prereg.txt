@@ -20,3 +20,101 @@ Reviewer runs (2026-12-13, written before execution). v2 rules frozen; logging f
   D1 "green lines removed from decisions": GREEN_TARGETS=False. Green lines still define zones; the room rule and targets use red lines only; no fixed target if no red line ahead. Nothing else changed.
   D2 "frozen-origin green lines": GREEN_END=2025-06-30. Green lines built from daily data up to 30 Jun 2025 only (simple date cut-off; pivots in the last 10 days use incomplete windows). Only fills from 1 Jul 2025 are counted; compared with base second-half results on the same coins. Red lines unchanged (their prices still use full-period pivots).
   Report for both: trades, win rate, avg R, exit mix, per-trade t, established and all coins.
+
+==== v3 point-in-time test: pre-registration (written 2026-12-14, before any v3 code is built or run) ====
+Purpose: does the v2 breakout-retest earn anything when both line types know only what a live trader knew?
+Nothing below changes after the run. No setting will be adjusted after any v3 result is seen. If the pass mark fails, stop.
+
+DATA
+- Fixed data end (all coins): 2026-12-13T00:00:00Z, exclusive (last 5-minute bar opens 2026-12-12 23:55 UTC).
+- Source: Binance spot public data. Monthly and daily kline archive files (data.binance.vision) for 5-minute candles;
+  the public klines API (data-api.binance.vision) where an archive file is missing. Step 1b showed that delisted
+  pairs (WAVES, SRM, OMG, MULTI, BCC) are downloadable from both. Delisted pairs are included.
+- 1-hour and daily candles are built from 5-minute candles (UTC; a daily bar is a UTC day).
+- 1-minute candles: fetched for every 5-minute bar in which a stop-type exit triggers.
+- A symbol whose history has a gap of more than 7 days is split at the gap; each part is treated as a separate
+  instrument with its own listing date (symbol reuse, e.g. renamed tokens).
+- Storage: GitHub release "v3-data" in alijangara/btc-agent (one parquet file per symbol), recorded in v3_run.md.
+
+UNIVERSE (rebuilt on the first day of each month, Jan 2021 to Dec 2026, from data up to that day only)
+- USDT spot pairs present in the archive or in exchangeInfo (any status).
+- Excluded: stablecoins, fiat and pegged tokens (base asset in: USDC BUSD TUSD USDP PAX USDS USDSB SUSD UST USTC DAI
+  FDUSD EUR AEUR GBP AUD TRY BRL RUB BIDR IDRT BKRW NGN UAH ZAR PLN RON ARS JPY MXN COP CZK USDE XUSD BFUSD RLUSD USD1
+  EURI PYUSD PAXG WBTC WBETH BETH BNSOL); leveraged tokens (base = BULL or BEAR, ends with BULL or BEAR, or ends with
+  UP/DOWN where the remainder is one of BTC ETH BNB ADA XRP DOT LINK LTC XLM EOS TRX XTZ SXP FIL YFI SUSHI UNI AAVE
+  1INCH BCH).
+- 90-day average daily quote volume (the 90 UTC days before the month's first day) >= $1,000,000.
+- At least 365 days of daily history before the month's first day.
+- A coin outside the universe in the month of a fill takes no new entry (status "not in universe"). Open trades run on.
+- A delisted coin's open trades close at the close of its last 5-minute candle. Trades still open at the fixed data
+  end on a listed coin are excluded from results and counted, as in v2.
+
+GREEN LINES (daily), point-in-time. Settings unchanged: pivot = highest high / lowest low of 10 days each side;
+cluster +-1.5%; level = cluster median; score = pivot count + 1 if highs and lows mix; at least 2 pivots; 15% spacing.
+- Pivots from the instrument's first day. A pivot on day i is known at the close of day i+10.
+- After each UTC daily close, cluster-and-select is rerun on confirmed pivots only.
+- Primary (steadiness rule): existing lines keep their price. Each day, candidates (>= 2 pivots) are taken in score
+  order. An existing line's score is the score of the cluster of confirmed pivots within +-1.5% of its price.
+  A candidate more than 15% from every kept line is added. A candidate within 15% of one or more existing lines
+  replaces them only if its score is at least 2 higher than each of them and none of them is a line added earlier
+  the same day; otherwise it is skipped. Lines are never dropped any other way.
+- Secondary (no steadiness rule): plain daily selection as in v2 (score order, >= 2 pivots, > 15% from kept lines),
+  lines at the day's cluster medians. Reported; does not decide the outcome.
+- Every line is stored with the date it appeared and the date it was dropped.
+- Zones: adjacent pairs of the green lines in force; open-ended above the highest and below the lowest. With no green
+  line, the whole price range is one open zone.
+- A decision in any hour of day D reads the green set computed at the close of day D-1.
+
+RED LINES (1-hour), point-in-time. Settings unchanged: 24-bar pivots, +-0.5% tolerance, >= 3 pivots, 2.5% spacing.
+- A 1-hour pivot formed at bar i is known from the close of bar i+24.
+- At every hour in which the inputs change (a pivot becomes known, a pivot leaves the trailing 3-year window, or the
+  green set changes), for every zone of the green set in force: cluster the known pivots formed in the trailing 3
+  years whose price lies strictly inside that zone; candidate = cluster around each pivot (+-0.5%), price = median.
+- A candidate with >= 3 pivots, strictly inside its zone, and more than 2.5% from every active red line of the coin
+  becomes active; its price is then fixed for good. Several in the same hour: score order (count + 1 if mixed), each
+  rechecked against lines activated before it. A later or stronger cluster never moves or replaces an active line.
+- Retirement: only if, after a green change, the line is not strictly inside any zone (i.e. a green line sits exactly
+  on it). Otherwise lines never expire. A pending entry order on a retired line is cancelled.
+- A line can trigger from the bar after it becomes active.
+
+TRADING RULES: exactly v2 (breakout close beyond band after the last close outside was on the other side; 1 x ATR(1h)
+confirmation before price touches the edge again; first return only; band = 8 x ATR(5m) hourly mean, trailing 24h
+mean, fixed at the breakout bar; entry at near edge, stop at far edge; trend = 108-hour midline with 24-hour slope read
+on the bar before the fill; 1.5R room rule; half off at +1R, stop to +0.3R, trail best - 0.7R after the partial;
+target = near edge of next line; reset after a trade or a skipped return; stop first in any ambiguous bar; the fill bar
+cannot bank profit; fees 0.02% limit, stop 0.05% + 0.02% slippage) with only these changes:
+- Signals: breakout candles closing from 2021-01-01T00:00Z to the data end.
+- Targets and room rule: only lines known at the fill hour: active red lines lying inside the same zone as the traded
+  line (zone of the green set in force at the fill), plus all green lines in force. A trade keeps its target.
+- Entry fill: a long fills on the first 5-minute bar after the confirmation hour whose low is at most
+  E - max(0.02% x E, one tick); shorts mirror. Tick = the symbol's PRICE_FILTER tickSize from exchangeInfo, or, if
+  absent, the smallest price increment seen in its candles. The trend and room checks are made at that fill bar,
+  as v2 makes them at the touch bar.
+- Stop-type exits (initial stop, stop at +0.3R, trailing stop): fill = open of the first 1-minute bar inside the
+  trigger 5-minute bar whose low (long) reaches the stop level if that open is already through the level;
+  otherwise the worse of the stop level and that 1-minute bar's close. v2's stop fee and slippage on top.
+  If no 1-minute data, the stop level is used and the count is reported.
+- Longs and shorts both simulated. Shorts pay assumed funding of 0.01% of notional per 8 hours held (full position
+  until the partial, half after), labelled as an assumption.
+- Double costs: fees and fixed slippage doubled; measured 1-minute slippage and funding not doubled.
+- No weekend rule and no open-trade cap in the run (v2 has neither). The five-open-trades cap is applied afterwards in
+  fill order for the reporting item only.
+
+ACCEPTANCE TESTS (trade lists only; no profit figures computed or printed)
+(a) Regression: a switch restores v2 full-period lines, v2 fills and v2 data windows; the new engine must reproduce all
+    1,679 v2 trades (coin, line, side, breakout, fill, entry, stop, target, exit time, exit status) and the skip rows.
+(b) Truncation: point-in-time engine on >= 15 coins with data ending 2025-06-30T00:00Z and with full data; every trade
+    filled before the cut-off has the same entry, stop and target, and every trade closed before it the same exit.
+
+RUN: primary once; then secondary once. Nothing else before the decision.
+PASS MARK (primary, long-only, period 2021-01-01 to data end):
+  (1) average R per trade at double costs >= +0.08;
+  (2) weekly Newey-West (4 lags) t-stat of weekly summed R (at double costs, weeks Monday-Sunday UTC, empty weeks = 0)
+      >= 2;
+  (3) average R positive in both 2021-01-01..2023-09-30 and 2023-10-01..data end (at double costs).
+  All three must hold. Fail = stop; no adjustment, no rerun.
+FIXED SPLIT reported: coins in the top 20 by 90-day quote volume on the first day of the fill month vs the rest.
+PLACEBO (if compute allows): primary long-only with each red line moved to a uniform random price inside its zone at
+  activation (open-ended zones bounded at the outer green line x/÷ 1.5; no green line: activation median x/÷ 1.25),
+  at least 2.5% from every real red line; activation times unchanged. Target 200 repetitions; the number actually run
+  is stated. Report the rank of the real average R (double costs) among them.
