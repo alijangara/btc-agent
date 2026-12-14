@@ -139,9 +139,11 @@ def main():
     ap.add_argument("--syms")
     ap.add_argument("--versions", default="primary,secondary")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--lists", action="store_true", help="trade lists only: no 1-minute fetch, R removed")
     a = ap.parse_args()
     k, n = int(os.environ.get("SHARD", 0)), int(os.environ.get("NSHARDS", 1))
     cut = pd.Timestamp(a.cut, tz="UTC") if a.cut else None
+    lists = a.lists or cut is not None
     u = pd.read_csv(OUTD / "universe.csv")
     uni_in = set(zip(u[u["in"]].month, u[u["in"]].inst))
     insts = u[u["in"]].drop_duplicates("inst")[["inst", "sym", "seg_start", "seg_end"]]
@@ -179,13 +181,13 @@ def main():
                         g = (PART_FRAC * PART_R + (1 - PART_FRAC) * s * (px - E) / R) if hf is not None else s * (px - E) / R
                         c = FEE_LIM * E / R + ((PART_FRAC * FEE_LIM + (1 - PART_FRAC) * FEE_STOP) if hf is not None else FEE_STOP) * E / R
                         x.update(r=g - c, status="delisted close", exit_t=m5.index[-1], exit_px=px)
-                    if not cut and x.get("status") in STOPS:
+                    if not lists and x.get("status") in STOPS:
                         level = x["S"] if (x["status"] == "stop" and x.get("half_i") is None) else x.get("exit_px")
                         bars = one_minute(sym, sy.status.get(sym), x["exit_t"])
                         x["stop_level"] = level
                         x["stop_fill_1m"] = stop_fill(bars, x["dir"], level) if bars else None
                         x["n_1m_bars"] = len(bars)
-                    if cut:
+                    if lists:
                         x.pop("r", None)
                 out[v] += recs
                 for ln in reds:
