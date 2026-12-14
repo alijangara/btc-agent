@@ -40,7 +40,7 @@ def trend_arr(df, lb):
     return np.where((df.close > M) & (M >= M.shift(lb)), 1, np.where((df.close < M) & (M <= M.shift(lb)), -1, 0))
 
 
-def run_coin(sym):
+def run_coin(sym, bks=None, tmodes=("all",)):
     h, d = load(sym)
     m5 = pd.read_csv(OUT / "coin" / f"{sym}_5m.csv.gz", index_col=0, parse_dates=True)
     h = h[: m5.index[-1]]
@@ -60,15 +60,18 @@ def run_coin(sym):
     higher = [p for p, _ in red] + green
     orange = [o for o in orange if min(abs(o[0] / q - 1) for q in higher) >= 0.0125]
     a15 = atr(m15)
-    bands = {"m15": 2 * a15.rolling(96, min_periods=1).mean(),
+    a15s = a15.rolling(96, min_periods=1).mean()
+    bands = {"m15": 2 * a15s,
              "h1": (8 * atr(m5).resample("1h").mean().rolling(24, min_periods=1).mean())
              .reindex(m15.index, method="ffill")}
+    if bks:
+        bands = {f"k{kk:g}": kk * a15s for kk in bks}
     t15 = trend_arr(m15, 96)
     t1h = pd.Series(trend_arr(h, 24), h.index)
     C, H, L = m15.close.values, m15.high.values, m15.low.values
     end = len(m15) - 1
     rows = []
-    for bm, band in bands.items():
+    for bm, band, tm in [(a, b_, t_) for a, b_ in bands.items() for t_ in tmodes]:
         bv = band.values
         for p, known, lo, hi in orange:
             last_out, k = 0, known
@@ -101,11 +104,11 @@ def run_coin(sym):
                 fk = m15.index.searchsorted(ft.floor("15min"))
                 hk = h.index.searchsorted(ft.floor("h"))
                 R_ = abs(E - S_)
-                cand = [(q, q - s * b) for q, kk, _, _ in orange if kk <= fk and q != p] + \
+                cand = [(q, q - s * b) for q, kk, _, _ in orange if kk <= fk and q != p and tm == "all"] + \
                        [(q, q - s * b) for q, t in red if t <= ft] + [(q, q - s * b) for q in green]
                 ahead = [(q, t) for q, t in cand if s * (q - E) > 0]
                 T = (min(ahead) if s == 1 else max(ahead))[1] if ahead else None
-                rec = {"sym": sym, "band": bm, "line": p, "dir": s, "break_t": m15.index[k], "fill_t": ft, "E": E,
+                rec = {"sym": sym, "band": bm, "tmode": tm, "line": p, "dir": s, "break_t": m15.index[k], "fill_t": ft, "E": E,
                        "S": S_, "T": T, "R_pct": R_ / E * 100, "wait_bars": fk - k,
                        "tr15": int(t15[fk - 1]), "tr1h": int(t1h.iat[hk - 1]),
                        "room_R": None if T is None else s * (T - E) / R_}

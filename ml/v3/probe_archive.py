@@ -65,6 +65,8 @@ def main():
     tests["BTCUSDT_5m_monthly_2017-08"] = fetch("data/spot/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2017-08.zip")
     tests["BTCUSDT_5m_daily_2026-12-10"] = fetch("data/spot/daily/klines/BTCUSDT/5m/BTCUSDT-5m-2026-12-10.zip")
     res["tests"] = tests
+    import os
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), indent=1)
     print(json.dumps(res, indent=1)[:6000])
 
