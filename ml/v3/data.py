@@ -322,6 +322,7 @@ def cmd_fetch5m():
         f = TMP / f"{sym}_5m.parquet"
         df.index.name = "t"
         df.reset_index().to_parquet(f, compression="zstd")
+        mb = round(f.stat().st_size / 1e6, 2)
         pending.append(f)
         if len(pending) >= 8:
             rel_upload(pending)
@@ -331,7 +332,7 @@ def cmd_fetch5m():
         gaps = segments(df.index, pd.Timedelta(hours=6)) if len(df) else []
         cov.append({"sym": sym, "bars": len(df), "first": df.index[0] if len(df) else None,
                     "last": df.index[-1] if len(df) else None, "src": src,
-                    "gaps_over_6h": max(0, len(gaps) - 1), "mb": round(f.stat().st_size / 1e6, 2)})
+                    "gaps_over_6h": max(0, len(gaps) - 1), "mb": mb})
         print(sym, len(df), src, f"{time.time() - t0:.0f}s", flush=True)
     if pending:
         rel_upload(pending)
