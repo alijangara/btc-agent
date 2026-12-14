@@ -161,21 +161,36 @@ def red_pit(h, green_hour, start_bar=0):
             gchange.append(int(k))
             last_g = g
     ev |= set(gchange)
+    gset = set(gchange)
+    known_at = {}
+    for j in range(len(P_i)):
+        known_at.setdefault(int(P_known[j]), []).append(j)
+    leave_at = {}
+    for j in range(len(P_i)):
+        leave_at.setdefault(int(leave_bar[j]), []).append(j)
     ev = sorted(e for e in ev if e >= start_bar)
     active = []  # dicts
     for k in ev:
         g = green_hour(k)
         tnow = idx.values[k]
+        if k in gset:
+            for ln in active:
+                if ln["ret"] is None and zone_containing(g, ln["p"]) is None:
+                    ln["ret"] = k
+        zs = zones_of(g)
+        if k in gset:
+            todo = zs
+        else:
+            ch = [P_p[j] for j in known_at.get(k, []) + leave_at.get(k, [])]
+            todo = [z for z in zs if any(z[0] < x < z[1] for x in ch)]
+        if not todo:
+            continue
         m = (P_known <= k) & (P_t >= tnow - win)
-        # retirement after green change
-        for ln in active:
-            if ln["ret"] is None and zone_containing(g, ln["p"]) is None:
-                ln["ret"] = k
         if not m.any():
             continue
         live = [ln["p"] for ln in active if ln["ret"] is None]
         qual = []
-        for lo, hi in zones_of(g):
+        for lo, hi in todo:
             mz = m & (P_p > lo) & (P_p < hi)
             if mz.sum() < R_MIN:
                 continue
