@@ -161,7 +161,8 @@ def rel_upload(paths):
     paths = [Path(p) for p in (paths if isinstance(paths, (list, tuple)) else [paths])]
     tok = os.environ["GH_TOKEN"]
     url = f"https://x-access-token:{tok}@github.com/{REPO}.git"
-    for attempt in range(12):
+    import random
+    for attempt in range(80):
         if STORE.exists():
             subprocess.run(["rm", "-rf", str(STORE)], check=True)
         STORE.mkdir(parents=True)
@@ -182,7 +183,7 @@ def rel_upload(paths):
         _git("commit", "-q", "-m", f"v3 data: {', '.join(p.name for p in paths)[:200]}", check=False)
         if _git("push", "-q", "origin", BRANCH, check=False).returncode == 0:
             return
-        time.sleep(3 + 2 * attempt)
+        time.sleep(random.uniform(2, 10) + min(60, attempt))
     raise RuntimeError("push to v3-data failed")
 
 
@@ -298,6 +299,8 @@ def cmd_fetch5m():
     u = pd.read_csv(OUTD / "universe.csv")
     syms = sorted(u[u["in"]].sym.unique())
     sy = pd.read_csv(OUTD / "symbols.csv").set_index("sym")
+    have = set(rel_list())
+    syms = [x for x in syms if f"{x}_5m.parquet" not in have]
     k, mine = shard_list(syms)
     TMP.mkdir(parents=True, exist_ok=True)
     cov, pending = [], []
@@ -325,7 +328,7 @@ def cmd_fetch5m():
         df.reset_index().to_parquet(f, compression="zstd")
         mb = round(f.stat().st_size / 1e6, 2)
         pending.append(f)
-        if len(pending) >= 8:
+        if len(pending) >= 12:
             rel_upload(pending)
             for x in pending:
                 x.unlink()
