@@ -1,0 +1,140 @@
+"""v3 trading engine: v2 trade rules over time-varying lines.
+
+mode="v2": v2 fills (first touch), static same-zone red targets, lines usable from their known bar.
+mode="pit": trade-through entry fill, lines known at the fill, universe gate, retirement, signal start.
+Stop fills from 1-minute bars, funding and cost variants are applied afterwards (ml.v3.post).
+"""
+import numpy as np
+import pandas as pd
+
+from ..bt_strategy import simulate
+from ..daily_nodes import atr
+from .lines import zone_containing
+
+BAND_K, CONF_ATR, TREND_LB, MIN_ROOM = 8.0, 1.0, 24, 1.5
+THRU = 0.0002
+
+
+def prep(h, m5):
+    a1h = atr(h)
+    b5 = BAND_K * atr(m5).resample("1h").mean().rolling(24, min_periods=1).mean().reindex(h.index).ffill()
+    M1 = (h.high.rolling(108).max() + h.low.rolling(108).min()) / 2
+    h1t = np.where((h.close > M1) & (M1 >= M1.shift(TREND_LB)), 1,
+                   np.where((h.close < M1) & (M1 <= M1.shift(TREND_LB)), -1, 0))
+    return {"a1h": a1h.values, "b5": b5.values, "h1t": h1t}
+
+
+def first_fill(lo, hi, start, s, lim, stop_at=None):
+    n = len(lo) if stop_at is None else min(len(lo), stop_at)
+    i, step = start, 4096
+    while i < n:
+        j = min(n, i + step)
+        nz = np.flatnonzero(lo[i:j] <= lim) if s == 1 else np.flatnonzero(hi[i:j] >= lim)
+        if nz.size:
+            return i + int(nz[0])
+        i, step = j, step * 2
+    return None
+
+
+def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=None, tick=0.0, green_known=None,
+        pre=None):
+    pre = pre or prep(h, m5)
+    a1h, b5, h1t = pre["a1h"], pre["b5"], pre["h1t"]
+    C, H, L = h.close.values, h.high.values, h.low.values
+    hidx, midx = h.index, m5.index
+    mlo, mhi = m5.low.values, m5.high.values
+    end = len(h) - 1
+    pit = mode == "pit"
+    recs = []
+
+    def target(s, E, hk, line):
+        g = green_hour(hk)
+        if pit:
+            z = zone_containing(g, line["p"])
+            lo, hi = z if z else (line["p"], line["p"])
+            cand = [(x["p"], x["p"] - s * b5[hk], "red", x) for x in reds
+                    if x is not line and x["act"] <= hk and (x["ret"] is None or x["ret"] > hk) and lo < x["p"] < hi]
+        else:
+            cand = [(x["p"], x["p"] - s * b5[hk], "red", x) for x in reds
+                    if x is not line and x["zlo"] == line["zlo"] and x["zhi"] == line["zhi"] and x["act"] <= hk
+                    and x["p"] != line["p"]]
+        cand += [(q, q - s * b5[hk], "green", None) for q in g]
+        ahead = [c for c in cand if s * (c[0] - E) > 0]
+        if not ahead:
+            return None, None, None, None
+        best = min(ahead, key=lambda c: (c[0], c[1])) if s == 1 else max(ahead, key=lambda c: (c[0], c[1]))
+        q, t_, src, x = best
+        known = (hidx[min(x["act"], end)] if x is not None else (green_known(q, hk) if green_known else None))
+        return t_, src, q, known
+
+    for line in reds:
+        p = line["p"]
+        k0 = line["act"] + (1 if pit else 0)
+        k0 = max(k0, sig_start_bar)
+        kend = end if line["ret"] is None else min(end, line["ret"] - 1)
+        if k0 > kend:
+            continue
+        side = np.where(C > p + b5, 1, np.where(C < p - b5, -1, 0))
+        nzi = np.flatnonzero(side[: kend + 1] != 0)
+        pos = int(np.searchsorted(nzi, k0))
+        last_out = 0
+        while pos < len(nzi):
+            k = int(nzi[pos])
+            s = int(side[k])
+            if last_out == 0 or s == last_out:
+                last_out = s
+                pos += 1
+                continue
+            last_out = s
+            b = b5[k]
+            edge = p + s * b
+            conf = None
+            for j in range(k + 1, end + 1):
+                if (L[j] <= edge) if s == 1 else (H[j] >= edge):
+                    break
+                if s * ((H[j] if s == 1 else L[j]) - edge) >= CONF_ATR * a1h[k]:
+                    conf = j
+                    break
+            if conf is None:
+                pos += 1
+                continue
+            E, S = edge, p - s * b
+            rec = {"sym": sym, "line": p, "dir": s, "break_t": hidx[k], "conf_t": hidx[conf], "E": E, "S": S,
+                   "band": b, "a1h_brk": a1h[k], "line_known_t": hidx[min(line["act"], end)],
+                   "line_touches": line.get("touches"), "zlo_line": line["zlo"], "zhi_line": line["zhi"]}
+            start = int(midx.searchsorted(hidx[conf] + pd.Timedelta("1h")))
+            thr = max(THRU * E, tick) if pit else 0.0
+            lim = E - s * thr
+            stop_at = None
+            if pit and line["ret"] is not None:
+                stop_at = int(midx.searchsorted(hidx[line["ret"]]))
+            fi = first_fill(mlo, mhi, start, s, lim, stop_at)
+            if fi is None:
+                rec["status"] = "cancelled: line retired" if stop_at is not None and stop_at < len(mlo) else "no return yet"
+                recs.append(rec)
+                break
+            ft = midx[fi]
+            hk = int(hidx.get_loc(ft.floor("h")))
+            tr = int(h1t[hk - 1])
+            g = green_hour(hk)
+            z = zone_containing(g, p) if pit else (line["zlo"], line["zhi"])
+            T, T_src, T_line, T_known = target(s, E, hk, line)
+            rec.update(fill_t=ft, trend=tr, T=T, T_src=T_src, T_line=T_line, T_line_known_t=T_known,
+                       zlo=(z[0] if z else np.nan), zhi=(z[1] if z else np.nan), wait_h=hk - k)
+            R_ = abs(E - S)
+            if T is not None:
+                rec["room_R"] = s * (T - E) / R_
+            if pit and in_universe is not None and not in_universe(ft):
+                rec["status"] = "not in universe"
+            elif tr != s:
+                rec["status"] = "against 1h trend"
+            elif T is not None and s * (T - E) < MIN_ROOM * R_:
+                rec["status"] = "no room (<1R)"
+            else:
+                r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set())
+                rec.update(r=r, status=st, exit_t=midx[ie], fill_i=int(fi), exit_i=int(ie), half_i=ev["half_i"],
+                           exit_px=ev.get("exit_px"))
+            recs.append(rec)
+            last_out = 0
+            pos = int(np.searchsorted(nzi, hk + 1))
+    return recs
