@@ -11,6 +11,7 @@ import os
 import time
 import traceback
 import zipfile
+import zlib
 
 import numpy as np
 import pandas as pd
@@ -109,6 +110,31 @@ def run_version(inst, sym, m5, h, d, steady, uni_in, tick, pre):
     return recs, sets, hist, reds, dpos
 
 
+def placebo_lines(reds, sets, dpos, rng):
+    """Each red line moved to a uniform random price inside its zone at activation (open zones bounded at the outer
+    green x/÷ 1.5; no greens: median x/÷ 1.25), at least 2.5% from every real red line; activation unchanged."""
+    real = np.array([x["p"] for x in reds])
+    out, dropped = [], 0
+    for x in reds:
+        lo, hi = x["zlo"], x["zhi"]
+        if lo <= 0 and np.isinf(hi):
+            lo, hi = x["p"] / 1.25, x["p"] * 1.25
+        elif lo <= 0:
+            lo = hi / 1.5
+        elif np.isinf(hi):
+            hi = lo * 1.5
+        for _ in range(1000):
+            q = rng.uniform(lo, hi)
+            if lo < q < hi and np.all(np.abs(q / real - 1) > 0.025):
+                y = dict(x)
+                y["p"] = float(q)
+                out.append(y)
+                break
+        else:
+            dropped += 1
+    return out, dropped
+
+
 def diag(inst, h, d, sets, dpos, v2g):
     k0 = int(h.index.searchsorted(SIG_START))
     hh = h.iloc[k0:]
@@ -140,6 +166,7 @@ def main():
     ap.add_argument("--versions", default="primary,secondary")
     ap.add_argument("--tag", default="")
     ap.add_argument("--lists", action="store_true", help="trade lists only: no 1-minute fetch, R removed")
+    ap.add_argument("--placebo", type=int, default=0, help="placebo repetitions (primary, long-only)")
     a = ap.parse_args()
     k, n = int(os.environ.get("SHARD", 0)), int(os.environ.get("NSHARDS", 1))
     cut = pd.Timestamp(a.cut, tz="UTC") if a.cut else None
@@ -154,7 +181,7 @@ def main():
     v2set = set(pd.read_csv("data/ml/bt_univ_list.csv").query("ok").sym)
     tag = a.tag or ("cut" if cut else "full")
     out = {v: [] for v in a.versions.split(",")}
-    lines_out, green_out, diag_out, match_out = [], [], [], []
+    lines_out, green_out, diag_out, match_out, placebo_out = [], [], [], [], []
     t0 = time.time()
     for _, r in insts.iterrows():
         inst, sym = r.inst, r.sym
@@ -168,6 +195,42 @@ def main():
             v2g = None
             if not cut and inst == sym and sym in v2set:
                 v2g = list(v2_lines(h, d)[0])
+            if a.placebo:
+                sets, hist = green_pit(d, steady=True)
+                dpos = d.index.searchsorted(h.index.normalize(), "left") - 1
+                gh = (lambda kk: sets[dpos[kk]] if dpos[kk] >= 0 else ())
+                reds = red_pit(h, gh)
+                sig = int(h.index.searchsorted(SIG_START))
+                rng = np.random.default_rng(zlib.crc32(inst.encode()))
+                for rep in range(a.placebo):
+                    pl, dropped = placebo_lines(reds, sets, dpos, rng)
+                    rr = EN.run(inst, h, m5, gh, pl, mode="pit", sig_start_bar=sig,
+                                in_universe=lambda ft: (ft.strftime("%Y-%m"), inst) in uni_in, tick=tick, pre=pre)
+                    n_, s2 = 0, 0.0
+                    for x in rr:
+                        if x.get("dir") != 1:
+                            continue
+                        st = x.get("status")
+                        if st == "open" and delisted:
+                            R = abs(x["E"] - x["S"])
+                            px = m5.close.values[-1]
+                            hf = x.get("half_i")
+                            g_ = (PART_FRAC * PART_R + (1 - PART_FRAC) * (px - x["E"]) / R) if hf is not None else (px - x["E"]) / R
+                            c_ = FEE_LIM * x["E"] / R + ((PART_FRAC * FEE_LIM + (1 - PART_FRAC) * FEE_STOP) if hf is not None else FEE_STOP) * x["E"] / R
+                            x["r"], st = g_ - c_, "delisted close"
+                            x["_c"] = c_
+                        if st in ("stop", "trail", "be+0.3", "target", "delisted close") and x.get("r") is not None:
+                            R = abs(x["E"] - x["S"])
+                            hf = x.get("half_i") is not None
+                            stopx = st in ("stop", "trail", "be+0.3", "delisted close")
+                            exf = FEE_STOP if stopx else FEE_LIM
+                            c_ = FEE_LIM * x["E"] / R + ((PART_FRAC * FEE_LIM + (1 - PART_FRAC) * exf) if hf else exf) * x["E"] / R
+                            n_ += 1
+                            s2 += x["r"] - c_
+                    placebo_out.append({"inst": inst, "rep": rep, "long_trades": n_, "sum_R_double": s2,
+                                        "lines": len(pl), "dropped": dropped})
+                print(inst, "placebo", a.placebo, f"{time.time() - t0:.0f}s", flush=True)
+                continue
             for v in out:
                 recs, sets, hist, reds, dpos = run_version(inst, sym, m5, h, d, v == "primary", uni_in, tick, pre)
                 for x in recs:
@@ -226,6 +289,7 @@ def main():
     save(green_out, "v3_green")
     save(diag_out, "v3_diag")
     save(match_out, "v3_match")
+    save(placebo_out, "v3_placebo")
 
 
 if __name__ == "__main__":
