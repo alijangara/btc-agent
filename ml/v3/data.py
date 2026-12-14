@@ -84,8 +84,9 @@ def parse_csv(raw):
 def norm(df):
     t = df.t.astype("int64")
     t = np.where(t > 10**14, t // 1000, t)  # archive files from 2025 use microseconds
-    out = pd.DataFrame({"open": df.open.astype(float), "high": df.high.astype(float), "low": df.low.astype(float),
-                        "close": df.close.astype(float), "qvol": df.qvol.astype(float)},
+    out = pd.DataFrame({"open": df.open.astype(float).values, "high": df.high.astype(float).values,
+                        "low": df.low.astype(float).values, "close": df.close.astype(float).values,
+                        "qvol": df.qvol.astype(float).values},
                        index=pd.to_datetime(t, unit="ms", utc=True))
     out = out[~out.index.duplicated(keep="last")].sort_index()
     return out[out.index < DATA_END]
