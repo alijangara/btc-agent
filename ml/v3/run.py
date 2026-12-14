@@ -172,6 +172,8 @@ def main():
                 recs, sets, hist, reds, dpos = run_version(inst, sym, m5, h, d, v == "primary", uni_in, tick, pre)
                 for x in recs:
                     x["version"], x["base_sym"], x["tick"] = v, sym, tick
+                    if x.get("half_i") is not None:
+                        x["partial_t"] = m5.index[int(x["half_i"])]
                     if x.get("status") == "open" and delisted:
                         E, S = x["E"], x["S"]
                         s = x["dir"]
