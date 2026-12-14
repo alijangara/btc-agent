@@ -59,7 +59,7 @@ def main():
                     "extra_in_full": extra, **{f"diff_{k}": x for k, x in diffs.items()},
                     "exits_before_cut": len(ex), "red_lines_before_cut_cut": len(la1),
                     "red_lines_before_cut_full": len(lb1), "red_line_mismatch": int((ml._merge != "both").sum()),
-                    "instruments": a.inst.nunique() if "inst" in a else None})
+                    "instruments": a.sym.nunique() if len(a) else 0})
     r = pd.DataFrame(rep)
     r.to_csv(OUT + "acceptance_truncation.csv", index=False)
     print(r.T.to_string())
