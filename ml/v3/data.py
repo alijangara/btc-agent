@@ -1,10 +1,10 @@
 """v3 data: symbol list, daily screening data, monthly universe, 5-minute candles back to listing.
-Stored as assets of the GitHub release "v3-data" (alijangara/btc-agent); small tables in data/ml/v3/out/.
+Stored on the orphan branch "v3-data" of alijangara/btc-agent (folder v3/); small tables in data/ml/v3/out/.
 
 python -m ml.v3.data symbols            -> out/symbols.csv
-python -m ml.v3.data daily               (sharded by SHARD/NSHARDS) -> release asset daily_<k>.parquet
+python -m ml.v3.data daily               (sharded by SHARD/NSHARDS) -> v3-data branch: v3/daily_<k>.parquet
 python -m ml.v3.data universe            -> out/universe.csv (needs all daily_<k>.parquet)
-python -m ml.v3.data fetch5m             (sharded) -> release assets <SYM>_5m.parquet, out/coverage_<k>.csv
+python -m ml.v3.data fetch5m             (sharded) -> v3-data branch: v3/<SYM>_5m.parquet, out/coverage_<k>.csv
 """
 import io
 import os
@@ -146,13 +146,64 @@ def archive_series(sym, interval):
     return out[~out.index.duplicated(keep="last")].sort_index()
 
 
-def rel_upload(path):
-    subprocess.run(["gh", "release", "upload", REL, str(path), "--clobber"], check=True)
+REPO = "alijangara/btc-agent"
+BRANCH = "v3-data"
+STORE = Path("/tmp/v3store")
 
 
-def rel_download(pattern, dest):
+def _git(*a, cwd=None, check=True):
+    return subprocess.run(["git", *a], cwd=cwd or STORE, check=check, capture_output=True, text=True)
+
+
+def rel_upload(paths):
+    """Store files on the orphan branch v3-data (blobless fetch, commit, push with retries)."""
+    paths = [Path(p) for p in (paths if isinstance(paths, (list, tuple)) else [paths])]
+    tok = os.environ["GH_TOKEN"]
+    url = f"https://x-access-token:{tok}@github.com/{REPO}.git"
+    for attempt in range(12):
+        if STORE.exists():
+            subprocess.run(["rm", "-rf", str(STORE)], check=True)
+        STORE.mkdir(parents=True)
+        _git("init", "-q")
+        _git("config", "user.name", "btc-agent")
+        _git("config", "user.email", "btc-agent@users.noreply.github.com")
+        _git("remote", "add", "origin", url)
+        f = _git("fetch", "-q", "--filter=blob:none", "--depth=1", "origin", BRANCH, check=False)
+        if f.returncode == 0:
+            _git("checkout", "-q", "-B", BRANCH, "FETCH_HEAD")
+        else:
+            _git("checkout", "-q", "--orphan", BRANCH)
+        for p in paths:
+            dest = STORE / "v3" / p.name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["cp", str(p), str(dest)], check=True)
+            _git("add", "-f", str(dest.relative_to(STORE)))
+        _git("commit", "-q", "-m", f"v3 data: {', '.join(p.name for p in paths)[:200]}", check=False)
+        if _git("push", "-q", "origin", BRANCH, check=False).returncode == 0:
+            return
+        time.sleep(3 + 2 * attempt)
+    raise RuntimeError("push to v3-data failed")
+
+
+def rel_get(name, dest):
+    """Download one stored file (raw contents API, up to 100 MB)."""
+    dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["gh", "release", "download", REL, "-p", pattern, "-D", str(dest), "--clobber"], check=True)
+    out = dest / name
+    for attempt in range(8):
+        r = subprocess.run(["gh", "api", f"repos/{REPO}/contents/v3/{name}?ref={BRANCH}", "-H",
+                            "Accept: application/vnd.github.raw"], capture_output=True)
+        if r.returncode == 0 and r.stdout:
+            out.write_bytes(r.stdout)
+            return out
+        time.sleep(3 + 2 * attempt)
+    raise RuntimeError(f"download {name} failed: {r.stderr[:200]}")
+
+
+def rel_list():
+    r = subprocess.run(["gh", "api", f"repos/{REPO}/git/trees/{BRANCH}?recursive=1", "--paginate", "-q",
+                        ".tree[].path"], capture_output=True, text=True, check=True)
+    return [x.split("/")[-1] for x in r.stdout.split() if x.startswith("v3/")]
 
 
 def shard_list(items):
@@ -217,7 +268,8 @@ def segments(idx, gap=pd.Timedelta(days=7)):
 
 
 def cmd_universe():
-    rel_download("daily_*.parquet", TMP)
+    for name in [x for x in rel_list() if x.startswith("daily_")]:
+        rel_get(name, TMP)
     d = pd.concat([pd.read_parquet(f) for f in sorted(TMP.glob("daily_*.parquet"))])
     d["t"] = pd.to_datetime(d.t, utc=True)
     months = pd.date_range("2021-01-01", "2026-12-01", freq="MS", tz="UTC")
@@ -247,7 +299,7 @@ def cmd_fetch5m():
     sy = pd.read_csv(OUTD / "symbols.csv").set_index("sym")
     k, mine = shard_list(syms)
     TMP.mkdir(parents=True, exist_ok=True)
-    cov = []
+    cov, pending = [], []
     for sym in mine:
         t0 = time.time()
         df = archive_series(sym, "5m")
@@ -270,13 +322,19 @@ def cmd_fetch5m():
         f = TMP / f"{sym}_5m.parquet"
         df.index.name = "t"
         df.reset_index().to_parquet(f, compression="zstd")
-        rel_upload(f)
+        pending.append(f)
+        if len(pending) >= 8:
+            rel_upload(pending)
+            for x in pending:
+                x.unlink()
+            pending.clear()
         gaps = segments(df.index, pd.Timedelta(hours=6)) if len(df) else []
         cov.append({"sym": sym, "bars": len(df), "first": df.index[0] if len(df) else None,
                     "last": df.index[-1] if len(df) else None, "src": src,
                     "gaps_over_6h": max(0, len(gaps) - 1), "mb": round(f.stat().st_size / 1e6, 2)})
         print(sym, len(df), src, f"{time.time() - t0:.0f}s", flush=True)
-        f.unlink()
+    if pending:
+        rel_upload(pending)
     OUTD.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(cov).to_csv(OUTD / f"coverage_{k}.csv", index=False)
 
