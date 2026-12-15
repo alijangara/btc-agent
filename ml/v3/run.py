@@ -165,9 +165,12 @@ def main():
     ap.add_argument("--syms")
     ap.add_argument("--versions", default="primary,secondary")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--dtrend", default="", help="daily trend test: add | replace (pre-registered 2026-12-15)")
     ap.add_argument("--lists", action="store_true", help="trade lists only: no 1-minute fetch, R removed")
     ap.add_argument("--placebo", type=int, default=0, help="placebo repetitions (primary, long-only)")
     a = ap.parse_args()
+    if a.dtrend:
+        os.environ["DTREND"] = a.dtrend
     k, n = int(os.environ.get("SHARD", 0)), int(os.environ.get("NSHARDS", 1))
     cut = pd.Timestamp(a.cut, tz="UTC") if a.cut else None
     lists = a.lists or cut is not None

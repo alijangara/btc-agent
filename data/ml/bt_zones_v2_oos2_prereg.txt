@@ -118,3 +118,17 @@ PLACEBO (if compute allows): primary long-only with each red line moved to a uni
   activation (open-ended zones bounded at the outer green line x/÷ 1.5; no green line: activation median x/÷ 1.25),
   at least 2.5% from every real red line; activation times unchanged. Target 200 repetitions; the number actually run
   is stated. Report the rank of the real average R (double costs) among them.
+
+==== Daily-trend test on the v3 base: pre-registration (written 2026-12-15 ~23:05 UTC, before any run) ====
+User request (2026-12-15): measure the effect of the daily trend. v2 has only a 1h trend filter (108h midline, 24h slope).
+Base: v3 point-in-time, primary version only (steady greens), everything else exactly as v3 (universe, costs, fills, data end 2026-12-13).
+Daily trend (computed from 1h bars resampled to UTC days, from listing):
+  up   = last completed daily close > EMA50(daily close) and EMA50 > EMA50 five days earlier
+  down = close < EMA50 and EMA50 < EMA50 five days earlier; otherwise flat.
+  Applied from 00:00 UTC of the next day (no lookahead).
+Variant A (--dtrend add, tag dA): trade only when the 1h filter and the daily trend agree.
+Variant B (--dtrend replace, tag dB): the daily trend replaces the 1h filter.
+Pass mark (same as v3, for each variant): long-only, double costs, avg R >= +0.08, weekly Newey-West(4) t >= 2,
+positive averages in 2021-01..2023-09 and 2023-10..end. Shorts and both sides reported, not used for the decision.
+Each variant runs once. Nothing is tuned after results are seen. Two variants are tested, so a pass by one of them
+is a multiple-comparison result and needs out-of-sample confirmation before any live use.

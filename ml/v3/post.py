@@ -12,14 +12,17 @@ import pandas as pd
 from ..bt_strategy import FEE_LIM, FEE_STOP, PART_FRAC, PART_R
 
 OUT = Path("data/ml/v3/out")
-REP = OUT / "report"
+import os
+TAG = os.environ.get("POST_TAG", "full")
+REP = OUT / ("report" if TAG == "full" else f"report_{TAG}")
 DONE = ("stop", "trail", "be+0.3", "target", "delisted close")
 STOPS = ("stop", "trail", "be+0.3")
 P1, P2 = pd.Timestamp("2023-10-01", tz="UTC"), pd.Timestamp("2025-07-01", tz="UTC")
 FUND = 0.0001  # per 8 hours, shorts (assumption)
 
 
-def load(name, tag="full"):
+def load(name, tag=None):
+    tag = tag or TAG
     fs = sorted(glob.glob(str(OUT / f"{name}_{tag}_*.parquet")))
     return pd.concat([pd.read_parquet(f) for f in fs], ignore_index=True) if fs else pd.DataFrame()
 
