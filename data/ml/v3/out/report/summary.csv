@@ -1,0 +1,13 @@
+set,side,costs,trades,win_rate,avg_R,t_trade,t_weekly_NW4,total_R
+primary,long,single,3105,0.5066,-0.0304,-1.64,-0.86,-94.45
+primary,long,double,3105,0.5066,-0.0437,-2.35,-1.25,-135.76
+primary,short,single,4923,0.506,-0.0224,-1.46,-0.68,-110.29
+primary,short,double,4923,0.506,-0.0371,-2.41,-1.13,-182.78
+primary,both,single,8028,0.5062,-0.0255,-2.15,-1.23,-204.74
+primary,both,double,8028,0.5062,-0.0397,-3.34,-1.91,-318.54
+secondary,long,single,3095,0.5073,-0.0254,-1.36,-0.68,-78.48
+secondary,long,double,3095,0.5073,-0.0386,-2.07,-1.05,-119.59
+secondary,short,single,4892,0.5031,-0.0225,-1.45,-0.65,-110.21
+secondary,short,double,4892,0.5031,-0.0372,-2.4,-1.07,-182.09
+secondary,both,single,7987,0.5047,-0.0236,-1.98,-1.08,-188.69
+secondary,both,double,7987,0.5047,-0.0378,-3.16,-1.71,-301.68

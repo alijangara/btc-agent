@@ -1,0 +1,7 @@
+version,side,stop,trail,target,delisted close
+primary,long,1532,1445,126,2
+primary,short,2432,2272,207,12
+primary,both,3964,3717,333,14
+secondary,long,1525,1429,139,2
+secondary,short,2430,2232,218,12
+secondary,both,3955,3661,357,14
