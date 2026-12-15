@@ -1,29 +1,29 @@
-<b>₿ 46,762</b> (-0.3%) | 🔴 Bearish | Confidence low
-<i>BTC sits near 46.8k in a downtrend, so a range between 46.2k and 48.2k is most likely, with a slight bearish lean.</i>
-<code>NY open: Fri 11 Dec 14:30 London time</code>
+<b>₿ 45,850</b> (+0.2%) | 🔴 Bearish | Confidence low
+<i>Bearish lean with low confidence: BTC sits mid-range under resistance, and PPI is due at 08:30 NY.</i>
+<code>NY open: Tue 15 Dec 14:30 London time</code>
 
-📊 <b>Base range (45%):</b> 46,191 – 48,168
-📈 <b>Above 48,168</b> → 48,767 / 50,978 <i>(invalidation 47,141)</i>
-📉 <b>Below 46,191</b> → 44,505 / 42,599 <i>(invalidation 47,141)</i>
-Daily σ 4.19% | 95% range: 41,568–51,956
+📊 <b>Base range (50%):</b> 43,800 – 46,190
+📈 <b>Above 46,200</b> → 46,808 / 48,228 <i>(invalidation 45,649)</i>
+📉 <b>Below 43,675</b> → 42,000 / 40,833 <i>(invalidation 44,575)</i>
+Daily σ 4.36% | 95% range: 40,254–51,446
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>48,168</b> | Stop <b>48,900</b> (risk 1.52%)
-Targets: 46,266 (2.6R) / 44,505 (5.0R)
-<i>Selling a rally into 48,168 resistance in a bearish trend gives reward:risk of about 2.6 with a stop above 48,767; the idea is void if not filled by 16:00 NY.</i>
+Entry <b>46,808</b> | Stop <b>47,500</b> (risk 1.48%)
+Targets: 45,649 (1.67R) / 43,777 (4.38R)
+<i>Sell a rally into untested supply with the bearish composite, stop above the zone, void if not filled by 16:00 NY.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the London high (47,141) or low (46,266) and whether it gets reclaimed. No major data is due at 08:30 NY, and Waller speaks at 19:00 UTC.
+🕗 <b>NY open:</b> PPI hits at 13:30 UTC (08:30 NY), so expect volatility, and watch for sweeps of the London high 46,185 or low 43,777. Fade rallies into 46,808-47,273 supply only if rejected.
 
 🎯 <b>Levels:</b>
-50,978 · Double-touch resistance
-48,168 · Nearest resistance, trade entry
-47,141 · London high so far
-46,266 · London low, Asia low
-46,191 · Key swing support
-44,505 · 30-day volume POC
+46,808 · Untested supply zone low
+46,191 · London high resistance
+45,649 · Nearby swing support
+44,575 · 30-day POC
+43,675 · Asia low
+42,000 · Next major support
 
-⚠️ Directional signals have shown no proven edge; the bias is weak.
-⚠️ Waller speaks 19:00 UTC; the track record is weak.
-📒 Track record (8d): range 12% | bias 38% | 1 trades: win 100%, avg R +2.47
+⚠️ PPI (Core and headline) at 13:30 UTC, about 08:30 NY.
+⚠️ Bias has no proven edge; Retail Sales Wednesday 13:30 UTC.
+📒 Track record (10d): range 10% | bias 30% | 2 trades: win 50%, avg R +0.74
 <i>Probabilistic analysis, not financial advice.</i>
