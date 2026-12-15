@@ -1,0 +1,3 @@
+version,records_before_cut,missing_in_full,extra_in_full,diff_fill_t,diff_E,diff_S,diff_T,diff_exit_t,diff_status,diff_exit_px,diff_skip_status,exits_before_cut,red_lines_before_cut_cut,red_lines_before_cut_full,red_line_mismatch,instruments
+primary,3766,0,0,0,0,0,0,0,0,0,0,283,1284,1284,0,19
+secondary,3759,0,0,0,0,0,0,0,0,0,0,280,1293,1293,0,19
