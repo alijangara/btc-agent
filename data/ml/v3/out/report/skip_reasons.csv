@@ -1,0 +1,40 @@
+version,side,status,n
+primary,long,against 1h trend,18697
+primary,long,delisted close,2
+primary,long,no return yet,272
+primary,long,no room (<1R),22158
+primary,long,not in universe,13805
+primary,long,open,1
+primary,long,stop,1532
+primary,long,target,126
+primary,long,trail,1445
+primary,short,against 1h trend,16542
+primary,short,cancelled: line retired,1
+primary,short,delisted close,12
+primary,short,no return yet,2575
+primary,short,no room (<1R),30553
+primary,short,not in universe,15517
+primary,short,open,18
+primary,short,stop,2432
+primary,short,target,207
+primary,short,trail,2272
+secondary,long,against 1h trend,18687
+secondary,long,cancelled: line retired,2
+secondary,long,delisted close,2
+secondary,long,no return yet,271
+secondary,long,no room (<1R),22115
+secondary,long,not in universe,13802
+secondary,long,open,1
+secondary,long,stop,1525
+secondary,long,target,139
+secondary,long,trail,1429
+secondary,short,against 1h trend,16540
+secondary,short,cancelled: line retired,2
+secondary,short,delisted close,12
+secondary,short,no return yet,2571
+secondary,short,no room (<1R),30578
+secondary,short,not in universe,15489
+secondary,short,open,17
+secondary,short,stop,2430
+secondary,short,target,218
+secondary,short,trail,2232
