@@ -13,7 +13,8 @@ from ..bt_strategy import FEE_LIM, FEE_STOP, PART_FRAC, PART_R
 
 OUT = Path("data/ml/v3/out")
 import os
-TAG = os.environ.get("POST_TAG", "full")
+import sys
+TAG = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else os.environ.get("POST_TAG", "full")
 REP = OUT / ("report" if TAG == "full" else f"report_{TAG}")
 DONE = ("stop", "trail", "be+0.3", "target", "delisted close")
 STOPS = ("stop", "trail", "be+0.3")
