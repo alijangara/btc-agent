@@ -1,29 +1,29 @@
-<b>₿ 45,850</b> (+0.2%) | 🔴 Bearish | Confidence low
-<i>Bearish lean with low confidence: BTC sits mid-range under resistance, and PPI is due at 08:30 NY.</i>
-<code>NY open: Tue 15 Dec 14:30 London time</code>
+<b>₿ 43,842</b> (-1.1%) | 🔴 Bearish | Confidence low
+<i>Weak bearish lean below falling EMAs, but direction is unproven and the range is likely wide.</i>
+<code>NY open: Wed 16 Dec 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 43,800 – 46,190
-📈 <b>Above 46,200</b> → 46,808 / 48,228 <i>(invalidation 45,649)</i>
-📉 <b>Below 43,675</b> → 42,000 / 40,833 <i>(invalidation 44,575)</i>
-Daily σ 4.36% | 95% range: 40,254–51,446
+📊 <b>Base range (55%):</b> 42,000 – 45,649
+📈 <b>Above 45,649</b> → 46,188 / 46,808 <i>(invalidation 44,600)</i>
+📉 <b>Below 43,411</b> → 42,000 / 40,833 <i>(invalidation 44,600)</i>
+Daily σ 4.52% | 95% range: 38,191–49,493
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>46,808</b> | Stop <b>47,500</b> (risk 1.48%)
-Targets: 45,649 (1.67R) / 43,777 (4.38R)
-<i>Sell a rally into untested supply with the bearish composite, stop above the zone, void if not filled by 16:00 NY.</i>
+Entry <b>45,649</b> | Stop <b>46,250</b> (risk 1.32%)
+Targets: 43,675 (3.28R) / 42,000 (6.07R)
+<i>Sell a rally into 45,649 resistance with a stop above the 46,188 swing, targeting the prior-day low and 42,000.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> PPI hits at 13:30 UTC (08:30 NY), so expect volatility, and watch for sweeps of the London high 46,185 or low 43,777. Fade rallies into 46,808-47,273 supply only if rejected.
+🕗 <b>NY open:</b> Retail Sales came out at 13:30 UTC (08:30 NY), so check the reaction before acting. Watch for sweeps of the London high 44,600 or low 43,411 at the 14:30 UTC open.
 
 🎯 <b>Levels:</b>
-46,808 · Untested supply zone low
-46,191 · London high resistance
-45,649 · Nearby swing support
-44,575 · 30-day POC
-43,675 · Asia low
-42,000 · Next major support
+46,808 · Untested supply zone
+45,649 · Short entry level
+44,558 · 30-day POC
+43,675 · Prev-day low
+43,411 · London low
+42,000 · Round-number support
 
-⚠️ PPI (Core and headline) at 13:30 UTC, about 08:30 NY.
-⚠️ Bias has no proven edge; Retail Sales Wednesday 13:30 UTC.
+⚠️ Retail Sales (13:30 UTC) already out; result not in data.
+⚠️ Backtest shows no directional edge; expect wide range.
 📒 Track record (10d): range 10% | bias 30% | 2 trades: win 50%, avg R +0.74
 <i>Probabilistic analysis, not financial advice.</i>
