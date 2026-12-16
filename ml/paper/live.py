@@ -165,9 +165,12 @@ def key_of(x):
 def work(args):
     sym, months, sy, known_fills = args
     try:
-        m5, h = update_cache(sym, sy)
+        m5_all, h = update_cache(sym, sy)
         if len(h) < 24 * 60:
             return sym, [], None
+        # the engine sees complete hours only (as in the backtest); the latest 5m price is used for display
+        m5 = m5_all[m5_all.index < h.index[-1] + pd.Timedelta("1h")]
+        live_px = float(m5_all.close.values[-1])
         d = h.resample("1D").agg(AGG).dropna()
         if len(d) and d.index[-1] + pd.Timedelta("1D") > h.index[-1] + pd.Timedelta("1h"):
             d = d.iloc[:-1]
@@ -180,7 +183,7 @@ def work(args):
             x["base_sym"], x["tick"] = sym, tick
             if x.get("half_i") is not None:
                 x["partial_t"] = m5.index[int(x["half_i"])]
-            if x.get("fill_t") is not None and pd.Timestamp(x["fill_t"]).dayofweek >= 5:
+            if x.get("fill_t") is not None and pd.Timestamp(x["fill_t"]).day_of_week >= 5:
                 x["status"] = "weekend: not taken"
             x["key"] = key_of(x)
             if x.get("status") in ("stop", "trail", "be+0.3"):
@@ -189,7 +192,7 @@ def work(args):
                 x["stop_level"] = level
                 x["stop_fill_1m"] = RN.stop_fill(bars, x["dir"], level) if bars else None
             if x.get("status") == "open":
-                x["last_px"] = float(m5.close.values[-1])
+                x["last_px"] = live_px
             if x.get("fill_t") is not None and x.get("status") in DONE + ("open",) and x["key"] not in known_fills:
                 hk = int(h.index.searchsorted(pd.Timestamp(x["fill_t"]).floor("h")))
                 j = dpos[min(hk, len(dpos) - 1)]
@@ -201,7 +204,7 @@ def work(args):
                 except Exception:
                     traceback.print_exc()
             if x.get("status") in ("open", "no return yet"):
-                last_k, px = len(h) - 1, float(m5.close.values[-1])
+                last_k, px = len(h) - 1, live_px
                 j = dpos[-1]
                 x["greens"] = [float(g) for g in (sets[j] if j >= 0 else ())]
                 x["reds"] = sorted({float(r["p"]) for r in reds if r["act"] <= last_k
