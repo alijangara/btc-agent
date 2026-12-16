@@ -1,0 +1,4 @@
+version,side,total_R_double,best_month,best_month_share,best3_share,max_drawdown_R_double,losing_months,months
+primary,long,-18.34,2024-11-01,,,114.49,44,72
+primary,short,-144.66,2024-06-01,,,232.1,42,70
+primary,both,-163.0,2025-03-01,,,230.04,37,72

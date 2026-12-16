@@ -1,0 +1,4 @@
+version,side,stop_exits,with_1m_fill,without_1m,avg_slip_R,median_slip_R
+primary,long,1513,1513,0,0.0342,0.0005
+primary,short,3697,3697,0,0.0385,0.0037
+primary,both,5210,5210,0,0.0373,0.0028

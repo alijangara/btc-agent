@@ -1,0 +1,4 @@
+version,side,trades_taken,of,R_per_month_double,avg_R_double,max_drawdown_R_double
+primary,long,1195,1585,-0.464,-0.0279,89.13
+primary,short,1899,3842,-0.862,-0.0318,103.39
+primary,both,2902,5427,-0.949,-0.0235,125.5

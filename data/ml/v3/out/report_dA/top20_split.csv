@@ -1,0 +1,7 @@
+version,side,top20_by_volume,trades,win_rate,avg_R,t_trade,t_weekly_NW4,total_R
+primary,long,False,1404,0.5271,-0.0041,-0.15,-0.09,-5.79
+primary,long,True,181,0.4862,-0.0693,-0.88,-0.78,-12.55
+primary,short,False,3628,0.5041,-0.0417,-2.3,-1.14,-151.14
+primary,short,True,214,0.5374,0.0303,0.41,0.36,6.49
+primary,both,False,5032,0.5105,-0.0312,-2.06,-1.09,-156.94
+primary,both,True,395,0.5139,-0.0153,-0.28,-0.25,-6.06
