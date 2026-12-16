@@ -1,0 +1,359 @@
+"""Paper (demo) trading agent for the v3 point-in-time strategy.
+
+Runs hourly in GitHub Actions. Each run re-runs the tested v3 code (lines from the past only, all v2 rules) on every
+instrument in the current monthly universe, with signals starting at GO_LIVE. The truncation test showed that adding
+data never changes earlier records, so each run reproduces the same history plus new events.
+
+Paper account: GBP 1,000, risk 1% of realised equity per trade, fills/costs exactly as v3 (limit entry by trade-through,
+1-minute stop fills, single costs, funding on shorts). No new entries on Saturday/Sunday (UTC), as the user asked;
+open trades keep being managed. No real orders are sent anywhere.
+
+python -m ml.paper.live [--telegram] [--workers 4]
+Cache (actions/cache): /tmp/paper_cache/{sym}_1h.parquet (full history), {sym}_5m.parquet (from 30 days before go-live).
+Outputs (committed): data/paper/{state.json, trades.csv, equity.csv, universe_YYYY-MM.csv, status.md}
+"""
+import argparse
+import json
+import os
+import time
+import traceback
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from ml.v3 import data as D
+
+D.DATA_END = pd.Timestamp("2100-01-01", tz="UTC")  # live: no data cut
+from ml.v3 import engine as EN  # noqa: E402
+from ml.v3 import run as RN  # noqa: E402
+from ml.v3.post import recompute  # noqa: E402
+
+GO_LIVE = pd.Timestamp("2026-12-16T14:00:00Z")  # first breakout candle closing at/after this time
+M5_FROM = GO_LIVE - pd.Timedelta(days=30)
+RN.SIG_START = GO_LIVE - pd.Timedelta("1h")  # breakout candle closing at or after GO_LIVE
+START_GBP, RISK = 1000.0, 0.01
+CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/paper_cache"))
+OUT = Path("data/paper")
+AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
+DONE = ("stop", "trail", "be+0.3", "target", "delisted close")
+NAME = {"stop": "استاپ", "trail": "تریلینگ استاپ", "be+0.3": "استاپ +0.3R", "target": "هدف", "delisted close": "حذف از صرافی"}
+
+
+# ---------------------------------------------------------------- universe
+def month_universe(month):
+    """Same rule as v3: USDT spot pair, not stable/leveraged, listed >= 365 days before the month,
+    average daily quote volume over the 90 days before the month >= USD 1M."""
+    f = OUT / f"universe_{month}.csv"
+    if f.exists():
+        return pd.read_csv(f)
+    u = pd.read_csv(D.OUTD / "universe.csv")
+    if month in set(u.month):
+        x = u[(u.month == month) & u["in"] & (u.inst == u.sym)][["sym", "vol90"]]
+    else:
+        m = pd.Timestamp(month + "-01", tz="UTC")
+        info = D.get(f"{D.API}/exchangeInfo").json()["symbols"]
+        rows = []
+        for s in info:
+            if s.get("quoteAsset") != "USDT" or s.get("status") != "TRADING" or D.excluded(s.get("baseAsset", "")):
+                continue
+            sym = s["symbol"]
+            first = D.get(f"{D.API}/klines", {"symbol": sym, "interval": "1d", "startTime": 0, "limit": 1}).json()
+            if not first or pd.Timestamp(first[0][0], unit="ms", tz="UTC") > m - pd.Timedelta(days=365):
+                continue
+            k = D.get(f"{D.API}/klines", {"symbol": sym, "interval": "1d",
+                                          "startTime": int((m - pd.Timedelta(days=90)).timestamp() * 1000),
+                                          "endTime": int(m.timestamp() * 1000) - 1, "limit": 100}).json()
+            vol90 = sum(float(r[7]) for r in k) / 90.0
+            if vol90 >= 1e6:
+                rows.append({"sym": sym, "vol90": vol90})
+        x = pd.DataFrame(rows)
+    x = x.sort_values("vol90", ascending=False)
+    OUT.mkdir(parents=True, exist_ok=True)
+    x.to_csv(f, index=False)
+    return x
+
+
+# ---------------------------------------------------------------- data
+def _fetch(sym, interval, start):
+    end = int(time.time() * 1000)
+    df = D.api_klines(sym, interval, int(start.timestamp() * 1000), end)
+    if len(df):
+        step = pd.Timedelta(interval.replace("m", "min"))
+        df = df[df.index + step <= pd.Timestamp.now(tz="UTC")]  # complete bars only
+    return df[["open", "high", "low", "close"]] if len(df) else df
+
+
+def update_cache(sym, sy):
+    """Returns (m5, h) with complete bars only."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f1, f5 = CACHE / f"{sym}_1h.parquet", CACHE / f"{sym}_5m.parquet"
+    if not f1.exists() or not f5.exists():
+        src = None
+        try:
+            src = D.rel_get(f"{sym}_5m.parquet", "/tmp/paper_seed")
+            full = pd.read_parquet(src)
+            full["t"] = pd.to_datetime(full.t, utc=True)
+            full = full.set_index("t").sort_index()[["open", "high", "low", "close"]]
+        except Exception:
+            full = D.archive_series(sym, "5m")[["open", "high", "low", "close"]]
+        if src is not None:
+            Path(src).unlink(missing_ok=True)
+        start = full.index[-1] + pd.Timedelta("5min") if len(full) else pd.Timestamp("2017-01-01", tz="UTC")
+        new = _fetch(sym, "5m", start)
+        full = pd.concat([full, new]) if len(new) else full
+        full = full[~full.index.duplicated(keep="last")].sort_index()
+        h = full.resample("1h").agg(AGG).dropna()
+        m5 = full[full.index >= M5_FROM]
+    else:
+        h = pd.read_parquet(f1)
+        m5 = pd.read_parquet(f5)
+        new = _fetch(sym, "5m", m5.index[-1] + pd.Timedelta("5min"))
+        if len(new):
+            m5 = pd.concat([m5, new])
+            m5 = m5[~m5.index.duplicated(keep="last")].sort_index()
+            hn = m5[m5.index >= h.index[-1]].resample("1h").agg(AGG).dropna()
+            h = pd.concat([h[h.index < hn.index[0]], hn]) if len(hn) else h
+    # drop an incomplete last hour
+    if len(h) and len(m5) and m5.index[-1] < h.index[-1] + pd.Timedelta("55min"):
+        h = h.iloc[:-1]
+    h.to_parquet(f1)
+    m5.to_parquet(f5)
+    return m5, h
+
+
+# ---------------------------------------------------------------- per symbol
+def chart(sym, h, rec, greens, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    x = h[h.index >= pd.Timestamp(rec["fill_t"]) - pd.Timedelta(days=6)]
+    fig, ax = plt.subplots(figsize=(8, 4.5), dpi=110)
+    w = 0.03
+    for t0, o in x.iterrows():
+        c = "#26a69a" if o.close >= o.open else "#ef5350"
+        ax.vlines(t0, o.low, o.high, color=c, lw=0.7)
+        ax.add_patch(plt.Rectangle((matplotlib.dates.date2num(t0) - w / 2, min(o.open, o.close)), w,
+                                   abs(o.close - o.open) or 1e-12, color=c))
+    lo, hi = min(x.low.min(), rec["S"]), max(x.high.max(), rec["E"])
+    if rec.get("T") and not pd.isna(rec["T"]):
+        hi, lo = max(hi, rec["T"]), min(lo, rec["T"])
+    pad = (hi - lo) * 0.08
+    for g in greens:
+        if lo - pad < g < hi + pad:
+            ax.axhline(g, color="#2e7d32", lw=2)
+    ax.axhline(rec["line"], color="#d32f2f", lw=1.4)
+    for y, c, lab in ((rec["E"], "#1565c0", "entry"), (rec["S"], "k", "stop"), (rec.get("T"), "#2e7d32", "target")):
+        if y is not None and not pd.isna(y):
+            ax.axhline(y, color=c, lw=0.9, ls="--")
+            ax.text(x.index[0], y, f" {lab} {y:.6g}", fontsize=8, va="bottom", color=c)
+    ax.axvline(pd.Timestamp(rec["fill_t"]), color="k", ls=":", lw=1)
+    ax.set_ylim(lo - pad, hi + pad)
+    ax.set_title(f"{sym} {'LONG' if rec['dir'] == 1 else 'SHORT'} (paper)  fill {str(rec['fill_t'])[:16]} UTC",
+                 fontsize=10)
+    fig.autofmt_xdate()
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def key_of(x):
+    return f"{x['base_sym']}|{x['line']:.10g}|{x['dir']}|{pd.Timestamp(x['break_t']).isoformat()}"
+
+
+def work(args):
+    sym, months, sy, known_fills = args
+    try:
+        m5, h = update_cache(sym, sy)
+        if len(h) < 24 * 60:
+            return sym, [], None
+        d = h.resample("1D").agg(AGG).dropna()
+        if len(d) and d.index[-1] + pd.Timedelta("1D") > h.index[-1] + pd.Timedelta("1h"):
+            d = d.iloc[:-1]
+        tick = RN.tick_of(sym, sy, m5)
+        pre = EN.prep(h, m5)
+        uni = {(m, sym) for m in months}
+        recs, sets, hist, reds, dpos = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre)
+        out = []
+        for x in recs:
+            x["base_sym"], x["tick"] = sym, tick
+            if x.get("half_i") is not None:
+                x["partial_t"] = m5.index[int(x["half_i"])]
+            if x.get("fill_t") is not None and pd.Timestamp(x["fill_t"]).dayofweek >= 5:
+                x["status"] = "weekend: not taken"
+            x["key"] = key_of(x)
+            if x.get("status") in ("stop", "trail", "be+0.3"):
+                level = x["S"] if (x["status"] == "stop" and x.get("half_i") is None) else x.get("exit_px")
+                bars = RN.one_minute(sym, "TRADING", pd.Timestamp(x["exit_t"]))
+                x["stop_level"] = level
+                x["stop_fill_1m"] = RN.stop_fill(bars, x["dir"], level) if bars else None
+            if x.get("status") == "open":
+                x["last_px"] = float(m5.close.values[-1])
+            if x.get("fill_t") is not None and x.get("status") in DONE + ("open",) and x["key"] not in known_fills:
+                hk = int(h.index.searchsorted(pd.Timestamp(x["fill_t"]).floor("h")))
+                j = dpos[min(hk, len(dpos) - 1)]
+                p = OUT / "charts" / (x["key"].replace("|", "_").replace(":", "") + ".png")
+                p.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    chart(sym, h, x, sets[j] if j >= 0 else (), p)
+                    x["chart"] = str(p)
+                except Exception:
+                    traceback.print_exc()
+            out.append(x)
+        return sym, out, str(h.index[-1])
+    except Exception as e:
+        traceback.print_exc()
+        return sym, [], f"error: {e}"
+
+
+# ---------------------------------------------------------------- account
+def account(trades):
+    """Risk 1% of realised equity at fill time; P&L = r1 x risk."""
+    t = trades.sort_values("fill_t").reset_index(drop=True)
+    closed = t[t.status.isin(DONE)]
+    t["risk_gbp"] = np.nan
+    t["pnl_gbp"] = np.nan
+    for i, x in t.iterrows():
+        prior = t[(t.status.isin(DONE)) & (pd.to_datetime(t.exit_t, utc=True) <= x.fill_t) & t.pnl_gbp.notna()]
+        eq = START_GBP + prior.pnl_gbp.sum()
+        t.at[i, "risk_gbp"] = RISK * eq
+        if x.status in DONE:
+            t.at[i, "pnl_gbp"] = x.r1 * RISK * eq
+    del closed
+    return t
+
+
+def open_r(x):
+    s, E, S = x["dir"], x["E"], x["S"]
+    R = abs(E - S)
+    u = s * (x["last_px"] - E) / R
+    return 0.5 * 1.0 + 0.5 * u if x.get("half_i") is not None and not pd.isna(x.get("half_i")) else u
+
+
+def tg(method, **kw):
+    import requests
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not tok:
+        return None
+    try:
+        return requests.post(f"https://api.telegram.org/bot{tok}/{method}", timeout=30, **kw).json()
+    except Exception as e:
+        print("telegram", e)
+
+
+def send(text, photo=None):
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    print("TG>", text.replace("\n", " | "))
+    if not chat:
+        return
+    if photo and Path(photo).exists():
+        with open(photo, "rb") as fh:
+            tg("sendPhoto", data={"chat_id": chat, "caption": text[:1000]}, files={"photo": fh})
+    else:
+        tg("sendMessage", data={"chat_id": chat, "text": text})
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--telegram", action="store_true")
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--syms", default="")
+    a = ap.parse_args()
+    if not a.telegram:
+        os.environ.pop("TELEGRAM_CHAT_ID", None)
+    now = pd.Timestamp.now(tz="UTC")
+    OUT.mkdir(parents=True, exist_ok=True)
+    sf = OUT / "state.json"
+    state = json.loads(sf.read_text()) if sf.exists() else {"events": {}, "last_daily": "", "started": str(now)}
+    months = pd.period_range(GO_LIVE.strftime("%Y-%m"), now.strftime("%Y-%m"), freq="M").strftime("%Y-%m").tolist()
+    uni = month_universe(now.strftime("%Y-%m"))
+    syms = a.syms.split(",") if a.syms else uni.sym.tolist()
+    # open trades/pending signals of symbols that left the universe keep being managed
+    prev = pd.read_csv(OUT / "trades.csv") if (OUT / "trades.csv").exists() else pd.DataFrame()
+    if len(prev) and not a.syms:
+        syms += sorted(set(prev[prev.status == "open"].base_sym) - set(syms))
+    sy = pd.read_csv(D.OUTD / "symbols.csv").set_index("sym")
+    known = {k for k, v in state["events"].items() if "fill" in v}
+    in_month = {m: set(month_universe(m).sym) for m in months}
+    jobs = [(s, [m for m in months if s in in_month[m]], sy, known) for s in syms]
+    t0 = time.time()
+    recs, errs, last = [], [], {}
+    with ProcessPoolExecutor(a.workers) as ex:
+        for sym, out, lt in ex.map(work, jobs):
+            recs += out
+            if lt and lt.startswith("error"):
+                errs.append(sym)
+            else:
+                last[sym] = lt
+    print(f"{len(syms)} symbols, {len(recs)} records, {len(errs)} errors, {time.time() - t0:.0f}s")
+    r = pd.DataFrame(recs)
+    trades = pd.DataFrame()
+    if len(r) and "fill_t" in r:
+        r["fill_t"] = pd.to_datetime(r.fill_t, utc=True)
+        f = r[r.fill_t.notna() & r.status.isin(DONE + ("open",))].copy()
+        if len(f):
+            for c in ("half_i", "exit_px", "exit_t", "partial_t", "stop_level", "stop_fill_1m", "last_px"):
+                if c not in f:
+                    f[c] = np.nan
+            closed = f[f.status.isin(DONE)]
+            if len(closed):
+                f.loc[closed.index, "r1"] = recompute(closed)["r1"].values
+            f["r_open"] = [open_r(x) if x["status"] == "open" else np.nan for _, x in f.iterrows()]
+            trades = account(f)
+    # ---- notifications
+    ev = state["events"]
+    if len(trades):
+        for _, x in trades.sort_values("fill_t").iterrows():
+            k, e = x.key, ev.setdefault(x.key, [])
+            side = "خرید" if x.dir == 1 else "فروش"
+            if "fill" not in e:
+                send(f"🟢 معامله دمو باز شد: {x.base_sym} {side}\nورود {x.E:.6g} | استاپ {x.S:.6g} | هدف "
+                     f"{('—' if pd.isna(x["T"]) else f"{x['T']:.6g}")}\nریسک £{x.risk_gbp:.2f} (۱٪ حساب)",
+                     x.get("chart") if isinstance(x.get("chart"), str) else None)
+                e.append("fill")
+            if not pd.isna(x.half_i) and "partial" not in e:
+                send(f"🟡 {x.base_sym} {side}: نصف حجم در +1R بسته شد، استاپ به +0.3R منتقل شد.")
+                e.append("partial")
+            if x.status in DONE and "exit" not in e:
+                send(f"🔴 معامله دمو بسته شد: {x.base_sym} {side}\nخروج: {NAME.get(x.status, x.status)}\n"
+                     f"نتیجه {x.r1:+.2f}R  =  £{x.pnl_gbp:+.2f}")
+                e.append("exit")
+    # ---- equity / status
+    closed = trades[trades.status.isin(DONE)] if len(trades) else pd.DataFrame()
+    realised = float(closed.pnl_gbp.sum()) if len(closed) else 0.0
+    opn = trades[trades.status == "open"] if len(trades) else pd.DataFrame()
+    unreal = float((opn.r_open * opn.risk_gbp).sum()) if len(opn) else 0.0
+    eq = START_GBP + realised
+    row = {"t": now.floor("h").strftime("%Y-%m-%d %H:%M"), "equity_realised": round(eq, 2), "equity_with_open": round(eq + unreal, 2),
+           "closed": len(closed), "open": len(opn), "symbols": len(syms), "errors": len(errs)}
+    ef = OUT / "equity.csv"
+    pd.concat([pd.read_csv(ef, dtype={"t": str}) if ef.exists() else pd.DataFrame(), pd.DataFrame([row])]).drop_duplicates(
+        "t", keep="last").to_csv(ef, index=False)
+    if len(trades):
+        keep = ["key", "base_sym", "dir", "line", "break_t", "conf_t", "fill_t", "E", "S", "T", "T_src", "status",
+                "partial_t", "exit_t", "exit_px", "stop_fill_1m", "last_px", "r1", "r_open", "risk_gbp", "pnl_gbp"]
+        trades[[c for c in keep if c in trades]].to_csv(OUT / "trades.csv", index=False)
+    wins = int((closed.r1 > 0).sum()) if len(closed) else 0
+    status = (f"# Paper account (v3 strategy, demo only)\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n"
+              f"- Equity (realised): £{eq:,.2f}  | with open trades: £{eq + unreal:,.2f}\n"
+              f"- Closed trades: {len(closed)} (wins {wins}), open: {len(opn)}\n"
+              f"- Average R per closed trade: {closed.r1.mean() if len(closed) else float('nan'):+.3f}\n"
+              f"- Symbols scanned: {len(syms)}, errors: {len(errs)} {errs[:10]}\n")
+    (OUT / "status.md").write_text(status)
+    # daily summary at the 20:00 UTC run
+    today = now.strftime("%Y-%m-%d")
+    if now.hour >= 20 and state.get("last_daily") != today:
+        td = closed[pd.to_datetime(closed.exit_t, utc=True).dt.strftime("%Y-%m-%d") == today] if len(closed) else closed
+        send(f"📊 گزارش روزانه حساب دمو\nموجودی: £{eq:,.2f} (با معاملات باز £{eq + unreal:,.2f})\n"
+             f"امروز بسته شده: {len(td)} معامله، {(float(td.pnl_gbp.sum()) if len(td) else 0):+.2f}£\n"
+             f"باز: {len(opn)} | کل بسته‌شده از شروع: {len(closed)} (برد {wins})")
+        state["last_daily"] = today
+    if errs:
+        print("errors:", errs)
+    state["last_run"] = str(now)
+    sf.write_text(json.dumps(state, indent=0))
+
+
+if __name__ == "__main__":
+    main()

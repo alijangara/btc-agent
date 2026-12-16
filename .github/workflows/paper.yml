@@ -1,0 +1,44 @@
+name: Paper trading (v3, demo only)
+
+on:
+  schedule:
+    - cron: "7 * * * *"      # every hour: run the v3 strategy on a GBP 1,000 paper account (no real orders)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-ml.txt pyarrow matplotlib
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/paper_cache
+          key: paper-${{ github.run_id }}
+          restore-keys: paper-
+      - name: Run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m ml.paper.live --telegram --workers 4
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "btc-agent"
+          git config user.email "btc-agent@users.noreply.github.com"
+          git add data/paper/state.json data/paper/trades.csv data/paper/equity.csv data/paper/status.md data/paper/universe_*.csv || true
+          git diff --cached --quiet || git commit -m "paper: hourly update"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
