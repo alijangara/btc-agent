@@ -1,4 +1,3 @@
-import os
 """v3 trading engine: v2 trade rules over time-varying lines.
 
 mode="v2": v2 fills (first touch), static same-zone red targets, lines usable from their known bar.
@@ -22,16 +21,6 @@ def prep(h, m5):
     M1 = (h.high.rolling(108).max() + h.low.rolling(108).min()) / 2
     h1t = np.where((h.close > M1) & (M1 >= M1.shift(TREND_LB)), 1,
                    np.where((h.close < M1) & (M1 <= M1.shift(TREND_LB)), -1, 0))
-    # daily trend test (pre-registered 2026-12-15): DTREND="add" (1h and daily must agree) or "replace"
-    mode = os.environ.get("DTREND", "")
-    if mode:
-        dc = h.close.resample("1D").last().dropna()
-        ema = dc.ewm(span=50, adjust=False).mean()
-        dt = pd.Series(np.where((dc > ema) & (ema > ema.shift(5)), 1, np.where((dc < ema) & (ema < ema.shift(5)), -1, 0)),
-                       index=dc.index)
-        # bar k uses the last completed day: day of (bar start) minus one day
-        dth = dt.reindex(h.index.floor("D") - pd.Timedelta("1D")).fillna(0).astype(int).values
-        h1t = np.where(h1t == dth, h1t, 0) if mode == "add" else dth
     return {"a1h": a1h.values, "b5": b5.values, "h1t": h1t}
 
 
