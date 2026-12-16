@@ -132,3 +132,7 @@ Pass mark (same as v3, for each variant): long-only, double costs, avg R >= +0.0
 positive averages in 2021-01..2023-09 and 2023-10..end. Shorts and both sides reported, not used for the decision.
 Each variant runs once. Nothing is tuned after results are seen. Two variants are tested, so a pass by one of them
 is a multiple-comparison result and needs out-of-sample confirmation before any live use.
+RESULT (2026-12-16 00:50 UTC): both variants FAIL. Long, double costs:
+  A add:     1,585 trades, avg -0.0116, weekly NW t -0.28, periods +0.0061 / -0.0194
+  B replace: 2,377 trades, avg -0.0286, weekly NW t -0.76, periods -0.0020 / -0.0413
+  (v3 base: 3,105 trades, -0.0437, t -1.25). Shorts: A -0.0377, B -0.0481 (base -0.0371). Files: data/ml/v3/out/report_dA, report_dB.
