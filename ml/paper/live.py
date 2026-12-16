@@ -30,12 +30,12 @@ from ml.v3 import engine as EN  # noqa: E402
 from ml.v3 import run as RN  # noqa: E402
 from ml.v3.post import recompute  # noqa: E402
 
-GO_LIVE = pd.Timestamp("2026-12-16T14:00:00Z")  # first breakout candle closing at/after this time
+GO_LIVE = pd.Timestamp(os.environ.get("PAPER_GO_LIVE", "2026-12-16T14:00:00Z"))  # first breakout candle closing at/after this time
 M5_FROM = GO_LIVE - pd.Timedelta(days=30)
 RN.SIG_START = GO_LIVE - pd.Timedelta("1h")  # breakout candle closing at or after GO_LIVE
 START_GBP, RISK = 1000.0, 0.01
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/paper_cache"))
-OUT = Path("data/paper")
+OUT = Path(os.environ.get("PAPER_OUT", "data/paper"))
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
 DONE = ("stop", "trail", "be+0.3", "target", "delisted close")
 NAME = {"stop": "استاپ", "trail": "تریلینگ استاپ", "be+0.3": "استاپ +0.3R", "target": "هدف", "delisted close": "حذف از صرافی"}
