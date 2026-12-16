@@ -200,6 +200,13 @@ def work(args):
                     x["chart"] = str(p)
                 except Exception:
                     traceback.print_exc()
+            if x.get("status") in ("open", "no return yet"):
+                last_k, px = len(h) - 1, float(m5.close.values[-1])
+                j = dpos[-1]
+                x["greens"] = [float(g) for g in (sets[j] if j >= 0 else ())]
+                x["reds"] = sorted({float(r["p"]) for r in reds if r["act"] <= last_k
+                                    and (r["ret"] is None or r["ret"] > last_k) and abs(r["p"] / px - 1) < 0.3})
+                x["last_px"] = px
             out.append(x)
         return sym, out, str(h.index[-1])
     except Exception as e:
@@ -252,6 +259,51 @@ def send(text, photo=None):
             tg("sendPhoto", data={"chat_id": chat, "caption": text[:1000]}, files={"photo": fh})
     else:
         tg("sendMessage", data={"chat_id": chat, "text": text})
+
+
+def _j(v):
+    if v is None or (isinstance(v, float) and np.isnan(v)):
+        return None
+    if isinstance(v, (pd.Timestamp,)):
+        return v.isoformat()
+    if isinstance(v, (np.integer,)):
+        return int(v)
+    if isinstance(v, (np.floating,)):
+        return None if np.isnan(v) else float(v)
+    return v
+
+
+def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
+    """Everything the phone app needs, in one file (data/paper/app_data.json)."""
+    risk_now = RISK * eq
+    pos = []
+    if len(opn):
+        lines = r.set_index("key")
+        for _, x in opn.iterrows():
+            lx = lines.loc[x.key] if x.key in lines.index else {}
+            pos.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_src", "fill_t",
+                                                   "partial_t", "risk_gbp", "last_px")}
+                       | {"greens": list(lx.get("greens", []) or []), "reds": list(lx.get("reds", []) or [])})
+    pend = []
+    if len(r) and "status" in r:
+        for _, x in r[r.status == "no return yet"].iterrows():
+            pend.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_src",
+                                                   "break_t", "conf_t", "last_px")}
+                        | {"greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or []),
+                           "risk_gbp": risk_now})
+    hist = []
+    if len(closed):
+        for _, x in closed.sort_values("exit_t", ascending=False).head(300).iterrows():
+            hist.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "E", "S", "T", "fill_t", "exit_t",
+                                                   "status", "r1", "pnl_gbp", "partial_t")})
+    ef = OUT / "equity.csv"
+    eqs = pd.read_csv(ef, dtype={"t": str}).tail(24 * 60) if ef.exists() else pd.DataFrame()
+    data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "start_gbp": START_GBP, "risk": RISK,
+            "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
+            "avg_r": _j(float(closed.r1.mean())) if len(closed) else None, "symbols": nsyms, "errors": errs[:20],
+            "positions": pos, "pending": pend, "history": hist,
+            "equity_series": eqs[["t", "equity_realised", "equity_with_open"]].to_dict("records") if len(eqs) else []}
+    (OUT / "app_data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str))
 
 
 def main():
@@ -335,6 +387,7 @@ def main():
                 "partial_t", "exit_t", "exit_px", "stop_fill_1m", "last_px", "r1", "r_open", "risk_gbp", "pnl_gbp"]
         trades[[c for c in keep if c in trades]].to_csv(OUT / "trades.csv", index=False)
     wins = int((closed.r1 > 0).sum()) if len(closed) else 0
+    write_app_data(now, r, trades, closed, opn, eq, unreal, wins, len(syms), errs)
     status = (f"# Paper account (v3 strategy, demo only)\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n"
               f"- Equity (realised): £{eq:,.2f}  | with open trades: £{eq + unreal:,.2f}\n"
               f"- Closed trades: {len(closed)} (wins {wins}), open: {len(opn)}\n"
