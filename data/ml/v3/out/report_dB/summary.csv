@@ -1,0 +1,7 @@
+set,side,costs,trades,win_rate,avg_R,t_trade,t_weekly_NW4,total_R
+primary,long,single,2377,0.5141,-0.0171,-0.8,-0.45,-40.71
+primary,long,double,2377,0.5141,-0.0286,-1.33,-0.76,-68.02
+primary,short,single,5083,0.5042,-0.0327,-2.15,-1.05,-166.33
+primary,short,double,5083,0.5042,-0.0481,-3.15,-1.54,-244.54
+primary,both,single,7460,0.5074,-0.0278,-2.23,-1.18,-207.04
+primary,both,double,7460,0.5074,-0.0419,-3.36,-1.78,-312.56

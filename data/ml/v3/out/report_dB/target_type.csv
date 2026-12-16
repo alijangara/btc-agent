@@ -1,0 +1,13 @@
+version,side,target_type,trades,win_rate,avg_R,t_trade,t_weekly_NW4,total_R
+primary,long,green,1534,0.5065,-0.0415,-1.56,-0.9,-63.61
+primary,long,none,182,0.5824,0.1059,1.41,1.09,19.27
+primary,long,open-ended zone,483,0.5114,-0.0459,-0.95,-0.73,-22.19
+primary,long,red,178,0.5169,-0.0084,-0.1,-0.09,-1.5
+primary,short,green,2051,0.5227,-0.0055,-0.23,-0.14,-11.25
+primary,short,none,778,0.482,-0.091,-2.3,-1.68,-70.82
+primary,short,open-ended zone,1918,0.5031,-0.0542,-2.15,-1.38,-103.96
+primary,short,red,336,0.4494,-0.1741,-2.93,-2.61,-58.51
+primary,both,green,3585,0.5158,-0.0209,-1.18,-0.73,-74.86
+primary,both,none,960,0.501,-0.0537,-1.53,-1.09,-51.55
+primary,both,open-ended zone,2401,0.5048,-0.0525,-2.35,-1.65,-126.15
+primary,both,red,514,0.4728,-0.1167,-2.41,-2.14,-60.0
