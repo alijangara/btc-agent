@@ -39,6 +39,6 @@ jobs:
         run: |
           git config user.name "btc-agent"
           git config user.email "btc-agent@users.noreply.github.com"
-          git add data/paper/state.json data/paper/trades.csv data/paper/equity.csv data/paper/status.md data/paper/universe_*.csv || true
+          git add -A data/paper || true
           git diff --cached --quiet || git commit -m "paper: hourly update"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
