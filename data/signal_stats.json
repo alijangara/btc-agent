@@ -1,47 +1,47 @@
 {
   "trend": {
-    "n": 10,
-    "hits": 6,
-    "hit_rate_pct": 60.0
+    "n": 11,
+    "hits": 7,
+    "hit_rate_pct": 63.6
   },
   "momentum": {
-    "n": 9,
-    "hits": 3,
-    "hit_rate_pct": 33.3
-  },
-  "fear_greed": {
     "n": 10,
     "hits": 4,
     "hit_rate_pct": 40.0
   },
+  "fear_greed": {
+    "n": 11,
+    "hits": 4,
+    "hit_rate_pct": 36.4
+  },
   "dxy": {
+    "n": 9,
+    "hits": 6,
+    "hit_rate_pct": 66.7
+  },
+  "nasdaq": {
+    "n": 10,
+    "hits": 7,
+    "hit_rate_pct": 70.0
+  },
+  "coinbase_premium": {
+    "n": 11,
+    "hits": 7,
+    "hit_rate_pct": 63.6
+  },
+  "open_interest": {
+    "n": 3,
+    "hits": 2,
+    "hit_rate_pct": 66.7
+  },
+  "news": {
     "n": 8,
     "hits": 5,
     "hit_rate_pct": 62.5
   },
-  "nasdaq": {
-    "n": 9,
-    "hits": 7,
-    "hit_rate_pct": 77.8
-  },
-  "coinbase_premium": {
-    "n": 10,
-    "hits": 6,
-    "hit_rate_pct": 60.0
-  },
-  "open_interest": {
-    "n": 2,
-    "hits": 1,
-    "hit_rate_pct": 50.0
-  },
-  "news": {
-    "n": 7,
-    "hits": 4,
-    "hit_rate_pct": 57.1
-  },
   "funding": {
-    "n": 5,
+    "n": 6,
     "hits": 2,
-    "hit_rate_pct": 40.0
+    "hit_rate_pct": 33.3
   }
 }

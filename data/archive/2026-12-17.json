@@ -1,0 +1,936 @@
+{
+ "facts": {
+  "generated_utc": "2026-12-17T13:47+00:00",
+  "window": {
+   "ny_open_utc": "2026-12-17T14:30:00+00:00",
+   "start_utc": "2026-12-17T14:30:00+00:00",
+   "end_utc": "2026-12-18T14:30:00+00:00",
+   "trade_valid_until_utc": "2026-12-17T21:00:00+00:00",
+   "ny_open_london_time": "Thu 17 Dec 14:30",
+   "ny_close_london_time": "21:00",
+   "now_london_time": "13:47",
+   "is_monday": false
+  },
+  "indicators": {
+   "price": 45536.1,
+   "ema20_d": 50036.8,
+   "ema50_d": 58907.8,
+   "ema200_d": 69796.9,
+   "rsi14_d": 32.3,
+   "rsi14_4h": 49.8,
+   "macd_hist_d": 305.5,
+   "macd_hist_4h": 207.4,
+   "atr14_d": 3107.1,
+   "atr14_4h": 1043.2,
+   "chg_24h_pct": 3.4,
+   "chg_7d_pct": -2.95
+  },
+  "sessions": {
+   "asia_high": 45363,
+   "asia_low": 43869,
+   "london_high_so_far": 45947,
+   "london_low_so_far": 44796,
+   "prev_day_high": 45240,
+   "prev_day_low": 42507,
+   "week_open": 47601,
+   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  },
+  "levels": {
+   "supports": [
+    {
+     "price": 43675.0,
+     "touches": 1
+    },
+    {
+     "price": 42507.0,
+     "touches": 1
+    },
+    {
+     "price": 42000.0,
+     "touches": 1
+    },
+    {
+     "price": 40833.0,
+     "touches": 1
+    }
+   ],
+   "resistances": [
+    {
+     "price": 45649.0,
+     "touches": 1
+    },
+    {
+     "price": 46188.0,
+     "touches": 2
+    },
+    {
+     "price": 48228.0,
+     "touches": 2
+    },
+    {
+     "price": 48756.0,
+     "touches": 2
+    }
+   ]
+  },
+  "zones": {
+   "demand": [],
+   "supply": [
+    {
+     "low": 46808,
+     "high": 47273,
+     "tests": 0,
+     "formed": "12-14 16:00"
+    },
+    {
+     "low": 51119,
+     "high": 52762,
+     "tests": 0,
+     "formed": "12-04 12:00"
+    },
+    {
+     "low": 58935,
+     "high": 59640,
+     "tests": 0,
+     "formed": "12-03 00:00"
+    }
+   ]
+  },
+  "volume_profile": {
+   "days": 30,
+   "poc": 44525,
+   "vah": 58813,
+   "val": 42787,
+   "low_volume_nodes": [
+    42208,
+    42594,
+    49545,
+    50124,
+    50511,
+    53600
+   ]
+  },
+  "derivatives": {
+   "hyperliquid": {
+    "funding_hourly": 1.25e-05,
+    "funding_annualized_pct": 10.95,
+    "open_interest_btc": 46532.6025,
+    "open_interest_usd": 2118024468,
+    "mark_price": 45517.0,
+    "day_volume_usd": 4048581053.5689425
+   },
+   "deribit_perp": {
+    "funding_8h": 9.1e-06,
+    "funding_annualized_pct": 1.0,
+    "open_interest_usd": 759396900
+   },
+   "options": {
+    "put_call_oi_ratio": 0.804,
+    "key_expiry": "2026-12-25",
+    "key_expiry_oi_btc": 211093,
+    "max_pain": 62000.0
+   },
+   "dvol": {
+    "dvol": 67.83,
+    "dvol_7d_avg": 70.29,
+    "dvol_24h_change": -6.42
+   },
+   "funding_annualized_pct_avg": 5.97,
+   "hl_oi_btc": 46532.6025
+  },
+  "coinbase_premium": {
+   "premium_now_pct": -0.1156,
+   "premium_24h_avg_pct": -0.1332
+  },
+  "macro": {
+   "DXY": {
+    "last": 106.176,
+    "chg_1d_pct": -0.416,
+    "chg_5d_pct": 0.479,
+    "corr_30d_with_btc": -0.15,
+    "as_of": "2026-12-17"
+   },
+   "Nasdaq100_fut": {
+    "last": 26926.0,
+    "chg_1d_pct": 2.579,
+    "chg_5d_pct": 3.502,
+    "corr_30d_with_btc": 0.45,
+    "as_of": "2026-12-17"
+   },
+   "SP500_fut": {
+    "last": 7106.75,
+    "chg_1d_pct": 1.929,
+    "chg_5d_pct": 0.762,
+    "corr_30d_with_btc": 0.45,
+    "as_of": "2026-12-17"
+   },
+   "Gold": {
+    "last": 3703.6001,
+    "chg_1d_pct": 1.781,
+    "chg_5d_pct": -1.127,
+    "corr_30d_with_btc": 0.08,
+    "as_of": "2026-12-17"
+   },
+   "US10Y": {
+    "last": 4.947,
+    "chg_1d_pct": 1.062,
+    "chg_5d_pct": 0.365,
+    "corr_30d_with_btc": 0.14,
+    "as_of": "2026-12-17"
+   },
+   "USDJPY": {
+    "last": 161.281,
+    "chg_1d_pct": -0.316,
+    "chg_5d_pct": 0.116,
+    "corr_30d_with_btc": -0.12,
+    "as_of": "2026-12-17"
+   }
+  },
+  "fear_greed": {
+   "value": 8,
+   "label": "Extreme Fear",
+   "week_ago": 5
+  },
+  "calendar": [
+   {
+    "time_utc": "Thu 13:30",
+    "event": "Philly Fed Manufacturing Index",
+    "impact": "Medium",
+    "forecast": "12.3",
+    "previous": "6.3"
+   },
+   {
+    "time_utc": "Fri 15:00",
+    "event": "Revised UoM Consumer Sentiment",
+    "impact": "Medium",
+    "forecast": "55.8",
+    "previous": "55.7"
+   },
+   {
+    "time_utc": "Fri 15:00",
+    "event": "Revised UoM Inflation Expectations",
+    "impact": "Medium",
+    "forecast": "",
+    "previous": "3.5%"
+   }
+  ],
+  "signals": {
+   "trend": {
+    "score": -1.8,
+    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
+   },
+   "momentum": {
+    "score": 0.49,
+    "why": "RSI 4h=49.8، MACD 4h مثبت"
+   },
+   "funding": {
+    "score": 0.0,
+    "why": "فاندینگ سالانه ≈ 5.97٪"
+   },
+   "open_interest": {
+    "score": 0.5,
+    "why": "قیمت↑ و OI↑؛ تغییر OI +4.0٪ از اجرای قبل"
+   },
+   "fear_greed": {
+    "score": 1.0,
+    "why": "شاخص ترس و طمع 8 (Extreme Fear)"
+   },
+   "dxy": {
+    "score": 1.39,
+    "why": "DXY روز قبل -0.42٪"
+   },
+   "nasdaq": {
+    "score": 2.0,
+    "why": "نزدک فیوچرز +2.58٪، همبستگی ۳۰ روزه 0.45"
+   },
+   "coinbase_premium": {
+    "score": -2.0,
+    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.133٪"
+   },
+   "news": {
+    "score": -0.17,
+    "why": "امتیاز وزنی اخبار -0.17"
+   }
+  },
+  "composite_score": -0.117,
+  "bias": "neutral",
+  "range": {
+   "sigma_pct": 3.84,
+   "sigma_iv_pct": 3.55,
+   "sigma_atr_pct": 4.26,
+   "event_multiplier": 1.0,
+   "k68": 1.5,
+   "k95": 3.25,
+   "center": 45536,
+   "range_68": [
+    42916,
+    48156
+   ],
+   "range_95": [
+    39859,
+    51213
+   ],
+   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
+  },
+  "news_features": {
+   "news_n": 40,
+   "news_n_important": 2,
+   "news_pos": 5,
+   "news_neg": 9,
+   "news_weighted": -11.0,
+   "news_weighted_fresh": -8.0,
+   "news_max_importance": 4.0,
+   "news_priced_in_share": 0.725,
+   "news_etf_flows_n": 1,
+   "news_etf_flows_score": -3.0,
+   "news_macro_fed_n": 3,
+   "news_macro_fed_score": -2.0,
+   "news_regulation_n": 5,
+   "news_regulation_score": 4.0,
+   "news_whales_onchain_n": 1,
+   "news_exchange_hack_n": 1,
+   "news_exchange_hack_score": -2.0,
+   "news_adoption_n": 3,
+   "news_adoption_score": 2.0,
+   "news_derivatives_n": 1,
+   "news_mining_n": 1,
+   "news_mining_score": 2.0,
+   "news_geopolitics_n": 1,
+   "news_altcoins_n": 4,
+   "news_other_n": 19,
+   "news_other_score": -12.0
+  },
+  "track_record": {
+   "n": 11,
+   "range_hit_pct": 9,
+   "close_in_range_pct": 45,
+   "in_95_pct": 82,
+   "bias_hit_pct": 36,
+   "trades": {
+    "proposed": 10,
+    "n": 2,
+    "win_pct": 50,
+    "avg_r": 0.74,
+    "total_r": 1.47
+   }
+  },
+  "data_status": {
+   "binance_1h": "ok",
+   "binance_1d": "ok",
+   "coinbase_premium": "ok",
+   "hyperliquid": "ok",
+   "deribit_perp": "ok",
+   "deribit_dvol": "ok",
+   "deribit_options": "ok",
+   "macro_yahoo": "ok",
+   "fear_greed": "ok",
+   "calendar": "ok",
+   "news": "ok",
+   "news_llm": "ok"
+  }
+ },
+ "news_all_scored": [
+  {
+   "title": "Ethereum Foundation researchers found a ‘much more devastating’ attack on elliptic curve cryptography, Justin Drake says",
+   "summary": "Justin Drake said seven Ethereum Foundation researchers had identified a \"much more devastating attack\" on elliptic curve cryptography.",
+   "source": "theblock.co",
+   "published": "12-17 13:31",
+   "id": 1,
+   "sentiment": -1,
+   "importance": 4,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Unverified claim of ECC attack raises quantum-security fears for crypto"
+  },
+  {
+   "title": "Justin Drake urges Tornado Cash users to exit ‘over the coming days’",
+   "summary": "Drake also revealed that a team of seven Ethereum Foundation experts had discovered a “much more devastating attack” on elliptic curve cryptography that it has yet to disclose publicly.",
+   "source": "cointelegraph.com",
+   "published": "12-17 05:14",
+   "id": 23,
+   "sentiment": -1,
+   "importance": 4,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Undisclosed ECC attack claim and Tornado Cash exit urging; FUD risk"
+  },
+  {
+   "title": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
+   "summary": "Bitcoin and Ether ETFs suffered heavy withdrawals in 2026 as demand for newer crypto funds persisted, though further product closures are expected in 2027.",
+   "source": "cointelegraph.com",
+   "published": "12-17 13:13",
+   "id": 4,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "etf_flows",
+   "reason_fa": "Heavy 2026 ETF outflows already known; more closures expected later"
+  },
+  {
+   "title": "The stock market is pricing in almost double the recession risk that Wall Street economists see",
+   "summary": "JPMorgan strategists led by Nikolaos Panigirtzoglou say the decline in bank and other cyclical stocks have raised questions about how much recession risk markets are currently pricing in.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 09:51",
+   "id": 19,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Markets pricing high recession risk; mild risk-off for BTC"
+  },
+  {
+   "title": "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
+   "summary": "Bitcoin rose alongside technology stocks, but the Crypto Fear & Greed Index remained in “extreme fear” ahead of the ECB’s rate decision.",
+   "source": "cointelegraph.com",
+   "published": "12-17 08:17",
+   "id": 21,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Tech rally lifts BTC; extreme fear and ECB decision pending"
+  },
+  {
+   "title": "SEC staff says certain DeFi lending activities don’t require registration",
+   "summary": "Decentralized lending protocols hold nearly $37 billion in total value locked, with Aave and Morpho accounting for more than half of the market.",
+   "source": "cointelegraph.com",
+   "published": "12-17 00:44",
+   "id": 26,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "SEC staff says DeFi lending needs no registration; supportive"
+  },
+  {
+   "title": "SEC clarifies certain lending pools fall outside securities registration requirements",
+   "summary": "The SEC's statement on Wednesday comes as the industry is also contemplating how vaults should be regulated.",
+   "source": "theblock.co",
+   "published": "12-16 22:35",
+   "id": 28,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "SEC clarifies lending pools exempt from registration; supportive"
+  },
+  {
+   "title": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?",
+   "summary": "A Tsinghua researcher says GPT-6.3 Astra found a new way to attack the mathematics behind Bitcoin's signatures without quantum computers. The method is still slower than existing attacks on Bitcoin.",
+   "source": "decrypt.co",
+   "published": "12-16 20:36",
+   "id": 34,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "AI-based cryptanalysis claim; theoretical but FUD-prone headline"
+  },
+  {
+   "title": "Bond investors aren’t getting paid enough for deficit risks and the AI debt market is ‘shaky,’ warns the founder of a $21 billion hedge fund",
+   "summary": "Investors in bonds are getting far too little compensation for the risks they’re taking given ballooning deficits and sticky inflation, the founder of a $21 billion hedge-fund manager says.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 11:26",
+   "id": 14,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Bond-risk and AI debt warnings; mild risk-off sentiment"
+  },
+  {
+   "title": "Robinhood joins crypto firms seeking US national bank charters",
+   "summary": "Robinhood follows crypto exchange OKX and payments firm MoonPay in seeking a national trust bank charter in recent weeks.",
+   "source": "cointelegraph.com",
+   "published": "12-16 23:54",
+   "id": 27,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Robinhood seeks bank charter; continued institutional crypto integration"
+  },
+  {
+   "title": "Bitcoin mining could make a comeback as AI economics shift: Schwab strategist",
+   "summary": "Bitcoin miners have secured about $150 billion in AI-related contracts, but growing competition could reshape the economics of those deals.",
+   "source": "cointelegraph.com",
+   "published": "12-16 21:44",
+   "id": 30,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "mining",
+   "reason_fa": "Miners pivoting to AI contracts; mildly positive for mining sector"
+  },
+  {
+   "title": "Drift Foundation says recovery efforts will continue despite Velocity closure",
+   "summary": "Millions of dollars in stolen crypto remain frozen or blocked, while redemptions from the recovery pool have more than quadrupled since Monday.",
+   "source": "cointelegraph.com",
+   "published": "12-16 20:20",
+   "id": 35,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Drift/Velocity exploit fallout; localized DeFi stress"
+  },
+  {
+   "title": "Senate Democrats Elect Crypto Critic Sherrod Brown to Chair Agriculture Committee, Which Oversees the CFTC",
+   "summary": "Bitcoin Magazine\n\nSenate Democrats Elect Crypto Critic Sherrod Brown to Chair Agriculture Committee, Which Oversees the CFTC\nSenate Democrats chose Sherrod Brown to lead the Agriculture Committee on Wednesday, handing the gavel over the CFT",
+   "source": "bitcoinmagazine.com",
+   "published": "12-16 20:15",
+   "id": 36,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Crypto critic chairs CFTC-overseeing committee; mildly negative policy"
+  },
+  {
+   "title": "Onramp Says Bitcoin’s 68% Drop Came From Weak Support Around It, Not Bitcoin Itself",
+   "summary": "Bitcoin Magazine\n\nOnramp Says Bitcoin’s 68% Drop Came From Weak Support Around It, Not Bitcoin Itself\nOnramp’s year-end report said the five sources of support that weakened in 2026 were never features of bitcoin itself, and it forecast “th",
+   "source": "bitcoinmagazine.com",
+   "published": "12-17 13:30",
+   "id": 2,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Retrospective year-end report; promotional framing of past drawdown"
+  },
+  {
+   "title": "Tokenized stocks find an unlikely growth engine in memecoins",
+   "summary": "A Birdeye report found that tokenized stocks were the fastest-growing real-world asset class in 2026, with memecoin pairings helping fuel trading volumes.",
+   "source": "cointelegraph.com",
+   "published": "12-17 13:00",
+   "id": 6,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Tokenized stocks growth report; minor sector signal"
+  },
+  {
+   "title": "Fireblocks claims its security tool prevented $500M in potential crypto theft",
+   "summary": "Fireblocks detected AI-powered attack tools in more than half of the API key compromise incidents it investigated since September.",
+   "source": "cointelegraph.com",
+   "published": "12-17 12:30",
+   "id": 7,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Vendor self-reported security claim; limited market impact"
+  },
+  {
+   "title": "The two months that could shape Jensen Huang’s future at Nvidia. Here’s why Lutnick’s testimony matters.",
+   "summary": "What did Washington tell Nvidia before it cut off a chip customer in Singapore? Plus, why Wall Street is jittery about Micron’s earnings and the retirement mistake costing Americans more than a billion a year.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 12:15",
+   "id": 10,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Nvidia and Micron macro-tech commentary; indirect BTC link"
+  },
+  {
+   "title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
+   "summary": "The proposal would let validators use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
+   "source": "cointelegraph.com",
+   "published": "12-17 11:39",
+   "id": 12,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Solana quantum-resistance roadmap; future target, minor near-term impact"
+  },
+  {
+   "title": "Zcash launches quantum-resistant transparent addresses ahead of planned upgrade for shielded transactions",
+   "summary": "Zcash has added quantum-resistant signatures to transparent transactions, with shielded protection still in development.",
+   "source": "theblock.co",
+   "published": "12-17 11:08",
+   "id": 15,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Zcash quantum-resistant transparent addresses; niche, limited BTC impact"
+  },
+  {
+   "title": "EU adopts 22nd Russia sanctions package targeting crypto firms",
+   "summary": "The European Union has expanded its Russia sanctions to target crypto payment networks linked to A7 and ban transactions with platforms in Kyrgyzstan.",
+   "source": "cointelegraph.com",
+   "published": "12-17 10:51",
+   "id": 16,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "geopolitics",
+   "reason_fa": "EU sanctions on crypto payment networks; mostly expected, minor"
+  },
+  {
+   "title": "Kraken parent Payward tokenizes 88 Hong Kong-listed equities via xStocks, eyes South Korea next",
+   "summary": "xStocks plans to tokenize additional Hong Kong-listed equities before expanding to South Korea and other Asia-Pacific markets.",
+   "source": "theblock.co",
+   "published": "12-17 09:56",
+   "id": 18,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Tokenized equities expansion; incremental tokenization news"
+  },
+  {
+   "title": "Zcash activates quantum-resistant payments in latest network upgrade",
+   "summary": "Zcash holders can now move their funds to addresses secured by hash-based signatures as the network begins phasing out its older privacy pool.",
+   "source": "cointelegraph.com",
+   "published": "12-17 09:26",
+   "id": 20,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "Zcash upgrade activation; altcoin-specific, limited BTC impact"
+  },
+  {
+   "title": "Solana’s Anatoly Yakovenko says Q1 target for post-quantum finality ‘pretty easy’",
+   "summary": "However, achieving post-quantum chain liveness on Solana would take longer, as it requires a full upgrade of the underlying cryptography.",
+   "source": "theblock.co",
+   "published": "12-17 07:16",
+   "id": 22,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Solana post-quantum target; long timeline, altcoin-specific"
+  },
+  {
+   "title": "Nebraska sues Crypto.com and Underdog prediction markets over sports contracts",
+   "summary": "Nebraska sued OG.com, operated by Crypto.com, and Underdog, seeking injunctions to stop what the state calls illegal online sports betting.",
+   "source": "theblock.co",
+   "published": "12-17 05:09",
+   "id": 24,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "State lawsuit against prediction markets; limited direct BTC effect"
+  },
+  {
+   "title": "BTC holders are reducing their quantum exposure, AI research claims impractical way to break Bitcoin’s cryptography, and more",
+   "summary": "In today's newsletter, bitcoin's quantum-exposed supply falls by 919,000 BTC, per CryptoQuant; AI research claims a theoretical but impractical way to break Bitcoin's cryptography; and more.",
+   "source": "theblock.co",
+   "published": "12-17 04:35",
+   "id": 25,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Quantum-exposed supply falling; mixed, theoretical quantum attack claim"
+  },
+  {
+   "title": "Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade",
+   "summary": "&#9654;Bitcoin Magazine\n\nAlex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade\nGalaxy Digital head of firmwide research Alex Thorn says people will be shocked at how fast Bitcoin's post-quantum upgrade arrives.\nThi",
+   "source": "bitcoinmagazine.com",
+   "published": "12-16 21:30",
+   "id": 31,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Promotional upgrade commentary; speculative, no concrete new info"
+  },
+  {
+   "title": "Matt Cole: Bitcoin’s Upgrade a “Buy The News” Event",
+   "summary": "&#9654;Bitcoin Magazine\n\nMatt Cole: Bitcoin’s Upgrade a “Buy The News” Event\nStrive Chairman and CEO Matt Cole explains why Bitcoin's quantum-resistant upgrade will be a \"buy the news\" event rather than a sell-off.\nThis post Matt Cole: Bitc",
+   "source": "bitcoinmagazine.com",
+   "published": "12-16 20:10",
+   "id": 37,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Promotional commentary on upgrade; opinion only"
+  },
+  {
+   "title": "Willem Middelkoop Sees Bitcoin Bottom at $35K Before “Unbelievable Moves to the Upside”",
+   "summary": "&#9654;Bitcoin Magazine\n\nWillem Middelkoop Sees Bitcoin Bottom at $35K Before “Unbelievable Moves to the Upside”\nCommodity Discovery Fund founder Willem Middelkoop sees Bitcoin bottoming near $35,000 before a potential surge into hard asset",
+   "source": "bitcoinmagazine.com",
+   "published": "12-16 21:00",
+   "id": 33,
+   "sentiment": -1,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Analyst price-target opinion; speculative and promotional"
+  },
+  {
+   "title": "The soup aisle is getting a makeover thanks to America’s unyielding quest for protein",
+   "summary": "Major food brands are packing healthier ingredients into their soups as they try to turn the category into an all-weather option for protein-hungry consumers.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 13:43",
+   "id": 0,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Consumer food trend; no crypto relevance"
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph.com",
+   "published": "12-17 13:20",
+   "id": 3,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Generic daily roundup with no specific new information"
+  },
+  {
+   "title": "Why the E.U. just fined TikTok $2 billion for acting like a ‘slot machine’ — and ordered it to kill infinite scroll",
+   "summary": "The social media platform has been ordered to pay the largest fine given under the European Union’s Digital Services Act.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 13:06",
+   "id": 5,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "EU fine on TikTok; not crypto-related"
+  },
+  {
+   "title": "‘We were basically flying blind’ — Schwab customers bristle as popular Thinkorswim desktop platform hit with outage",
+   "summary": "Options traders who favor the platform said the outage made it difficult to manage their positions",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 12:17",
+   "id": 8,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Brokerage outage; no direct crypto impact"
+  },
+  {
+   "title": "My son will receive a $300,000 settlement from a lawsuit. How do we protect it from the IRS?",
+   "summary": "“He currently rents and has $30,000 in debt, which isn’t unusual for someone his age.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 12:15",
+   "id": 9,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance article; irrelevant to crypto"
+  },
+  {
+   "title": "Moderna’s stock soars as cancer vaccine developed with Merck shows ‘encouraging’ results in bladder cancer",
+   "summary": "The companies shared an update about the Phase 2 trial on Thursday morning",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 12:11",
+   "id": 11,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Biotech stock news; no crypto relevance"
+  },
+  {
+   "title": "Amazon’s CEO says AWS can become a $1 trillion business — if it can stomach a $220 billion bill first",
+   "summary": "Andy Jassy, chief executive of Amazon said AWS and the company’s retail business could both deliver annual revenue of $1 trillion in the next 10 to 20 years.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 11:26",
+   "id": 13,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AWS CEO commentary; no crypto relevance"
+  },
+  {
+   "title": "‘I can afford it’: My brother asked me for $2,000 to buy his children Christmas gifts. Do I say yes?",
+   "summary": "“My wife thinks I would be foolish to give him the money.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-17 10:15",
+   "id": 17,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance advice; no crypto relevance"
+  },
+  {
+   "title": "From Reading Lips to Guessing PINs: GPT-6.3 Astra Is Getting Creepy",
+   "summary": "Early experiments suggest OpenAI's newest model can infer information hidden from cameras, raising privacy concerns even as blind tests expose the limitations of its much hyped ability to read lips.",
+   "source": "decrypt.co",
+   "published": "12-16 22:15",
+   "id": 29,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AI privacy story; no direct crypto relevance"
+  },
+  {
+   "title": "Commodity markets split on 24/7 trading as crypto platforms gain ground",
+   "summary": "Industry participants warned of risks from round-the-clock oil futures trading, while crude oil contracts on Hyperliquid drew $4.15 billion in monthly volume.",
+   "source": "cointelegraph.com",
+   "published": "12-16 21:19",
+   "id": 32,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "derivatives",
+   "reason_fa": "Commodity 24/7 trading trend; little direct BTC effect"
+  },
+  {
+   "title": "Justice Department Emergency Alert System Hit in AI-Powered Cyberattack Wave",
+   "summary": "Bitcoin Magazine\n\nJustice Department Emergency Alert System Hit in AI-Powered Cyberattack Wave\nHackers using AI-powered tools targeted the Justice Department’s emergency alert system for employees as part of a wave of attacks on government",
+   "source": "bitcoinmagazine.com",
+   "published": "12-16 20:03",
+   "id": 38,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Government cyberattack; no direct crypto impact"
+  },
+  {
+   "title": "Anthropic Refuses to Share Full AI Safety Report With UK Lawmakers, Even in Confidence",
+   "summary": "The Claude developer offered a private briefing instead, citing commercial and safety risks, as lawmakers seek evidence of how quickly artificial intelligence is accelerating the development of its own successors.",
+   "source": "decrypt.co",
+   "published": "12-16 19:46",
+   "id": 39,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AI policy dispute; no direct crypto relevance"
+  }
+ ],
+ "news_features": {
+  "news_n": 40,
+  "news_n_important": 2,
+  "news_pos": 5,
+  "news_neg": 9,
+  "news_weighted": -11.0,
+  "news_weighted_fresh": -8.0,
+  "news_max_importance": 4.0,
+  "news_priced_in_share": 0.725,
+  "news_etf_flows_n": 1,
+  "news_etf_flows_score": -3.0,
+  "news_macro_fed_n": 3,
+  "news_macro_fed_score": -2.0,
+  "news_regulation_n": 5,
+  "news_regulation_score": 4.0,
+  "news_whales_onchain_n": 1,
+  "news_whales_onchain_score": 0.0,
+  "news_exchange_hack_n": 1,
+  "news_exchange_hack_score": -2.0,
+  "news_adoption_n": 3,
+  "news_adoption_score": 2.0,
+  "news_derivatives_n": 1,
+  "news_derivatives_score": 0.0,
+  "news_mining_n": 1,
+  "news_mining_score": 2.0,
+  "news_geopolitics_n": 1,
+  "news_geopolitics_score": 0.0,
+  "news_altcoins_n": 4,
+  "news_altcoins_score": 0.0,
+  "news_other_n": 19,
+  "news_other_score": -12.0
+ },
+ "llm_output": {
+  "bias": "neutral",
+  "confidence": "low",
+  "headline_fa": "BTC is range-bound near 45.5K below all daily EMAs, with a neutral bias and low confidence.",
+  "base_case": {
+   "low": 43675,
+   "high": 46188,
+   "probability_pct": 50,
+   "text_fa": "Chop between 43,675 support and 46,188 resistance is the most likely path."
+  },
+  "bull_case": {
+   "trigger": 46188,
+   "targets": [
+    46808,
+    48228
+   ],
+   "invalidation": 45300,
+   "probability_pct": 25,
+   "text_fa": "A hold above 46,188 could open a move into the 46,808-47,273 supply zone."
+  },
+  "bear_case": {
+   "trigger": 44796,
+   "targets": [
+    43869,
+    43675
+   ],
+   "invalidation": 45649,
+   "probability_pct": 25,
+   "text_fa": "Losing the London low at 44,796 could send price back to the Asia low and 43,675."
+  },
+  "open_playbook_fa": "Watch for a sweep of the London high (45,947) or low (44,796) at the open. The 08:30 NY Philly Fed (13:30 UTC) is already out, so expect residual volatility.",
+  "trade": {
+   "action": "short",
+   "entry_type": "limit",
+   "entry": 46808,
+   "stop": 47450,
+   "targets": [
+    45649,
+    44525
+   ],
+   "rr": [
+    1.81,
+    3.56
+   ],
+   "risk_pct": 1.37,
+   "rationale_fa": "Sell a rally into the untested 46,808-47,273 supply zone, with the stop above it and targets at resistance and the POC."
+  },
+  "key_levels": [
+   {
+    "price": 47273,
+    "type": "supply",
+    "note_fa": "Supply zone top"
+   },
+   {
+    "price": 46808,
+    "type": "supply",
+    "note_fa": "Supply zone bottom"
+   },
+   {
+    "price": 46188,
+    "type": "resistance",
+    "note_fa": "Double-touch resistance"
+   },
+   {
+    "price": 44796,
+    "type": "support",
+    "note_fa": "London low"
+   },
+   {
+    "price": 44525,
+    "type": "poc",
+    "note_fa": "30-day POC"
+   },
+   {
+    "price": 43675,
+    "type": "support",
+    "note_fa": "Swing support"
+   }
+  ],
+  "drivers_fa": [
+   "Price is below the 20/50/200 daily EMAs, a bearish trend backdrop.",
+   "Nasdaq futures are up 2.6% and DXY is down, while Fear & Greed is at 8.",
+   "Coinbase premium is negative and ECC-attack FUD headlines weigh on sentiment."
+  ],
+  "warnings_fa": [
+   "Directional edge is unproven; volatility is more predictable than direction.",
+   "Headline risk from ECC/quantum FUD; no major US data after 08:30 NY."
+  ]
+ },
+ "report_text": "<b>₿ 45,536</b> (+3.4%) | ⚪️ Neutral | Confidence low\n<i>BTC is range-bound near 45.5K below all daily EMAs, with a neutral bias and low confidence.</i>\n<code>NY open: Thu 17 Dec 14:30 London time</code>\n\n📊 <b>Base range (50%):</b> 43,675 – 46,188\n📈 <b>Above 46,188</b> → 46,808 / 48,228 <i>(invalidation 45,300)</i>\n📉 <b>Below 44,796</b> → 43,869 / 43,675 <i>(invalidation 45,649)</i>\nDaily σ 3.84% | 95% range: 39,859–51,213\n\n💼 <b>Trade idea: 🔴 SHORT</b> · limit order\nEntry <b>46,808</b> | Stop <b>47,450</b> (risk 1.37%)\nTargets: 45,649 (1.81R) / 44,525 (3.56R)\n<i>Sell a rally into the untested 46,808-47,273 supply zone, with the stop above it and targets at resistance and the POC.</i>\n⏱ valid until 16:00 NY (21:00 London time)\n\n🕗 <b>NY open:</b> Watch for a sweep of the London high (45,947) or low (44,796) at the open. The 08:30 NY Philly Fed (13:30 UTC) is already out, so expect residual volatility.\n\n🎯 <b>Levels:</b>\n47,273 · Supply zone top\n46,808 · Supply zone bottom\n46,188 · Double-touch resistance\n44,796 · London low\n44,525 · 30-day POC\n43,675 · Swing support\n\n⚠️ Directional edge is unproven; volatility is more predictable than direction.\n⚠️ Headline risk from ECC/quantum FUD; no major US data after 08:30 NY.\n📒 Track record (11d): range 9% | bias 36% | 2 trades: win 50%, avg R +0.74\n<i>Probabilistic analysis, not financial advice.</i>"
+}
