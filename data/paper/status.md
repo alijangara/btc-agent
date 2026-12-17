@@ -1,6 +1,6 @@
 # Paper account (v3 strategy, demo only)
 
-Updated 2026-12-17 12:55 UTC. Go-live 2026-12-16 14:00 UTC.
+Updated 2026-12-17 14:00 UTC. Go-live 2026-12-16 14:00 UTC.
 
 - Equity (realised): £1,000.00  | with open trades: £1,000.00
 - Closed trades: 0 (wins 0), open: 0
