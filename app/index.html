@@ -75,6 +75,9 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 .lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px;direction:ltr}
 .hrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr);gap:8px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px;width:100%;text-align:start}
 .hrow .sym{font-size:15px}
+.seg{display:flex;gap:6px;background:var(--card);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;min-height:40px;border-radius:9px;color:var(--mute);font-size:14px}
+.seg button.on{background:var(--line);color:var(--ink);font-weight:600}
 </style>
 <main>
   <div id="msg"></div>
@@ -120,7 +123,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "
 const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago"; };
 const when = iso => iso ? new Date(iso).toLocaleString("en-GB", {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London"}) : "—";
 const EXIT = {stop: "Stop", trail: "Trailing stop", "be+0.3": "Stop at +0.3R", target: "Target", "delisted close": "Delisted"};
-let D = null, prices = {}, tab = "open", cur = null, tf = "1h", chart = null, series = null, timer = null;
+let pseg = "w", D = null, prices = {}, tab = "open", cur = null, tf = "1h", chart = null, series = null, timer = null;
 
 async function getJSON(urls) {
   let last;
@@ -182,13 +185,20 @@ function renderOpen() {
   }).join("") : `<div class="empty">No open trades right now.<br>The agent scans the market every hour.</div>`;
 }
 function renderPend() {
-  const pe = D.pending || [];
-  $("pend").innerHTML = pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. They can still be cancelled at entry by the trend or room filters.</p>` + pe.map((p, i) =>
+  const pe = D.pending || [], cc = D.cancelled || [];
+  const seg = `<div class="seg"><button data-seg="w" class="${pseg === "w" ? "on" : ""}">Waiting <span class="num">${pe.length}</span></button><button data-seg="c" class="${pseg === "c" ? "on" : ""}">Cancelled <span class="num">${cc.length}</span></button></div>`;
+  if (pseg === "c") {
+    $("pend").innerHTML = seg + (cc.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Price came back to the entry, but a filter said no, so no trade was opened.</p>` +
+      cc.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
+      <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("") : `<div class="empty">No cancelled orders.</div>`);
+    return;
+  }
+  $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. They can still be cancelled at entry by the trend or room filters.</p>` + pe.map((p, i) =>
     `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
       <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target</span><b class="num">${px(p.T)}</b></div></div>
       <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div></button>`).join("")
-    : `<div class="empty">No pending orders.</div>`;
-  const c = D.cancelled || [];
+    : `<div class="empty">No pending orders.</div>`);
+  const c = [];
   if (c.length) $("pend").innerHTML += `<h3 style="font-size:15px;margin:22px 4px 6px">Cancelled at entry <span class="mute" style="font-weight:400">(price came back, but a filter said no)</span></h3>` +
     c.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
       <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("");
@@ -196,7 +206,7 @@ function renderPend() {
 function why(s) {
   s = String(s || "");
   if (s.startsWith("no room")) return "Not enough room to target (1.5R rule)";
-  if (s.startsWith("against trend")) return "Against the 1h trend";
+  if (s.startsWith("against")) return "Against the 1h trend";
   if (s.startsWith("not in universe")) return "Coin not in this month's list";
   if (s.includes("retired")) return "Line retired";
   if (s.startsWith("weekend")) return "Weekend: no new trades";
@@ -271,7 +281,8 @@ function snap(iso) { const s = {"5m": 300, "1h": 3600, "4h": 14400, "1d": 86400}
 /* ---------- events ---------- */
 document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t;
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); for (const s of ["open", "pend", "hist"]) $(s).hidden = s !== tab; });
-document.querySelector("main").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) openChart(b.dataset.k); });
+document.querySelector("main").addEventListener("click", e => { const sg = e.target.closest("[data-seg]"); if (sg) { pseg = sg.dataset.seg; renderPend(); return; }
+  const b = e.target.closest("[data-k]"); if (b) openChart(b.dataset.k); });
 document.querySelector(".tf").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tf = b.dataset.tf;
   document.querySelectorAll(".tf button").forEach(x => x.classList.toggle("on", x === b)); if (chart) { chart.remove(); chart = null; } draw(); });
 $("close").addEventListener("click", () => history.back());
