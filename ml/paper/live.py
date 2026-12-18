@@ -287,21 +287,27 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             pos.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_src", "fill_t",
                                                    "partial_t", "risk_gbp", "last_px")}
                        | {"greens": list(lx.get("greens", []) or []), "reds": list(lx.get("reds", []) or [])})
-    pend = []
+    pend, early = [], []
     if len(r) and "status" in r:
         for _, x in r[r.status == "no return yet"].iterrows():
-            pend.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_src",
-                                                   "break_t", "conf_t", "last_px")}
-                        | {"greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or []),
-                           "risk_gbp": risk_now})
+            Tc = x.get("T_conf")
+            Tc = None if Tc is None or (isinstance(Tc, float) and np.isnan(Tc)) else float(Tc)
+            d = {k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "break_t", "conf_t", "last_px")} \
+                | {"T": Tc, "T_src": _j(x.get("T_src_conf")), "T_line": _j(x.get("T_line_conf")), "T_est": True,
+                   "greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or []), "risk_gbp": risk_now}
+            if Tc is not None and x["dir"] * (Tc - x["E"]) < EN.MIN_ROOM * abs(x["E"] - x["S"]):
+                early.append(d | {"status": "no room: next line too close", "when": _j(x.get("conf_t"))})
+            else:
+                pend.append(d)
     canc = []
     if len(r) and "status" in r:
         c = r[~r.status.isin(DONE + ("open", "no return yet"))].copy()
         c["when"] = pd.to_datetime(c.get("fill_t"), utc=True).fillna(pd.to_datetime(c.break_t, utc=True))
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
-            canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "break_t", "conf_t",
+            canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}
                         | {"greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or [])})
+    canc = sorted(early + canc, key=lambda c: c.get("when") or "", reverse=True)[:100]
     hist = []
     if len(closed):
         for _, x in closed.sort_values("exit_t", ascending=False).head(300).iterrows():

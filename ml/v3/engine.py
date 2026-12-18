@@ -111,6 +111,10 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
             fi = first_fill(mlo, mhi, start, s, lim, stop_at)
             if fi is None:
                 rec["status"] = "cancelled: line retired" if stop_at is not None and stop_at < len(mlo) else "no return yet"
+                # information only (paper app): target as it stands at confirmation; the trade decision is still
+                # taken at the fill with the target of that hour, exactly as before
+                Tc, srcc, qc, _ = target(s, E, conf, line)
+                rec.update(T_conf=Tc, T_src_conf=srcc, T_line_conf=qc)
                 recs.append(rec)
                 break
             ft = midx[fi]
