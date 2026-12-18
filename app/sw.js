@@ -1,5 +1,5 @@
 // App shell cache. Pages are network-first so app updates arrive on the next open; data is never cached here.
-const C = "agent-app-v7";
+const C = "agent-app-v8";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
   "https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });

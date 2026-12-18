@@ -132,9 +132,10 @@ async function getJSON(urls) {
 }
 async function bin(path) { return getJSON(BIN.map(b => b + path)); }
 
+const clean = o => { if (Array.isArray(o)) return o.map(clean); if (o && typeof o === "object") { for (const k in o) o[k] = clean(o[k]); return o; } return o === "NaT" || o === "NaN" ? null : o; };
 async function loadData() {
   D = await getJSON([`https://raw.githubusercontent.com/${REPO}/main/${FILE}?t=${Date.now()}`,
-    `https://api.github.com/repos/${REPO}/contents/${FILE}?ref=main`].map((u, i) => u)).then(j => j.content ? JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ""))))) : j);
+    `https://api.github.com/repos/${REPO}/contents/${FILE}?ref=main`].map((u, i) => u)).then(j => clean(j.content ? JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, ""))))) : j));
 }
 async function loadPrices() {
   const syms = [...new Set([...(D?.positions || []), ...(D?.pending || [])].map(p => p.base_sym))];

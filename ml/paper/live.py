@@ -271,8 +271,13 @@ def send(text, photo=None):
 
 
 def _j(v):
-    if v is None or (isinstance(v, float) and np.isnan(v)):
+    if v is None or v is pd.NaT or (isinstance(v, float) and np.isnan(v)):
         return None
+    try:
+        if pd.isna(v):
+            return None
+    except (TypeError, ValueError):
+        pass
     if isinstance(v, (pd.Timestamp,)):
         return v.isoformat()
     if isinstance(v, (np.integer,)):
