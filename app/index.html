@@ -188,6 +188,19 @@ function renderPend() {
       <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target</span><b class="num">${px(p.T)}</b></div></div>
       <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div></button>`).join("")
     : `<div class="empty">No pending orders.</div>`;
+  const c = D.cancelled || [];
+  if (c.length) $("pend").innerHTML += `<h3 style="font-size:15px;margin:22px 4px 6px">Cancelled at entry <span class="mute" style="font-weight:400">(price came back, but a filter said no)</span></h3>` +
+    c.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
+      <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("");
+}
+function why(s) {
+  s = String(s || "");
+  if (s.startsWith("no room")) return "Not enough room to target (1.5R rule)";
+  if (s.startsWith("against trend")) return "Against the 1h trend";
+  if (s.startsWith("not in universe")) return "Coin not in this month's list";
+  if (s.includes("retired")) return "Line retired";
+  if (s.startsWith("weekend")) return "Weekend: no new trades";
+  return s;
 }
 function renderHist() {
   const h = D.history || [];
@@ -205,13 +218,14 @@ async function refresh(full = true) {
 }
 
 /* ---------- chart ---------- */
-function pick(k) { const i = +k.slice(1); return k[0] === "o" ? D.positions[i] : k[0] === "p" ? D.pending[i] : D.history[i]; }
+function pick(k) { const i = +k.slice(1); return k[0] === "o" ? D.positions[i] : k[0] === "p" ? D.pending[i] : k[0] === "c" ? D.cancelled[i] : D.history[i]; }
 function head() {
   const p = cur; $("cSym").textContent = p.base_sym; $("cSide").textContent = p.dir === 1 ? "Long" : "Short"; $("cSide").className = "side " + (p.dir === 1 ? "l" : "s");
   const isOpen = (D.positions || []).some(x => x.key === p.key), isHist = p.r1 != null;
   $("cPx").textContent = "Price: " + px(lastPx(p));
   if (isHist) { $("cPnl").textContent = sgn(p.r1) + "R"; $("cPnl").className = "pnl num " + (p.r1 >= 0 ? "up" : "dn"); }
   else if (isOpen) { const r = rNow(p); $("cPnl").textContent = sgn(r) + "R"; $("cPnl").className = "pnl num " + (r >= 0 ? "up" : "dn"); }
+  else if (p.status && p.status !== "no return yet" && !isHist) { $("cPnl").textContent = "Cancelled"; $("cPnl").className = "pnl mute"; }
   else { $("cPnl").textContent = "Pending"; $("cPnl").className = "pnl mute"; }
   const R = Math.abs(p.E - p.S);
   $("cInfo").innerHTML = [["Entry", px(p.E)], ["Stop", px(p.S)], ["Target", px(p.T)], ["Risk", p.risk_gbp ? "£" + fa(p.risk_gbp) : "—"]]

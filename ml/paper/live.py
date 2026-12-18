@@ -294,6 +294,13 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
                                                    "break_t", "conf_t", "last_px")}
                         | {"greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or []),
                            "risk_gbp": risk_now})
+    canc = []
+    if len(r) and "status" in r:
+        c = r[~r.status.isin(DONE + ("open", "no return yet"))].copy()
+        c["when"] = pd.to_datetime(c.get("fill_t"), utc=True).fillna(pd.to_datetime(c.break_t, utc=True))
+        for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
+            canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "E", "S", "T", "break_t", "conf_t",
+                                                   "status", "when")})
     hist = []
     if len(closed):
         for _, x in closed.sort_values("exit_t", ascending=False).head(300).iterrows():
@@ -304,7 +311,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "start_gbp": START_GBP, "risk": RISK,
             "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
             "avg_r": _j(float(closed.r1.mean())) if len(closed) else None, "symbols": nsyms, "errors": errs[:20],
-            "positions": pos, "pending": pend, "history": hist,
+            "positions": pos, "pending": pend, "cancelled": canc, "history": hist,
             "equity_series": eqs[["t", "equity_realised", "equity_with_open"]].to_dict("records") if len(eqs) else []}
     (OUT / "app_data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str))
 
