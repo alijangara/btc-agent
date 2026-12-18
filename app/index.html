@@ -43,7 +43,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 .err{background:#3a1d1d;color:#fecaca;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
 </style>
 <header>
-  <div class="top"><h1>Demo account · v3 strategy</h1>
+  <div class="top"><h1 id="ttl">Demo account · v3 strategy</h1>
     <button id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
   </div>
   <div class="bal num" id="bal">—</div>
@@ -154,6 +154,7 @@ function renderTop() {
   $("bal").textContent = gbp(D.equity);
   const L = D.equity + unreal; $("live").textContent = gbp(L); $("live").className = "num " + (unreal >= 0 ? "up" : "dn");
   $("upd").textContent = "Last agent scan: " + ago(D.updated);
+  const f = D.filters; if (f) $("ttl").textContent = "Demo account · v3" + (!f.trend_1h && !f.room_1p5R ? " · filters off" : !f.trend_1h ? " · trend filter off" : !f.room_1p5R ? " · room filter off" : "");
   $("sOpen").textContent = pos.length; $("sClosed").textContent = `${D.closed} (${D.wins})`;
   $("sAvg").textContent = D.avg_r == null ? "—" : sgn(D.avg_r);
   $("cOpen").textContent = pos.length; $("cPend").textContent = (D.pending || []).length; $("cHist").textContent = (D.history || []).length;
@@ -193,9 +194,9 @@ function renderPend() {
       <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("") : `<div class="empty">No cancelled orders.</div>`);
     return;
   }
-  $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. They can still be cancelled at entry by the trend or room filters.</p>` + pe.map((p, i) =>
+  $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. ${D.filters && !D.filters.trend_1h && !D.filters.room_1p5R ? "With the filters off, each one opens a trade when price returns." : "They can still be cancelled at entry by the trend or room filters."}</p>` + pe.map((p, i) =>
     `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
-      <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.T_est ? " (est.)" : ""}</span><b class="num">${p.T == null ? "open" : px(p.T)}</b></div></div>
+      <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.T_est ? " (est.)" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
       <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div></button>`).join("")
     : `<div class="empty">No pending orders.</div>`);
   const c = [];

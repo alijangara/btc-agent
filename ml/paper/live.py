@@ -23,6 +23,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+# Filters of the paper account (user, 2026-12-18): 1h trend filter and 1.5R room filter switched OFF.
+# The code of both stays in ml/v3/engine.py; set these to "1" to switch them back on.
+os.environ["USE_TREND"] = os.environ.get("PAPER_USE_TREND", "0")
+os.environ["USE_ROOM"] = os.environ.get("PAPER_USE_ROOM", "0")
+FILTERS_OFF_AT = pd.Timestamp("2026-12-18T20:30:00Z")  # trades re-activated from before this time are not re-announced one by one
+
 from ml.v3 import data as D
 
 D.DATA_END = pd.Timestamp("2100-01-01", tz="UTC")  # live: no data cut
@@ -295,7 +301,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             d = {k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "break_t", "conf_t", "last_px")} \
                 | {"T": Tc, "T_src": _j(x.get("T_src_conf")), "T_line": _j(x.get("T_line_conf")), "T_est": True,
                    "greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or []), "risk_gbp": risk_now}
-            if Tc is not None and x["dir"] * (Tc - x["E"]) < EN.MIN_ROOM * abs(x["E"] - x["S"]):
+            if EN.USE_ROOM and Tc is not None and x["dir"] * (Tc - x["E"]) < EN.MIN_ROOM * abs(x["E"] - x["S"]):
                 early.append(d | {"status": "no room: next line too close", "when": _j(x.get("conf_t"))})
             else:
                 pend.append(d)
@@ -316,6 +322,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     ef = OUT / "equity.csv"
     eqs = pd.read_csv(ef, dtype={"t": str}).tail(24 * 60) if ef.exists() else pd.DataFrame()
     data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "start_gbp": START_GBP, "risk": RISK,
+            "filters": {"trend_1h": EN.USE_TREND, "room_1p5R": EN.USE_ROOM},
             "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
             "avg_r": _j(float(closed.r1.mean())) if len(closed) else None, "symbols": nsyms, "errors": errs[:20],
             "positions": pos, "pending": pend, "cancelled": canc, "history": hist,
@@ -372,9 +379,15 @@ def main():
             trades = account(f)
     # ---- notifications
     ev = state["events"]
+    revived = []
     if len(trades):
         for _, x in trades.sort_values("fill_t").iterrows():
             k, e = x.key, ev.setdefault(x.key, [])
+            if x.fill_t < FILTERS_OFF_AT and "fill" not in e:
+                # taken only because the filters are now off: record silently, one summary message below
+                e += ["fill"] + (["partial"] if not pd.isna(x.half_i) else []) + (["exit"] if x.status in DONE else [])
+                revived.append(x)
+                continue
             side = "خرید" if x.dir == 1 else "فروش"
             if "fill" not in e:
                 send(f"🟢 معامله دمو باز شد: {x.base_sym} {side}\nورود {x.E:.6g} | استاپ {x.S:.6g} | هدف "
@@ -388,6 +401,12 @@ def main():
                 send(f"🔴 معامله دمو بسته شد: {x.base_sym} {side}\nخروج: {NAME.get(x.status, x.status)}\n"
                      f"نتیجه {x.r1:+.2f}R  =  £{x.pnl_gbp:+.2f}")
                 e.append("exit")
+    if revived:
+        rv = pd.DataFrame(revived)
+        cl = rv[rv.status.isin(DONE)]
+        send(f"⚙️ فیلترهای روند یک‌ساعته و فضای ۱٫۵R خاموش شدند.\n{len(rv)} معامله‌ای که به‌خاطر این فیلترها لغو شده بودند "
+             f"از زمان خودشان فعال شدند: {len(rv) - len(cl)} باز، {len(cl)} بسته‌شده "
+             f"({(cl.r1.sum() if len(cl) else 0):+.2f}R، £{(cl.pnl_gbp.sum() if len(cl) else 0):+.2f}).\nجزئیات در اپ.")
     # ---- equity / status
     closed = trades[trades.status.isin(DONE)] if len(trades) else pd.DataFrame()
     realised = float(closed.pnl_gbp.sum()) if len(closed) else 0.0
@@ -405,7 +424,7 @@ def main():
         trades[[c for c in keep if c in trades]].to_csv(OUT / "trades.csv", index=False)
     wins = int((closed.r1 > 0).sum()) if len(closed) else 0
     write_app_data(now, r, trades, closed, opn, eq, unreal, wins, len(syms), errs)
-    status = (f"# Paper account (v3 strategy, demo only)\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n"
+    status = (f"# Paper account (v3 strategy, demo only)\n\nFilters: 1h trend {'on' if EN.USE_TREND else 'OFF'}, 1.5R room {'on' if EN.USE_ROOM else 'OFF'}.\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n"
               f"- Equity (realised): £{eq:,.2f}  | with open trades: £{eq + unreal:,.2f}\n"
               f"- Closed trades: {len(closed)} (wins {wins}), open: {len(opn)}\n"
               f"- Average R per closed trade: {closed.r1.mean() if len(closed) else float('nan'):+.3f}\n"

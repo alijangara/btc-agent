@@ -4,6 +4,7 @@ mode="v2": v2 fills (first touch), static same-zone red targets, lines usable fr
 mode="pit": trade-through entry fill, lines known at the fill, universe gate, retirement, signal start.
 Stop fills from 1-minute bars, funding and cost variants are applied afterwards (ml.v3.post).
 """
+import os
 import numpy as np
 import pandas as pd
 
@@ -13,6 +14,9 @@ from .lines import zone_containing
 
 BAND_K, CONF_ATR, TREND_LB, MIN_ROOM = 8.0, 1.0, 24, 1.5
 THRU = 0.0002
+# Filter switches (paper agent can turn them off; backtests keep both on). Off = the check is skipped, code kept.
+USE_TREND = os.environ.get("USE_TREND", "1") != "0"
+USE_ROOM = os.environ.get("USE_ROOM", "1") != "0"
 
 
 def prep(h, m5):
@@ -130,11 +134,15 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 rec["room_R"] = s * (T - E) / R_
             if pit and in_universe is not None and not in_universe(ft):
                 rec["status"] = "not in universe"
-            elif tr != s:
+            elif USE_TREND and tr != s:
                 rec["status"] = "against 1h trend"
-            elif T is not None and s * (T - E) < MIN_ROOM * R_:
+            elif USE_ROOM and T is not None and s * (T - E) < MIN_ROOM * R_:
                 rec["status"] = "no room (<1R)"
             else:
+                if not USE_ROOM and T is not None and s * (T - E) <= 0:
+                    # room check off and the target sits at/behind the entry: no usable target, trail-only management
+                    T = None
+                    rec.update(T=None, T_src="none (target behind entry)")
                 r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set())
                 rec.update(r=r, status=st, exit_t=midx[ie], fill_i=int(fi), exit_i=int(ie), half_i=ev["half_i"],
                            exit_px=ev.get("exit_px"))
