@@ -203,7 +203,7 @@ def work(args):
                     x["chart"] = str(p)
                 except Exception:
                     traceback.print_exc()
-            if x.get("status") in ("open", "no return yet"):
+            if x.get("status") not in DONE:  # open, pending and cancelled: lines for the app's chart
                 last_k, px = len(h) - 1, live_px
                 j = dpos[-1]
                 x["greens"] = [float(g) for g in (sets[j] if j >= 0 else ())]
@@ -299,8 +299,9 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
         c = r[~r.status.isin(DONE + ("open", "no return yet"))].copy()
         c["when"] = pd.to_datetime(c.get("fill_t"), utc=True).fillna(pd.to_datetime(c.break_t, utc=True))
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
-            canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "E", "S", "T", "break_t", "conf_t",
-                                                   "status", "when")})
+            canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "break_t", "conf_t",
+                                                   "status", "when", "last_px")}
+                        | {"greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or [])})
     hist = []
     if len(closed):
         for _, x in closed.sort_values("exit_t", ascending=False).head(300).iterrows():

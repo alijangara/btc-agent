@@ -239,7 +239,8 @@ function head() {
   else { $("cPnl").textContent = "Pending"; $("cPnl").className = "pnl mute"; }
   const R = Math.abs(p.E - p.S);
   $("cInfo").innerHTML = [["Entry", px(p.E)], ["Stop", px(p.S)], ["Target", px(p.T)], ["Risk", p.risk_gbp ? "£" + fa(p.risk_gbp) : "—"]]
-    .map(([a, b]) => `<div><span>${a}</span><b class="num">${b}</b></div>`).join("");
+    .map(([a, b]) => `<div><span>${a}</span><b class="num">${b}</b></div>`).join("") +
+    (p.status && p.status !== "no return yet" && !isHist && !isOpen ? `<div style="grid-column:1/-1;color:var(--warn);font-size:13px">Cancelled: ${esc(why(p.status))}${String(p.status).startsWith("no room") ? " — the next line is too close to the entry, so the target is not far enough beyond it." : ""}</div>` : "");
 }
 async function openChart(k) {
   cur = pick(k); if (!cur) return; $("sheet").hidden = false; history.pushState({c: 1}, ""); head(); await draw();
