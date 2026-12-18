@@ -1,8 +1,10 @@
 # Paper account (v3 strategy, demo only)
 
-Updated 2026-12-18 20:27 UTC. Go-live 2026-12-16 14:00 UTC.
+Filters: 1h trend OFF, 1.5R room OFF.
 
-- Equity (realised): £1,000.00  | with open trades: £1,000.00
-- Closed trades: 0 (wins 0), open: 0
-- Average R per closed trade: +nan
+Updated 2026-12-18 20:36 UTC. Go-live 2026-12-16 14:00 UTC.
+
+- Equity (realised): £991.17  | with open trades: £1,082.22
+- Closed trades: 13 (wins 8), open: 23
+- Average R per closed trade: -0.068
 - Symbols scanned: 187, errors: 0 []
