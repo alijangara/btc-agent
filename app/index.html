@@ -213,6 +213,7 @@ function why(s) {
   if (s.startsWith("not in universe")) return "Coin not in this month's list";
   if (s.includes("retired")) return "Line retired";
   if (s.startsWith("weekend")) return "Weekend: no new trades";
+  if (s.startsWith("holiday")) return "Holiday: no new trades";
   return s;
 }
 function renderHist() {

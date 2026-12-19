@@ -42,6 +42,9 @@ GO_LIVE = pd.Timestamp(os.environ.get("PAPER_GO_LIVE", "2026-12-16T14:00:00Z")) 
 M5_FROM = GO_LIVE - pd.Timedelta(days=30)
 RN.SIG_START = GO_LIVE - pd.Timedelta("1h")  # breakout candle closing at or after GO_LIVE
 START_GBP, RISK = 1000.0, 0.01
+# Holidays with no new entries, like weekends (user, 2026-12-19): UK bank holidays over Christmas / New Year
+# (26 Dec 2026 is a Saturday, so its substitute day is Monday 28 Dec). Open trades keep being managed.
+NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper"))
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
@@ -212,6 +215,8 @@ def work(args):
                 x["partial_t"] = m5.index[int(x["half_i"])]
             if x.get("fill_t") is not None and pd.Timestamp(x["fill_t"]).day_of_week >= 5:
                 x["status"] = "weekend: not taken"
+            elif x.get("fill_t") is not None and pd.Timestamp(x["fill_t"]).strftime("%Y-%m-%d") in NO_TRADE_DAYS:
+                x["status"] = "holiday: not taken"
             x["key"] = key_of(x)
             if x.get("status") in ("stop", "trail", "be+0.3"):
                 level = x["S"] if (x["status"] == "stop" and x.get("half_i") is None) else x.get("exit_px")
