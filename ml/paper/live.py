@@ -14,6 +14,8 @@ Outputs (committed): data/paper/{state.json, trades.csv, equity.csv, universe_YY
 """
 import argparse
 import json
+import pickle
+import subprocess
 import os
 import time
 import traceback
@@ -171,19 +173,35 @@ def key_of(x):
 def work(args):
     sym, months, sy, known_fills = args
     try:
-        m5_all, h = update_cache(sym, sy)
-        if len(h) < 24 * 60:
+        m5, hc = update_cache(sym, sy)  # all complete 5m bars; complete hours
+        if len(hc) < 24 * 60:
             return sym, [], None
-        # the engine sees complete hours only (as in the backtest); the latest 5m price is used for display
-        m5 = m5_all[m5_all.index < h.index[-1] + pd.Timedelta("1h")]
-        live_px = float(m5_all.close.values[-1])
-        d = h.resample("1D").agg(AGG).dropna()
-        if len(d) and d.index[-1] + pd.Timedelta("1D") > h.index[-1] + pd.Timedelta("1h"):
+        live_px = float(m5.close.values[-1])
+        # Lines, breakouts and confirmations use complete hours only (as in the backtest). The still-open hour is
+        # appended from its complete 5m bars so that fills, partial closes and exits are seen within 5 minutes.
+        op = m5[m5.index >= hc.index[-1] + pd.Timedelta("1h")]
+        h = pd.concat([hc, op.resample("1h").agg(AGG).dropna()]) if len(op) else hc
+        d = hc.resample("1D").agg(AGG).dropna()
+        if len(d) and d.index[-1] + pd.Timedelta("1D") > hc.index[-1] + pd.Timedelta("1h"):
             d = d.iloc[:-1]
         tick = RN.tick_of(sym, sy, m5)
         pre = EN.prep(h, m5)
         uni = {(m, sym) for m in months}
-        recs, sets, hist, reds, dpos = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre)
+        lf, lkey = CACHE / f"{sym}_lines.pkl", str(hc.index[-1])
+        lc = None
+        if lf.exists():
+            try:
+                with open(lf, "rb") as fh:
+                    c = pickle.load(fh)
+                lc = c["v"] if c.get("key") == lkey else None
+            except Exception:
+                lc = None
+        recs, sets, hist, reds, dpos = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre,
+                                                      n_complete=len(hc), lines_cache=lc)
+        if lc is None:
+            CACHE.mkdir(parents=True, exist_ok=True)
+            with open(lf, "wb") as fh:
+                pickle.dump({"key": lkey, "v": (sets, hist, reds)}, fh)
         out = []
         for x in recs:
             x["base_sym"], x["tick"] = sym, tick
@@ -335,14 +353,53 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     (OUT / "app_data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str))
 
 
+def commit():
+    """Save the account files to the repository (inside a looping job, after every check)."""
+    try:
+        subprocess.run(["git", "add", "-A", str(OUT)], check=False)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+            return
+        subprocess.run(["git", "commit", "-q", "-m", "paper: update"], check=False)
+        for _ in range(5):
+            if subprocess.run(["git", "pull", "-q", "--rebase"]).returncode == 0 and \
+                    subprocess.run(["git", "push", "-q"]).returncode == 0:
+                return
+            time.sleep(5)
+    except Exception as e:
+        print("commit failed", e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--telegram", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--syms", default="")
+    ap.add_argument("--loop-minutes", type=float, default=0, help="keep checking until this many minutes have passed")
+    ap.add_argument("--every", type=float, default=5, help="minutes between checks when looping")
     a = ap.parse_args()
     if not a.telegram:
         os.environ.pop("TELEGRAM_CHAT_ID", None)
+    t_end = time.time() + 60 * a.loop_minutes
+    while True:
+        t0 = time.time()
+        try:
+            cycle(a)
+        except Exception:
+            traceback.print_exc()
+        if a.loop_minutes <= 0:
+            return
+        if os.environ.get("PAPER_COMMIT") == "1":
+            commit()
+        # next check at the next 5-minute mark (+40 s so the 5m candle is published), if time is left
+        nxt = (int(time.time() // (60 * a.every)) + 1) * 60 * a.every + 40
+        if nxt + 6 * 60 > t_end:
+            print(f"loop done after {(time.time() - t_end) / 60 + a.loop_minutes:.0f} min")
+            return
+        print(f"check took {time.time() - t0:.0f}s; next at {pd.Timestamp(nxt, unit='s', tz='UTC'):%H:%M:%S}")
+        time.sleep(max(0, nxt - time.time()))
+
+
+def cycle(a):
     now = pd.Timestamp.now(tz="UTC")
     OUT.mkdir(parents=True, exist_ok=True)
     sf = OUT / "state.json"

@@ -2,7 +2,7 @@ name: Paper trading (v3, demo only)
 
 on:
   schedule:
-    - cron: "7 * * * *"      # every hour: run the v3 strategy on a GBP 1,000 paper account (no real orders)
+    - cron: "7 * * * *"      # hourly start; each run checks every 5 minutes for ~5.5 h, a queued run takes over after it
   workflow_dispatch:
     inputs:
       dry_go_live:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,8 +32,13 @@ jobs:
           path: /tmp/paper_cache
           key: paper-${{ github.run_id }}
           restore-keys: paper-
+      - name: Git identity
+        run: |
+          git config user.name "btc-agent"
+          git config user.email "btc-agent@users.noreply.github.com"
       - name: Run
         env:
+          PAPER_COMMIT: "1"
           GH_TOKEN: ${{ github.token }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -43,7 +48,7 @@ jobs:
             PAPER_GO_LIVE="${{ inputs.dry_go_live }}" PAPER_OUT=/tmp/dry python -m ml.paper.live --workers 4
             cat /tmp/dry/status.md; head -40 /tmp/dry/trades.csv || true
           else
-            python -m ml.paper.live --telegram --workers 4
+            python -m ml.paper.live --telegram --workers 4 --loop-minutes 330 --every 5
           fi
       - name: Save
         if: always() && inputs.dry_go_live == ''

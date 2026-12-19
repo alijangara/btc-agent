@@ -41,13 +41,16 @@ def first_fill(lo, hi, start, s, lim, stop_at=None):
 
 
 def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=None, tick=0.0, green_known=None,
-        pre=None):
+        pre=None, sig_end_bar=None):
+    """sig_end_bar (live use): last complete hour. Breakouts and confirmations are only read up to it, so a still-open
+    hour can never create or confirm a signal; fills and exits still use every complete 5-minute bar."""
     pre = pre or prep(h, m5)
     a1h, b5, h1t = pre["a1h"], pre["b5"], pre["h1t"]
     C, H, L = h.close.values, h.high.values, h.low.values
     hidx, midx = h.index, m5.index
     mlo, mhi = m5.low.values, m5.high.values
     end = len(h) - 1
+    send = end if sig_end_bar is None else min(end, sig_end_bar)
     pit = mode == "pit"
     recs = []
 
@@ -75,7 +78,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
         p = line["p"]
         k0 = line["act"] + (1 if pit else 0)
         k0 = max(k0, sig_start_bar)
-        kend = end if line["ret"] is None else min(end, line["ret"] - 1)
+        kend = send if line["ret"] is None else min(send, line["ret"] - 1)
         if k0 > kend:
             continue
         side = np.where(C > p + b5, 1, np.where(C < p - b5, -1, 0))
@@ -93,7 +96,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
             b = b5[k]
             edge = p + s * b
             conf = None
-            for j in range(k + 1, end + 1):
+            for j in range(k + 1, send + 1):
                 if (L[j] <= edge) if s == 1 else (H[j] >= edge):
                     break
                 if s * ((H[j] if s == 1 else L[j]) - edge) >= CONF_ATR * a1h[k]:
