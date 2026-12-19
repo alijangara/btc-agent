@@ -52,9 +52,4 @@ jobs:
           fi
       - name: Save
         if: always() && inputs.dry_go_live == ''
-        run: |
-          git config user.name "btc-agent"
-          git config user.email "btc-agent@users.noreply.github.com"
-          git add -A data/paper || true
-          git diff --cached --quiet || git commit -m "paper: hourly update"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
+        run: python -c "from ml.paper.live import commit; commit()"

@@ -353,20 +353,41 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     (OUT / "app_data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str))
 
 
+def _git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True)
+
+
+def sync():
+    """Bring the account files up to date with the repository (start of a looping job)."""
+    if _git("fetch", "-q", "origin", "main").returncode == 0:
+        _git("rebase", "--abort")
+        _git("reset", "-q", "--hard", "origin/main")
+
+
 def commit():
-    """Save the account files to the repository (inside a looping job, after every check)."""
-    try:
-        subprocess.run(["git", "add", "-A", str(OUT)], check=False)
-        if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
-            return
-        subprocess.run(["git", "commit", "-q", "-m", "paper: update"], check=False)
-        for _ in range(5):
-            if subprocess.run(["git", "pull", "-q", "--rebase"]).returncode == 0 and \
-                    subprocess.run(["git", "push", "-q"]).returncode == 0:
-                return
-            time.sleep(5)
-    except Exception as e:
-        print("commit failed", e)
+    """Save the account files. This job is the only writer of data/paper, so its files always win: back them up,
+    move to the newest remote commit, put them back, commit and push (no merges, so no conflicts)."""
+    files = {f: f.read_bytes() for f in OUT.glob("*") if f.is_file()}
+    for _ in range(6):
+        try:
+            _git("rebase", "--abort")
+            _git("merge", "--abort")
+            if _git("fetch", "-q", "origin", "main").returncode != 0:
+                raise RuntimeError("fetch failed")
+            _git("reset", "-q", "--hard", "origin/main")
+            for f, b in files.items():
+                f.write_bytes(b)
+            _git("add", "-A", str(OUT))
+            if _git("diff", "--cached", "--quiet").returncode == 0:
+                return True
+            _git("commit", "-q", "-m", "paper: update")
+            if _git("push", "-q", "origin", "HEAD:main").returncode == 0:
+                return True
+        except Exception as e:
+            print("commit retry:", e)
+        time.sleep(5)
+    print("commit failed")
+    return False
 
 
 def main():
@@ -380,16 +401,27 @@ def main():
     if not a.telegram:
         os.environ.pop("TELEGRAM_CHAT_ID", None)
     t_end = time.time() + 60 * a.loop_minutes
+    if os.environ.get("PAPER_COMMIT") == "1":
+        sync()
+    fails, warned = 0, False
     while True:
         t0 = time.time()
         try:
             cycle(a)
+            ok = True
         except Exception:
             traceback.print_exc()
+            ok = False
         if a.loop_minutes <= 0:
             return
         if os.environ.get("PAPER_COMMIT") == "1":
-            commit()
+            ok = commit() and ok
+        fails = 0 if ok else fails + 1
+        if fails >= 3 and not warned:
+            send("⚠️ ایجنت دمو: سه بررسی پشت سر هم ناموفق بود. در حال تلاش دوباره است؛ اگر ادامه داشت خبر بدهید.")
+            warned = True
+        if ok:
+            warned = False
         # next check at the next 5-minute mark (+40 s so the 5m candle is published), if time is left
         nxt = (int(time.time() // (60 * a.every)) + 1) * 60 * a.every + 40
         if nxt + 6 * 60 > t_end:
@@ -403,7 +435,10 @@ def cycle(a):
     now = pd.Timestamp.now(tz="UTC")
     OUT.mkdir(parents=True, exist_ok=True)
     sf = OUT / "state.json"
-    state = json.loads(sf.read_text()) if sf.exists() else {"events": {}, "last_daily": "", "started": str(now)}
+    try:
+        state = json.loads(sf.read_text()) if sf.exists() else {"events": {}, "last_daily": "", "started": str(now)}
+    except ValueError:  # damaged file: take the last good copy from the repository
+        state = json.loads(_git("show", f"origin/main:{sf}").stdout)
     months = pd.period_range(GO_LIVE.strftime("%Y-%m"), now.strftime("%Y-%m"), freq="M").strftime("%Y-%m").tolist()
     uni = month_universe(now.strftime("%Y-%m"))
     syms = a.syms.split(",") if a.syms else uni.sym.tolist()
