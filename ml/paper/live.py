@@ -188,20 +188,23 @@ def work(args):
         pre = EN.prep(h, m5)
         uni = {(m, sym) for m in months}
         lf, lkey = CACHE / f"{sym}_lines.pkl", str(hc.index[-1])
-        lc = None
+        lc, rs = None, None
         if lf.exists():
             try:
                 with open(lf, "rb") as fh:
                     c = pickle.load(fh)
-                lc = c["v"] if c.get("key") == lkey else None
+                if c.get("key") == lkey:
+                    lc = c["v"]  # same complete hours: reuse the lines as they are
+                elif c.get("n") is not None and c["n"] < len(hc) and str(hc.index[c["n"] - 1]) == c["key"]:
+                    rs = (c["n"] - 1, c["v"][2])  # earlier hours: update the red lines incrementally
             except Exception:
-                lc = None
+                lc, rs = None, None
         recs, sets, hist, reds, dpos = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre,
-                                                      n_complete=len(hc), lines_cache=lc)
+                                                      n_complete=len(hc), lines_cache=lc, red_state=rs)
         if lc is None:
             CACHE.mkdir(parents=True, exist_ok=True)
             with open(lf, "wb") as fh:
-                pickle.dump({"key": lkey, "v": (sets, hist, reds)}, fh)
+                pickle.dump({"key": lkey, "n": len(hc), "v": (sets, hist, reds)}, fh)
         out = []
         for x in recs:
             x["base_sym"], x["tick"] = sym, tick

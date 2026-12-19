@@ -84,9 +84,10 @@ def stop_fill(bars, s, level):
     return None
 
 
-def run_version(inst, sym, m5, h, d, steady, uni_in, tick, pre, n_complete=None, lines_cache=None):
+def run_version(inst, sym, m5, h, d, steady, uni_in, tick, pre, n_complete=None, lines_cache=None, red_state=None):
     """n_complete (live): number of complete hours in h (h may end with one still-open hour).
-    lines_cache (live): (sets, hist, reds) computed earlier for the same complete hours, reused if given."""
+    lines_cache (live): (sets, hist, reds) computed earlier for the same complete hours, reused if given.
+    red_state (live): (last_bar, reds) from an earlier hour; red lines are then updated incrementally (same result)."""
     if lines_cache is not None:
         sets, hist, reds = lines_cache
     else:
@@ -108,7 +109,7 @@ def run_version(inst, sym, m5, h, d, steady, uni_in, tick, pre, n_complete=None,
         return max(c) if c else None
 
     if lines_cache is None:
-        reds = red_pit(h if n_complete is None else h.iloc[:n_complete], green_hour)
+        reds = red_pit(h if n_complete is None else h.iloc[:n_complete], green_hour, state=red_state)
     sig = int(h.index.searchsorted(SIG_START))
     recs = EN.run(inst, h, m5, green_hour, reds, mode="pit", sig_start_bar=sig,
                   in_universe=lambda ft: (ft.strftime("%Y-%m"), inst) in uni_in, tick=tick, green_known=green_known,

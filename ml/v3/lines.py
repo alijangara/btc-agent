@@ -133,9 +133,12 @@ def zone_containing(greens, p):
 
 
 # ---------------------------------------------------------------- red lines
-def red_pit(h, green_hour, start_bar=0):
+def red_pit(h, green_hour, start_bar=0, state=None):
     """h: 1-hour bars from listing; green_hour(k) -> tuple of greens in force at bar k.
-    Returns list of active lines: {p, act (first bar it can trigger), ret (bar or None), zlo, zhi, touches, born_t}."""
+    Returns list of active lines: {p, act (first bar it can trigger), ret (bar or None), zlo, zhi, touches, born_t}.
+    state (live, incremental): (last_bar, lines) returned by an earlier call on the same history up to last_bar.
+    Events up to last_bar are not processed again; the result is identical to a full run (pivots and greens up to
+    last_bar never change when bars are added)."""
     piv = pivots(h, R_N)
     idx = h.index
     end = len(h) - 1
@@ -168,8 +171,13 @@ def red_pit(h, green_hour, start_bar=0):
     leave_at = {}
     for j in range(len(P_i)):
         leave_at.setdefault(int(leave_bar[j]), []).append(j)
-    ev = sorted(e for e in ev if e >= start_bar)
-    active = []  # dicts
+    if state is not None:
+        import copy
+        done_bar, active = state[0], copy.deepcopy(state[1])
+        ev = sorted(e for e in ev if e > done_bar and e >= start_bar)
+    else:
+        ev = sorted(e for e in ev if e >= start_bar)
+        active = []  # dicts
     for k in ev:
         g = green_hour(k)
         tnow = idx.values[k]
