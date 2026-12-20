@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 ml_cache/
 data/paper/charts/
+data/paper_fx/charts/

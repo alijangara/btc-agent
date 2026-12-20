@@ -29,7 +29,10 @@ import pandas as pd
 # The code of both stays in ml/v3/engine.py; set these to "1" to switch them back on.
 os.environ["USE_TREND"] = os.environ.get("PAPER_USE_TREND", "0")
 os.environ["USE_ROOM"] = os.environ.get("PAPER_USE_ROOM", "0")
-FILTERS_OFF_AT = pd.Timestamp("2026-12-18T20:30:00Z")  # trades re-activated from before this time are not re-announced one by one
+# Market: "crypto" (Binance, default) or "fx" (gold and 28 forex pairs from Dukascopy; separate account, user 2026-12-20)
+MARKET = os.environ.get("PAPER_MARKET", "crypto")
+FX = MARKET == "fx"
+FILTERS_OFF_AT = pd.Timestamp("2026-12-18T20:30:00Z") if not FX else pd.Timestamp("2000-01-01", tz="UTC")  # trades re-activated from before this time are not re-announced one by one
 
 from ml.v3 import data as D
 
@@ -37,8 +40,11 @@ D.DATA_END = pd.Timestamp("2100-01-01", tz="UTC")  # live: no data cut
 from ml.v3 import engine as EN  # noqa: E402
 from ml.v3 import run as RN  # noqa: E402
 from ml.v3.post import recompute  # noqa: E402
+from ml.v3 import lines as LN  # noqa: E402
+if FX:
+    from ml.fx import data as FXD  # noqa: E402
 
-GO_LIVE = pd.Timestamp(os.environ.get("PAPER_GO_LIVE", "2026-12-16T14:00:00Z"))  # first breakout candle closing at/after this time
+GO_LIVE = pd.Timestamp(os.environ.get("PAPER_GO_LIVE", "2026-12-20T22:00:00Z" if FX else "2026-12-16T14:00:00Z"))  # first breakout candle closing at/after this time
 M5_FROM = GO_LIVE - pd.Timedelta(days=30)
 RN.SIG_START = GO_LIVE - pd.Timedelta("1h")  # breakout candle closing at or after GO_LIVE
 START_GBP, RISK = 1000.0, 0.01
@@ -47,16 +53,58 @@ START_GBP, RISK = 1000.0, 0.01
 NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
 # Max open trades at the same time (user, 2026-12-20), risk stays 1% each; applies to fills from CAP_FROM on,
 # so earlier results stay as they were.
-MAX_OPEN, CAP_FROM = 20, pd.Timestamp("2026-12-20T09:30:00Z")
-CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/paper_cache"))
-OUT = Path(os.environ.get("PAPER_OUT", "data/paper"))
+MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
+CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
+OUT = Path(os.environ.get("PAPER_OUT", "data/paper_fx" if FX else "data/paper"))
+PREFIX = "🥇 طلا/فارکس — " if FX else ""
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
 DONE = ("stop", "trail", "be+0.3", "target", "delisted close")
 NAME = {"stop": "استاپ", "trail": "تریلینگ استاپ", "be+0.3": "استاپ +0.3R", "target": "هدف", "delisted close": "حذف از صرافی"}
 
 
+# ---------------------------------------------------------------- gold / forex helpers
+def fx_scale(sym, h):
+    """Line-distance scale for one instrument, fixed from the 3 years before go-live (past data only)."""
+    f = CACHE / "fx_scale.json"
+    try:
+        sc = json.loads(f.read_text())
+    except Exception:
+        sc = {}
+    if sym not in sc:
+        sc[sym] = FXD.vol_scale(h, GO_LIVE)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(sc))
+    return sc[sym]
+
+
+def fx_recompute(t):
+    """R after costs for gold/forex: half the typical spread on every fill (entry, partial, exit), plus half a pip
+    of slippage on stop exits; no swap."""
+    s = t.dir.astype(int).values
+    E, S = t.E.astype(float).values, t.S.astype(float).values
+    R = np.abs(E - S)
+    half = t.half_i.notna().values
+    stopx = t.status.isin(("stop", "trail", "be+0.3")).values
+    fill1 = pd.to_numeric(t.get("stop_fill_1m"), errors="coerce").values
+    lvl = pd.to_numeric(t.get("stop_level"), errors="coerce").values
+    px = t.exit_px.astype(float).values
+    px = np.where(stopx & ~np.isnan(fill1), fill1, np.where(stopx & ~np.isnan(lvl), lvl, px))
+    gross = np.where(half, 0.5 + 0.5 * s * (px - E) / R, s * (px - E) / R)
+    hs = np.array([FXD.spread(x) / 2 for x in t.base_sym])
+    slip = np.array([FXD.pip(x) / 2 for x in t.base_sym])
+    ex = hs + np.where(stopx, slip, 0.0)
+    cost = (hs + np.where(half, 0.5 * hs + 0.5 * ex, ex)) / R
+    return gross - cost
+
+
 # ---------------------------------------------------------------- universe
 def month_universe(month):
+    if FX:
+        return pd.DataFrame({"sym": FXD.INSTRUMENTS, "vol90": 0.0})
+    return _month_universe(month)
+
+
+def _month_universe(month):
     """Same rule as v3: USDT spot pair, not stable/leveraged, listed >= 365 days before the month,
     average daily quote volume over the 90 days before the month >= USD 1M."""
     f = OUT / f"universe_{month}.csv"
@@ -179,7 +227,14 @@ def key_of(x):
 def work(args):
     sym, months, sy, known_fills = args
     try:
-        m5, hc = update_cache(sym, sy)  # all complete 5m bars; complete hours
+        m1 = None
+        if FX:
+            m5, hc, m1 = FXD.update(sym, CACHE)
+            sc = fx_scale(sym, hc)
+            LN.G_TOL, LN.G_GAP, LN.R_TOL, LN.R_GAP = 0.015 * sc, 0.15 * sc, 0.005 * sc, 0.025 * sc
+            EN.THRU = FXD.spread(sym) / float(hc.close.values[-1])  # a limit order needs price through by the spread
+        else:
+            m5, hc = update_cache(sym, sy)  # all complete 5m bars; complete hours
         if len(hc) < 24 * 60:
             return sym, [], None
         live_px = float(m5.close.values[-1])
@@ -190,7 +245,7 @@ def work(args):
         d = hc.resample("1D").agg(AGG).dropna()
         if len(d) and d.index[-1] + pd.Timedelta("1D") > hc.index[-1] + pd.Timedelta("1h"):
             d = d.iloc[:-1]
-        tick = RN.tick_of(sym, sy, m5)
+        tick = 1.0 / FXD.point(sym) if FX else RN.tick_of(sym, sy, m5)
         pre = EN.prep(h, m5)
         uni = {(m, sym) for m in months}
         lf, lkey = CACHE / f"{sym}_lines.pkl", str(hc.index[-1])
@@ -211,6 +266,13 @@ def work(args):
             CACHE.mkdir(parents=True, exist_ok=True)
             with open(lf, "wb") as fh:
                 pickle.dump({"key": lkey, "n": len(hc), "v": (sets, hist, reds)}, fh)
+        if FX and recs:  # recent bars for the app's charts (no live gold/forex feed in the browser)
+            bd = OUT / "bars"
+            bd.mkdir(parents=True, exist_ok=True)
+            enc = lambda df: [[int(i.timestamp()), *[float(f"{v:.6g}") for v in r]] for i, r in
+                              zip(df.index, df[["open", "high", "low", "close"]].values)]
+            (bd / f"{sym}.json").write_text(json.dumps({"h1": enc(h.tail(900)), "m5": enc(m5.tail(300))},
+                                                       separators=(",", ":")))
         out = []
         for x in recs:
             x["base_sym"], x["tick"] = sym, tick
@@ -223,7 +285,8 @@ def work(args):
             x["key"] = key_of(x)
             if x.get("status") in ("stop", "trail", "be+0.3"):
                 level = x["S"] if (x["status"] == "stop" and x.get("half_i") is None) else x.get("exit_px")
-                bars = RN.one_minute(sym, "TRADING", pd.Timestamp(x["exit_t"]))
+                bars = FXD.minute_bars(m1, pd.Timestamp(x["exit_t"])) if FX else \
+                    RN.one_minute(sym, "TRADING", pd.Timestamp(x["exit_t"]))
                 x["stop_level"] = level
                 x["stop_fill_1m"] = RN.stop_fill(bars, x["dir"], level) if bars else None
             if x.get("status") == "open":
@@ -306,6 +369,7 @@ def tg(method, **kw):
 
 
 def send(text, photo=None):
+    text = PREFIX + text
     chat = os.environ.get("TELEGRAM_CHAT_ID")
     print("TG>", text.replace("\n", " | "))
     if not chat:
@@ -374,6 +438,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     ef = OUT / "equity.csv"
     eqs = pd.read_csv(ef, dtype={"t": str}).tail(24 * 60) if ef.exists() else pd.DataFrame()
     data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "start_gbp": START_GBP, "risk": RISK,
+            "market": MARKET,
             "filters": {"trend_1h": EN.USE_TREND, "room_1p5R": EN.USE_ROOM},
             "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
             "avg_r": _j(float(closed.r1.mean())) if len(closed) else None, "symbols": nsyms, "errors": errs[:20],
@@ -396,7 +461,7 @@ def sync():
 def commit():
     """Save the account files. This job is the only writer of data/paper, so its files always win: back them up,
     move to the newest remote commit, put them back, commit and push (no merges, so no conflicts)."""
-    files = {f: f.read_bytes() for f in OUT.glob("*") if f.is_file()}
+    files = {f: f.read_bytes() for f in OUT.rglob("*") if f.is_file() and "charts" not in f.parts}
     for _ in range(6):
         try:
             _git("rebase", "--abort")
@@ -504,7 +569,7 @@ def cycle(a):
                     f[c] = np.nan
             closed = f[f.status.isin(DONE)]
             if len(closed):
-                f.loc[closed.index, "r1"] = recompute(closed)["r1"].values
+                f.loc[closed.index, "r1"] = (fx_recompute(closed) if FX else recompute(closed)["r1"].values)
             f["r_open"] = [open_r(x) if x["status"] == "open" else np.nan for _, x in f.iterrows()]
             trades = account(f)
     # ---- notifications

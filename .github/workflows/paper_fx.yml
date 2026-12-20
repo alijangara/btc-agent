@@ -1,0 +1,44 @@
+name: Paper trading gold & forex (demo only)
+
+on:
+  schedule:
+    - cron: "25 * * * *"     # hourly; Dukascopy publishes each hour's prices shortly after the hour ends
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-fx
+  cancel-in-progress: false
+
+jobs:
+  fx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      PAPER_MARKET: fx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-ml.txt pyarrow matplotlib
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/fx_cache
+          key: fx-${{ github.run_id }}
+          restore-keys: fx-
+      - name: Git identity
+        run: |
+          git config user.name "btc-agent"
+          git config user.email "btc-agent@users.noreply.github.com"
+      - name: Run
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m ml.paper.live --telegram --workers 4
+      - name: Save
+        if: always()
+        run: python -c "from ml.paper.live import commit; commit()"
