@@ -214,6 +214,7 @@ function why(s) {
   if (s.includes("retired")) return "Line retired";
   if (s.startsWith("weekend")) return "Weekend: no new trades";
   if (s.startsWith("holiday")) return "Holiday: no new trades";
+  if (s.startsWith("cap")) return "Max " + s.replace(/\D+/g, " ").trim() + " open trades reached";
   return s;
 }
 function renderHist() {

@@ -45,6 +45,9 @@ START_GBP, RISK = 1000.0, 0.01
 # Holidays with no new entries, like weekends (user, 2026-12-19): UK bank holidays over Christmas / New Year
 # (26 Dec 2026 is a Saturday, so its substitute day is Monday 28 Dec). Open trades keep being managed.
 NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
+# Max open trades at the same time (user, 2026-12-20), risk stays 1% each; applies to fills from CAP_FROM on,
+# so earlier results stay as they were.
+MAX_OPEN, CAP_FROM = 20, pd.Timestamp("2026-12-20T09:30:00Z")
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper"))
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
@@ -266,6 +269,24 @@ def account(trades):
     return t
 
 
+def cap_open(f):
+    """Max MAX_OPEN trades open at the same time (from CAP_FROM). Trades are taken in fill order; a fill that finds
+    MAX_OPEN trades already open is not taken. Returns the index labels of the trades not taken."""
+    f = f.sort_values("fill_t")
+    ft = pd.to_datetime(f.fill_t, utc=True)
+    et = pd.to_datetime(f.exit_t, utc=True, errors="coerce")
+    is_open = (f.status == "open").values
+    kept, out = [], []
+    for i, lab in enumerate(f.index):
+        if ft.iloc[i] >= CAP_FROM:
+            n = sum(1 for j in kept if is_open[j] or et.iloc[j] > ft.iloc[i])
+            if n >= MAX_OPEN:
+                out.append(lab)
+                continue
+        kept.append(i)
+    return out
+
+
 def open_r(x):
     s, E, S = x["dir"], x["E"], x["S"]
     R = abs(E - S)
@@ -474,6 +495,10 @@ def cycle(a):
         r["fill_t"] = pd.to_datetime(r.fill_t, utc=True)
         f = r[r.fill_t.notna() & r.status.isin(DONE + ("open",))].copy()
         if len(f):
+            capped = cap_open(f)
+            if len(capped):
+                r.loc[capped, "status"] = f"cap: {MAX_OPEN} open trades"
+                f = f.drop(index=capped)
             for c in ("half_i", "exit_px", "exit_t", "partial_t", "stop_level", "stop_fill_1m", "last_px"):
                 if c not in f:
                     f[c] = np.nan
@@ -529,7 +554,7 @@ def cycle(a):
         trades[[c for c in keep if c in trades]].to_csv(OUT / "trades.csv", index=False)
     wins = int((closed.r1 > 0).sum()) if len(closed) else 0
     write_app_data(now, r, trades, closed, opn, eq, unreal, wins, len(syms), errs)
-    status = (f"# Paper account (v3 strategy, demo only)\n\nFilters: 1h trend {'on' if EN.USE_TREND else 'OFF'}, 1.5R room {'on' if EN.USE_ROOM else 'OFF'}.\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n"
+    status = (f"# Paper account (v3 strategy, demo only)\n\nFilters: 1h trend {'on' if EN.USE_TREND else 'OFF'}, 1.5R room {'on' if EN.USE_ROOM else 'OFF'}. Max open trades: {MAX_OPEN} (from {CAP_FROM:%d %b %H:%M} UTC).\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n"
               f"- Equity (realised): £{eq:,.2f}  | with open trades: £{eq + unreal:,.2f}\n"
               f"- Closed trades: {len(closed)} (wins {wins}), open: {len(opn)}\n"
               f"- Average R per closed trade: {closed.r1.mean() if len(closed) else float('nan'):+.3f}\n"
