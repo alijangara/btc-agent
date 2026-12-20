@@ -7,6 +7,7 @@ Dukascopy publishes a file after its period ends, so the newest data is up to ab
 
 python -m ml.fx.data probe
 """
+import json
 import lzma
 import struct
 import sys
@@ -54,24 +55,32 @@ def spread(sym):
 _tl = threading.local()
 
 
+STATS = {"req": 0, "retry": 0, "fail": 0}
+
+
 def _get(url):
     if not hasattr(_tl, "s"):
         _tl.s = requests.Session()
         _tl.s.headers["User-Agent"] = "Mozilla/5.0"
-    for k in range(8):
+    for k in range(5):
+        STATS["req"] += 1
         try:
-            r = _tl.s.get(url, timeout=30)
+            r = _tl.s.get(url, timeout=20)
             if r.status_code == 404:
-                return None
+                return b""  # no file (weekend, holiday, not published yet)
             if r.ok:
                 return r.content
         except requests.RequestException:
             pass
-        time.sleep(min(30, 2 * (k + 1)))
-    return None
+        STATS["retry"] += 1
+        time.sleep(1 + k)
+    STATS["fail"] += 1
+    return None  # failed: try again next run
 
 
 def _candles(raw, t0, sym):
+    if raw is None:
+        return None
     if not raw:
         return []
     b = lzma.decompress(raw)
@@ -93,7 +102,7 @@ def day_minutes(sym, d):
 def hour_ticks_1m(sym, d, hh):
     raw = _get(f"{BASE}/{sym}/{d.year}/{d.month - 1:02d}/{d.day:02d}/{hh:02d}h_ticks.bi5")
     if not raw:
-        return []
+        return [] if raw is not None else None
     b = lzma.decompress(raw)
     if not b:
         return []
@@ -123,13 +132,19 @@ def update(sym, cache, now=None):
     month0 = pd.Timestamp(now.year, now.month, 1, tz="UTC")
     hist = pd.read_parquet(fh) if fh.exists() else pd.DataFrame(columns=["open", "high", "low", "close"])
     # complete months not yet in the history file (the newest month file can appear a little after month end)
-    have = set(hist.index.to_period("M").astype(str)) if len(hist) else set()
+    fmj = cache / f"{sym}_months.json"
+    try:
+        mchecked = set(json.loads(fmj.read_text()))
+    except Exception:
+        mchecked = set()
+    have = (set(hist.index.to_period("M").astype(str)) if len(hist) else set()) | mchecked
     months = pd.period_range(HIST_FROM.strftime("%Y-%m"), (month0 - pd.Timedelta("1D")).strftime("%Y-%m"), freq="M")
     todo = [p for p in months if str(p) not in have]
     if todo:
         with ThreadPoolExecutor(8) as ex:
             parts = list(ex.map(lambda p: month_hours(sym, p.year, p.month), todo))
-        new = _frame([r for part in parts for r in part])
+        fmj.write_text(json.dumps(sorted(mchecked | {str(p) for p, part in zip(todo, parts) if part})))
+        new = _frame([r for part in parts if part for r in part])
         hist = pd.concat([hist, new]).sort_index()
         hist = hist[~hist.index.duplicated(keep="last")]
         hist.to_parquet(fh)
@@ -137,15 +152,22 @@ def update(sym, cache, now=None):
     m1 = pd.read_parquet(fm) if fm.exists() else pd.DataFrame(columns=["open", "high", "low", "close"])
     today = now.normalize()
     first = (today - pd.Timedelta(days=RECENT_DAYS)).date()
-    have_days = set(m1.index.normalize().date) if len(m1) else set()
+    fd = cache / f"{sym}_days.json"
+    try:
+        checked = set(json.loads(fd.read_text()))
+    except Exception:
+        checked = set()
+    have_days = (set(m1.index.normalize().date) if len(m1) else set()) | {date.fromisoformat(x) for x in checked}
     days = [first + timedelta(days=i) for i in range((today.date() - first).days)]
-    days = [d for d in days if d not in have_days or d == (today - pd.Timedelta("1D")).date()]
+    days = [d for d in days if d not in have_days or d >= (today - pd.Timedelta("2D")).date()]
     with ThreadPoolExecutor(8) as ex:
         dparts = list(ex.map(lambda d: day_minutes(sym, d), days))
     hours = [h for h in range(24) if today + pd.Timedelta(hours=h + 1) <= now]
     with ThreadPoolExecutor(8) as ex:
         tparts = list(ex.map(lambda h: hour_ticks_1m(sym, today.date(), h), hours))
-    new = _frame([r for part in dparts + tparts for r in part])
+    ok_days = [d for d, part in zip(days, dparts) if part is not None and d < (today - pd.Timedelta("2D")).date()]
+    fd.write_text(json.dumps(sorted({x for x in checked if x >= str(first)} | {str(d) for d in ok_days})))
+    new = _frame([r for part in dparts + tparts if part for r in part])
     m1 = pd.concat([m1[m1.index.normalize() < today], new]).sort_index() if len(m1) else new
     m1 = m1[~m1.index.duplicated(keep="last")]
     m1 = m1[m1.index >= pd.Timestamp(first, tz="UTC")]

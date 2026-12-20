@@ -228,8 +228,10 @@ def work(args):
     sym, months, sy, known_fills = args
     try:
         m1 = None
+        t_w = time.time()
         if FX:
             m5, hc, m1 = FXD.update(sym, CACHE)
+            print(f"{sym}: data {time.time() - t_w:.0f}s {FXD.STATS}", flush=True)
             sc = fx_scale(sym, hc)
             LN.G_TOL, LN.G_GAP, LN.R_TOL, LN.R_GAP = 0.015 * sc, 0.15 * sc, 0.005 * sc, 0.025 * sc
             EN.THRU = FXD.spread(sym) / float(hc.close.values[-1])  # a limit order needs price through by the spread
