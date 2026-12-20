@@ -211,5 +211,16 @@ def probe():
               "| last month file:", len(cur), "| hh", hh)
 
 
+def ticks_check():
+    now = pd.Timestamp.now(tz="UTC")
+    for sym in ("EURUSD", "USDJPY", "XAUUSD"):
+        for back in (1, 2):
+            t = (now - pd.Timedelta(hours=back)).floor("h")
+            b = hour_ticks_1m(sym, t.date(), t.hour)
+            print(sym, t, "bars:", None if b is None else len(b), (b[0][:5], b[-1][:5]) if b else "")
+    m5, h, m1 = update("EURUSD", Path("/tmp/tc"))
+    print("EURUSD last 5m:", m5.tail(3).to_string(), "\nlast 1h:", h.tail(3).to_string())
+
+
 if __name__ == "__main__":
-    {"probe": probe}[sys.argv[1]]()
+    {"probe": probe, "ticks": ticks_check}[sys.argv[1]]()
