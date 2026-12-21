@@ -636,7 +636,10 @@ def cycle(a):
               f"- Equity (realised): £{eq:,.2f}  | with open trades: £{eq + unreal:,.2f}\n"
               f"- Closed trades: {len(closed)} (wins {wins}), open: {len(opn)}\n"
               f"- Average R per closed trade: {closed.r1.mean() if len(closed) else float('nan'):+.3f}\n"
-              f"- Symbols scanned: {len(syms)}, errors: {len(errs)} {errs[:10]}\n")
+              f"- Symbols scanned: {len(syms)}, errors: {len(errs)} {errs[:10]}\n"
+              + (f"- Price data up to (last complete hour): oldest {min(last.values())}, newest {max(last.values())}; "
+                 f"behind by 2h+: {sorted(k for k, v in last.items() if v and pd.Timestamp(v) < now - pd.Timedelta('3h'))}\n"
+                 if FX and last else ""))
     (OUT / "status.md").write_text(status)
     # daily summary at the 20:00 UTC run
     today = now.strftime("%Y-%m-%d")
