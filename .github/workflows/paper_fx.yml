@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements-ml.txt pyarrow matplotlib
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: /tmp/oanda_cache
           key: oanda-${{ github.run_id }}
@@ -43,3 +43,9 @@ jobs:
       - name: Save
         if: always()
         run: python -c "import ml.paper.live as P; from pathlib import Path; P.OUT = Path('data/paper_fx'); P.commit()"
+      - name: Save candle cache (also when the run was stopped)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/oanda_cache
+          key: oanda-${{ github.run_id }}
