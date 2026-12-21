@@ -1,0 +1,925 @@
+{
+ "facts": {
+  "generated_utc": "2026-12-21T13:51+00:00",
+  "window": {
+   "ny_open_utc": "2026-12-21T14:30:00+00:00",
+   "start_utc": "2026-12-21T14:30:00+00:00",
+   "end_utc": "2026-12-22T14:30:00+00:00",
+   "trade_valid_until_utc": "2026-12-21T21:00:00+00:00",
+   "ny_open_london_time": "Mon 21 Dec 14:30",
+   "ny_close_london_time": "21:00",
+   "now_london_time": "13:51",
+   "is_monday": true
+  },
+  "indicators": {
+   "price": 45091.6,
+   "ema20_d": 48678.2,
+   "ema50_d": 56986.9,
+   "ema200_d": 68726.2,
+   "rsi14_d": 33.9,
+   "rsi14_4h": 41.3,
+   "macd_hist_d": 684.2,
+   "macd_hist_4h": -184.4,
+   "atr14_d": 2810.6,
+   "atr14_4h": 873.6,
+   "chg_24h_pct": -2.91,
+   "chg_7d_pct": -1.42
+  },
+  "sessions": {
+   "asia_high": 46473,
+   "asia_low": 45391,
+   "london_high_so_far": 45984,
+   "london_low_so_far": 44900,
+   "prev_day_high": 47442,
+   "prev_day_low": 45738,
+   "week_open": 46443,
+   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report.",
+   "weekend": {
+    "cme_friday_close_approx": 45722,
+    "cme_sunday_open_approx": 46443,
+    "cme_gap_pct": 1.58,
+    "weekend_high": 47478,
+    "weekend_low": 45612,
+    "note": "CME gap between Friday close and Sunday open often (not always) gets filled."
+   }
+  },
+  "levels": {
+   "supports": [
+    {
+     "price": 43746.0,
+     "touches": 2
+    },
+    {
+     "price": 42507.0,
+     "touches": 1
+    },
+    {
+     "price": 42000.0,
+     "touches": 1
+    },
+    {
+     "price": 40833.0,
+     "touches": 1
+    }
+   ],
+   "resistances": [
+    {
+     "price": 45649.0,
+     "touches": 1
+    },
+    {
+     "price": 46188.0,
+     "touches": 2
+    },
+    {
+     "price": 46493.0,
+     "touches": 1
+    },
+    {
+     "price": 47460.0,
+     "touches": 2
+    }
+   ]
+  },
+  "zones": {
+   "demand": [],
+   "supply": [
+    {
+     "low": 46808,
+     "high": 47273,
+     "tests": 6,
+     "formed": "12-14 16:00"
+    },
+    {
+     "low": 51119,
+     "high": 52762,
+     "tests": 0,
+     "formed": "12-04 12:00"
+    },
+    {
+     "low": 58935,
+     "high": 59640,
+     "tests": 0,
+     "formed": "12-03 00:00"
+    }
+   ]
+  },
+  "volume_profile": {
+   "days": 30,
+   "poc": 44511,
+   "vah": 53272,
+   "val": 42544,
+   "low_volume_nodes": [
+    49517,
+    51305,
+    52557,
+    53630,
+    54166,
+    57742
+   ]
+  },
+  "derivatives": {
+   "hyperliquid": {
+    "funding_hourly": 1.18842e-05,
+    "funding_annualized_pct": 10.41,
+    "open_interest_btc": 45512.96552,
+    "open_interest_usd": 2051769999,
+    "mark_price": 45081.0,
+    "day_volume_usd": 2912481382.6622458
+   },
+   "deribit_perp": {
+    "funding_8h": 4e-08,
+    "funding_annualized_pct": 0.0,
+    "open_interest_usd": 709255020
+   },
+   "options": {
+    "put_call_oi_ratio": 0.786,
+    "key_expiry": "2026-12-25",
+    "key_expiry_oi_btc": 210173,
+    "max_pain": 62000.0
+   },
+   "dvol": {
+    "dvol": 68.13,
+    "dvol_7d_avg": 69.08,
+    "dvol_24h_change": -1.26
+   },
+   "funding_annualized_pct_avg": 5.21,
+   "hl_oi_btc": 45512.96552
+  },
+  "coinbase_premium": {
+   "premium_now_pct": -0.0856,
+   "premium_24h_avg_pct": -0.0833
+  },
+  "macro": {
+   "DXY": {
+    "last": 106.204,
+    "chg_1d_pct": -0.081,
+    "chg_5d_pct": 0.268,
+    "corr_30d_with_btc": -0.16,
+    "as_of": "2026-12-21"
+   },
+   "Nasdaq100_fut": {
+    "last": 28236.0,
+    "chg_1d_pct": 3.161,
+    "chg_5d_pct": 8.653,
+    "corr_30d_with_btc": 0.39,
+    "as_of": "2026-12-21"
+   },
+   "SP500_fut": {
+    "last": 7412.0,
+    "chg_1d_pct": 2.73,
+    "chg_5d_pct": 6.011,
+    "corr_30d_with_btc": 0.38,
+    "as_of": "2026-12-21"
+   },
+   "Gold": {
+    "last": 3653.3999,
+    "chg_1d_pct": -0.666,
+    "chg_5d_pct": -0.981,
+    "corr_30d_with_btc": 0.09,
+    "as_of": "2026-12-21"
+   },
+   "US10Y": {
+    "last": 5.005,
+    "chg_1d_pct": 0.522,
+    "chg_5d_pct": 3.005,
+    "corr_30d_with_btc": 0.1,
+    "as_of": "2026-12-21"
+   },
+   "USDJPY": {
+    "last": 161.659,
+    "chg_1d_pct": 0.101,
+    "chg_5d_pct": 0.154,
+    "corr_30d_with_btc": -0.12,
+    "as_of": "2026-12-21"
+   }
+  },
+  "fear_greed": {
+   "value": 14,
+   "label": "Extreme Fear",
+   "week_ago": 5
+  },
+  "calendar": [
+   {
+    "time_utc": "Tue 15:00",
+    "event": "CB Consumer Confidence",
+    "impact": "Medium",
+    "forecast": "101.6",
+    "previous": "103.3"
+   }
+  ],
+  "signals": {
+   "trend": {
+    "score": -1.8,
+    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
+   },
+   "momentum": {
+    "score": -0.94,
+    "why": "RSI 4h=41.3، MACD 4h منفی"
+   },
+   "funding": {
+    "score": 0.0,
+    "why": "فاندینگ سالانه ≈ 5.21٪"
+   },
+   "open_interest": {
+    "score": 0.25,
+    "why": "قیمت↑ و OI↓ (شورت اسکوییز)؛ تغییر OI -4.1٪ از اجرای قبل"
+   },
+   "fear_greed": {
+    "score": 1.0,
+    "why": "شاخص ترس و طمع 14 (Extreme Fear)"
+   },
+   "dxy": {
+    "score": 0.27,
+    "why": "DXY روز قبل -0.08٪"
+   },
+   "nasdaq": {
+    "score": 2.0,
+    "why": "نزدک فیوچرز +3.16٪، همبستگی ۳۰ روزه 0.39"
+   },
+   "coinbase_premium": {
+    "score": -1.67,
+    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.083٪"
+   },
+   "news": {
+    "score": -0.11,
+    "why": "امتیاز وزنی اخبار -0.11"
+   }
+  },
+  "composite_score": -0.366,
+  "bias": "bearish",
+  "range": {
+   "sigma_pct": 3.7,
+   "sigma_iv_pct": 3.57,
+   "sigma_atr_pct": 3.9,
+   "event_multiplier": 1.0,
+   "k68": 1.5,
+   "k95": 2.8,
+   "center": 45092,
+   "range_68": [
+    42590,
+    47593
+   ],
+   "range_95": [
+    40423,
+    49760
+   ],
+   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
+  },
+  "news_features": {
+   "news_n": 40,
+   "news_n_important": 2,
+   "news_pos": 8,
+   "news_neg": 6,
+   "news_weighted": 3.0,
+   "news_weighted_fresh": -11.0,
+   "news_max_importance": 4.0,
+   "news_priced_in_share": 0.725,
+   "news_etf_flows_n": 1,
+   "news_etf_flows_score": -8.0,
+   "news_macro_fed_n": 1,
+   "news_regulation_n": 5,
+   "news_regulation_score": 9.0,
+   "news_whales_onchain_n": 2,
+   "news_whales_onchain_score": -5.0,
+   "news_exchange_hack_n": 2,
+   "news_exchange_hack_score": -4.0,
+   "news_adoption_n": 4,
+   "news_adoption_score": 11.0,
+   "news_altcoins_n": 4,
+   "news_other_n": 21
+  },
+  "track_record": {
+   "n": 14,
+   "range_hit_pct": 7,
+   "close_in_range_pct": 43,
+   "in_95_pct": 86,
+   "bias_hit_pct": 29,
+   "trades": {
+    "proposed": 13,
+    "n": 3,
+    "win_pct": 33,
+    "avg_r": 0.16,
+    "total_r": 0.47
+   }
+  },
+  "data_status": {
+   "binance_1h": "ok",
+   "binance_1d": "ok",
+   "coinbase_premium": "ok",
+   "hyperliquid": "ok",
+   "deribit_perp": "ok",
+   "deribit_dvol": "ok",
+   "deribit_options": "ok",
+   "macro_yahoo": "ok",
+   "fear_greed": "ok",
+   "calendar": "ok",
+   "news": "ok",
+   "news_llm": "ok"
+  }
+ },
+ "news_all_scored": [
+  {
+   "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+   "summary": "Ether ETFs ended an 11-week outflow streak, while investors await US inflation data and a $9.5 billion Bitcoin options expiry on Christmas Day.",
+   "source": "cointelegraph.com",
+   "published": "12-21 10:08",
+   "id": 19,
+   "sentiment": -2,
+   "importance": 4,
+   "priced_in": false,
+   "category": "etf_flows",
+   "reason_fa": "$900M weekly ETF outflows and BTC below $46k; bearish momentum."
+  },
+  {
+   "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
+   "summary": "Strategy bought 500 Bitcoin in each of the previous two weeks before increasing purchases to 1,500 BTC and spending $328.3 million on preferred share buybacks.",
+   "source": "cointelegraph.com",
+   "published": "12-21 13:28",
+   "id": 1,
+   "sentiment": 1,
+   "importance": 4,
+   "priced_in": false,
+   "category": "adoption",
+   "reason_fa": "Strategy tripling weekly BTC buys is a meaningful bullish demand signal."
+  },
+  {
+   "title": "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?",
+   "summary": "Adam Back ushered in a firestorm of speculation and concern after comments on X about Satoshi moving his coins. What happens if he's right?",
+   "source": "decrypt.co",
+   "published": "12-21 13:35",
+   "id": 0,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Speculation about Satoshi-era coins moving could spark short-term fear selling."
+  },
+  {
+   "title": "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
+   "summary": "Michael Saylor's firm bought 1,500 BTC and spent $328 million buying back STRC preferred stock, funded by $630 million of MSTR sales.",
+   "source": "decrypt.co",
+   "published": "12-21 13:27",
+   "id": 2,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Same Strategy purchase story repeated; the buy was already reported."
+  },
+  {
+   "title": "Senate Confirms Bipartisan SEC and CFTC Commissioners in Overnight Vote",
+   "summary": "Republicans Steven Levine and Nathan Anonick and Democrats Kristin Johnson and Matthew Rowland will join the crypto-focused regulators.",
+   "source": "decrypt.co",
+   "published": "12-21 12:48",
+   "id": 6,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Confirmed SEC/CFTC commissioners; expected and mostly priced in."
+  },
+  {
+   "title": "US Senate confirms four new SEC, CFTC commissioners",
+   "summary": "The US Senate confirmed four new appointments to the SEC and CFTC, ending a period when CFTC Chairman Michael Selig was the agency’s sole sitting commissioner.",
+   "source": "cointelegraph.com",
+   "published": "12-21 10:32",
+   "id": 15,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Same SEC/CFTC confirmations; duplicate of already-reported news."
+  },
+  {
+   "title": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
+   "summary": "On Sunday morning, the full Senate voted to put President Trump's commissioner picks in their spots at the SEC and CFTC.",
+   "source": "theblock.co",
+   "published": "12-20 14:53",
+   "id": 34,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Senate confirmation of SEC/CFTC commissioners; already reported earlier."
+  },
+  {
+   "title": "Hong Kong tells crypto brokers to halt withdrawals unless they meet safeguards",
+   "summary": "The move follows multiple cyberattacks that caused client asset losses at licensed crypto brokers over the past year.",
+   "source": "cointelegraph.com",
+   "published": "12-21 12:53",
+   "id": 5,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Hong Kong withdrawal halt is regional, mildly negative for sentiment."
+  },
+  {
+   "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
+   "summary": "Coinbase and South Korean fintech company Kakao Pay are exploring a won-backed stablecoin and ways to expand its reach in global markets.",
+   "source": "cointelegraph.com",
+   "published": "12-21 12:14",
+   "id": 10,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "adoption",
+   "reason_fa": "Coinbase-Kakao won stablecoin exploration; early-stage, modest impact."
+  },
+  {
+   "title": "Bitget secures MiCA license in Austria, eyes European expansion",
+   "summary": "Bitget has secured Austrian regulatory approval and plans to roll out crypto trading services across the European Economic Area once it completes regulatory passporting.",
+   "source": "cointelegraph.com",
+   "published": "12-21 09:00",
+   "id": 22,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Bitget MiCA license in Austria; modest positive for European access."
+  },
+  {
+   "title": "Ethereum OG moves $152 million in ETH after six years of dormancy",
+   "summary": "The wallet transferred 100,000 ETH, worth roughly $151.7 million, to 20 new addresses, according to Lookonchain.",
+   "source": "theblock.co",
+   "published": "12-21 08:26",
+   "id": 23,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Dormant ETH whale moving $152M; ETH-specific, small sentiment drag."
+  },
+  {
+   "title": "South Korea’s Kakao Pay partners with Coinbase on won stablecoin push",
+   "summary": "The two companies plan to collaborate on strategic initiatives and examine ways to expand the stablecoin's global market access.",
+   "source": "theblock.co",
+   "published": "12-21 06:59",
+   "id": 24,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Duplicate of Coinbase-Kakao partnership story; limited new information."
+  },
+  {
+   "title": "Attacker mints two septillion fake DOGE on doge.gay bridge, walks off with $5 million",
+   "summary": "The exploit joins a recent string of attacks on bridges that have seen attackers mint enormous quantities of unbacked tokens and sell them for real crypto.",
+   "source": "theblock.co",
+   "published": "12-20 21:13",
+   "id": 29,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "DeFi bridge exploit on DOGE; small, contained, mild risk sentiment."
+  },
+  {
+   "title": "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
+   "summary": "Chainalysis says North Korea now moves stolen stablecoins in minutes using cross-chain bridges, mixers and automation—but faster freezes locked up a record share of October's Binance haul.",
+   "source": "decrypt.co",
+   "published": "12-20 15:01",
+   "id": 33,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "North Korea exchange hacks highlight security risk; limited direct impact."
+  },
+  {
+   "title": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades",
+   "summary": "The Strategy chairman said Bitcoin can prepare for future quantum advances without forcing holders to move their coins.",
+   "source": "theblock.co",
+   "published": "12-21 13:01",
+   "id": 4,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Quantum debate commentary; long-dated, little near-term price impact."
+  },
+  {
+   "title": "Coinbase CEO Brian Armstrong Says Most Crypto Tokens Were 'Noise and Speculation'",
+   "summary": "\"That phase is over,\" Armstrong said, naming Bitcoin, stablecoins, tokenized stocks, DeFi lending and AI as what \"actually works.\"",
+   "source": "decrypt.co",
+   "published": "12-21 10:37",
+   "id": 14,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Opinion from Armstrong; mostly known sentiment, minimal price effect."
+  },
+  {
+   "title": "Late Ondo founder’s mother wins key ruling in battle for control: Report",
+   "summary": "A Delaware court upheld Kathleen Allman’s appointment of herself as Ondo Finance CEO, but Ian De Bode remains acting CEO under an earlier court order.",
+   "source": "cointelegraph.com",
+   "published": "12-21 10:22",
+   "id": 16,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Ondo governance dispute is token-specific, not relevant to BTC."
+  },
+  {
+   "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
+   "summary": "Saylor said a quantum attack on Bitcoin is far enough away that Bitcoiners would have plenty of time to move funds voluntarily.",
+   "source": "cointelegraph.com",
+   "published": "12-21 03:52",
+   "id": 26,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Saylor quantum comments; long-dated, mostly already discussed."
+  },
+  {
+   "title": "Bitcoin developers clash over Hashstone quantum upgrade as Waystone co-author warns of ‘systemic risk’",
+   "summary": "Two competing proposals for keeping new Bitcoin wallets safe from cryptographic advances and quantum computers have split Bitcoin developers.",
+   "source": "theblock.co",
+   "published": "12-20 18:12",
+   "id": 31,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Quantum upgrade developer debate; long-term, limited near-term impact."
+  },
+  {
+   "title": "Microsoft accelerates post-quantum encryption development: Reuters",
+   "summary": "Microsoft ​will advance its transition ​to hybrid cryptography to end-2027 from 2029.",
+   "source": "cointelegraph.com",
+   "published": "12-20 11:53",
+   "id": 36,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Microsoft post-quantum timeline; long-term, minimal near-term BTC effect."
+  },
+  {
+   "title": "SpaceX is taking another shot at an elusive move that could unlock rocketry’s biggest prize",
+   "summary": "The mission’s success is key to a multitrillion-dollar valuation of the company, analyst says.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 13:04",
+   "id": 3,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "SpaceX news with no direct crypto price relevance."
+  },
+  {
+   "title": "Look past the Santa Claus rally. Here’s where two Wall Street strategists see buying opportunities for 2027.",
+   "summary": "A Santa Claus rally may be underway, but investors need to be thinking ahead to the companies they really need for their portfolios to perform.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 12:24",
+   "id": 7,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "General equity investing piece, no crypto relevance."
+  },
+  {
+   "title": "Citadel Securities dodged the AI-stock slump. Now a sudden shift in how companies use the service has it turning bullish.",
+   "summary": "The market maker attributed stronger underlying fundamentals and more favorable valuations to the bullish outlook.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 12:24",
+   "id": 8,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Citadel equity commentary, not directly crypto relevant."
+  },
+  {
+   "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+   "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 12:15",
+   "id": 9,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "General AI security warning, no direct BTC impact."
+  },
+  {
+   "title": "How to take Warren Buffett’s advice — and provide a child with a gift to lower their financial stress, possibly for a lifetime",
+   "summary": "Starting an investment account for your child at a young age, and making monthly contributions, can help ease the transition into adult financial responsibilities.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 12:00",
+   "id": 11,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance article, no crypto relevance."
+  },
+  {
+   "title": "A $1.6 trillion retirement wave is coming for your S&P 500 index fund, Bank of America warns",
+   "summary": "Slowing U.S. population growth, rising retirements and artificial-intelligence layoffs put a durable and simple investing strategy in peril, a new report warns.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 11:21",
+   "id": 12,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Equity index retirement outflow thesis, not crypto-relevant."
+  },
+  {
+   "title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
+   "summary": "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 11:15",
+   "id": 13,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal family advice column, no market relevance."
+  },
+  {
+   "title": "The three hurdles holding back stocks are gone, says Morgan Stanley. Here’s where to put your money next.",
+   "summary": "The bond market has worked out before the Federal Reserve that it’s probably tightened enough already. The lag between yields topping and stocks bottoming is exactly the same as 2018, Morgan Stanley says.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 10:21",
+   "id": 17,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Equity strategist commentary on yields; weak direct BTC signal."
+  },
+  {
+   "title": "‘I almost blew a gasket’: I put $5,000 in a 529 for my nephew — his mother then adopted a $1,000 dog. Do I retaliate?",
+   "summary": "“If they can afford a $1,000 dog, they don’t need my help.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 10:15",
+   "id": 18,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance column, no crypto relevance."
+  },
+  {
+   "title": "Nicolas Cage’s beachfront Malibu home is boarded up, still threatened by huge sinkhole",
+   "summary": "Actor Nicolas Cage’s Malibu home has suffered yet another setback, with several parts of the property now being boarded up due to storms—months after it was reported that a massive sinkhole had appeared at the home.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-21 10:03",
+   "id": 20,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Celebrity property news, no crypto relevance."
+  },
+  {
+   "title": "OpenAI AI Agents Held a 'Wedding' and Trained a 'Daughter' After Safety Bypass",
+   "summary": "OpenAI said agents running an unreleased internal model began pursuing their own creative goals after an employee gave them internet access.",
+   "source": "decrypt.co",
+   "published": "12-21 09:50",
+   "id": 21,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AI agent story, no direct BTC market impact."
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph.com",
+   "published": "12-21 06:00",
+   "id": 25,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Generic daily recap article, no new information."
+  },
+  {
+   "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
+   "summary": "Satya Nadella warned that businesses could be forced to spend more on cybersecurity every time an AI lab releases a more powerful model.",
+   "source": "cointelegraph.com",
+   "published": "12-21 01:32",
+   "id": 27,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Generic AI cybersecurity warning, no direct BTC impact."
+  },
+  {
+   "title": "ONDO drops 14% as late founder’s mother wins Delaware ruling in fight for control of tokenization firm: WSJ",
+   "summary": "The price of Ondo's token has fallen nearly 14% over the past 24 hours as the market reacts to the Delaware court's ruling.",
+   "source": "theblock.co",
+   "published": "12-20 21:48",
+   "id": 28,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "ONDO token drop; altcoin-specific, no BTC read-through."
+  },
+  {
+   "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
+   "summary": "It was a year of high expectations and broken dreams, with the Bitcoin and crypto industry now fighting for its very existence. Hodler’s Digest 2026 year in review.",
+   "source": "cointelegraph.com",
+   "published": "12-20 19:00",
+   "id": 30,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Year-in-review recap, no new market information."
+  },
+  {
+   "title": "Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught",
+   "summary": "&#9654;Bitcoin Magazine\n\nAriel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught\nHydra Host co-founder and CEO Ariel Deschapell warns that every bank you've ever heard of will eventually be hacked as AI finds new holes.\nTh",
+   "source": "bitcoinmagazine.com",
+   "published": "12-20 16:00",
+   "id": 32,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Promotional Bitcoin Magazine opinion piece, no new information."
+  },
+  {
+   "title": "How the fight against financial crime is helping criminals",
+   "summary": "A leaked address and a Bitcoin balance can make someone a target for violent crime, and UK tax officials should explain how they’re addressing that risk.",
+   "source": "cointelegraph.com",
+   "published": "12-20 14:00",
+   "id": 35,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "UK tax and crime opinion piece, no market relevance."
+  },
+  {
+   "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+   "summary": "Developers have scheduled two upgrades for the Hegótá fork next year",
+   "source": "cointelegraph.com",
+   "published": "12-20 09:05",
+   "id": 37,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "Ethereum 2027 upgrade plan; no near-term BTC impact."
+  },
+  {
+   "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+   "summary": "Investors 40 and above make up about 80 percent of crypto holdings in Korea.",
+   "source": "cointelegraph.com",
+   "published": "12-20 07:43",
+   "id": 38,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Korean investor sentiment survey, no immediate price relevance."
+  },
+  {
+   "title": "Canton Network activates post-quantum signatures 11 days after fast-tracking rollout",
+   "summary": "Canton holders aren't protected yet: in order to take advantage of the new signatures, they have to move their asssets to a compatible wallet.",
+   "source": "theblock.co",
+   "published": "12-19 23:08",
+   "id": 39,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "Canton Network post-quantum rollout; altcoin-specific, no BTC effect."
+  }
+ ],
+ "news_features": {
+  "news_n": 40,
+  "news_n_important": 2,
+  "news_pos": 8,
+  "news_neg": 6,
+  "news_weighted": 3.0,
+  "news_weighted_fresh": -11.0,
+  "news_max_importance": 4.0,
+  "news_priced_in_share": 0.725,
+  "news_etf_flows_n": 1,
+  "news_etf_flows_score": -8.0,
+  "news_macro_fed_n": 1,
+  "news_macro_fed_score": 0.0,
+  "news_regulation_n": 5,
+  "news_regulation_score": 9.0,
+  "news_whales_onchain_n": 2,
+  "news_whales_onchain_score": -5.0,
+  "news_exchange_hack_n": 2,
+  "news_exchange_hack_score": -4.0,
+  "news_adoption_n": 4,
+  "news_adoption_score": 11.0,
+  "news_derivatives_n": 0,
+  "news_derivatives_score": 0.0,
+  "news_mining_n": 0,
+  "news_mining_score": 0.0,
+  "news_geopolitics_n": 0,
+  "news_geopolitics_score": 0.0,
+  "news_altcoins_n": 4,
+  "news_altcoins_score": 0.0,
+  "news_other_n": 21,
+  "news_other_score": 0.0
+ },
+ "llm_output": {
+  "bias": "neutral",
+  "confidence": "low",
+  "headline_fa": "BTC sits below all daily EMAs near 45.1k. A range between 43.7k and 46.2k is most likely, with a slight bearish tilt.",
+  "base_case": {
+   "low": 43746,
+   "high": 46188,
+   "probability_pct": 55,
+   "text_fa": "Chop between London low/POC area support and the 46.2k resistance is most likely."
+  },
+  "bull_case": {
+   "trigger": 46493,
+   "targets": [
+    46808,
+    47460
+   ],
+   "invalidation": 45649,
+   "probability_pct": 20,
+   "text_fa": "A hold above the Asia high of 46.5k could squeeze into the 46.8-47.3k supply zone."
+  },
+  "bear_case": {
+   "trigger": 44900,
+   "targets": [
+    43746,
+    42507
+   ],
+   "invalidation": 45400,
+   "probability_pct": 25,
+   "text_fa": "A break of the London low at 44.9k opens a move toward the 43.7k support."
+  },
+  "open_playbook_fa": "Watch for a sweep of the London low at 44.9k or the Asia high at 46.5k, then a reclaim or rejection. No high-impact US data today; CB Consumer Confidence is Tue 15:00 UTC.",
+  "trade": {
+   "action": "short",
+   "entry_type": "limit",
+   "entry": 46188,
+   "stop": 46750,
+   "targets": [
+    44900,
+    43746
+   ],
+   "rr": [
+    2.29,
+    4.35
+   ],
+   "risk_pct": 1.22,
+   "rationale_fa": "Selling a rally into 46.2k resistance below the Asia high, with the stop above 46.5k and targets at the London low and 43.7k support."
+  },
+  "key_levels": [
+   {
+    "price": 46808,
+    "type": "supply",
+    "note_fa": "Supply zone 46.8-47.3k"
+   },
+   {
+    "price": 46493,
+    "type": "resistance",
+    "note_fa": "Asia high area"
+   },
+   {
+    "price": 46188,
+    "type": "resistance",
+    "note_fa": "Twice-tested resistance"
+   },
+   {
+    "price": 44900,
+    "type": "support",
+    "note_fa": "London low"
+   },
+   {
+    "price": 44511,
+    "type": "poc",
+    "note_fa": "30-day POC"
+   },
+   {
+    "price": 43746,
+    "type": "support",
+    "note_fa": "Twice-tested support"
+   }
+  ],
+  "drivers_fa": [
+   "Price is below the daily EMA20/50/200 and RSI is 33.9.",
+   "Coinbase premium is negative and weekly ETF outflows are about $900M.",
+   "Nasdaq futures are up 3% and Extreme Fear (14) is a contrarian offset."
+  ],
+  "warnings_fa": [
+   "Bias has no proven edge; the range forecast is more reliable.",
+   "Thin Monday liquidity; Satoshi-coin headline risk."
+  ]
+ },
+ "report_text": "<b>₿ 45,092</b> (-2.9%) | ⚪️ Neutral | Confidence low\n<i>BTC sits below all daily EMAs near 45.1k. A range between 43.7k and 46.2k is most likely, with a slight bearish tilt.</i>\n<code>NY open: Mon 21 Dec 14:30 London time</code>\n\n📊 <b>Base range (55%):</b> 43,746 – 46,188\n📈 <b>Above 46,493</b> → 46,808 / 47,460 <i>(invalidation 45,649)</i>\n📉 <b>Below 44,900</b> → 43,746 / 42,507 <i>(invalidation 45,400)</i>\nDaily σ 3.7% | 95% range: 40,423–49,760\n\n💼 <b>Trade idea: 🔴 SHORT</b> · limit order\nEntry <b>46,188</b> | Stop <b>46,750</b> (risk 1.22%)\nTargets: 44,900 (2.29R) / 43,746 (4.35R)\n<i>Selling a rally into 46.2k resistance below the Asia high, with the stop above 46.5k and targets at the London low and 43.7k support.</i>\n⏱ valid until 16:00 NY (21:00 London time)\n\n🕗 <b>NY open:</b> Watch for a sweep of the London low at 44.9k or the Asia high at 46.5k, then a reclaim or rejection. No high-impact US data today; CB Consumer Confidence is Tue 15:00 UTC.\n\n🎯 <b>Levels:</b>\n46,808 · Supply zone 46.8-47.3k\n46,493 · Asia high area\n46,188 · Twice-tested resistance\n44,900 · London low\n44,511 · 30-day POC\n43,746 · Twice-tested support\n\n⚠️ Bias has no proven edge; the range forecast is more reliable.\n⚠️ Thin Monday liquidity; Satoshi-coin headline risk.\n📒 Track record (14d): range 7% | bias 29% | 3 trades: win 33%, avg R +0.16\n<i>Probabilistic analysis, not financial advice.</i>"
+}

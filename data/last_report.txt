@@ -1,29 +1,29 @@
-<b>₿ 43,924</b> (-2.0%) | 🔴 Bearish | Confidence low
-<i>BTC is weak near 43.9k but oversold, so a range with a mild downside tilt is more likely.</i>
-<code>NY open: Fri 18 Dec 14:30 London time</code>
+<b>₿ 45,092</b> (-2.9%) | ⚪️ Neutral | Confidence low
+<i>BTC sits below all daily EMAs near 45.1k. A range between 43.7k and 46.2k is most likely, with a slight bearish tilt.</i>
+<code>NY open: Mon 21 Dec 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 42,750 – 45,650
-📈 <b>Above 45,649</b> → 46,493 / 47,273 <i>(invalidation 44,916)</i>
-📉 <b>Below 43,675</b> → 42,507 / 42,000 <i>(invalidation 44,916)</i>
-Daily σ 3.87% | 95% range: 39,419–48,428
+📊 <b>Base range (55%):</b> 43,746 – 46,188
+📈 <b>Above 46,493</b> → 46,808 / 47,460 <i>(invalidation 45,649)</i>
+📉 <b>Below 44,900</b> → 43,746 / 42,507 <i>(invalidation 45,400)</i>
+Daily σ 3.7% | 95% range: 40,423–49,760
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>45,649</b> | Stop <b>46,550</b> (risk 1.97%)
-Targets: 43,675 (2.19R) / 42,507 (3.49R)
-<i>Selling a rally into resistance fits the bearish tilt, with the stop above the prior-day high at 46,493.</i>
+Entry <b>46,188</b> | Stop <b>46,750</b> (risk 1.22%)
+Targets: 44,900 (2.29R) / 43,746 (4.35R)
+<i>Selling a rally into 46.2k resistance below the Asia high, with the stop above 46.5k and targets at the London low and 43.7k support.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the London low at 43,818 or the high at 44,916 near the open. UoM data at 15:00 UTC is medium impact, and triple witching adds volatility.
+🕗 <b>NY open:</b> Watch for a sweep of the London low at 44.9k or the Asia high at 46.5k, then a reclaim or rejection. No high-impact US data today; CB Consumer Confidence is Tue 15:00 UTC.
 
 🎯 <b>Levels:</b>
-46,808 · Supply zone low
-45,649 · Key resistance
-44,916 · London high
-44,589 · 30-day POC
-43,675 · Nearest support
-42,507 · Next support
+46,808 · Supply zone 46.8-47.3k
+46,493 · Asia high area
+46,188 · Twice-tested resistance
+44,900 · London low
+44,511 · 30-day POC
+43,746 · Twice-tested support
 
-⚠️ Bias has no proven edge, so treat it as low confidence.
-⚠️ UoM data at 15:00 UTC; triple witching today.
-📒 Track record (12d): range 8% | bias 33% | 2 trades: win 50%, avg R +0.74
+⚠️ Bias has no proven edge; the range forecast is more reliable.
+⚠️ Thin Monday liquidity; Satoshi-coin headline risk.
+📒 Track record (14d): range 7% | bias 29% | 3 trades: win 33%, avg R +0.16
 <i>Probabilistic analysis, not financial advice.</i>

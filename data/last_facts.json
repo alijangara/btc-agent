@@ -1,44 +1,52 @@
 {
- "generated_utc": "2026-12-18T13:42+00:00",
+ "generated_utc": "2026-12-21T13:51+00:00",
  "window": {
-  "ny_open_utc": "2026-12-18T14:30:00+00:00",
-  "start_utc": "2026-12-18T14:30:00+00:00",
-  "end_utc": "2026-12-19T14:30:00+00:00",
-  "trade_valid_until_utc": "2026-12-18T21:00:00+00:00",
-  "ny_open_london_time": "Fri 18 Dec 14:30",
+  "ny_open_utc": "2026-12-21T14:30:00+00:00",
+  "start_utc": "2026-12-21T14:30:00+00:00",
+  "end_utc": "2026-12-22T14:30:00+00:00",
+  "trade_valid_until_utc": "2026-12-21T21:00:00+00:00",
+  "ny_open_london_time": "Mon 21 Dec 14:30",
   "ny_close_london_time": "21:00",
-  "now_london_time": "13:42",
-  "is_monday": false
+  "now_london_time": "13:51",
+  "is_monday": true
  },
  "indicators": {
-  "price": 43923.6,
-  "ema20_d": 49394.9,
-  "ema50_d": 58294.0,
-  "ema200_d": 69439.2,
-  "rsi14_d": 28.7,
-  "rsi14_4h": 39.7,
-  "macd_hist_d": 289.2,
-  "macd_hist_4h": 46.3,
-  "atr14_d": 3043.9,
-  "atr14_4h": 1051.6,
-  "chg_24h_pct": -2.05,
-  "chg_7d_pct": -6.47
+  "price": 45091.6,
+  "ema20_d": 48678.2,
+  "ema50_d": 56986.9,
+  "ema200_d": 68726.2,
+  "rsi14_d": 33.9,
+  "rsi14_4h": 41.3,
+  "macd_hist_d": 684.2,
+  "macd_hist_4h": -184.4,
+  "atr14_d": 2810.6,
+  "atr14_4h": 873.6,
+  "chg_24h_pct": -2.91,
+  "chg_7d_pct": -1.42
  },
  "sessions": {
-  "asia_high": 45534,
-  "asia_low": 44343,
-  "london_high_so_far": 44916,
-  "london_low_so_far": 43818,
-  "prev_day_high": 46493,
-  "prev_day_low": 43869,
-  "week_open": 47601,
-  "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  "asia_high": 46473,
+  "asia_low": 45391,
+  "london_high_so_far": 45984,
+  "london_low_so_far": 44900,
+  "prev_day_high": 47442,
+  "prev_day_low": 45738,
+  "week_open": 46443,
+  "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report.",
+  "weekend": {
+   "cme_friday_close_approx": 45722,
+   "cme_sunday_open_approx": 46443,
+   "cme_gap_pct": 1.58,
+   "weekend_high": 47478,
+   "weekend_low": 45612,
+   "note": "CME gap between Friday close and Sunday open often (not always) gets filled."
+  }
  },
  "levels": {
   "supports": [
    {
-    "price": 43675.0,
-    "touches": 1
+    "price": 43746.0,
+    "touches": 2
    },
    {
     "price": 42507.0,
@@ -67,7 +75,7 @@
     "touches": 1
    },
    {
-    "price": 48228.0,
+    "price": 47460.0,
     "touches": 2
    }
   ]
@@ -78,7 +86,7 @@
    {
     "low": 46808,
     "high": 47273,
-    "tests": 0,
+    "tests": 6,
     "formed": "12-14 16:00"
    },
    {
@@ -97,113 +105,106 @@
  },
  "volume_profile": {
   "days": 30,
-  "poc": 44589,
-  "vah": 58403,
-  "val": 42747,
+  "poc": 44511,
+  "vah": 53272,
+  "val": 42544,
   "low_volume_nodes": [
-   42195,
-   42563,
-   49562,
-   50115,
-   51404,
-   52509
+   49517,
+   51305,
+   52557,
+   53630,
+   54166,
+   57742
   ]
  },
  "derivatives": {
   "hyperliquid": {
-   "funding_hourly": 5.5625e-06,
-   "funding_annualized_pct": 4.87,
-   "open_interest_btc": 47478.53368,
-   "open_interest_usd": 2084677961,
-   "mark_price": 43907.8,
-   "day_volume_usd": 3655437290.759913
+   "funding_hourly": 1.18842e-05,
+   "funding_annualized_pct": 10.41,
+   "open_interest_btc": 45512.96552,
+   "open_interest_usd": 2051769999,
+   "mark_price": 45081.0,
+   "day_volume_usd": 2912481382.6622458
   },
   "deribit_perp": {
-   "funding_8h": -8e-08,
-   "funding_annualized_pct": -0.01,
-   "open_interest_usd": 708870900
+   "funding_8h": 4e-08,
+   "funding_annualized_pct": 0.0,
+   "open_interest_usd": 709255020
   },
   "options": {
-   "put_call_oi_ratio": 0.796,
+   "put_call_oi_ratio": 0.786,
    "key_expiry": "2026-12-25",
-   "key_expiry_oi_btc": 209477,
+   "key_expiry_oi_btc": 210173,
    "max_pain": 62000.0
   },
   "dvol": {
-   "dvol": 68.06,
-   "dvol_7d_avg": 69.77,
-   "dvol_24h_change": 0.15
+   "dvol": 68.13,
+   "dvol_7d_avg": 69.08,
+   "dvol_24h_change": -1.26
   },
-  "funding_annualized_pct_avg": 2.43,
-  "hl_oi_btc": 47478.53368
+  "funding_annualized_pct_avg": 5.21,
+  "hl_oi_btc": 45512.96552
  },
  "coinbase_premium": {
-  "premium_now_pct": -0.1184,
-  "premium_24h_avg_pct": -0.133
+  "premium_now_pct": -0.0856,
+  "premium_24h_avg_pct": -0.0833
  },
  "macro": {
   "DXY": {
-   "last": 106.182,
-   "chg_1d_pct": 0.124,
-   "chg_5d_pct": 0.637,
-   "corr_30d_with_btc": -0.15,
-   "as_of": "2026-12-18"
+   "last": 106.204,
+   "chg_1d_pct": -0.081,
+   "chg_5d_pct": 0.268,
+   "corr_30d_with_btc": -0.16,
+   "as_of": "2026-12-21"
   },
   "Nasdaq100_fut": {
-   "last": 27500.0,
-   "chg_1d_pct": 0.417,
-   "chg_5d_pct": 4.473,
-   "corr_30d_with_btc": 0.43,
-   "as_of": "2026-12-18"
+   "last": 28236.0,
+   "chg_1d_pct": 3.161,
+   "chg_5d_pct": 8.653,
+   "corr_30d_with_btc": 0.39,
+   "as_of": "2026-12-21"
   },
   "SP500_fut": {
-   "last": 7240.5,
-   "chg_1d_pct": 0.615,
-   "chg_5d_pct": 2.43,
-   "corr_30d_with_btc": 0.42,
-   "as_of": "2026-12-18"
+   "last": 7412.0,
+   "chg_1d_pct": 2.73,
+   "chg_5d_pct": 6.011,
+   "corr_30d_with_btc": 0.38,
+   "as_of": "2026-12-21"
   },
   "Gold": {
-   "last": 3662.3999,
-   "chg_1d_pct": -1.933,
-   "chg_5d_pct": -2.172,
-   "corr_30d_with_btc": 0.1,
-   "as_of": "2026-12-18"
+   "last": 3653.3999,
+   "chg_1d_pct": -0.666,
+   "chg_5d_pct": -0.981,
+   "corr_30d_with_btc": 0.09,
+   "as_of": "2026-12-21"
   },
   "US10Y": {
-   "last": 4.977,
-   "chg_1d_pct": 0.121,
-   "chg_5d_pct": 1.925,
-   "corr_30d_with_btc": 0.11,
-   "as_of": "2026-12-18"
+   "last": 5.005,
+   "chg_1d_pct": 0.522,
+   "chg_5d_pct": 3.005,
+   "corr_30d_with_btc": 0.1,
+   "as_of": "2026-12-21"
   },
   "USDJPY": {
-   "last": 161.632,
-   "chg_1d_pct": -0.316,
-   "chg_5d_pct": 0.045,
-   "corr_30d_with_btc": -0.02,
-   "as_of": "2026-12-18"
+   "last": 161.659,
+   "chg_1d_pct": 0.101,
+   "chg_5d_pct": 0.154,
+   "corr_30d_with_btc": -0.12,
+   "as_of": "2026-12-21"
   }
  },
  "fear_greed": {
-  "value": 10,
+  "value": 14,
   "label": "Extreme Fear",
-  "week_ago": 7
+  "week_ago": 5
  },
  "calendar": [
   {
-   "time_utc": "Fri 15:00",
-   "event": "Revised UoM Consumer Sentiment",
+   "time_utc": "Tue 15:00",
+   "event": "CB Consumer Confidence",
    "impact": "Medium",
-   "forecast": "55.8",
-   "previous": "55.7"
-  },
-  {
-   "time_utc": "Fri 15:00",
-   "event": "Revised UoM Inflation Expectations",
-   "impact": "Medium",
-   "forecast": "",
-   "previous": "3.5%"
+   "forecast": "101.6",
+   "previous": "103.3"
   }
  ],
  "signals": {
@@ -212,248 +213,245 @@
    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
   },
   "momentum": {
-   "score": -0.01,
-   "why": "RSI 4h=39.7، MACD 4h مثبت"
+   "score": -0.94,
+   "why": "RSI 4h=41.3، MACD 4h منفی"
   },
   "funding": {
    "score": 0.0,
-   "why": "فاندینگ سالانه ≈ 2.43٪"
+   "why": "فاندینگ سالانه ≈ 5.21٪"
   },
   "open_interest": {
-   "score": 0.0,
-   "why": "OI تقریباً ثابت؛ تغییر OI +2.0٪ از اجرای قبل"
+   "score": 0.25,
+   "why": "قیمت↑ و OI↓ (شورت اسکوییز)؛ تغییر OI -4.1٪ از اجرای قبل"
   },
   "fear_greed": {
    "score": 1.0,
-   "why": "شاخص ترس و طمع 10 (Extreme Fear)"
+   "why": "شاخص ترس و طمع 14 (Extreme Fear)"
   },
   "dxy": {
-   "score": -0.41,
-   "why": "DXY روز قبل +0.12٪"
+   "score": 0.27,
+   "why": "DXY روز قبل -0.08٪"
   },
   "nasdaq": {
-   "score": 0.36,
-   "why": "نزدک فیوچرز +0.42٪، همبستگی ۳۰ روزه 0.43"
+   "score": 2.0,
+   "why": "نزدک فیوچرز +3.16٪، همبستگی ۳۰ روزه 0.39"
   },
   "coinbase_premium": {
-   "score": -2.0,
-   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.133٪"
+   "score": -1.67,
+   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.083٪"
   },
   "news": {
-   "score": -0.34,
-   "why": "امتیاز وزنی اخبار -0.34"
+   "score": -0.11,
+   "why": "امتیاز وزنی اخبار -0.11"
   }
  },
- "composite_score": -0.557,
+ "composite_score": -0.366,
  "bias": "bearish",
  "range": {
-  "sigma_pct": 3.87,
-  "sigma_iv_pct": 3.56,
-  "sigma_atr_pct": 4.33,
+  "sigma_pct": 3.7,
+  "sigma_iv_pct": 3.57,
+  "sigma_atr_pct": 3.9,
   "event_multiplier": 1.0,
-  "k68": 1.2,
-  "k95": 2.65,
-  "center": 43924,
+  "k68": 1.5,
+  "k95": 2.8,
+  "center": 45092,
   "range_68": [
-   41884,
-   45963
+   42590,
+   47593
   ],
   "range_95": [
-   39419,
-   48428
+   40423,
+   49760
   ],
   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
  },
  "news_scored": [
   {
-   "title": "JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns of a more serious cryptographic attack, and more",
-   "source": "theblock.co",
-   "published": "12-18 05:40",
-   "sentiment": -1,
+   "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+   "source": "cointelegraph.com",
+   "published": "12-21 10:08",
+   "sentiment": -2,
    "importance": 4,
    "priced_in": false,
-   "category": "derivatives",
-   "reason_fa": "JPMorgan flags extreme bearish BTC positioning amid quantum fears"
+   "category": "etf_flows",
+   "reason_fa": "$900M weekly ETF outflows and BTC below $46k; bearish momentum."
   },
   {
-   "title": "JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears",
-   "source": "theblock.co",
-   "published": "12-17 20:22",
-   "sentiment": -1,
+   "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
+   "source": "cointelegraph.com",
+   "published": "12-21 13:28",
+   "sentiment": 1,
    "importance": 4,
-   "priced_in": true,
-   "category": "derivatives",
-   "reason_fa": "Same JPMorgan positioning note; already circulated Dec 17"
+   "priced_in": false,
+   "category": "adoption",
+   "reason_fa": "Strategy tripling weekly BTC buys is a meaningful bullish demand signal."
   },
   {
-   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+   "title": "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?",
    "source": "decrypt.co",
-   "published": "12-18 13:18",
+   "published": "12-21 13:35",
    "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "exchange_hack",
-   "reason_fa": "North Korean hacking is ongoing; FBI warning rehashes known threat"
-  },
-  {
-   "title": "FBI says TraderTraitor used fake company to target crypto firms as North Korean thefts near $8 billion",
-   "source": "theblock.co",
-   "published": "12-18 09:19",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "exchange_hack",
-   "reason_fa": "Same North Korean hack story; follow-up, largely priced in"
-  },
-  {
-   "title": "Japan’s megabanks near stablecoin trading approval: Report",
-   "source": "cointelegraph.com",
-   "published": "12-17 20:55",
-   "sentiment": 1,
    "importance": 3,
    "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "Japanese megabank stablecoin approval is institutional adoption progress"
+   "category": "whales_onchain",
+   "reason_fa": "Speculation about Satoshi-era coins moving could spark short-term fear selling."
   },
   {
-   "title": "Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Upgrade Plan Dubbed 'Waystone'",
+   "title": "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
    "source": "decrypt.co",
-   "published": "12-18 11:40",
-   "sentiment": 0,
+   "published": "12-21 13:27",
+   "sentiment": 1,
    "importance": 3,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Same Strategy purchase story repeated; the buy was already reported."
+  },
+  {
+   "title": "Senate Confirms Bipartisan SEC and CFTC Commissioners in Overnight Vote",
+   "source": "decrypt.co",
+   "published": "12-21 12:48",
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Confirmed SEC/CFTC commissioners; expected and mostly priced in."
+  },
+  {
+   "title": "US Senate confirms four new SEC, CFTC commissioners",
+   "source": "cointelegraph.com",
+   "published": "12-21 10:32",
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Same SEC/CFTC confirmations; duplicate of already-reported news."
+  },
+  {
+   "title": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
+   "source": "theblock.co",
+   "published": "12-20 14:53",
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Senate confirmation of SEC/CFTC commissioners; already reported earlier."
+  },
+  {
+   "title": "Hong Kong tells crypto brokers to halt withdrawals unless they meet safeguards",
+   "source": "cointelegraph.com",
+   "published": "12-21 12:53",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Hong Kong withdrawal halt is regional, mildly negative for sentiment."
+  },
+  {
+   "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
+   "source": "cointelegraph.com",
+   "published": "12-21 12:14",
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "adoption",
+   "reason_fa": "Coinbase-Kakao won stablecoin exploration; early-stage, modest impact."
+  },
+  {
+   "title": "Bitget secures MiCA license in Austria, eyes European expansion",
+   "source": "cointelegraph.com",
+   "published": "12-21 09:00",
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Bitget MiCA license in Austria; modest positive for European access."
+  },
+  {
+   "title": "Ethereum OG moves $152 million in ETH after six years of dormancy",
+   "source": "theblock.co",
+   "published": "12-21 08:26",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Dormant ETH whale moving $152M; ETH-specific, small sentiment drag."
+  },
+  {
+   "title": "South Korea’s Kakao Pay partners with Coinbase on won stablecoin push",
+   "source": "theblock.co",
+   "published": "12-21 06:59",
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Duplicate of Coinbase-Kakao partnership story; limited new information."
+  },
+  {
+   "title": "Attacker mints two septillion fake DOGE on doge.gay bridge, walks off with $5 million",
+   "source": "theblock.co",
+   "published": "12-20 21:13",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "DeFi bridge exploit on DOGE; small, contained, mild risk sentiment."
+  },
+  {
+   "title": "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
+   "source": "decrypt.co",
+   "published": "12-20 15:01",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "North Korea exchange hacks highlight security risk; limited direct impact."
+  },
+  {
+   "title": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades",
+   "source": "theblock.co",
+   "published": "12-21 13:01",
+   "sentiment": 0,
+   "importance": 2,
    "priced_in": true,
    "category": "other",
-   "reason_fa": "Revised quantum proposal softens pushback; long-term, mixed sentiment"
-  },
-  {
-   "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
-   "source": "cointelegraph.com",
-   "published": "12-18 09:54",
-   "sentiment": 0,
-   "importance": 3,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Quantum upgrade proposal; long-dated, mostly already reported"
-  },
-  {
-   "title": "How Friday’s record $9 trillion ‘triple witching’ could clear a path for a monster year-end rally",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-18 12:13",
-   "sentiment": 1,
-   "importance": 2,
-   "priced_in": true,
-   "category": "derivatives",
-   "reason_fa": "Triple witching expiry; dealer-driven stock support, mild spillover"
-  },
-  {
-   "title": "The S&P 500 just jumped 4.4% in two days. Merrill Lynch’s former head of technical analysis sees a 12% drop ahead.",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-18 12:13",
-   "sentiment": -1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "macro_fed",
-   "reason_fa": "Bearish strategist call on stocks and Fed hike worries"
-  },
-  {
-   "title": "AI profits are ‘on steroids,’ and bad news is around the corner if there’s a decline in spending, says famed short seller",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-18 11:40",
-   "sentiment": -1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "macro_fed",
-   "reason_fa": "Short seller AI bubble warning; risk-off tilt for risk assets"
-  },
-  {
-   "title": "Japan’s ruling parties propose easing tax reporting for trust-type stablecoins, paving the way for open onchain circulation",
-   "source": "theblock.co",
-   "published": "12-18 11:17",
-   "sentiment": 1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "Japan stablecoin tax easing is constructive, but a proposal only"
-  },
-  {
-   "title": "Lutnick Expects Indictment 'Very Soon' for Alice Huang, Woman at Center of Nvidia Scandal",
-   "source": "decrypt.co",
-   "published": "12-18 10:31",
-   "sentiment": -1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "geopolitics",
-   "reason_fa": "Chip smuggling probe; tech-sector risk-off, weak BTC link"
-  },
-  {
-   "title": "Why Micron’s stock is dropping after earnings — and weighing down the broader AI trade",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-18 09:07",
-   "sentiment": -1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "altcoins",
-   "reason_fa": "AI trade weakness could spill into risk sentiment modestly"
-  },
-  {
-   "title": "Jack Dorsey’s Block to pay $964 million to settle DOJ anti-money laundering charges",
-   "source": "theblock.co",
-   "published": "12-18 06:12",
-   "sentiment": -1,
-   "importance": 2,
-   "priced_in": true,
-   "category": "regulation",
-   "reason_fa": "Block AML settlement; penalty known, Cash App reputational hit"
-  },
-  {
-   "title": "Block agrees to $964M penalty over Cash App anti-money laundering failures",
-   "source": "cointelegraph.com",
-   "published": "12-18 00:18",
-   "sentiment": -1,
-   "importance": 2,
-   "priced_in": true,
-   "category": "regulation",
-   "reason_fa": "Duplicate of Block AML settlement; already reported"
+   "reason_fa": "Quantum debate commentary; long-dated, little near-term price impact."
   }
  ],
  "news_features": {
   "news_n": 40,
   "news_n_important": 2,
-  "news_pos": 4,
-  "news_neg": 14,
-  "news_weighted": -24.0,
+  "news_pos": 8,
+  "news_neg": 6,
+  "news_weighted": 3.0,
   "news_weighted_fresh": -11.0,
   "news_max_importance": 4.0,
-  "news_priced_in_share": 0.775,
+  "news_priced_in_share": 0.725,
   "news_etf_flows_n": 1,
-  "news_macro_fed_n": 5,
-  "news_macro_fed_score": -5.0,
+  "news_etf_flows_score": -8.0,
+  "news_macro_fed_n": 1,
   "news_regulation_n": 5,
-  "news_regulation_score": -1.0,
+  "news_regulation_score": 9.0,
   "news_whales_onchain_n": 2,
-  "news_exchange_hack_n": 5,
-  "news_exchange_hack_score": -8.0,
-  "news_adoption_n": 2,
-  "news_derivatives_n": 5,
-  "news_derivatives_score": -6.0,
-  "news_geopolitics_n": 2,
-  "news_geopolitics_score": -2.0,
-  "news_altcoins_n": 1,
-  "news_altcoins_score": -2.0,
-  "news_other_n": 12
+  "news_whales_onchain_score": -5.0,
+  "news_exchange_hack_n": 2,
+  "news_exchange_hack_score": -4.0,
+  "news_adoption_n": 4,
+  "news_adoption_score": 11.0,
+  "news_altcoins_n": 4,
+  "news_other_n": 21
  },
  "track_record": {
-  "n": 12,
-  "range_hit_pct": 8,
-  "close_in_range_pct": 42,
-  "in_95_pct": 83,
-  "bias_hit_pct": 33,
+  "n": 14,
+  "range_hit_pct": 7,
+  "close_in_range_pct": 43,
+  "in_95_pct": 86,
+  "bias_hit_pct": 29,
   "trades": {
-   "proposed": 11,
-   "n": 2,
-   "win_pct": 50,
-   "avg_r": 0.74,
-   "total_r": 1.47
+   "proposed": 13,
+   "n": 3,
+   "win_pct": 33,
+   "avg_r": 0.16,
+   "total_r": 0.47
   }
  },
  "data_status": {
