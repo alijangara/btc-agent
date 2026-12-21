@@ -102,6 +102,7 @@ def scale_of(sym, h):
 def analyse(sym):
     """Engine replay on the cached candles. Returns signal records with lines, last price and chart bars."""
     try:
+        RN.SIG_START = GO_LIVE - pd.Timedelta("1h")  # only signals whose breakout closes after go-live
         hc = pd.read_parquet(CACHE / f"{sym}_H1.parquet")
         m5 = pd.read_parquet(CACHE / f"{sym}_M5.parquet")
         op = m5[m5.index >= hc.index[-1] + pd.Timedelta("1h")]
@@ -400,6 +401,7 @@ def main():
         sync()
     import ml.paper.live as PL
     PL.OUT = OUT
+    RN.SIG_START = GO_LIVE - pd.Timedelta("1h")  # importing the crypto module set its own start; ours wins
     st = load_state()
     t_end = time.time() + 60 * a.loop_minutes
     info, sigs, fails, last_full = {}, [], 0, 0.0
