@@ -399,6 +399,11 @@ def _j(v):
     return v
 
 
+def _lst(v):
+    """Lines of a record as a list (records without lines carry NaN)."""
+    return [float(z) for z in v] if isinstance(v, (list, tuple, np.ndarray)) else []
+
+
 def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     """Everything the phone app needs, in one file (data/paper/app_data.json)."""
     risk_now = RISK * eq
@@ -409,7 +414,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             lx = lines.loc[x.key] if x.key in lines.index else {}
             pos.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_src", "fill_t",
                                                    "partial_t", "risk_gbp", "last_px")}
-                       | {"greens": list(lx.get("greens", []) or []), "reds": list(lx.get("reds", []) or [])})
+                       | {"greens": _lst(lx.get("greens")), "reds": _lst(lx.get("reds"))})
     pend, early = [], []
     if len(r) and "status" in r:
         for _, x in r[r.status == "no return yet"].iterrows():
@@ -417,7 +422,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             Tc = None if Tc is None or (isinstance(Tc, float) and np.isnan(Tc)) else float(Tc)
             d = {k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "break_t", "conf_t", "last_px")} \
                 | {"T": Tc, "T_src": _j(x.get("T_src_conf")), "T_line": _j(x.get("T_line_conf")), "T_est": True,
-                   "greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or []), "risk_gbp": risk_now}
+                   "greens": _lst(x.get("greens")), "reds": _lst(x.get("reds")), "risk_gbp": risk_now}
             if EN.USE_ROOM and Tc is not None and x["dir"] * (Tc - x["E"]) < EN.MIN_ROOM * abs(x["E"] - x["S"]):
                 early.append(d | {"status": "no room: next line too close", "when": _j(x.get("conf_t"))})
             else:
@@ -429,7 +434,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
             canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}
-                        | {"greens": list(x.get("greens", []) or []), "reds": list(x.get("reds", []) or [])})
+                        | {"greens": _lst(x.get("greens")), "reds": _lst(x.get("reds"))})
     canc = sorted(early + canc, key=lambda c: c.get("when") or "", reverse=True)[:100]
     hist = []
     if len(closed):
