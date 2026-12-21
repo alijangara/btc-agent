@@ -7,7 +7,7 @@ stop on fill:
   A: take profit at +1R (or at the target if that is nearer)     -> "close half at +1R"
   B: take profit at the target (none if there is no line ahead)
 Every minute: once A has closed at its take profit, B's stop moves to +0.3R and a 0.7R trailing stop is added
-("stop to +0.3R, then trail 0.7R"). Risk: 1% of the account's NAV per signal. Max 20 signals open at once. No new
+("stop to +0.3R, then trail 0.7R"). Risk: 0.25% of the account's NAV per signal. Max 20 signals open at once. No new
 entries on weekends and on 25 Dec, 28 Dec and 1 Jan (pending entry orders are cancelled then).
 
 python -m ml.fx.agent --loop-minutes 330 [--telegram]
@@ -36,7 +36,7 @@ from ml.fx.oanda import PRACTICE, Client, oname, sname  # noqa: E402
 
 GO_LIVE = pd.Timestamp(os.environ.get("OANDA_GO_LIVE", "2026-12-21T21:00:00Z"))
 RN.SIG_START = GO_LIVE - pd.Timedelta("1h")
-RISK, MAX_OPEN = 0.01, 20
+RISK, MAX_OPEN = 0.0025, 20  # 0.25% of NAV (user 2026-12-21: more trades within OANDA margin)
 NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
 HIST_FROM = pd.Timestamp("2012-01-01", tz="UTC")
 CACHE = Path(os.environ.get("OANDA_CACHE", "/tmp/oanda_cache"))
@@ -294,7 +294,7 @@ def read_transactions(c, st):
                     side = "خرید" if k["dir"] == 1 else "فروش"
                     send(f"🟢 معامله باز شد: {k['sym']} {side}\nورود {tx['price']} | استاپ {k['S']:.6g} | "
                          f"هدف {'—' if k.get('T') is None else format(k['T'], '.6g')}\n"
-                         f"ریسک £{k['risk']:,.0f} (۱٪ حساب)")
+                         f"ریسک £{k["risk"]:,.0f} (۰٫۲۵٪ حساب)")
         for cl in (tx.get("tradesClosed") or []) + ([tx["tradeReduced"]] if tx.get("tradeReduced") else []):
             tr = st["trades"].get(cl["tradeID"])
             if not tr:
