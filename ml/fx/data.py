@@ -57,6 +57,7 @@ _tl = threading.local()
 
 
 STATS = {"req": 0, "retry": 0, "fail": 0, "codes": {}}
+PAUSE = 0.25  # seconds between requests: Dukascopy answers 503 to bursts
 
 
 def _get(url):
@@ -66,7 +67,8 @@ def _get(url):
     for k in range(5):
         STATS["req"] += 1
         try:
-            r = _tl.s.get(url, timeout=20)
+            time.sleep(PAUSE)
+            r = _tl.s.get(url, timeout=30)
             if r.status_code == 404:
                 return b""  # no file (weekend, holiday, not published yet)
             if r.ok:
@@ -125,7 +127,7 @@ def _frame(rows):
     return df[~df.index.duplicated(keep="last")]
 
 
-def update(sym, cache, now=None):
+def update(sym, cache, now=None, fetch=True):
     """Returns (m5, h): complete 5-minute bars of the last ~35 days and complete 1-hour bars since 2012.
     Cache: {sym}_1h_hist.parquet (monthly files, complete months), {sym}_1m.parquet (recent minutes)."""
     now = now or pd.Timestamp.now(tz="UTC")
@@ -141,9 +143,9 @@ def update(sym, cache, now=None):
         mchecked = set()
     have = (set(hist.index.to_period("M").astype(str)) if len(hist) else set()) | mchecked
     months = pd.period_range(HIST_FROM.strftime("%Y-%m"), (month0 - pd.Timedelta("1D")).strftime("%Y-%m"), freq="M")
-    todo = [p for p in months if str(p) not in have]
+    todo = [p for p in months if str(p) not in have] if fetch else []
     if todo:
-        with ThreadPoolExecutor(8) as ex:
+        with ThreadPoolExecutor(2) as ex:
             parts = list(ex.map(lambda p: month_hours(sym, p.year, p.month), todo))
         fmj.write_text(json.dumps(sorted(mchecked | {str(p) for p, part in zip(todo, parts) if part})))
         new = _frame([r for part in parts if part for r in part])
@@ -159,23 +161,28 @@ def update(sym, cache, now=None):
         checked = set(json.loads(fd.read_text()))
     except Exception:
         checked = set()
-    have_days = (set(m1.index.normalize().date) if len(m1) else set()) | {date.fromisoformat(x) for x in checked}
+    have_days = {date.fromisoformat(x) for x in checked}  # days whose complete day file has been read
     days = [first + timedelta(days=i) for i in range((today.date() - first).days)]
-    days = [d for d in days if d not in have_days or d >= (today - pd.Timedelta("2D")).date()]
-    with ThreadPoolExecutor(3) as ex:
+    days = [d for d in days if d not in have_days] if fetch else []
+    with ThreadPoolExecutor(1) as ex:
         dparts = list(ex.map(lambda d: day_minutes(sym, d), days))
-    have_h = set(m1.index[m1.index >= today].floor("h")) if len(m1) else set()
-    hours = [h for h in range(24) if today + pd.Timedelta(hours=h + 1) <= now
-             and (today + pd.Timedelta(hours=h) not in have_h or today + pd.Timedelta(hours=h + 3) > now)]
-    with ThreadPoolExecutor(3) as ex:
-        tparts = list(ex.map(lambda h: hour_ticks_1m(sym, today.date(), h), hours))
-    ok_days = [d for d, part in zip(days, dparts) if part is not None and d < (today - pd.Timedelta("2D")).date()]
+    # hours of today and yesterday not yet covered by a day file: tick files (missing ones, and the last 2 hours again)
+    have_h = set(m1.index.floor("h")) if len(m1) else set()
+    hrs = [today - pd.Timedelta(hours=k) for k in range(1, 25) if (today - pd.Timedelta("1D")).date() not in have_days]
+    hrs += [today + pd.Timedelta(hours=h) for h in range(24)]
+    hours = [t for t in hrs if t + pd.Timedelta("1h") <= now and (t not in have_h or t + pd.Timedelta("3h") > now)]
+    hours = hours if fetch else []
+    with ThreadPoolExecutor(1) as ex:
+        tparts = list(ex.map(lambda t: hour_ticks_1m(sym, t.date(), t.hour), hours))
+    ok_days = [d for d, part in zip(days, dparts)
+               if part is not None and now >= pd.Timestamp(d, tz="UTC") + pd.Timedelta("26h")]
     fd.write_text(json.dumps(sorted({x for x in checked if x >= str(first)} | {str(d) for d in ok_days})))
     new = _frame([r for part in dparts + tparts if part for r in part])
     m1 = pd.concat([m1, new]).sort_index() if len(m1) else new  # new data added; nothing already fetched is dropped
     m1 = m1[~m1.index.duplicated(keep="last")]
     m1 = m1[m1.index >= pd.Timestamp(first, tz="UTC")]
-    m1.to_parquet(fm)
+    if fetch:
+        m1.to_parquet(fm)
     # bars: history hours + hours built from minutes after it; only complete hours/5-minute bars
     last_full = m1.index[-1] + pd.Timedelta("1min") if len(m1) else month0
     h_recent = m1.resample("1h").agg(AGG).dropna()
