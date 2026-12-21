@@ -146,17 +146,17 @@ async function loadPrices() {
 }
 const lastPx = p => prices[p.base_sym] ?? p.last_px;
 function rNow(p) {
-  const R = Math.abs(p.E - p.S), u = p.dir * (lastPx(p) - p.E) / R;
+  const R = p.R || Math.abs(p.E - p.S), u = p.dir * (lastPx(p) - p.E) / R;
   return p.partial_t ? 0.5 + 0.5 * u : u;
 }
 
 function renderTop() {
   const pos = D.positions || [];
-  const unreal = pos.reduce((a, p) => a + rNow(p) * p.risk_gbp, 0);
+  const unreal = D.market === "oanda" ? D.unrealised : pos.reduce((a, p) => a + rNow(p) * p.risk_gbp, 0);
   $("bal").textContent = gbp(D.equity);
   const L = D.equity + unreal; $("live").textContent = gbp(L); $("live").className = "num " + (unreal >= 0 ? "up" : "dn");
-  $("upd").textContent = "Last agent scan: " + ago(D.updated) + " · prices up to ~1 h delayed";
-  const f = D.filters; if (f) $("ttl").textContent = "Gold & FX demo · v3" + (!f.trend_1h && !f.room_1p5R ? " · filters off" : !f.trend_1h ? " · trend filter off" : !f.room_1p5R ? " · room filter off" : "");
+  $("upd").textContent = "Last agent scan: " + ago(D.updated) + (D.market === "oanda" ? " · OANDA demo" : " · prices up to ~1 h delayed");
+  const f = D.filters; if (f) $("ttl").textContent = (D.market === "oanda" ? "Gold & FX · OANDA demo" : "Gold & FX demo · v3") + (!f.trend_1h && !f.room_1p5R ? " · filters off" : !f.trend_1h ? " · trend filter off" : !f.room_1p5R ? " · room filter off" : "");
   $("sOpen").textContent = pos.length; $("sClosed").textContent = `${D.closed} (${D.wins})`;
   $("sAvg").textContent = D.avg_r == null ? "—" : sgn(D.avg_r);
   $("cOpen").textContent = pos.length; $("cPend").textContent = (D.pending || []).length; $("cHist").textContent = (D.history || []).length;
@@ -180,12 +180,12 @@ function track(p) {
 function renderOpen() {
   const pos = D.positions || [];
   $("open").innerHTML = pos.length ? pos.map((p, i) => {
-    const r = rNow(p), g = r * p.risk_gbp;
+    const r = rNow(p), g = p.upl != null ? p.upl : r * p.risk_gbp;
     return `<button class="card" data-k="o${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div>
       <div class="pnl num ${r >= 0 ? "up" : "dn"}">${sgn(r)}R</div></div>
       <div class="row mute" style="font-size:13px"><span>Opened ${when(p.fill_t)}${p.partial_t ? " · half closed" : ""}</span><span class="num ${g >= 0 ? "up" : "dn"}">${g >= 0 ? "+" : "−"}£${fa(Math.abs(g))}</span></div>
       <div class="meta"><div><span>Price</span><b class="num">${px(lastPx(p))}</b></div><div><span>Entry</span><b class="num">${px(p.E)}</b></div><div><span>Stop / target</span><b class="num">${px(p.S)} / ${px(p.T)}</b></div></div>${track(p)}</button>`;
-  }).join("") : `<div class="empty">No open trades right now.<br>The agent checks gold and 28 forex pairs every hour while the market is open (Sun 22:00 – Fri 22:00 UK).</div>`;
+  }).join("") : `<div class="empty">No open trades right now.<br>The agent checks gold and 28 forex pairs every 5 minutes while the market is open (Sun 22:00 – Fri 22:00 UK).</div>`;
 }
 function renderPend() {
   const pe = D.pending || [], cc = D.cancelled || [];

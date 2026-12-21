@@ -1,8 +1,8 @@
-name: Paper trading gold & forex (demo only)
+name: Gold & forex on OANDA demo (real demo orders)
 
 on:
   schedule:
-    - cron: "25 * * * *"     # hourly; Dukascopy publishes each hour's prices shortly after the hour ends
+    - cron: "7 * * * *"      # hourly start; each run checks every minute for ~5.5 h, a queued run takes over after it
   workflow_dispatch:
 
 permissions:
@@ -15,9 +15,7 @@ concurrency:
 jobs:
   fx:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-    env:
-      PAPER_MARKET: fx
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,18 +25,21 @@ jobs:
       - run: pip install -r requirements-ml.txt pyarrow matplotlib
       - uses: actions/cache@v4
         with:
-          path: /tmp/fx_cache
-          key: fx-${{ github.run_id }}
-          restore-keys: fx-
+          path: /tmp/oanda_cache
+          key: oanda-${{ github.run_id }}
+          restore-keys: oanda-
       - name: Git identity
         run: |
           git config user.name "btc-agent"
           git config user.email "btc-agent@users.noreply.github.com"
       - name: Run
         env:
+          PAPER_COMMIT: "1"
+          OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
+          OANDA_ACCOUNT: ${{ secrets.OANDA_ACCOUNT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m ml.paper.live --telegram --workers 4
+        run: python -m ml.fx.agent --telegram --workers 4 --loop-minutes 330
       - name: Save
         if: always()
-        run: python -c "from ml.paper.live import commit; commit()"
+        run: python -c "import ml.paper.live as P; from pathlib import Path; P.OUT = Path('data/paper_fx'); P.commit()"

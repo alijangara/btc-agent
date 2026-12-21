@@ -1,0 +1,445 @@
+"""Gold & forex agent on the OANDA demo account (real demo orders, practice server only).
+
+Strategy: v3 (lines from the past only, volatility-scaled for each instrument), 1h-trend and 1.5R-room filters off,
+exactly as the paper accounts. Every 5 minutes the engine is re-run on OANDA's mid candles: each signal that is
+confirmed and waiting for price to come back to the entry becomes two half-size LIMIT orders at the entry with the
+stop on fill:
+  A: take profit at +1R (or at the target if that is nearer)     -> "close half at +1R"
+  B: take profit at the target (none if there is no line ahead)
+Every minute: once A has closed at its take profit, B's stop moves to +0.3R and a 0.7R trailing stop is added
+("stop to +0.3R, then trail 0.7R"). Risk: 1% of the account's NAV per signal. Max 20 signals open at once. No new
+entries on weekends and on 25 Dec, 28 Dec and 1 Jan (pending entry orders are cancelled then).
+
+python -m ml.fx.agent --loop-minutes 330 [--telegram]
+State and app data: data/paper_fx/ (the Gold & FX app reads app_data.json and bars/*.json).
+"""
+import argparse
+import hashlib
+import json
+import os
+import pickle
+import time
+import traceback
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+os.environ["USE_TREND"] = "0"
+os.environ["USE_ROOM"] = "0"
+from ml.v3 import engine as EN  # noqa: E402
+from ml.v3 import lines as LN  # noqa: E402
+from ml.v3 import run as RN  # noqa: E402
+from ml.fx import data as FXD  # noqa: E402
+from ml.fx.oanda import PRACTICE, Client, oname, sname  # noqa: E402
+
+GO_LIVE = pd.Timestamp(os.environ.get("OANDA_GO_LIVE", "2026-12-21T21:00:00Z"))
+RN.SIG_START = GO_LIVE - pd.Timedelta("1h")
+RISK, MAX_OPEN = 0.01, 20
+NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
+HIST_FROM = pd.Timestamp("2012-01-01", tz="UTC")
+CACHE = Path(os.environ.get("OANDA_CACHE", "/tmp/oanda_cache"))
+OUT = Path(os.environ.get("OANDA_OUT", "data/paper_fx"))
+AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
+INSTR = FXD.INSTRUMENTS
+EXIT = {"TAKE_PROFIT_ORDER": "target", "STOP_LOSS_ORDER": "stop", "TRAILING_STOP_LOSS_ORDER": "trail",
+        "MARKET_ORDER_TRADE_CLOSE": "closed", "MARGIN_CLOSEOUT": "margin closeout"}
+
+
+def log(*a):
+    print(pd.Timestamp.now(tz="UTC").strftime("%H:%M:%S"), *a, flush=True)
+
+
+def kid(key):
+    return "v3" + hashlib.sha1(key.encode()).hexdigest()[:10]
+
+
+# ---------------------------------------------------------------- telegram
+def send(text):
+    import requests
+    text = "🥇 طلا/فارکس (OANDA دمو) — " + text
+    log("TG>", text.replace("\n", " | "))
+    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if tok and chat:
+        try:
+            requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", data={"chat_id": chat, "text": text},
+                          timeout=30)
+        except Exception as e:
+            log("telegram", e)
+
+
+# ---------------------------------------------------------------- data (OANDA mid candles)
+def update_data(c, sym):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    fh, f5 = CACHE / f"{sym}_H1.parquet", CACHE / f"{sym}_M5.parquet"
+    h = pd.read_parquet(fh) if fh.exists() else None
+    h_new = c.history(sym, "H1", HIST_FROM if h is None else h.index[-1] + pd.Timedelta("1s"))
+    h = h_new if h is None else pd.concat([h, h_new])
+    h = h[~h.index.duplicated(keep="last")].sort_index()
+    m5 = pd.read_parquet(f5) if f5.exists() else None
+    start = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=35) if m5 is None else m5.index[-1] + pd.Timedelta("1s")
+    m_new = c.history(sym, "M5", start)
+    m5 = m_new if m5 is None else pd.concat([m5, m_new])
+    m5 = m5[~m5.index.duplicated(keep="last")].sort_index()
+    m5 = m5[m5.index >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=35)]
+    h.to_parquet(fh)
+    m5.to_parquet(f5)
+
+
+def scale_of(sym, h):
+    f = CACHE / "scale.json"
+    try:
+        sc = json.loads(f.read_text())
+    except Exception:
+        sc = {}
+    if sym not in sc:
+        sc[sym] = FXD.vol_scale(h, GO_LIVE)
+        f.write_text(json.dumps(sc))
+    return sc[sym]
+
+
+def analyse(sym):
+    """Engine replay on the cached candles. Returns signal records with lines, last price and chart bars."""
+    try:
+        hc = pd.read_parquet(CACHE / f"{sym}_H1.parquet")
+        m5 = pd.read_parquet(CACHE / f"{sym}_M5.parquet")
+        op = m5[m5.index >= hc.index[-1] + pd.Timedelta("1h")]
+        h = pd.concat([hc, op.resample("1h").agg(AGG).dropna()]) if len(op) else hc
+        d = hc.resample("1D").agg(AGG).dropna()
+        if len(d) and d.index[-1] + pd.Timedelta("1D") > hc.index[-1] + pd.Timedelta("1h"):
+            d = d.iloc[:-1]
+        sc = scale_of(sym, hc)
+        LN.G_TOL, LN.G_GAP, LN.R_TOL, LN.R_GAP = 0.015 * sc, 0.15 * sc, 0.005 * sc, 0.025 * sc
+        EN.THRU = FXD.spread(sym) / 2 / float(hc.close.values[-1])  # mid must pass the entry by half a spread
+        tick = 1.0 / FXD.point(sym)
+        pre = EN.prep(h, m5)
+        months = pd.period_range(GO_LIVE.strftime("%Y-%m"), pd.Timestamp.now(tz="UTC").strftime("%Y-%m"),
+                                 freq="M").strftime("%Y-%m")
+        uni = {(m, sym) for m in months}
+        lf, lkey = CACHE / f"{sym}_lines.pkl", str(hc.index[-1])
+        lc, rs = None, None
+        if lf.exists():
+            try:
+                cch = pickle.loads(lf.read_bytes())
+                if cch.get("key") == lkey:
+                    lc = cch["v"]
+                elif cch.get("n") is not None and cch["n"] < len(hc) and str(hc.index[cch["n"] - 1]) == cch["key"]:
+                    rs = (cch["n"] - 1, cch["v"][2])
+            except Exception:
+                pass
+        recs, sets, hist, reds, dpos = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre,
+                                                      n_complete=len(hc), lines_cache=lc, red_state=rs)
+        if lc is None:
+            lf.write_bytes(pickle.dumps({"key": lkey, "n": len(hc), "v": (sets, hist, reds)}))
+        px = float(m5.close.values[-1])
+        j = dpos[-1]
+        greens = [float(g) for g in (sets[j] if j >= 0 else ())]
+        lk = len(h) - 1
+        redl = sorted({float(r["p"]) for r in reds if r["act"] <= lk and (r["ret"] is None or r["ret"] > lk)
+                       and abs(r["p"] / px - 1) < 0.05})
+        out = []
+        for x in recs:
+            key = f"{sym}|{x['line']:.10g}|{x['dir']}|{pd.Timestamp(x['break_t']).isoformat()}"
+            out.append({"key": key, "sym": sym, "dir": int(x["dir"]), "line": float(x["line"]), "E": float(x["E"]),
+                        "S": float(x["S"]), "T_conf": None if x.get("T_conf") is None else float(x["T_conf"]),
+                        "status": x["status"], "conf_t": str(x.get("conf_t")), "break_t": str(x["break_t"])})
+        enc = lambda df: [[int(i.timestamp()), *[float(f"{v:.6g}") for v in r]] for i, r in
+                          zip(df.index, df[["open", "high", "low", "close"]].values)]
+        bars = {"h1": enc(h.tail(900)), "m5": enc(m5.tail(300))}
+        return sym, out, {"greens": greens, "reds": redl, "px": px, "bars": bars, "last": str(hc.index[-1])}
+    except Exception:
+        traceback.print_exc()
+        return sym, [], None
+
+
+# ---------------------------------------------------------------- state
+def load_state():
+    f = OUT / "oanda_state.json"
+    try:
+        return json.loads(f.read_text())
+    except Exception:
+        return {"keys": {}, "trades": {}, "last_tid": None, "skips": [], "started": str(pd.Timestamp.now(tz="UTC"))}
+
+
+def save_state(st):
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "oanda_state.json").write_text(json.dumps(st, indent=0, default=str))
+
+
+def no_trade_now(now):
+    return now.dayofweek == 5 or (now.dayofweek == 6 and now.hour < 22) or (now.dayofweek == 4 and now.hour >= 21) \
+        or now.strftime("%Y-%m-%d") in NO_TRADE_DAYS
+
+
+# ---------------------------------------------------------------- trading cycle
+def sync_orders(c, st, sigs, nav, conv, now):
+    """Place entry orders for waiting signals, cancel those no longer valid."""
+    pend = [o for o in c.pending_orders() if o.get("type") == "LIMIT" and
+            o.get("clientExtensions", {}).get("tag") == "v3"]
+    by_key = {}
+    for o in pend:
+        by_key.setdefault(o["clientExtensions"].get("comment", ""), []).append(o)
+    trades = c.open_trades()
+    open_keys = {st["trades"].get(t["id"], {}).get("key") for t in trades} - {None}
+    open_dir = {}
+    for t in trades:
+        open_dir.setdefault(sname(t["instrument"]), set()).add(1 if float(t["currentUnits"]) > 0 else -1)
+    for key, k in st["keys"].items():  # our entry orders that OANDA removed without a fill (e.g. not enough margin)
+        if k.get("status") == "pending" and key not in by_key and key not in open_keys:
+            k["status"] = "cancelled by OANDA (e.g. not enough margin)"
+            log("gone", key)
+    waiting = {s["key"]: s for s in sigs if s["status"] == "no return yet"}
+    status = {s["key"]: s["status"] for s in sigs}
+    blocked = no_trade_now(now)
+    full = len(open_keys) >= MAX_OPEN
+    # cancel: signal not waiting any more (unless the engine already counts it as filled and it may still fill),
+    # weekend/holiday, or the open-trade cap is reached
+    for key, orders in by_key.items():
+        keep = (key in waiting or status.get(key) == "open") and not blocked and not full
+        if not keep:
+            for o in orders:
+                code, _ = c.cancel(o["id"])
+                log("cancel", key, o["id"], code)
+            if key in st["keys"] and st["keys"][key].get("status") == "pending":
+                st["keys"][key]["status"] = "cancelled: " + ("no new trades now" if blocked else "max open trades"
+                                                             if full else f"signal ended ({status.get(key, '-')})")
+    if blocked or full:
+        return
+    n_new = 0
+    for key, s in waiting.items():
+        if key in by_key or key in st["keys"]:
+            continue
+        sym, sd, E, S = s["sym"], s["dir"], s["E"], s["S"]
+        rec = {"sym": sym, "dir": sd, "E": E, "S": S, "R": abs(E - S), "line": s["line"], "created": str(now),
+               "conf_t": s["conf_t"], "status": "pending"}
+        if len(open_keys) + n_new >= MAX_OPEN:
+            break
+        if -sd in open_dir.get(sym, set()):
+            st["skips"].append({"key": key, "sym": sym, "dir": sd, "E": E, "S": S, "when": str(now),
+                                "status": "opposite position open"})
+            st["keys"][key] = rec | {"status": "skipped: opposite position open"}
+            continue
+        R = abs(E - S)
+        one = E + sd * R
+        T = s["T_conf"]
+        T = None if T is None or sd * (T - E) <= 0 else T
+        TA, TB = (T, T) if T is not None and sd * (T - one) <= 0 else (one, T)
+        quote = sym[3:]
+        per_unit = R * (conv.get(quote, 1.0) if quote != "GBP" else 1.0)
+        risk = RISK * nav
+        units = c.units_round(sym, risk / per_unit)
+        ua = c.units_round(sym, units / 2)
+        ub = c.units_round(sym, units - ua)
+        if ua <= 0 or ub <= 0:
+            continue
+        cid = kid(key)
+        res = []
+        for part, u, tp in (("A", ua, TA), ("B", ub, TB)):
+            code, j = c.limit_order(sym, sd * u, E, S, tp, cid + part, key)
+            res.append((part, code, j.get("orderCreateTransaction", {}).get("id"),
+                        j.get("orderRejectTransaction", {}).get("rejectReason") or j.get("errorMessage")))
+        log("order", key, res)
+        ok = all(code == 201 for _, code, _, _ in res)
+        rec.update({"risk": risk, "units": units, "TA": TA, "TB": TB, "T": T, "cid": cid,
+                    "status": "pending" if ok else "rejected: " + str([r[3] for r in res if r[1] != 201])})
+        if not ok:  # do not leave half an entry
+            for part, code, oid, _ in res:
+                if code == 201 and oid:
+                    c.cancel(oid)
+        st["keys"][key] = rec
+        n_new += ok
+
+
+def manage(c, st, now):
+    """After half A closed at its take profit: move B's stop to +0.3R and add a 0.7R trailing stop."""
+    trades = c.open_trades()
+    for t in trades:
+        cid = t.get("clientExtensions", {}).get("id", "")
+        key = t.get("clientExtensions", {}).get("comment", "")
+        if not cid.startswith("v3") or key not in st["keys"]:
+            continue
+        st["trades"].setdefault(t["id"], {"key": key, "part": cid[-1]})
+        k = st["keys"][key]
+        if cid.endswith("B") and k.get("partial") and not k.get("managed"):
+            sd, E, R = k["dir"], k["E"], k["R"]
+            code, j = c.trade_orders(t["id"], sl=E + sd * 0.3 * R, trailing=0.7 * R, sym=k["sym"])
+            log("manage", key, code, j.get("errorMessage", ""))
+            if code == 200:
+                k["managed"] = str(now)
+
+
+def read_transactions(c, st):
+    """Fills and closes from OANDA's own record: realised P&L, exits, messages."""
+    if st["last_tid"] is None:
+        st["last_tid"] = c.last_transaction_id()
+        return
+    j = c.transactions_since(st["last_tid"])
+    for tx in j.get("transactions", []):
+        st["last_tid"] = tx["id"]
+        if tx.get("type") != "ORDER_FILL":
+            continue
+        reason = tx.get("reason", "")
+        op = tx.get("tradeOpened")
+        if op:
+            ce = op.get("clientExtensions", {})
+            key = ce.get("comment", "")
+            if ce.get("tag") == "v3" and key in st["keys"]:
+                k = st["keys"][key]
+                st["trades"][op["tradeID"]] = {"key": key, "part": ce.get("id", "")[-1]}
+                k.setdefault("fills", []).append(float(tx["price"]))
+                if k["status"] == "pending":
+                    k.update(status="open", fill_t=tx["time"], fill_px=float(tx["price"]))
+                    side = "خرید" if k["dir"] == 1 else "فروش"
+                    send(f"🟢 معامله باز شد: {k['sym']} {side}\nورود {tx['price']} | استاپ {k['S']:.6g} | "
+                         f"هدف {'—' if k.get('T') is None else format(k['T'], '.6g')}\n"
+                         f"ریسک £{k['risk']:,.0f} (۱٪ حساب)")
+        for cl in (tx.get("tradesClosed") or []) + ([tx["tradeReduced"]] if tx.get("tradeReduced") else []):
+            tr = st["trades"].get(cl["tradeID"])
+            if not tr:
+                continue
+            k = st["keys"][tr["key"]]
+            k["pl"] = k.get("pl", 0.0) + float(cl.get("realizedPL", 0)) + float(cl.get("financing", 0) or 0)
+            k.setdefault("closed_parts", []).append(tr["part"])
+            if tr["part"] == "A" and reason == "TAKE_PROFIT_ORDER" and k.get("TA") != k.get("TB"):
+                k["partial"] = tx["time"]
+                send(f"🟡 {k['sym']}: نصف حجم در +1R بسته شد؛ استاپ بقیه به +0.3R می‌رود و تریلینگ 0.7R فعال می‌شود.")
+            if set(k["closed_parts"]) >= {"A", "B"} and k["status"] == "open":
+                k.update(status=EXIT.get(reason, reason.lower()), exit_t=tx["time"], exit_px=float(tx["price"]),
+                         r=k["pl"] / k["risk"] if k.get("risk") else None)
+                send(f"🔴 معامله بسته شد: {k['sym']} {'خرید' if k['dir'] == 1 else 'فروش'}\n"
+                     f"خروج: {k['status']}\nنتیجه {k['r']:+.2f}R = £{k['pl']:+,.2f}")
+
+
+def export(c, st, info, sigs, now):
+    a = c.summary()
+    nav, bal, upl = float(a["NAV"]), float(a["balance"]), float(a["unrealizedPL"])
+    trades = c.open_trades()
+    by_key = {}
+    for t in trades:
+        key = t.get("clientExtensions", {}).get("comment", "")
+        if key in st["keys"]:
+            by_key.setdefault(key, []).append(t)
+    pos = []
+    for key, ts in by_key.items():
+        k = st["keys"][key]
+        sl = [float(t["stopLossOrder"]["price"]) for t in ts if t.get("stopLossOrder")]
+        tp = [float(t["takeProfitOrder"]["price"]) for t in ts if t.get("takeProfitOrder")]
+        inf = info.get(k["sym"]) or {}
+        pos.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "line": k["line"],
+                    "E": k.get("fill_px", k["E"]), "S": max(sl) if k["dir"] == 1 and sl else (min(sl) if sl else k["S"]),
+                    "R": k["R"], "T": max(tp) if k["dir"] == 1 and tp else (min(tp) if tp else None),
+                    "fill_t": k.get("fill_t"), "partial_t": k.get("partial"), "risk_gbp": k.get("risk"),
+                    "last_px": inf.get("px"), "upl": sum(float(t.get("unrealizedPL", 0)) for t in ts),
+                    "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
+    pend = []
+    for key, k in st["keys"].items():
+        if k.get("status") == "pending":
+            inf = info.get(k["sym"]) or {}
+            pend.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "line": k["line"], "E": k["E"],
+                         "S": k["S"], "T": k.get("T"), "conf_t": k.get("conf_t"), "last_px": inf.get("px"),
+                         "risk_gbp": k.get("risk"), "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
+    canc = []
+    for key, k in st["keys"].items():
+        s = str(k.get("status", ""))
+        if s.startswith(("cancelled", "rejected", "skipped")):
+            inf = info.get(k["sym"]) or {}
+            canc.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "E": k["E"], "S": k["S"],
+                         "T": k.get("T"), "status": s, "when": k.get("created"), "last_px": inf.get("px"),
+                         "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
+    hist = [{"key": key, "base_sym": k["sym"], "dir": k["dir"], "E": k.get("fill_px", k["E"]), "S": k["S"],
+             "T": k.get("T"), "fill_t": k.get("fill_t"), "exit_t": k.get("exit_t"), "status": k["status"],
+             "r1": k.get("r"), "pnl_gbp": k.get("pl"), "partial_t": k.get("partial")}
+            for key, k in st["keys"].items() if k.get("exit_t")]
+    hist.sort(key=lambda x: x["exit_t"], reverse=True)
+    closed = [h for h in hist if h["r1"] is not None]
+    ef = OUT / "equity.csv"
+    row = {"t": now.floor("5min").strftime("%Y-%m-%d %H:%M"), "equity_realised": round(bal, 2),
+           "equity_with_open": round(nav, 2)}
+    eqs = pd.concat([pd.read_csv(ef, dtype={"t": str}) if ef.exists() else pd.DataFrame(), pd.DataFrame([row])])
+    eqs = eqs.drop_duplicates("t", keep="last").tail(24 * 12 * 14)
+    eqs.to_csv(ef, index=False)
+    lasts = [v.get("last") for v in info.values() if v]
+    data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "market": "oanda", "start_gbp":
+            float(st.setdefault("start_nav", nav)), "risk": RISK, "filters": {"trend_1h": False, "room_1p5R": False},
+            "equity": round(bal, 2), "unrealised": round(upl, 2), "nav": round(nav, 2),
+            "closed": len(closed), "wins": sum(1 for h in closed if h["r1"] > 0),
+            "avg_r": (sum(h["r1"] for h in closed) / len(closed)) if closed else None,
+            "symbols": len(INSTR), "errors": [s for s, v in info.items() if v is None],
+            "data_until": min(lasts) if lasts else None,
+            "positions": pos, "pending": pend, "cancelled": sorted(canc, key=lambda x: x["when"] or "",
+                                                                   reverse=True)[:100],
+            "history": hist[:300], "equity_series": eqs.to_dict("records")}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "app_data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str))
+    bd = OUT / "bars"
+    bd.mkdir(exist_ok=True)
+    want = {p["base_sym"] for p in pos + pend + canc[:30]}
+    for sym in want:
+        if info.get(sym):
+            (bd / f"{sym}.json").write_text(json.dumps(info[sym]["bars"], separators=(",", ":")))
+    (OUT / "status.md").write_text(
+        f"# Gold & FX on OANDA demo (v3, filters off, real demo orders)\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. "
+        f"Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n- NAV £{nav:,.2f} (balance £{bal:,.2f}, open P&L £{upl:,.2f})\n"
+        f"- Open: {len(pos)}, waiting orders: {len(pend)}, closed: {len(closed)}\n"
+        f"- Instruments: {len(INSTR)}, analysis errors: {data['errors']}, data up to {data['data_until']}\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--loop-minutes", type=float, default=0)
+    ap.add_argument("--telegram", action="store_true")
+    ap.add_argument("--workers", type=int, default=4)
+    a = ap.parse_args()
+    if not a.telegram:
+        os.environ.pop("TELEGRAM_CHAT_ID", None)
+    c = Client()
+    assert c.host == PRACTICE, "this agent only trades on the OANDA practice (demo) server"
+    from ml.paper.live import commit, sync
+    if os.environ.get("PAPER_COMMIT") == "1":
+        sync()
+    import ml.paper.live as PL
+    PL.OUT = OUT
+    st = load_state()
+    t_end = time.time() + 60 * a.loop_minutes
+    info, sigs, fails, last_full = {}, [], 0, 0.0
+    while True:
+        now = pd.Timestamp.now(tz="UTC")
+        try:
+            read_transactions(c, st)
+            manage(c, st, now)
+            if time.time() - last_full >= 290 or not info:
+                last_full = time.time()
+                t0 = time.time()
+                for sym in INSTR:
+                    try:
+                        update_data(c, sym)
+                    except Exception as e:
+                        log("data", sym, e)
+                with ProcessPoolExecutor(a.workers) as ex:
+                    res = list(ex.map(analyse, INSTR))
+                info = {s: inf for s, _, inf in res}
+                sigs = [x for _, out, _ in res for x in out]
+                summ = c.summary()
+                _, conv = c.pricing(INSTR)  # home conversion factors for every quote currency
+                sync_orders(c, st, sigs, float(summ["NAV"]), conv, now)
+                export(c, st, info, sigs, now)
+                log(f"full check {time.time() - t0:.0f}s: {len(sigs)} signal records, "
+                    f"{sum(1 for s in sigs if s['status'] == 'no return yet')} waiting")
+            save_state(st)
+            if os.environ.get("PAPER_COMMIT") == "1" and time.time() - last_full < 65:
+                commit()
+            fails = 0
+        except Exception:
+            traceback.print_exc()
+            fails += 1
+            if fails == 3:
+                send("⚠️ سه بررسی پشت سر هم ناموفق بود؛ در حال تلاش دوباره است.")
+        if a.loop_minutes <= 0 or time.time() + 90 > t_end:
+            save_state(st)
+            return
+        time.sleep(max(5, 60 - (time.time() % 60) + 10))
+
+
+if __name__ == "__main__":
+    main()
