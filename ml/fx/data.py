@@ -9,6 +9,7 @@ python -m ml.fx.data probe
 """
 import json
 import lzma
+import random
 import struct
 import sys
 import threading
@@ -55,7 +56,7 @@ def spread(sym):
 _tl = threading.local()
 
 
-STATS = {"req": 0, "retry": 0, "fail": 0}
+STATS = {"req": 0, "retry": 0, "fail": 0, "codes": {}}
 
 
 def _get(url):
@@ -70,10 +71,11 @@ def _get(url):
                 return b""  # no file (weekend, holiday, not published yet)
             if r.ok:
                 return r.content
-        except requests.RequestException:
-            pass
+            STATS["codes"][r.status_code] = STATS["codes"].get(r.status_code, 0) + 1
+        except requests.RequestException as e:
+            STATS["codes"][type(e).__name__] = STATS["codes"].get(type(e).__name__, 0) + 1
         STATS["retry"] += 1
-        time.sleep(1 + k)
+        time.sleep(2 * (k + 1) + random.random())
     STATS["fail"] += 1
     return None  # failed: try again next run
 
@@ -160,15 +162,17 @@ def update(sym, cache, now=None):
     have_days = (set(m1.index.normalize().date) if len(m1) else set()) | {date.fromisoformat(x) for x in checked}
     days = [first + timedelta(days=i) for i in range((today.date() - first).days)]
     days = [d for d in days if d not in have_days or d >= (today - pd.Timedelta("2D")).date()]
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(3) as ex:
         dparts = list(ex.map(lambda d: day_minutes(sym, d), days))
-    hours = [h for h in range(24) if today + pd.Timedelta(hours=h + 1) <= now]
-    with ThreadPoolExecutor(8) as ex:
+    have_h = set(m1.index[m1.index >= today].floor("h")) if len(m1) else set()
+    hours = [h for h in range(24) if today + pd.Timedelta(hours=h + 1) <= now
+             and (today + pd.Timedelta(hours=h) not in have_h or today + pd.Timedelta(hours=h + 3) > now)]
+    with ThreadPoolExecutor(3) as ex:
         tparts = list(ex.map(lambda h: hour_ticks_1m(sym, today.date(), h), hours))
     ok_days = [d for d, part in zip(days, dparts) if part is not None and d < (today - pd.Timedelta("2D")).date()]
     fd.write_text(json.dumps(sorted({x for x in checked if x >= str(first)} | {str(d) for d in ok_days})))
     new = _frame([r for part in dparts + tparts if part for r in part])
-    m1 = pd.concat([m1[m1.index.normalize() < today], new]).sort_index() if len(m1) else new
+    m1 = pd.concat([m1, new]).sort_index() if len(m1) else new  # new data added; nothing already fetched is dropped
     m1 = m1[~m1.index.duplicated(keep="last")]
     m1 = m1[m1.index >= pd.Timestamp(first, tz="UTC")]
     m1.to_parquet(fm)
