@@ -64,11 +64,11 @@ def _get(url):
     if not hasattr(_tl, "s"):
         _tl.s = requests.Session()
         _tl.s.headers["User-Agent"] = "Mozilla/5.0"
-    for k in range(5):
+    for k in range(3):
         STATS["req"] += 1
         try:
             time.sleep(PAUSE)
-            r = _tl.s.get(url, timeout=30)
+            r = _tl.s.get(url, timeout=12)
             if r.status_code == 404:
                 return b""  # no file (weekend, holiday, not published yet)
             if r.ok:
@@ -77,7 +77,7 @@ def _get(url):
         except requests.RequestException as e:
             STATS["codes"][type(e).__name__] = STATS["codes"].get(type(e).__name__, 0) + 1
         STATS["retry"] += 1
-        time.sleep(2 * (k + 1) + random.random())
+        time.sleep(1.5 * (k + 1) + random.random())
     STATS["fail"] += 1
     return None  # failed: try again next run
 

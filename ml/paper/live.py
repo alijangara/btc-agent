@@ -547,7 +547,11 @@ def cycle(a):
     jobs = [(s, [m for m in months if s in in_month[m]], sy, known) for s in syms]
     if FX:  # gentle download (Dukascopy rate-limits bursts): one instrument and one file at a time
         t_d = time.time()
-        for s in syms:
+        k0 = now.hour % len(syms)  # rotate the order so a slow hour never starves the same instruments
+        for s in syms[k0:] + syms[:k0]:
+            if time.time() - t_d > 12 * 60:  # time budget; the rest is fetched next hour (results catch up)
+                print("download budget used, skipped", s)
+                continue
             try:
                 FXD.update(s, CACHE)
             except Exception as e:
