@@ -408,9 +408,13 @@ def main():
     while True:
         now = pd.Timestamp.now(tz="UTC")
         try:
+            n_ev = len(json.dumps(st["keys"], default=str))
             read_transactions(c, st)
             manage(c, st, now)
+            dirty = len(json.dumps(st["keys"], default=str)) != n_ev  # a fill or exit: save it now
+            did_full = False
             if time.time() - last_full >= 290 or not info:
+                did_full = True
                 last_full = time.time()
                 t0 = time.time()
                 for sym in INSTR:
@@ -429,7 +433,7 @@ def main():
                 log(f"full check {time.time() - t0:.0f}s: {len(sigs)} signal records, "
                     f"{sum(1 for s in sigs if s['status'] == 'no return yet')} waiting")
             save_state(st)
-            if os.environ.get("PAPER_COMMIT") == "1" and time.time() - last_full < 65:
+            if os.environ.get("PAPER_COMMIT") == "1" and (did_full or dirty):
                 commit()
             fails = 0
         except Exception:
