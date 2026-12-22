@@ -386,7 +386,28 @@ def export(c, st, info, sigs, now):
         f"- Instruments: {len(INSTR)}, analysis errors: {data['errors']}, data up to {data['data_until']}\n")
 
 
+def diag(syms):
+    """Read-only replay from OANDA_GO_LIVE for a few instruments: lines and signal counts (no orders)."""
+    import collections
+    c = Client()
+    for sym in syms:
+        update_data(c, sym)
+        s, out, inf = analyse(sym)
+        hc = pd.read_parquet(CACHE / f"{sym}_H1.parquet")
+        print(sym, "scale", round(json.loads((CACHE / "scale.json").read_text())[sym], 3), "| H1 bars", len(hc),
+              hc.index[0].date(), "->", hc.index[-1], "| greens", len(inf["greens"]) if inf else None,
+              "near reds", len(inf["reds"]) if inf else None, "| px", inf and inf["px"],
+              "| records", len(out), dict(collections.Counter(x["status"] for x in out)), flush=True)
+        if inf:
+            g = sorted(inf["greens"])
+            print("   greens around price:", [round(x, 5) for x in g if abs(x / inf["px"] - 1) < 0.05],
+                  "reds:", [round(x, 5) for x in inf["reds"]][:12])
+
+
 def main():
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "--diag":
+        return diag(sys.argv[2].split(","))
     ap = argparse.ArgumentParser()
     ap.add_argument("--loop-minutes", type=float, default=0)
     ap.add_argument("--telegram", action="store_true")
