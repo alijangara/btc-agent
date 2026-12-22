@@ -6,10 +6,11 @@ on:
       module:
         default: stop_test
         type: choice
-        options: [stop_test, stop_charts]
+        options: [stop_test, stop_charts, news_data]
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   run:

@@ -68,7 +68,9 @@ jobs:
           git config user.email "btc-agent@users.noreply.github.com"
           git add data/ || true
           git diff --cached --quiet || git commit -m "brief $(date -u +%F)"
-          git push || true
+          # the trading agents push every few minutes: rebase and retry until our push goes through
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && echo saved && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+          echo "::error::brief could not be saved"; exit 1
 
       - name: Upload report
         if: always() && steps.gate.outputs.should_run == 'true'
