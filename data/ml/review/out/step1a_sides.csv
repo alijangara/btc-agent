@@ -1,0 +1,21 @@
+run,coins,side,trades,win %,avg R,t
+"D1 green lines out of decisions, full period",established,long,686,55.8,0.1121,2.81
+"D1 green lines out of decisions, full period",established,short,878,52.8,0.0646,1.79
+"D1 green lines out of decisions, full period",all,long,1406,52.0,0.032,1.15
+"D1 green lines out of decisions, full period",all,short,1873,52.1,0.041,1.69
+"D1, fills from Jul 2025",established,long,296,53.4,0.0309,0.53
+"D1, fills from Jul 2025",established,short,395,56.0,0.1204,2.24
+"D1, fills from Jul 2025",all,long,679,48.9,-0.052,-1.34
+"D1, fills from Jul 2025",all,short,897,53.4,0.0653,1.85
+"D2 greens frozen 2025-06-30, fills from Jul 2025",established,long,74,52.7,0.0119,0.1
+"D2 greens frozen 2025-06-30, fills from Jul 2025",established,short,102,53.9,0.1042,0.95
+"D2 greens frozen 2025-06-30, fills from Jul 2025",all,long,126,54.0,0.0258,0.29
+"D2 greens frozen 2025-06-30, fills from Jul 2025",all,short,197,56.4,0.1322,1.73
+"v2 base, full period",established,long,399,60.4,0.2011,3.89
+"v2 base, full period",established,short,462,58.2,0.1714,3.52
+"v2 base, full period",all,long,761,55.6,0.0905,2.44
+"v2 base, full period",all,short,918,57.6,0.1577,4.58
+"v2 base, fills from Jul 2025",established,long,173,60.1,0.1588,2.11
+"v2 base, fills from Jul 2025",established,short,236,60.6,0.2094,3.11
+"v2 base, fills from Jul 2025",all,long,366,53.0,0.0158,0.3
+"v2 base, fills from Jul 2025",all,short,481,58.0,0.1596,3.37
