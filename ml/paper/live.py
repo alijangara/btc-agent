@@ -302,13 +302,18 @@ def work(args):
                     x["chart"] = str(p)
                 except Exception:
                     traceback.print_exc()
-            if x.get("status") not in DONE:  # open, pending and cancelled: lines for the app's chart
-                last_k, px = len(h) - 1, live_px
-                j = dpos[-1]
+            if True:  # lines for the app's chart: in force now, or for a closed trade at the time of its exit
+                closed_ = x.get("status") in DONE
+                px = float(x["E"]) if closed_ else live_px
+                last_k = len(h) - 1
+                if closed_:
+                    last_k = min(last_k, int(h.index.searchsorted(pd.Timestamp(x["exit_t"]).floor("h"))))
+                j = dpos[min(last_k, len(dpos) - 1)]
                 x["greens"] = [float(g) for g in (sets[j] if j >= 0 else ())]
                 x["reds"] = sorted({float(r["p"]) for r in reds if r["act"] <= last_k
                                     and (r["ret"] is None or r["ret"] > last_k) and abs(r["p"] / px - 1) < 0.3})
-                x["last_px"] = px
+                if not closed_:
+                    x["last_px"] = px
             out.append(x)
         return sym, out, str(h.index[-1])
     except Exception as e:
@@ -439,8 +444,9 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     hist = []
     if len(closed):
         for _, x in closed.sort_values("exit_t", ascending=False).head(300).iterrows():
-            hist.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "E", "S", "T", "fill_t", "exit_t",
-                                                   "status", "r1", "pnl_gbp", "partial_t")})
+            hist.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "fill_t", "exit_t",
+                                                   "status", "r1", "pnl_gbp", "partial_t")}
+                        | {"greens": _lst(x.get("greens")), "reds": _lst(x.get("reds"))})
     ef = OUT / "equity.csv"
     eqs = pd.read_csv(ef, dtype={"t": str}).tail(24 * 60) if ef.exists() else pd.DataFrame()
     data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "start_gbp": START_GBP, "risk": RISK,

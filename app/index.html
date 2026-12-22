@@ -107,7 +107,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   <div class="info" id="cInfo"></div>
   <div class="tf"><button data-tf="5m">5m</button><button data-tf="1h" class="on">1h</button><button data-tf="4h">4h</button><button data-tf="1d">1D</button></div>
   <div id="chart"></div>
-  <div class="legend"><span><b style="background:#22c55e"></b>Green line</span><span><b style="background:#ef4444"></b>Red line</span><span><b style="background:#60a5fa"></b>Entry</span><span><b style="background:#f59e0b"></b>Stop</span><span><b style="background:#a3e635"></b>Target</span></div>
+  <div class="legend"><span><b style="background:#22c55e"></b>Green line</span><span><b style="background:#ef4444"></b>Red line</span><span><b style="background:#c084fc"></b>108h midline</span><span><b style="background:#60a5fa"></b>Entry</span><span><b style="background:#f59e0b"></b>Stop</span><span><b style="background:#a3e635"></b>Target</span></div>
 </div>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -252,6 +252,35 @@ async function openChart(k) {
   clearInterval(timer); timer = setInterval(() => !document.hidden && draw(true), 15000);
 }
 function closeChart() { $("sheet").hidden = true; cur = null; clearInterval(timer); if (chart) { chart.remove(); chart = null; } }
+/* 108-hour midline: (highest high + lowest low of the last 108 hours) / 2, always from hourly data (4h x 27 = 108h for the 4h and daily views) */
+const STEP = {"5m": 300, "1h": 3600, "4h": 14400, "1d": 86400}, MIDC = {};
+let midS = null;
+async function midline(sym, bars) {
+  const big = tf === "4h" || tf === "1d", key = sym + (big ? "4" : "1"), bs = big ? 14400 : 3600, win = big ? 27 : 108;
+  if (!MIDC[key] || Date.now() - MIDC[key].at > 60000) MIDC[key] = {at: Date.now(), b: (await bin(`/klines?symbol=${sym}&interval=${big ? "4h" : "1h"}&limit=1000`)).map(x => ({time: x[0] / 1000, high: +x[2], low: +x[3]}))};
+  const b = MIDC[key].b, v = [];
+  for (let i = win - 1; i < b.length; i++) {
+    let hi = -Infinity, lo = Infinity;
+    for (let j = i - win + 1; j <= i; j++) { if (b[j].high > hi) hi = b[j].high; if (b[j].low < lo) lo = b[j].low; }
+    v.push([b[i].time, (hi + lo) / 2]);
+  }
+  const s = STEP[tf], out = []; let i = -1;
+  for (const x of bars) {
+    while (i + 1 < v.length && (s < bs ? v[i + 1][0] + bs <= x.time : v[i + 1][0] < x.time + s)) i++;
+    if (i >= 0) out.push({time: x.time, value: v[i][1]});
+  }
+  return out;
+}
+async function drawMid(sym, bars) {
+  const c = chart, t = tf;
+  try {
+    const d = await midline(sym, bars);
+    if (chart !== c || tf !== t || !c) return;
+    if (!midS) midS = c.addLineSeries({color: "#c084fc", lineWidth: 2, title: "108h", priceLineVisible: false, lastValueVisible: true, crosshairMarkerVisible: false,
+      priceFormat: series.options().priceFormat});
+    midS.setData(d);
+  } catch (e) { console.warn("108h line", e); }
+}
 async function draw(update = false) {
   const p = cur; if (!p) return;
   let k;
@@ -259,9 +288,9 @@ async function draw(update = false) {
   catch (e) { $("chart").innerHTML = `<div class="empty">Could not load the chart from Binance.</div>`; chart = null; return; }
   const bars = k.map(x => ({time: x[0] / 1000, open: +x[1], high: +x[2], low: +x[3], close: +x[4]}));
   prices[p.base_sym] = bars[bars.length - 1].close; head();
-  if (update && chart) { series.update(bars[bars.length - 1]); return; }
+  if (update && chart) { series.update(bars[bars.length - 1]); drawMid(p.base_sym, bars); return; }
   if (chart) chart.remove();
-  $("chart").innerHTML = "";
+  midS = null; $("chart").innerHTML = "";
   const el = $("chart");
   chart = LightweightCharts.createChart(el, {width: el.clientWidth, height: el.clientHeight, layout: {background: {color: "#0b1220"}, textColor: "#8a97b3", fontFamily: "Inter"},
     grid: {vertLines: {color: "#121b2e"}, horzLines: {color: "#121b2e"}}, rightPriceScale: {borderColor: "#1f2a44"}, timeScale: {borderColor: "#1f2a44", timeVisible: tf !== "1d"},
@@ -272,7 +301,9 @@ async function draw(update = false) {
   const lo = Math.min(...bars.map(b => b.low)), hi = Math.max(...bars.map(b => b.high)), span = hi - lo, near = v => v > lo - span * .6 && v < hi + span * .6;
   const L = (price, color, width, style, title) => series.createPriceLine({price, color, lineWidth: width, lineStyle: style, axisLabelVisible: !!title, title: title || ""});
   for (const g of (p.greens || [])) if (near(g)) L(g, "#22c55e", 3, 0, "");
-  for (const r of (p.reds || [])) if (near(r)) L(r, "rgba(239,68,68,.75)", 1, 0, "");
+  const same = r => p.line != null && Math.abs(r / p.line - 1) < 1e-9;
+  for (const r of (p.reds || [])) if (near(r) && !same(r)) L(r, "#ef4444", 2, 0, "");
+  if (p.line != null) L(p.line, "#ff2d55", 3, 0, "line");
   L(p.E, "#60a5fa", 2, 2, "entry"); L(p.S, "#f59e0b", 2, 2, "stop"); if (p.T != null) L(p.T, "#a3e635", 2, 2, "target");
   const marks = [];
   if (p.fill_t) marks.push({time: snap(p.fill_t), position: p.dir === 1 ? "belowBar" : "aboveBar", color: "#60a5fa", shape: p.dir === 1 ? "arrowUp" : "arrowDown", text: "Entry"});
@@ -280,6 +311,7 @@ async function draw(update = false) {
   const t0 = bars[0].time; series.setMarkers(marks.filter(m => m.time >= t0).sort((a, b) => a.time - b.time));
   const n = bars.length, from = Math.max(0, n - (tf === "5m" ? 150 : tf === "1h" ? 120 : 90));
   chart.timeScale().setVisibleLogicalRange({from, to: n + 3});
+  drawMid(p.base_sym, bars);
   new ResizeObserver(() => chart && chart.applyOptions({width: el.clientWidth, height: el.clientHeight})).observe(el);
 }
 function snap(iso) { const s = {"5m": 300, "1h": 3600, "4h": 14400, "1d": 86400}[tf]; return Math.floor(new Date(iso) / 1000 / s) * s; }

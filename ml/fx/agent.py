@@ -350,7 +350,8 @@ def export(c, st, info, sigs, now):
                          "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
     hist = [{"key": key, "base_sym": k["sym"], "dir": k["dir"], "E": k.get("fill_px", k["E"]), "S": k["S"],
              "T": k.get("T"), "fill_t": k.get("fill_t"), "exit_t": k.get("exit_t"), "status": k["status"],
-             "r1": k.get("r"), "pnl_gbp": k.get("pl"), "partial_t": k.get("partial")}
+             "r1": k.get("r"), "pnl_gbp": k.get("pl"), "partial_t": k.get("partial"), "line": k.get("line"),
+             "greens": (info.get(k["sym"]) or {}).get("greens", []), "reds": (info.get(k["sym"]) or {}).get("reds", [])}
             for key, k in st["keys"].items() if k.get("exit_t")]
     hist.sort(key=lambda x: x["exit_t"], reverse=True)
     closed = [h for h in hist if h["r1"] is not None]
@@ -375,7 +376,7 @@ def export(c, st, info, sigs, now):
     (OUT / "app_data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str))
     bd = OUT / "bars"
     bd.mkdir(exist_ok=True)
-    want = {p["base_sym"] for p in pos + pend + canc[:30]}
+    want = {p["base_sym"] for p in pos + pend + canc[:30] + hist[:30]}
     for sym in want:
         if info.get(sym):
             (bd / f"{sym}.json").write_text(json.dumps(info[sym]["bars"], separators=(",", ":")))
