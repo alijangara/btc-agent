@@ -2,9 +2,9 @@
 
 Filters: 1h trend OFF, 1.5R room OFF. Max open trades: 20 (from 20 Dec 09:30 UTC).
 
-Updated 2026-12-22 08:30 UTC. Go-live 2026-12-16 14:00 UTC.
+Updated 2026-12-22 08:35 UTC. Go-live 2026-12-16 14:00 UTC.
 
-- Equity (realised): £1,135.86  | with open trades: £1,139.44
-- Closed trades: 45 (wins 33), open: 20
-- Average R per closed trade: +0.307
+- Equity (realised): £1,144.07  | with open trades: £1,144.24
+- Closed trades: 46 (wins 34), open: 19
+- Average R per closed trade: +0.315
 - Symbols scanned: 187, errors: 0 []
