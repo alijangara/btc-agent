@@ -2,6 +2,11 @@ name: Paper what-if (read-only)
 
 on:
   workflow_dispatch:
+    inputs:
+      module:
+        default: stop_test
+        type: choice
+        options: [stop_test, stop_charts]
 
 permissions:
   contents: read
@@ -24,4 +29,4 @@ jobs:
           path: /tmp/paper_cache
           key: paper-none
           restore-keys: paper-
-      - run: python -m ml.paper.stop_test
+      - run: python -m ml.paper.${{ inputs.module }}
