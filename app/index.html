@@ -216,6 +216,7 @@ function why(s) {
   if (s.startsWith("weekend")) return "Weekend: no new trades";
   if (s.startsWith("holiday")) return "Holiday: no new trades";
   if (s.startsWith("replaced")) return "Purple band halved: order rebuilt";
+  if (s.startsWith("not a real")) return "Not a real breakout: only a short poke through the line";
   if (s.startsWith("line already used")) return "Line already used: price returned to it before";
   if (s.startsWith("line used")) return "Line used: price came close and turned back";
   if (s.startsWith("already")) return "A trade is already open on this line";
