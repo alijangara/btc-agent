@@ -46,7 +46,7 @@ def main():
         t = pd.DataFrame(res[new])
         print("RES", "new" if new else "old", len(t), t.status.value_counts().to_dict())
         d = t[t.status.isin(("stop", "trail", "be+0.3", "target"))].copy()
-        for k in ("half_i", "exit_px"):
+        for k in ("half_i", "exit_px", "stop_fill_1m", "stop_level"):
             if k not in d:
                 d[k] = np.nan
         d["r1"] = fx_recompute(d)
