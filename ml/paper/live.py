@@ -62,6 +62,7 @@ BAND_OLD, BAND_NEW = 8.0, 4.0
 # One return per line and direction (user, 2026-12-23): see EN.first_use. The line is used up once price has come back
 # into the zone between the entry and 0.5 x ATR(1h) beyond it and turned away. Trades filled before ONCE_FROM stay.
 ONCE_MODE, ONCE_FROM = "dir", pd.Timestamp("2026-12-23T06:35:00Z")
+ONCE_FIX = pd.Timestamp("2026-12-23T09:25:00Z")  # see EN.ONCE_FIX_FROM
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper_fx" if FX else "data/paper"))
@@ -257,10 +258,12 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
             out.append(y | {"status": "replaced: purple band halved"})
     live = [x for x in out if x.get("status") in DONE + ("open",)]
     EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_NEW, False, ONCE_MODE, ONCE_FROM
+    EN.ONCE_FIX_FROM = ONCE_FIX
     try:
         new, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, EN.prep(h, m5), n_complete=n, lines_cache=lines)
     finally:
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
+        EN.ONCE_FIX_FROM = None
     for x in new:
         ft = x.get("fill_t")
         if ft is not None and pd.Timestamp(ft) < SWITCH:
@@ -510,6 +513,8 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             if u.any():
                 w = pd.to_datetime(c["used_t"], utc=True) if "used_t" in c else pd.Series(pd.NaT, index=c.index)
                 c.loc[u, "when"] = w[u].fillna(pd.to_datetime(c.conf_t[u], utc=True)).clip(lower=ONCE_FROM)
+                fx_ = u & (c["by_fix"].eq(True) if "by_fix" in c else False)
+                c.loc[fx_, "when"] = c.when[fx_].clip(lower=ONCE_FIX)
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
             canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}

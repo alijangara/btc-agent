@@ -26,15 +26,18 @@ USE_TARGET = True  # False: no final target; half off at +1R, the rest only by t
 ONCE = ""  # "" off, "dir" per direction, "any" one use for both directions
 ONCE_ZONE = 0.5  # 0 = only a touch of the entry edge uses the line
 ONCE_FROM = None  # live use: trades filled before this time are left alone
+# Fix of 2026-12-23 (IOST): a breakout that dipped back before its confirmation gave no order, but if price then still
+# moved 1 x ATR(1h) away, its next return uses the line up as well. Trades filled before ONCE_FIX_FROM keep the first form.
+ONCE_FIX_FROM = None
 
 
-def first_use(C, H, L, p, b5, a1h, k0, send):
+def first_use(C, H, L, p, b5, a1h, k0, send, strict=False):
     """{direction: (bar at which the line was used up, "touch" or "near")}; whole history since the line is known."""
     side = np.where(C[: send + 1] > p + b5[: send + 1], 1, np.where(C[: send + 1] < p - b5[: send + 1], -1, 0))
     nz = np.flatnonzero(side != 0)
     nz = nz[nz >= k0]
     out, last = {}, 0
-    for k in nz:
+    for n_, k in enumerate(nz):
         s = int(side[k])
         if last == 0 or s == last:
             last = s
@@ -47,11 +50,19 @@ def first_use(C, H, L, p, b5, a1h, k0, send):
         f = (H if s == 1 else -L)[k + 1: send + 1]
         c = s * C[k + 1: send + 1]
         e = s * edge
-        t = np.flatnonzero(x <= e)
-        t = int(t[0]) if t.size else len(x)
-        g = np.flatnonzero(f[:t] >= e + CONF_ATR * a)
+        if strict:
+            t = np.flatnonzero(x <= e)
+            t = int(t[0]) if t.size else len(x)
+            g = np.flatnonzero(f[:t] >= e + CONF_ATR * a)
+        else:  # until a close on the other side of the band: did price ever move away, and when did it come back?
+            opp = nz[n_ + 1:][side[nz[n_ + 1:]] == -s]
+            stop = int(opp[0]) - k if opp.size else len(x)
+            g = np.flatnonzero(f[:stop] >= e + CONF_ATR * a)
+            if g.size:
+                t = np.flatnonzero(x[g[0] + 1:] <= e)
+                t = int(g[0]) + 1 + int(t[0]) if t.size else len(x)
         if not g.size:
-            continue  # never confirmed: not a real breakout, the line is still fresh
+            continue  # price never moved away: not a real breakout, the line is still fresh
         if ONCE_ZONE > 0:
             z = e + ONCE_ZONE * a
             i = int(g[0])
@@ -133,6 +144,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
         if k0 > kend:
             continue
         used = first_use(C, H, L, p, b5, a1h, line["act"] + (1 if pit else 0), send) if ONCE else {}
+        used1 = first_use(C, H, L, p, b5, a1h, line["act"] + (1 if pit else 0), send, True) if ONCE and ONCE_FIX_FROM is not None else used
         side = np.where(C > p + b5, 1, np.where(C < p - b5, -1, 0))
         nzi = np.flatnonzero(side[: kend + 1] != 0)
         pos = int(np.searchsorted(nzi, k0))
@@ -169,12 +181,15 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 stop_at = int(midx.searchsorted(hidx[line["ret"]]))
             fi = first_fill(mlo, mhi, start, s, lim, stop_at)
             if ONCE and (fi is None or ONCE_FROM is None or midx[fi] >= ONCE_FROM):
-                us = [used[q] for q in ((1, -1) if ONCE == "any" else (s,)) if q in used]
+                now_ = fi is None or ONCE_FIX_FROM is None or midx[fi] >= ONCE_FIX_FROM
+                ud = used if now_ else used1
+                us = [ud[q] for q in ((1, -1) if ONCE == "any" else (s,)) if q in ud]
+                late = not (s in used1 and used1[s][0] < k)
                 if any(u[0] < k for u in us):
-                    recs.append(rec | {"status": "line already used"})
+                    recs.append(rec | {"status": "line already used", "by_fix": late})
                     pos += 1
                     continue
-                nb = [u[0] for u in us if u[1] == "near" and u is used.get(s)]
+                nb = [u[0] for u in us if u[1] == "near" and u is ud.get(s)]
                 if nb and (fi is None or midx[fi] >= hidx[nb[0]] + pd.Timedelta("1h")):
                     recs.append(rec | {"status": "line used: turned back near the entry", "used_t": hidx[nb[0]]})
                     pos += 1
