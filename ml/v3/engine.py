@@ -29,6 +29,7 @@ ONCE_FROM = None  # live use: trades filled before this time are left alone
 # Fix of 2026-12-23 (IOST): a breakout that dipped back before its confirmation gave no order, but if price then still
 # moved 1 x ATR(1h) away, its next return uses the line up as well. Trades filled before ONCE_FIX_FROM keep the first form.
 ONCE_FIX_FROM = None
+ONCE_BACK = 0  # days of history before the line was recognised that also count (0 = none)
 
 
 def first_use(C, H, L, p, b5, a1h, k0, send, strict=False):
@@ -143,8 +144,11 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
         kend = send if line["ret"] is None else min(send, line["ret"] - 1)
         if k0 > kend:
             continue
-        used = first_use(C, H, L, p, b5, a1h, line["act"] + (1 if pit else 0), send) if ONCE else {}
-        used1 = first_use(C, H, L, p, b5, a1h, line["act"] + (1 if pit else 0), send, True) if ONCE and ONCE_FIX_FROM is not None else used
+        u0 = line["act"] + (1 if pit else 0)
+        if ONCE_BACK:  # also count breakouts and returns from before the line was recognised
+            u0 = int(hidx.searchsorted(hidx[min(line["act"], end)] - pd.Timedelta(days=ONCE_BACK)))
+        used = first_use(C, H, L, p, b5, a1h, u0, send) if ONCE else {}
+        used1 = first_use(C, H, L, p, b5, a1h, u0, send, True) if ONCE and ONCE_FIX_FROM is not None else used
         side = np.where(C > p + b5, 1, np.where(C < p - b5, -1, 0))
         nzi = np.flatnonzero(side[: kend + 1] != 0)
         pos = int(np.searchsorted(nzi, k0))
