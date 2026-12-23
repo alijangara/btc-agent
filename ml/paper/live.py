@@ -68,14 +68,17 @@ ONCE_BACK, ONCE_BACK_FROM = 0, pd.Timestamp("2026-12-23T10:50:00Z")  # also the 
 EST_FROM = pd.Timestamp("2026-12-23T11:10:00Z")
 # A breakout is confirmed only after price moved one step of the coin away from the line (user, 2026-12-23): EN.CONF_STEP
 STEP_FROM = pd.Timestamp("2026-12-23T12:30:00Z")
+# The user closed every open trade and cleared the cancelled list at this time; history is kept (2026-12-23).
+CLOSE_ALL = pd.Timestamp("2026-12-23T13:15:00Z")
 SHORT = "not confirmed: moved less than one step"
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper_fx" if FX else "data/paper"))
 PREFIX = "🥇 طلا/فارکس — " if FX else ""
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
-DONE = ("stop", "trail", "be+0.3", "target", "delisted close")
-NAME = {"stop": "استاپ", "trail": "تریلینگ استاپ", "be+0.3": "استاپ +0.3R", "target": "هدف", "delisted close": "حذف از صرافی"}
+BY_USER = "closed by user"
+DONE = ("stop", "trail", "be+0.3", "target", "delisted close", BY_USER)
+NAME = {"stop": "استاپ", "trail": "تریلینگ استاپ", "be+0.3": "استاپ +0.3R", "target": "هدف", "delisted close": "حذف از صرافی", BY_USER: "بسته شده به دستور شما"}
 
 
 # ---------------------------------------------------------------- gold / forex helpers
@@ -277,6 +280,22 @@ def join_rule(v1, v2, t0, label):
     return out
 
 
+def close_all(recs, m5):
+    """Trades still running at CLOSE_ALL end there at the market price (last complete 5m close)."""
+    if m5.index[-1] + pd.Timedelta("5min") < CLOSE_ALL:
+        return
+    px = float(m5.close.values[m5.index.searchsorted(CLOSE_ALL - pd.Timedelta("5min"), "right") - 1])
+    for x in recs:
+        if x.get("status") not in DONE + ("open",) or pd.Timestamp(x["fill_t"]) >= CLOSE_ALL:
+            continue
+        if x["status"] != "open" and pd.Timestamp(x["exit_t"]) < CLOSE_ALL:
+            continue
+        x.update(status=BY_USER, exit_t=CLOSE_ALL, exit_px=px)
+        hi = x.get("half_i")
+        if hi is not None and not pd.isna(hi) and m5.index[int(hi)] >= CLOSE_ALL:
+            x["half_i"] = None
+
+
 def tier(x):
     """Which signal rule opened this trade."""
     t = pd.Timestamp(x["fill_t"])
@@ -307,6 +326,7 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
         EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP = None, 0, None, False, False
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
+    close_all(out + new, m5)
     live = [x for x in out + new if x.get("status") in DONE + ("open",) and
             (x.get("rule") == "band2" or pd.Timestamp(x["fill_t"]) >= SWITCH)]
     for x in new:
@@ -441,11 +461,6 @@ def account(trades):
     return t
 
 
-def is_new(x):
-    """Trade opened by the corrected breakout rules: it has its own MAX_OPEN places and its own tab (user, 2026-12-23)."""
-    return STEP_FROM is not None and getattr(x, "rule", None) == "band1" and x.t_ >= STEP_FROM
-
-
 LEDGER = {}  # decisions already made: {"taken": {key: 1}, "refused": {key: 1}}; kept in state.json
 
 
@@ -459,7 +474,7 @@ def cap_open(f):
         seen = json.loads((OUT / "first_seen.json").read_text())
     f = f.assign(o_=[seen.get(k, 10**9) for k in f.key], t_=pd.to_datetime(f.fill_t, utc=True),
                  e_=pd.to_datetime(f.exit_t, utc=True, errors="coerce")).sort_values(["t_", "o_", "key"], kind="stable")
-    book = [(x.t_, x.e_, x.status == "open", is_new(x)) for x in f.itertuples() if x.key in taken]
+    book = [(x.t_, x.e_, x.status == "open") for x in f.itertuples() if x.key in taken]
     out = []
     for x in f.itertuples():
         if x.key in taken:
@@ -467,12 +482,12 @@ def cap_open(f):
         if x.key in refused:
             out.append(x.Index)
             continue
-        if x.t_ >= CAP_FROM and sum(1 for t, e, o, w in book if w == is_new(x) and t <= x.t_ and (o or e > x.t_)) >= MAX_OPEN:
+        if x.t_ >= CAP_FROM and sum(1 for t, e, o in book if t <= x.t_ and (o or e > x.t_)) >= MAX_OPEN:
             refused[x.key] = 1
             out.append(x.Index)
             continue
         taken[x.key] = 1
-        book.append((x.t_, x.e_, x.status == "open", is_new(x)))
+        book.append((x.t_, x.e_, x.status == "open"))
     return out
 
 
@@ -580,6 +595,8 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
                 for tag, t0_ in (("fix", ONCE_FIX), ("history", ONCE_BACK_FROM)):
                     m_ = u & (c["by_fix"].eq(tag) if "by_fix" in c else False)
                     c.loc[m_, "when"] = c.when[m_].clip(lower=t0_)
+        if SWITCH is not None and now >= CLOSE_ALL:
+            c = c[c.when >= CLOSE_ALL]
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
             canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}
@@ -601,7 +618,6 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
                       "breakout": f"price settled {EN.EST_H}h and {EN.EST_ATR:g} ATR on the other side first; one return each",
                       "used_zone": f"entry to {EN.ONCE_ZONE} ATR(1h) beyond",
                       "since": SWITCH.isoformat()} if SWITCH is not None else None,
-            "new_from": STEP_FROM.isoformat() if SWITCH is not None else None, "max_open": MAX_OPEN,
             "filters": {"trend_1h": EN.USE_TREND, "room_1p5R": EN.USE_ROOM},
             "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
             "avg_r": _j(float(closed.r1.mean())) if len(closed) else None, "symbols": nsyms, "errors": errs[:20],
@@ -757,6 +773,7 @@ def cycle(a):
     # ---- notifications
     ev = state["events"]
     revived = []
+    by_user = []
     if len(trades):
         for _, x in trades.sort_values("fill_t").iterrows():
             k, e = x.key, ev.setdefault(x.key, [])
@@ -774,10 +791,17 @@ def cycle(a):
             if not pd.isna(x.half_i) and "partial" not in e:
                 send(f"🟡 {x.base_sym} {side}: نصف حجم در +1R بسته شد، استاپ به +0.3R منتقل شد.")
                 e.append("partial")
+            if x.status == BY_USER and "exit" not in e:
+                e += [k_ for k_ in ("fill", "exit") if k_ not in e]
+                by_user.append(x)
+                continue
             if x.status in DONE and "exit" not in e:
                 send(f"🔴 معامله دمو بسته شد: {x.base_sym} {side}\nخروج: {NAME.get(x.status, x.status)}\n"
                      f"نتیجه {x.r1:+.2f}R  =  £{x.pnl_gbp:+.2f}")
                 e.append("exit")
+    if by_user:
+        send(f"⚪️ {len(by_user)} معاملهٔ باز به دستور شما به قیمت بازار بسته شد.\n"
+             f"نتیجه: {sum(x.r1 for x in by_user):+.2f}R  =  £{sum(x.pnl_gbp for x in by_user):+.2f}")
     if revived:
         rv = pd.DataFrame(revived)
         cl = rv[rv.status.isin(DONE)]

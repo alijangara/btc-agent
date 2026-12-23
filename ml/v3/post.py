@@ -60,7 +60,7 @@ def recompute(t):
     t["stop_slip_R"] = np.where(stopx & fill1.notna(), s * (lvl - fill1) / R, np.nan)
     t["no_1m"] = stopx & fill1.isna()
     gross = np.where(half, PART_FRAC * PART_R + (1 - PART_FRAC) * s * (px - E) / R, s * (px - E) / R)
-    stop_exit = stopx | (t.status == "delisted close")
+    stop_exit = stopx | t.status.isin(("delisted close", "closed by user"))
     ex_fee = np.where(stop_exit, FEE_STOP, FEE_LIM)
     cost = FEE_LIM * E / R + np.where(half, PART_FRAC * FEE_LIM + (1 - PART_FRAC) * ex_fee, ex_fee) * E / R
     ft = pd.to_datetime(t.fill_t, utc=True, format="mixed")
