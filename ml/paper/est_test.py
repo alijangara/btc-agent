@@ -68,8 +68,9 @@ def main():
     kk = lambda q: q.sym + "|" + q.line.astype(str) + "|" + q.dir.astype(str) + "|" + q.break_t.astype(str)  # noqa: E731
     for k in (4, 8):
         old = None
-        for name, est, eh, ea in (("off", False, 12, 2.), ("6h/1.5", True, 6, 1.5), ("12h/2", True, 12, 2.), ("24h/3", True, 24, 3.)):
-            L.EN.BAND_K, L.EN.EST, L.EN.EST_H, L.EN.EST_ATR, L.OUT = float(k), est, eh, ea, Path("/tmp/et") / f"{k}{name[:3]}"
+        for name, est, eh, ea, L.EN.CONF_STEP, L.EN.CONF_LOOSE in (("1 ATR", True, 12, 2., False, False), ("step", True, 12, 2., True, False),
+                                                                   ("loose step", True, 12, 2., True, True)):
+            L.EN.BAND_K, L.EN.EST, L.EN.EST_H, L.EN.EST_ATR, L.OUT = float(k), est, eh, ea, Path("/tmp/et") / f"{k}{name[:3].strip()}"
             shutil.rmtree(L.OUT, ignore_errors=True)
             L.OUT.mkdir(parents=True, exist_ok=True)
             for f in Path("data/paper").glob("universe_*.csv"):
@@ -90,7 +91,7 @@ def main():
                   f"queue {sorted(q.sym + q.dir.map({1: '+', -1: '-'}))}", flush=True)
             if old is None:
                 old = q
-            elif name == "12h/2" and k == 4:
+            elif name == "step" and k == 4:
                 sheet(old[~kk(old).isin(kk(q))], "dropped")
                 sheet(q, "kept")
                 f = r[r.status.isin(L.DONE + ("open",))].sort_values("break_t")

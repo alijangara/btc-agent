@@ -42,6 +42,20 @@ EST_H, EST_ATR = 12, 2.0
 EST_LOOK = 90  # days before a line was recognised, used to know on which side price was settled
 
 
+# Confirmation by one step (off by default): after the breakout price must travel at least one "step" of the coin from
+# the line before it returns to the entry. Step = usual distance between neighbouring red lines known at that moment.
+CONF_STEP = False
+CONF_LOOSE = False  # study only: a touch of the entry before the step is reached does not end the breakout
+STEP_DEFAULT = 0.037  # median over the coins (23 Dec 2026), for coins with fewer than 4 active red lines
+
+
+def step_of(prices):
+    x = np.diff(np.log(sorted(prices)))
+    if len(x) < 3:
+        return STEP_DEFAULT
+    return float(np.exp(np.median(x[x <= 2.5 * np.median(x)])) - 1)
+
+
 def breakouts(C, H, L, p, b5, a1h, k0, send):
     """Bars (and directions) of real breakouts from k0 on. Every real breakout has one return. Once price has moved
     1 x ATR(1h) away after a breakout, that breakout is spent: the next one in the same direction needs price to settle
@@ -72,14 +86,14 @@ def breakouts(C, H, L, p, b5, a1h, k0, send):
     return out
 
 
-def near_miss(C, H, L, p, b, a, s, k, send):
+def near_miss(C, H, L, p, b, a, s, k, send, goal=None):
     """First bar at which price had come back into the zone next to the entry and turned away without touching it."""
     e = s * (p + s * b)
     x, f, c = (L if s == 1 else -H)[k + 1: send + 1], (H if s == 1 else -L)[k + 1: send + 1], s * C[k + 1: send + 1]
     t = np.flatnonzero(x <= e)
     t = int(t[0]) if t.size else len(x)
     z, i = e + ONCE_ZONE * a, 0
-    for cond, step in ((f >= e + CONF_ATR * a, 0), (c > z, 1), (x <= z, 0), (c >= z + a, 0)):
+    for cond, step in ((f >= (e + CONF_ATR * a if goal is None else s * goal), 0), (c > z, 1), (x <= z, 0), (c >= z + a, 0)):
         w = np.flatnonzero(cond[i:t])
         if not w.size:
             return None
@@ -231,11 +245,17 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
             last_out = s
             b = b5[k]
             edge = p + s * b
-            conf = None
+            conf, goal, stp = None, edge + s * CONF_ATR * a1h[k], None
+            if CONF_STEP:
+                stp = step_of([x["p"] for x in reds if x["act"] <= k and (x["ret"] is None or x["ret"] > k)])
+                goal = max(goal, p * (1 + stp)) if s == 1 else min(goal, p / (1 + stp))
             for j in range(k + 1, send + 1):
-                if (L[j] <= edge) if s == 1 else (H[j] >= edge):
+                if CONF_LOOSE:
+                    if s * (C[j] - p) < -b5[j]:
+                        break
+                elif (L[j] <= edge) if s == 1 else (H[j] >= edge):
                     break
-                if s * ((H[j] if s == 1 else L[j]) - edge) >= CONF_ATR * a1h[k]:
+                if s * ((H[j] if s == 1 else L[j]) - goal) >= 0:
                     conf = j
                     break
             if conf is None:
@@ -243,7 +263,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 continue
             E, S = edge, p - s * b
             rec = {"sym": sym, "line": p, "dir": s, "break_t": hidx[k], "conf_t": hidx[conf], "E": E, "S": S,
-                   "band": b, "a1h_brk": a1h[k], "line_known_t": hidx[min(line["act"], end)],
+                   "band": b, "a1h_brk": a1h[k], "step": stp, "line_known_t": hidx[min(line["act"], end)],
                    "line_touches": line.get("touches"), "zlo_line": line["zlo"], "zhi_line": line["zhi"]}
             start = int(midx.searchsorted(hidx[conf] + pd.Timedelta("1h")))
             thr = max(THRU * E, tick) if pit else 0.0
@@ -253,7 +273,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 stop_at = int(midx.searchsorted(hidx[line["ret"]]))
             fi = first_fill(mlo, mhi, start, s, lim, stop_at)
             if EST and ONCE_ZONE > 0:
-                nb = near_miss(C, H, L, p, b, a1h[k], s, k, send)
+                nb = near_miss(C, H, L, p, b, a1h[k], s, k if not CONF_LOOSE else conf - 1, send, goal)
                 if nb is not None and (fi is None or midx[fi] >= hidx[nb] + pd.Timedelta("1h")):
                     recs.append(rec | {"status": "line used: turned back near the entry", "used_t": hidx[nb]})
                     pos += 1
