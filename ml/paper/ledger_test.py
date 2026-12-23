@@ -24,9 +24,9 @@ a = run()
 cap0 = L.cap_open
 L.cap_open = lambda f: cap0(f.sample(frac=1, random_state=5))
 b = run()
-m = old.merge(a, on="key", how="outer", suffixes=("_o", "_n"), indicator=True)
-for x in m[m._merge != "both"].itertuples():
-    print("RES", x._merge, x.key, x.fill_t_o, x.fill_t_n, x.status_o, x.status_n, x.pnl_gbp_o, x.pnl_gbp_n)
+m = old.merge(a, on="key", how="outer", suffixes=("_o", "_n"), indicator="side")
+for x in m[m.side != "both"].itertuples():
+    print("RES", x.side, x.key, x.fill_t_o, x.fill_t_n, x.status_o, x.status_n, x.pnl_gbp_o, x.pnl_gbp_n)
 c = a[a.status != "open"]
 print(f"RES new: closed {len(c)} wins {(c.r1 > 0).sum()} pnl {c.pnl_gbp.sum():.2f} open {(a.status == 'open').sum()} dup {a.key.duplicated().sum()}; "
       f"second run same trades: {set(a.key) == set(b.key)}")
