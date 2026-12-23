@@ -86,6 +86,9 @@ def breakouts(C, H, L, p, b5, a1h, k0, send):
     return out
 
 
+NEAR_WICK, NEAR_BACK = False, 1.0  # turned away: judged by a 1h close (False) or by any price (True), in ATR(1h) beyond the zone
+
+
 def near_miss(C, H, L, p, b, a, s, k, send, goal=None):
     """First bar at which price had come back into the zone next to the entry and turned away without touching it."""
     e = s * (p + s * b)
@@ -93,7 +96,7 @@ def near_miss(C, H, L, p, b, a, s, k, send, goal=None):
     t = np.flatnonzero(x <= e)
     t = int(t[0]) if t.size else len(x)
     z, i = e + ONCE_ZONE * a, 0
-    for cond, step in ((f >= (e + CONF_ATR * a if goal is None else s * goal), 0), (c > z, 1), (x <= z, 0), (c >= z + a, 0)):
+    for cond, step in ((f >= (e + CONF_ATR * a if goal is None else s * goal), 0), (c > z, 1), (x <= z, 0), ((f if NEAR_WICK else c) >= z + NEAR_BACK * a, 0)):
         w = np.flatnonzero(cond[i:t])
         if not w.size:
             return None

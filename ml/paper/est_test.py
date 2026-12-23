@@ -66,11 +66,12 @@ def main():
     L.GO_LIVE, L.RN.SIG_START, L.CAP_FROM, L.EN.USE_TARGET, L.EN.ONCE = s, s - pd.Timedelta("1h"), s, False, "dir"
     live = pd.Timestamp("2026-12-16T14:00Z")
     kk = lambda q: q.sym + "|" + q.line.astype(str) + "|" + q.dir.astype(str) + "|" + q.break_t.astype(str)  # noqa: E731
-    for k in (4, 8):
+    for k in (4,):
         old = None
-        for name, est, eh, ea, L.EN.CONF_STEP, L.EN.CONF_LOOSE in (("1 ATR", True, 12, 2., False, False), ("step", True, 12, 2., True, False),
-                                                                   ("loose step", True, 12, 2., True, True)):
-            L.EN.BAND_K, L.EN.EST, L.EN.EST_H, L.EN.EST_ATR, L.OUT = float(k), est, eh, ea, Path("/tmp/et") / f"{k}{name[:3].strip()}"
+        for name, L.EN.ONCE_ZONE, L.EN.NEAR_WICK, L.EN.NEAR_BACK in (("now", .5, False, 1.), ("wick 1", .5, True, 1.), ("wick .5", .5, True, .5),
+                                                                    ("no near rule", 0, False, 1.)):
+            est, eh, ea, L.EN.CONF_STEP = True, 12, 2., True
+            L.EN.BAND_K, L.EN.EST, L.EN.EST_H, L.EN.EST_ATR, L.OUT = float(k), est, eh, ea, Path("/tmp/et") / f"{k}{name.replace(" ", "")}"
             shutil.rmtree(L.OUT, ignore_errors=True)
             L.OUT.mkdir(parents=True, exist_ok=True)
             for f in Path("data/paper").glob("universe_*.csv"):
@@ -91,7 +92,7 @@ def main():
                   f"queue {sorted(q.sym + q.dir.map({1: '+', -1: '-'}))}", flush=True)
             if old is None:
                 old = q
-            elif name == "step" and k == 4:
+            elif name == "wick 1" and k == 4:
                 sheet(old[~kk(old).isin(kk(q))], "dropped")
                 sheet(q, "kept")
                 f = r[r.status.isin(L.DONE + ("open",))].sort_values("break_t")
