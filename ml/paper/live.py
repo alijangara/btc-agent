@@ -66,6 +66,9 @@ ONCE_FIX = pd.Timestamp("2026-12-23T09:25:00Z")  # see EN.ONCE_FIX_FROM
 ONCE_BACK, ONCE_BACK_FROM = 0, pd.Timestamp("2026-12-23T10:50:00Z")  # also the chart before the line was recognised
 # Real breakouts only (user, 2026-12-23): see EN.EST. Trades filled before EST_FROM stay; waiting orders are rebuilt.
 EST_FROM = pd.Timestamp("2026-12-23T11:10:00Z")
+# A breakout is confirmed only after price moved one step of the coin away from the line (user, 2026-12-23): EN.CONF_STEP
+STEP_FROM = pd.Timestamp("2026-12-23T12:30:00Z")
+SHORT = "not confirmed: moved less than one step"
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper_fx" if FX else "data/paper"))
@@ -248,29 +251,36 @@ def stop_now(x, m5):
     return float(max(a, c) if s == 1 else min(a, c))
 
 
-def join_breakout_rule(v1, v2):
-    """v1 (any crossing of the band) up to EST_FROM, v2 (real breakouts only) after it."""
+def join_rule(v1, v2, t0, label):
+    """v1 (earlier signal rule) for everything filled before t0, v2 (new rule) after it; v1 orders still waiting at t0
+    that v2 does not have are cancelled with this label."""
     sig = lambda x: (x["line"], x["dir"], str(x["break_t"]))  # noqa: E731
     ts = pd.Timestamp
     out = []
     for x in v2:
         ft = x.get("fill_t")
-        if ft is not None and ts(ft) < EST_FROM or x.get("used_t") is not None and ts(x["used_t"]) < EST_FROM:
+        if ft is not None and ts(ft) < t0 or x.get("used_t") is not None and ts(x["used_t"]) < t0:
             continue
         out.append(x)
     have = {sig(x) for x in out}
     for x in v1:
         ft = x.get("fill_t")
-        if ft is not None and ts(ft) < EST_FROM:
+        if ft is not None and ts(ft) < t0:
             out.append(x)
-        elif sig(x) in have or ts(x["conf_t"]) + pd.Timedelta("1h") > EST_FROM:
+        elif sig(x) in have or ts(x["conf_t"]) + pd.Timedelta("1h") > t0:
             continue
-        elif x["status"] == "line already used" or x.get("used_t") is not None and ts(x["used_t"]) < EST_FROM:
+        elif x["status"] in ("line already used", "not a real breakout") or x.get("used_t") is not None and ts(x["used_t"]) < t0:
             out.append(x)
         else:  # was waiting when the rule changed
             y = {k: x.get(k) for k in ("sym", "line", "dir", "break_t", "conf_t", "E", "S")}
-            out.append(y | {"status": "not a real breakout"})
+            out.append(y | {"status": label})
     return out
+
+
+def tier(x):
+    """Which signal rule opened this trade."""
+    t = pd.Timestamp(x["fill_t"])
+    return 0 if x.get("rule") == "band2" else 1 + (t >= EST_FROM) + (t >= STEP_FROM)
 
 
 def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
@@ -291,12 +301,14 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         v1, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
         EN.EST = True
         v2, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
+        EN.CONF_STEP = True
+        v3, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
     finally:
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
-        EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST = None, 0, None, False
-    new = join_breakout_rule(v1, v2)
+        EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP = None, 0, None, False, False
+    new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     live = [x for x in out + new if x.get("status") in DONE + ("open",) and
-            (x.get("rule") == "band2" or SWITCH <= pd.Timestamp(x["fill_t"]) < EST_FROM)]
+            (x.get("rule") == "band2" or pd.Timestamp(x["fill_t"]) >= SWITCH)]
     for x in new:
         ft = x.get("fill_t")
         if ft is not None and pd.Timestamp(ft) < SWITCH:
@@ -305,7 +317,7 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         if x["status"] == "no return yet":
             x["T_conf"] = None
         if ft is not None and x["status"] in DONE + ("open",) and any(
-                y is not x and y["line"] == x["line"] and y["dir"] == x["dir"] and
+                tier(y) < tier(x) and y["line"] == x["line"] and y["dir"] == x["dir"] and
                 (y["status"] == "open" or pd.Timestamp(y["exit_t"]) > pd.Timestamp(ft)) for y in live):
             x["status"] = "already open on this line"
         out.append(x)
@@ -543,6 +555,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
         if SWITCH is not None:
             c.loc[c.status.astype(str).str.startswith("replaced"), "when"] = SWITCH
             c.loc[c.status == "not a real breakout", "when"] = EST_FROM
+            c.loc[c.status == SHORT, "when"] = STEP_FROM
             u = c.status.astype(str).str.startswith(("line already used", "line used"))
             if u.any():
                 w = pd.to_datetime(c["used_t"], utc=True) if "used_t" in c else pd.Series(pd.NaT, index=c.index)
@@ -567,6 +580,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             "market": MARKET,
             "rules": {"band": "1 ATR", "target1": "one band width (+1R), half off, rest trailing",
                       "one_return_per_line": ONCE_MODE,
+                      "confirm": "one step of the coin away from the line before returning",
                       "breakout": f"price settled {EN.EST_H}h and {EN.EST_ATR:g} ATR on the other side first; one return each",
                       "used_zone": f"entry to {EN.ONCE_ZONE} ATR(1h) beyond",
                       "since": SWITCH.isoformat()} if SWITCH is not None else None,
