@@ -51,6 +51,8 @@ def main():
         for k in ("half_i", "exit_px", "stop_fill_1m", "stop_level"):
             if k not in d:
                 d[k] = np.nan
+        d.loc[d.status == "stop", "exit_px"] = d.S[d.status == "stop"]
+        assert d.exit_px.notna().all()
         d["r1"] = PL.fx_recompute(d)
         d = d.sort_values("fill_t")
         d = d[~d.fill_t.map(A.no_trade_now)]

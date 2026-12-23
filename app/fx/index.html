@@ -211,6 +211,7 @@ function why(s) {
   if (s.startsWith("second return")) return "Second return: price came close to the entry before and turned back";
   if (s.startsWith("paused: no")) return "Paused: no new trades now (weekend or holiday)";
   if (s.startsWith("paused")) return "Paused: all 20 places taken";
+  if (s.startsWith("cancelled: replaced")) return "Replaced by the new breakout rules";
   if (s.startsWith("cancelled: price returned")) return "Price returned while no new trades were allowed";
   if (s.startsWith("skipped: already")) return "A trade is already open on this line";
   if (s.startsWith("no room: next")) return "Next line too close: target not beyond the entry";

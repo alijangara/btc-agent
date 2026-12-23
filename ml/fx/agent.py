@@ -223,6 +223,7 @@ def sync_orders(c, st, sigs, nav, conv, now, ok_syms):
             if key in st["keys"] and st["keys"][key].get("status") == "pending":
                 was = str(status.get(key, "-"))
                 st["keys"][key]["status"] = (
+                    "cancelled: replaced by the new breakout rules" if not key.endswith("|" + RULE) else
                     "second return" if was.startswith("line used") else f"cancelled: signal ended ({was})"
                     if key not in waiting and key.split("|")[0] in ok_syms else "paused: no new trades now" if blocked else "paused: max open trades")
                 st["keys"][key]["ended"] = str(now)
