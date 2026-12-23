@@ -452,9 +452,9 @@ def cap_open(f):
     seen = {}
     if not taken and (OUT / "first_seen.json").exists():  # first run: same-minute fills in the order they were first booked
         seen = json.loads((OUT / "first_seen.json").read_text())
-    f = f.assign(_o=[seen.get(k, 10**9) for k in f.key], _t=pd.to_datetime(f.fill_t, utc=True),
-                 _e=pd.to_datetime(f.exit_t, utc=True, errors="coerce")).sort_values(["_t", "_o", "key"], kind="stable")
-    book = [(x._t, x._e, x.status == "open") for x in f.itertuples() if x.key in taken]
+    f = f.assign(o_=[seen.get(k, 10**9) for k in f.key], t_=pd.to_datetime(f.fill_t, utc=True),
+                 e_=pd.to_datetime(f.exit_t, utc=True, errors="coerce")).sort_values(["t_", "o_", "key"], kind="stable")
+    book = [(x.t_, x.e_, x.status == "open") for x in f.itertuples() if x.key in taken]
     out = []
     for x in f.itertuples():
         if x.key in taken:
@@ -462,12 +462,12 @@ def cap_open(f):
         if x.key in refused:
             out.append(x.Index)
             continue
-        if x._t >= CAP_FROM and sum(1 for t, e, o in book if t <= x._t and (o or e > x._t)) >= MAX_OPEN:
+        if x.t_ >= CAP_FROM and sum(1 for t, e, o in book if t <= x.t_ and (o or e > x.t_)) >= MAX_OPEN:
             refused[x.key] = 1
             out.append(x.Index)
             continue
         taken[x.key] = 1
-        book.append((x._t, x._e, x.status == "open"))
+        book.append((x.t_, x.e_, x.status == "open"))
     return out
 
 
