@@ -42,27 +42,50 @@ EST_H, EST_ATR = 12, 2.0
 EST_LOOK = 90  # days before a line was recognised, used to know on which side price was settled
 
 
-def breakouts(C, p, b5, a1h, k0, send):
-    """Bars (and directions) of real breakouts from k0 on."""
-    c = C[k0: send + 1]
-    side = np.where(c > p + b5[k0: send + 1], 1, np.where(c < p - b5[k0: send + 1], -1, 0))
+def breakouts(C, H, L, p, b5, a1h, k0, send):
+    """Bars (and directions) of real breakouts from k0 on. Every real breakout has one return. Once price has moved
+    1 x ATR(1h) away after a breakout, that breakout is spent: the next one in the same direction needs price to settle
+    on the other side again first."""
+    side = np.where(C[k0: send + 1] > p + b5[k0: send + 1], 1, np.where(C[k0: send + 1] < p - b5[k0: send + 1], -1, 0))
     est = run = start = 0
-    far, out = 0.0, []
-    for i in np.flatnonzero(side):
-        s, k = int(side[i]), int(i) + k0
+    far, goal, out = 0.0, None, []  # goal: price that spends the last breakout
+    for i in range(len(side)):
+        s, k = int(side[i]), i + k0
+        if goal is not None and goal[0] * ((H[k] if goal[0] == 1 else L[k]) - goal[1]) >= 0:
+            if est == -goal[0]:
+                est = 0
+            goal = None
+        if s == 0:
+            continue
         if s != run:
             run, start, far = s, k, 0.0
             if est == -s:
                 out.append((k, s))
+                goal = (s, p + s * (b5[k] + CONF_ATR * a1h[k]))
         if est != s:
             if a1h[k] > 0:
                 far = max(far, (s * (C[k] - p) - b5[k]) / a1h[k])
             if k - start >= EST_H and far >= EST_ATR:
-                est = s
+                est, goal = s, None
     return out
 
 
-def first_use(C, H, L, p, b5, a1h, k0, send, strict=False, brk=None):
+def near_miss(C, H, L, p, b, a, s, k, send):
+    """First bar at which price had come back into the zone next to the entry and turned away without touching it."""
+    e = s * (p + s * b)
+    x, f, c = (L if s == 1 else -H)[k + 1: send + 1], (H if s == 1 else -L)[k + 1: send + 1], s * C[k + 1: send + 1]
+    t = np.flatnonzero(x <= e)
+    t = int(t[0]) if t.size else len(x)
+    z, i = e + ONCE_ZONE * a, 0
+    for cond, step in ((f >= e + CONF_ATR * a, 0), (c > z, 1), (x <= z, 0), (c >= z + a, 0)):
+        w = np.flatnonzero(cond[i:t])
+        if not w.size:
+            return None
+        i += int(w[0]) + step
+    return k + 1 + i
+
+
+def first_use(C, H, L, p, b5, a1h, k0, send, strict=False):
     """{direction: (bar at which the line was used up, "touch" or "near")}; whole history since the line is known."""
     side = np.where(C[: send + 1] > p + b5[: send + 1], 1, np.where(C[: send + 1] < p - b5[: send + 1], -1, 0))
     nz = np.flatnonzero(side != 0)
@@ -72,10 +95,7 @@ def first_use(C, H, L, p, b5, a1h, k0, send, strict=False, brk=None):
         if len(out) == 2:
             break
         s = int(side[k])
-        if brk is not None:
-            if k not in brk:
-                continue
-        elif last == 0 or s == last:
+        if last == 0 or s == last:
             last = s
             continue
         last = s
@@ -182,19 +202,17 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
         kend = send if line["ret"] is None else min(send, line["ret"] - 1)
         if k0 > kend:
             continue
-        brk = None
         if EST:
             e0 = int(hidx.searchsorted(hidx[min(line["act"], end)] - pd.Timedelta(days=EST_LOOK)))
-            ev = breakouts(C, p, b5x, a1h, e0, send)
-            brk = {k for k, _ in ev}
+            ev = breakouts(C, H, L, p, b5x, a1h, e0, send)
         used = used_b = used_s = {}
-        if ONCE:
+        if ONCE and not EST:
             u0 = line["act"] + (1 if pit else 0)
-            used = used_b = first_use(C, H, L, p, b5x, a1h, u0, send, brk=brk)
-            used_s = first_use(C, H, L, p, b5x, a1h, u0, send, True, brk=brk) if ONCE_FIX_FROM is not None else used
+            used = used_b = first_use(C, H, L, p, b5, a1h, u0, send)
+            used_s = first_use(C, H, L, p, b5, a1h, u0, send, True) if ONCE_FIX_FROM is not None else used
             if ONCE_BACK:  # breakouts and returns from before the line was recognised count as well
                 u1 = int(hidx.searchsorted(hidx[min(line["act"], end)] - pd.Timedelta(days=ONCE_BACK)))
-                used_b = first_use(C, H, L, p, b5x, a1h, min(u1, u0), send, brk=brk)
+                used_b = first_use(C, H, L, p, b5x, a1h, min(u1, u0), send)
         side = np.where(C > p + b5, 1, np.where(C < p - b5, -1, 0))
         nzi = np.flatnonzero(side[: kend + 1] != 0)
         if EST:
@@ -232,7 +250,13 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
             if pit and line["ret"] is not None:
                 stop_at = int(midx.searchsorted(hidx[line["ret"]]))
             fi = first_fill(mlo, mhi, start, s, lim, stop_at)
-            if ONCE and (fi is None or ONCE_FROM is None or midx[fi] >= ONCE_FROM):
+            if EST and ONCE_ZONE > 0:
+                nb = near_miss(C, H, L, p, b, a1h[k], s, k, send)
+                if nb is not None and (fi is None or midx[fi] >= hidx[nb] + pd.Timedelta("1h")):
+                    recs.append(rec | {"status": "line used: turned back near the entry", "used_t": hidx[nb]})
+                    pos += 1
+                    continue
+            if ONCE and not EST and (fi is None or ONCE_FROM is None or midx[fi] >= ONCE_FROM):
                 since = lambda t: fi is None or t is None or midx[fi] >= t  # noqa: E731
                 ud = used_b if since(ONCE_BACK_FROM) else used if since(ONCE_FIX_FROM) else used_s
                 us = [ud[q] for q in ((1, -1) if ONCE == "any" else (s,)) if q in ud]
