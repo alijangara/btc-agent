@@ -89,6 +89,20 @@ def breakouts(C, H, L, p, b5, a1h, k0, send):
 NEAR_WICK, NEAR_BACK = False, 1.0  # turned away: judged by a 1h close (False) or by any price (True), in ATR(1h) beyond the zone
 
 
+def second_return(lo, hi, start, s, edge, a):
+    """First 5m bar at which price, having come within ONCE_ZONE x ATR(1h) of the entry without touching it, was
+    NEAR_BACK x ATR(1h) away from that zone again: the first return is over, a later touch would be the second."""
+    x, f, e = (lo[start:], hi[start:], edge) if s == 1 else (-hi[start:], -lo[start:], -edge)
+    t = np.flatnonzero(x <= e)
+    t = int(t[0]) if t.size else len(x)
+    z = e + ONCE_ZONE * a
+    i = np.flatnonzero(x[:t] <= z)
+    if not i.size:
+        return None
+    j = np.flatnonzero(f[i[0] + 1: t] >= z + NEAR_BACK * a)
+    return start + int(i[0]) + 1 + int(j[0]) if j.size else None
+
+
 def near_miss(C, H, L, p, b, a, s, k, send, goal=None):
     """First bar at which price had come back into the zone next to the entry and turned away without touching it."""
     e = s * (p + s * b)
@@ -276,7 +290,13 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 stop_at = int(midx.searchsorted(hidx[line["ret"]]))
             fi = first_fill(mlo, mhi, start, s, lim, stop_at)
             if EST and ONCE_ZONE > 0:
-                nb = near_miss(C, H, L, p, b, a1h[k], s, k if not CONF_LOOSE else conf - 1, send, goal)
+                if NEAR_WICK:
+                    n5 = second_return(mlo, mhi, start, s, edge, a1h[k])
+                    if n5 is not None and (fi is None or fi > n5):
+                        recs.append(rec | {"status": "line used: turned back near the entry", "used_t": midx[n5]})
+                        pos += 1
+                        continue
+                nb = None if NEAR_WICK else near_miss(C, H, L, p, b, a1h[k], s, k if not CONF_LOOSE else conf - 1, send, goal)
                 if nb is not None and (fi is None or midx[fi] >= hidx[nb] + pd.Timedelta("1h")):
                     recs.append(rec | {"status": "line used: turned back near the entry", "used_t": hidx[nb]})
                     pos += 1

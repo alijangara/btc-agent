@@ -73,6 +73,8 @@ CLOSE_ALL = pd.Timestamp("2026-12-23T13:15:00Z")
 # Fresh start for the corrected rules (user, 2026-12-23): the account counts only trades filled from here, from
 # START_GBP again. Everything before is archived in data/paper_archive/2026-12-23.
 RESET_AT = CLOSE_ALL
+# Trades the user cancelled as "second return" (price had come close to the entry and turned away before): {key: time}
+SECOND = {"ZECUSDT|687|1|2026-12-22T20:00:00+00:00|b1": pd.Timestamp("2026-12-23T14:55:00Z")}
 SHORT = "not confirmed: moved less than one step"
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
@@ -323,11 +325,11 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         v1, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
         EN.EST = True
         v2, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
-        EN.CONF_STEP = True
+        EN.CONF_STEP, EN.NEAR_WICK = True, True
         v3, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
     finally:
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
-        EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP = None, 0, None, False, False
+        EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP, EN.NEAR_WICK = None, 0, None, False, False, False
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     close_all(out + new, m5)
     live = [x for x in out + new if x.get("status") in DONE + ("open",) and
@@ -409,6 +411,8 @@ def work(args):
             elif x.get("fill_t") is not None and pd.Timestamp(x["fill_t"]).strftime("%Y-%m-%d") in NO_TRADE_DAYS:
                 x["status"] = "holiday: not taken"
             x["key"] = key_of(x) + ("|b1" if x.get("rule") == "band1" else "")
+            if SWITCH is not None and x["key"] in SECOND:
+                x.update(status="line used: turned back near the entry", used_t=SECOND[x["key"]], fill_t=None, by_fix="user")
             if x.get("status") in ("stop", "trail", "be+0.3"):
                 level = x["S"] if (x["status"] == "stop" and x.get("half_i") is None) else x.get("exit_px")
                 bars = FXD.minute_bars(m1, pd.Timestamp(x["exit_t"])) if FX else \
@@ -717,6 +721,8 @@ def cycle(a):
         state = json.loads(_git("show", f"origin/main:{sf}").stdout)
     LEDGER.clear()
     LEDGER.update(state.setdefault("ledger", {}))
+    for k in SECOND:
+        LEDGER.get("taken", {}).pop(k, None)
     months = pd.period_range(GO_LIVE.strftime("%Y-%m"), now.strftime("%Y-%m"), freq="M").strftime("%Y-%m").tolist()
     uni = month_universe(now.strftime("%Y-%m"))
     syms = a.syms.split(",") if a.syms else uni.sym.tolist()

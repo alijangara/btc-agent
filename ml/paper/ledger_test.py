@@ -17,6 +17,8 @@ frame, k = pd.DataFrame, 0
 
 def run():
     L.cycle(argparse.Namespace(syms="", workers=4))
+    a = L.json.loads((dst / "app_data.json").read_text())
+    print("RES run", a["errors"], len(a["positions"]), a["closed"], a["equity"], [p["base_sym"] for p in a["pending"]], [(c["key"], c["status"], c["when"]) for c in a["cancelled"]], flush=True)
     return pd.read_csv(dst / "trades.csv")
 
 
@@ -25,6 +27,7 @@ cap0 = L.cap_open
 L.cap_open = lambda f: cap0(f.sample(frac=1, random_state=5))
 b = run()
 m = old.merge(a, on="key", how="outer", suffixes=("_o", "_n"), indicator="side")
+print("RES pend", [p["base_sym"] for p in __import__("json").loads((dst / "app_data.json").read_text())["pending"]], [(c["key"], c["status"], c["when"]) for c in __import__("json").loads((dst / "app_data.json").read_text())["cancelled"]])
 for x in m[m.side != "both"].itertuples():
     print("RES", x.side, x.key, x.fill_t_o, x.fill_t_n, x.status_o, x.status_n, x.pnl_gbp_o, x.pnl_gbp_n)
 c = a[a.status != "open"]

@@ -219,7 +219,7 @@ function why(s) {
   if (s.startsWith("not confirmed")) return "Not confirmed: price moved less than one step";
   if (s.startsWith("not a real")) return "Not a real breakout: only a short poke through the line";
   if (s.startsWith("line already used")) return "Line already used: price returned to it before";
-  if (s.startsWith("line used")) return "Line used: price came close and turned back";
+  if (s.startsWith("line used")) return "Second return: price came close to the entry before and turned back";
   if (s.startsWith("already")) return "A trade is already open on this line";
   if (s.startsWith("cap")) return "Max " + s.replace(/\D+/g, " ").trim() + " open trades reached";
   return s;
