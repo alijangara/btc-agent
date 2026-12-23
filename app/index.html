@@ -35,9 +35,9 @@ header{padding:calc(14px + env(safe-area-inset-top)) 16px 18px;background:linear
 .stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--mute)}
 #spark{width:100%;height:56px;margin-top:12px;display:block}
 nav{position:sticky;top:0;z-index:5;display:flex;background:var(--bg);border-bottom:1px solid var(--line)}
-nav button{flex:1;padding:12px 4px;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;min-height:48px}
+nav button{flex:1 1 auto;white-space:nowrap;padding:12px 3px;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;min-height:48px}
 nav button.on{color:var(--ink);border-color:var(--acc);font-weight:600}
-nav .c{font-size:12px;margin-inline-start:6px!important;background:var(--line);border-radius:10px;padding:0 7px;margin-inline-start:4px}
+nav .c{font-size:12px;margin-inline-start:4px!important;background:var(--line);border-radius:10px;padding:0 6px;margin-inline-start:4px}
 main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 .empty{text-align:center;color:var(--mute);padding:40px 16px;font-size:15px}
 .err{background:#3a1d1d;color:#fecaca;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
@@ -58,6 +58,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 <nav>
   <button data-t="open" class="on">Open<span class="c num" id="cOpen">0</span></button>
   <button data-t="pend">Orders<span class="c num" id="cPend">0</span></button>
+  <button data-t="new">New edit<span class="c num" id="cNew">0</span></button>
   <button data-t="hist">History<span class="c num" id="cHist">0</span></button>
 </nav>
 <style>
@@ -83,6 +84,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   <div id="msg"></div>
   <section id="open"></section>
   <section id="pend" hidden></section>
+  <section id="new" hidden></section>
   <section id="hist" hidden></section>
 </main>
 <style>
@@ -159,7 +161,8 @@ function renderTop() {
   const f = D.filters; if (f) $("ttl").textContent = "Demo account · v3" + (!f.trend_1h && !f.room_1p5R ? " · filters off" : !f.trend_1h ? " · trend filter off" : !f.room_1p5R ? " · room filter off" : "");
   $("sOpen").textContent = pos.length; $("sClosed").textContent = `${D.closed} (${D.wins})`;
   $("sAvg").textContent = D.avg_r == null ? "—" : sgn(D.avg_r);
-  $("cOpen").textContent = pos.length; $("cPend").textContent = (D.pending || []).length; $("cHist").textContent = (D.history || []).length;
+  $("cOpen").textContent = part(pos, false).length; $("cPend").textContent = part(D.pending, false).length; $("cHist").textContent = part(D.history, false).length;
+  $("cNew").textContent = part(pos, true).length + part(D.pending, true).length;
   spark();
 }
 function spark() {
@@ -177,18 +180,38 @@ function track(p) {
     <i style="left:${f(sl(p))}%;background:var(--warn)"></i><i style="left:${a}%;background:var(--acc)"></i>${p.T != null ? `<i style="left:${f(p.T)}%;background:#a3e635"></i>` : ""}<i style="left:${b}%;background:#fff"></i></div>
     <div class="lbl"><span>${p.dir === 1 ? "stop" : "target"}</span><span>${p.dir === 1 ? "target" : "stop"}</span></div>`;
 }
-function renderOpen() {
-  const pos = D.positions || [];
-  $("open").innerHTML = pos.length ? pos.map((p, i) => {
+/* "New edit": trades and orders of the corrected breakout rules (own 20 places); the other tabs show the earlier ones */
+const isNew = p => !!D.new_from && p.rule === "band1" && (!p.fill_t || new Date(p.fill_t) >= new Date(D.new_from));
+const part = (list, want) => (list || []).map((p, i) => [p, i]).filter(([p]) => isNew(p) === want);
+const openCard = ([p, i]) => {
     const r = rNow(p), g = r * p.risk_gbp;
     return `<button class="card" data-k="o${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div>
       <div class="pnl num ${r >= 0 ? "up" : "dn"}">${sgn(r)}R</div></div>
       <div class="row mute" style="font-size:13px"><span>Opened ${when(p.fill_t)}${p.partial_t ? " · half closed" : ""}</span><span class="num ${g >= 0 ? "up" : "dn"}">${g >= 0 ? "+" : "−"}£${fa(Math.abs(g))}</span></div>
       <div class="meta"><div><span>Price</span><b class="num">${px(lastPx(p))}</b></div><div><span>Entry</span><b class="num">${px(p.E)}</b></div><div><span>Stop / target</span><b class="num">${px(sl(p))} / ${p.rule === "band1" && p.T == null ? "trailing" : px(p.T)}</b></div></div>${track(p)}</button>`;
-  }).join("") : `<div class="empty">No open trades right now.<br>The agent scans the market every hour.</div>`;
+};
+function renderOpen() {
+  const pos = part(D.positions, false);
+  $("open").innerHTML = pos.length ? pos.map(openCard).join("") : `<div class="empty">No open trades here.<br>New trades are in the New edit tab.</div>`;
+}
+const pendCard = ([p, i]) =>
+    `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
+      <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.rule === "band1" ? " 1" : ""}${p.T_est ? " (est.)" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
+      <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div></button>`;
+function renderNew() {
+  const o = part(D.positions, true), w = part(D.pending, true), h = part(D.history, true), hs = h.map(x => x[0]);
+  const wins = hs.filter(p => p.r1 > 0).length, pnl = hs.reduce((a, p) => a + p.pnl_gbp, 0), un = o.reduce((a, [p]) => a + rNow(p) * p.risk_gbp, 0);
+  const cell = (a, b, c = "") => `<div><span>${a}</span><b class="num ${c}">${b}</b></div>`, col = v => v > 0 ? "up" : v < 0 ? "dn" : "", m = v => (v < 0 ? "−£" : v > 0 ? "+£" : "£") + fa(Math.abs(v));
+  const H = (t, n) => `<h3 style="font-size:15px;margin:18px 4px 8px">${t} <span class="mute num" style="font-weight:400">${n}</span></h3>`;
+  $("new").innerHTML = `<div class="card"><div class="mute" style="font-size:13px">Corrected breakout rules, since ${when(D.new_from)}</div><div class="meta">` +
+    cell("Open", `${o.length} / ${D.max_open || 20}`) + cell("Open P&amp;L", m(un), col(un)) + cell("Waiting", w.length) +
+    cell("Closed (wins)", `${h.length} (${wins})`) + cell("Closed P&amp;L", m(pnl), col(pnl)) + cell("Avg R", h.length ? sgn(hs.reduce((a, p) => a + p.r1, 0) / h.length) : "—") + `</div></div>` +
+    H("Open trades", o.length) + (o.length ? o.map(openCard).join("") : `<div class="mute" style="font-size:13px;margin:0 4px">None yet.</div>`) +
+    H("Waiting orders", w.length) + (w.length ? w.map(pendCard).join("") : `<div class="mute" style="font-size:13px;margin:0 4px">None.</div>`) +
+    H("Closed trades", h.length) + (h.length ? h.map(histRow).join("") : `<div class="mute" style="font-size:13px;margin:0 4px">None yet.</div>`);
 }
 function renderPend() {
-  const pe = D.pending || [], cc = D.cancelled || [];
+  const pe = part(D.pending, false), cc = D.cancelled || [];
   const seg = `<div class="seg"><button data-seg="w" class="${pseg === "w" ? "on" : ""}">Waiting <span class="num">${pe.length}</span></button><button data-seg="c" class="${pseg === "c" ? "on" : ""}">Cancelled <span class="num">${cc.length}</span></button></div>`;
   if (pseg === "c") {
     $("pend").innerHTML = seg + (cc.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Price came back to the entry, but a filter said no, so no trade was opened.</p>` +
@@ -196,11 +219,8 @@ function renderPend() {
       <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("") : `<div class="empty">No cancelled orders.</div>`);
     return;
   }
-  $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. ${D.filters && !D.filters.trend_1h && !D.filters.room_1p5R ? "With the filters off, each one opens a trade when price returns." : "They can still be cancelled at entry by the trend or room filters."}</p>` + pe.map((p, i) =>
-    `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
-      <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.rule === "band1" ? " 1" : ""}${p.T_est ? " (est.)" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
-      <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div></button>`).join("")
-    : `<div class="empty">No pending orders.</div>`);
+  $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. ${D.filters && !D.filters.trend_1h && !D.filters.room_1p5R ? "With the filters off, each one opens a trade when price returns." : "They can still be cancelled at entry by the trend or room filters."}</p>` + pe.map(pendCard).join("")
+    : `<div class="empty">No older orders waiting.<br>New orders are in the New edit tab.</div>`);
   const c = [];
   if (c.length) $("pend").innerHTML += `<h3 style="font-size:15px;margin:22px 4px 6px">Cancelled at entry <span class="mute" style="font-weight:400">(price came back, but a filter said no)</span></h3>` +
     c.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
@@ -224,13 +244,13 @@ function why(s) {
   if (s.startsWith("cap")) return "Max " + s.replace(/\D+/g, " ").trim() + " open trades reached";
   return s;
 }
+const histRow = ([p, i]) => `<button class="hrow" data-k="h${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.exit_t)}</div></div>
+    <div class="mute" style="font-size:13px">${EXIT[p.status] || esc(p.status)}</div><div style="text-align:end"><b class="num ${p.r1 >= 0 ? "up" : "dn"}">${sgn(p.r1)}R</b><div class="num mute" style="font-size:12px">${p.pnl_gbp >= 0 ? "+" : "−"}£${fa(Math.abs(p.pnl_gbp))}</div></div></button>`;
 function renderHist() {
-  const h = D.history || [];
-  $("hist").innerHTML = h.length ? h.map((p, i) => `<button class="hrow" data-k="h${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.exit_t)}</div></div>
-    <div class="mute" style="font-size:13px">${EXIT[p.status] || esc(p.status)}</div><div style="text-align:end"><b class="num ${p.r1 >= 0 ? "up" : "dn"}">${sgn(p.r1)}R</b><div class="num mute" style="font-size:12px">${p.pnl_gbp >= 0 ? "+" : "−"}£${fa(Math.abs(p.pnl_gbp))}</div></div></button>`).join("")
-    : `<div class="empty">No closed trades yet.</div>`;
+  const h = part(D.history, false);
+  $("hist").innerHTML = h.length ? h.map(histRow).join("") : `<div class="empty">No closed trades yet.</div>`;
 }
-function render() { renderTop(); renderOpen(); renderPend(); renderHist(); if (cur) head(); }
+function render() { renderTop(); renderOpen(); renderPend(); renderNew(); renderHist(); if (cur) head(); }
 
 async function refresh(full = true) {
   $("refresh").classList.add("spin"); $("msg").innerHTML = "";
@@ -325,7 +345,7 @@ function snap(iso) { const s = {"5m": 300, "1h": 3600, "4h": 14400, "1d": 86400}
 
 /* ---------- events ---------- */
 document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t;
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); for (const s of ["open", "pend", "hist"]) $(s).hidden = s !== tab; });
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); for (const s of ["open", "pend", "new", "hist"]) $(s).hidden = s !== tab; });
 document.querySelector("main").addEventListener("click", e => { const sg = e.target.closest("[data-seg]"); if (sg) { pseg = sg.dataset.seg; renderPend(); return; }
   const b = e.target.closest("[data-k]"); if (b) openChart(b.dataset.k); });
 document.querySelector(".tf").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tf = b.dataset.tf;

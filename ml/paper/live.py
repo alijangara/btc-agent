@@ -441,6 +441,11 @@ def account(trades):
     return t
 
 
+def is_new(x):
+    """Trade opened by the corrected breakout rules: it has its own MAX_OPEN places and its own tab (user, 2026-12-23)."""
+    return STEP_FROM is not None and getattr(x, "rule", None) == "band1" and x.t_ >= STEP_FROM
+
+
 LEDGER = {}  # decisions already made: {"taken": {key: 1}, "refused": {key: 1}}; kept in state.json
 
 
@@ -454,7 +459,7 @@ def cap_open(f):
         seen = json.loads((OUT / "first_seen.json").read_text())
     f = f.assign(o_=[seen.get(k, 10**9) for k in f.key], t_=pd.to_datetime(f.fill_t, utc=True),
                  e_=pd.to_datetime(f.exit_t, utc=True, errors="coerce")).sort_values(["t_", "o_", "key"], kind="stable")
-    book = [(x.t_, x.e_, x.status == "open") for x in f.itertuples() if x.key in taken]
+    book = [(x.t_, x.e_, x.status == "open", is_new(x)) for x in f.itertuples() if x.key in taken]
     out = []
     for x in f.itertuples():
         if x.key in taken:
@@ -462,12 +467,12 @@ def cap_open(f):
         if x.key in refused:
             out.append(x.Index)
             continue
-        if x.t_ >= CAP_FROM and sum(1 for t, e, o in book if t <= x.t_ and (o or e > x.t_)) >= MAX_OPEN:
+        if x.t_ >= CAP_FROM and sum(1 for t, e, o, w in book if w == is_new(x) and t <= x.t_ and (o or e > x.t_)) >= MAX_OPEN:
             refused[x.key] = 1
             out.append(x.Index)
             continue
         taken[x.key] = 1
-        book.append((x.t_, x.e_, x.status == "open"))
+        book.append((x.t_, x.e_, x.status == "open", is_new(x)))
     return out
 
 
@@ -596,6 +601,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
                       "breakout": f"price settled {EN.EST_H}h and {EN.EST_ATR:g} ATR on the other side first; one return each",
                       "used_zone": f"entry to {EN.ONCE_ZONE} ATR(1h) beyond",
                       "since": SWITCH.isoformat()} if SWITCH is not None else None,
+            "new_from": STEP_FROM.isoformat() if SWITCH is not None else None, "max_open": MAX_OPEN,
             "filters": {"trend_1h": EN.USE_TREND, "room_1p5R": EN.USE_ROOM},
             "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
             "avg_r": _j(float(closed.r1.mean())) if len(closed) else None, "symbols": nsyms, "errors": errs[:20],
