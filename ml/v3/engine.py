@@ -51,6 +51,8 @@ def breakouts(C, H, L, p, b5, a1h, k0, send):
     far, goal, out = 0.0, None, []  # goal: price that spends the last breakout
     for i in range(len(side)):
         s, k = int(side[i]), i + k0
+        if s != 0 and s != run:
+            goal = None  # crossed back before moving away: that breakout is not spent
         if goal is not None and goal[0] * ((H[k] if goal[0] == 1 else L[k]) - goal[1]) >= 0:
             if est == -goal[0]:
                 est = 0
