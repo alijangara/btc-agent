@@ -70,6 +70,9 @@ EST_FROM = pd.Timestamp("2026-12-23T11:10:00Z")
 STEP_FROM = pd.Timestamp("2026-12-23T12:30:00Z")
 # The user closed every open trade and cleared the cancelled list at this time; history is kept (2026-12-23).
 CLOSE_ALL = pd.Timestamp("2026-12-23T13:15:00Z")
+# Fresh start for the corrected rules (user, 2026-12-23): the account counts only trades filled from here, from
+# START_GBP again. Everything before is archived in data/paper_archive/2026-12-23.
+RESET_AT = CLOSE_ALL
 SHORT = "not confirmed: moved less than one step"
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
@@ -610,7 +613,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
                         | {"greens": _lst(x.get("greens")), "reds": _lst(x.get("reds"))})
     ef = OUT / "equity.csv"
     eqs = pd.read_csv(ef, dtype={"t": str}).tail(24 * 60) if ef.exists() else pd.DataFrame()
-    data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "start_gbp": START_GBP, "risk": RISK,
+    data = {"updated": now.isoformat(), "go_live": (RESET_AT if SWITCH is not None else GO_LIVE).isoformat(), "start_gbp": START_GBP, "risk": RISK,
             "market": MARKET,
             "rules": {"band": "1 ATR", "target1": "one band width (+1R), half off, rest trailing",
                       "one_return_per_line": ONCE_MODE,
@@ -752,6 +755,8 @@ def cycle(a):
     if len(r) and "fill_t" in r:
         r["fill_t"] = pd.to_datetime(r.fill_t, utc=True)
         f = r[r.fill_t.notna() & r.status.isin(DONE + ("open",))].copy()
+        if SWITCH is not None:
+            f = f[f.fill_t >= RESET_AT]
         if len(f):
             capped = cap_open(f)
             state["ledger"] = {k: dict(v) for k, v in LEDGER.items()}
@@ -825,7 +830,7 @@ def cycle(a):
         trades[[c for c in keep if c in trades]].to_csv(OUT / "trades.csv", index=False)
     wins = int((closed.r1 > 0).sum()) if len(closed) else 0
     write_app_data(now, r, trades, closed, opn, eq, unreal, wins, len(syms), errs)
-    status = (f"# Paper account (v3 strategy, demo only)\n\nFilters: 1h trend {'on' if EN.USE_TREND else 'OFF'}, 1.5R room {'on' if EN.USE_ROOM else 'OFF'}. Max open trades: {MAX_OPEN} (from {CAP_FROM:%d %b %H:%M} UTC).\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n"
+    status = (f"# Paper account (v3 strategy, demo only)\n\nFilters: 1h trend {'on' if EN.USE_TREND else 'OFF'}, 1.5R room {'on' if EN.USE_ROOM else 'OFF'}. Max open trades: {MAX_OPEN} (from {CAP_FROM:%d %b %H:%M} UTC).\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Counting trades from {(RESET_AT if SWITCH is not None else GO_LIVE):%Y-%m-%d %H:%M} UTC.\n\n"
               f"- Equity (realised): £{eq:,.2f}  | with open trades: £{eq + unreal:,.2f}\n"
               f"- Closed trades: {len(closed)} (wins {wins}), open: {len(opn)}\n"
               f"- Average R per closed trade: {closed.r1.mean() if len(closed) else float('nan'):+.3f}\n"
