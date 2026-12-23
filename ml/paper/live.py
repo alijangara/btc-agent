@@ -441,21 +441,33 @@ def account(trades):
     return t
 
 
+LEDGER = {}  # decisions already made: {"taken": {key: 1}, "refused": {key: 1}}; kept in state.json
+
+
 def cap_open(f):
     """Max MAX_OPEN trades open at the same time (from CAP_FROM). Trades are taken in fill order; a fill that finds
-    MAX_OPEN trades already open is not taken. Returns the index labels of the trades not taken."""
-    f = f.sort_values("fill_t")
-    ft = pd.to_datetime(f.fill_t, utc=True)
-    et = pd.to_datetime(f.exit_t, utc=True, errors="coerce")
-    is_open = (f.status == "open").values
-    kept, out = [], []
-    for i, lab in enumerate(f.index):
-        if ft.iloc[i] >= CAP_FROM:
-            n = sum(1 for j in kept if is_open[j] or et.iloc[j] > ft.iloc[i])
-            if n >= MAX_OPEN:
-                out.append(lab)
-                continue
-        kept.append(i)
+    MAX_OPEN trades already open is not taken. A decision is made once and never changed (LEDGER): before 23 Dec 12:50
+    fills of the same minute competed again at every check, so trades could swap. Returns the labels not taken."""
+    taken, refused = LEDGER.setdefault("taken", {}), LEDGER.setdefault("refused", {})
+    seen = {}
+    if not taken and (OUT / "first_seen.json").exists():  # first run: same-minute fills in the order they were first booked
+        seen = json.loads((OUT / "first_seen.json").read_text())
+    f = f.assign(_o=[seen.get(k, 10**9) for k in f.key], _t=pd.to_datetime(f.fill_t, utc=True),
+                 _e=pd.to_datetime(f.exit_t, utc=True, errors="coerce")).sort_values(["_t", "_o", "key"], kind="stable")
+    book = [(x._t, x._e, x.status == "open") for x in f.itertuples() if x.key in taken]
+    out = []
+    for x in f.itertuples():
+        if x.key in taken:
+            continue
+        if x.key in refused:
+            out.append(x.Index)
+            continue
+        if x._t >= CAP_FROM and sum(1 for t, e, o in book if t <= x._t and (o or e > x._t)) >= MAX_OPEN:
+            refused[x.key] = 1
+            out.append(x.Index)
+            continue
+        taken[x.key] = 1
+        book.append((x._t, x._e, x.status == "open"))
     return out
 
 
@@ -678,6 +690,8 @@ def cycle(a):
         state = json.loads(sf.read_text()) if sf.exists() else {"events": {}, "last_daily": "", "started": str(now)}
     except ValueError:  # damaged file: take the last good copy from the repository
         state = json.loads(_git("show", f"origin/main:{sf}").stdout)
+    LEDGER.clear()
+    LEDGER.update(state.setdefault("ledger", {}))
     months = pd.period_range(GO_LIVE.strftime("%Y-%m"), now.strftime("%Y-%m"), freq="M").strftime("%Y-%m").tolist()
     uni = month_universe(now.strftime("%Y-%m"))
     syms = a.syms.split(",") if a.syms else uni.sym.tolist()
@@ -718,6 +732,11 @@ def cycle(a):
         f = r[r.fill_t.notna() & r.status.isin(DONE + ("open",))].copy()
         if len(f):
             capped = cap_open(f)
+            state["ledger"] = {k: dict(v) for k, v in LEDGER.items()}
+            lost = sorted(set(LEDGER["taken"]) - set(f.key))
+            if lost:
+                print("LEDGER: booked trades without a record:", lost, flush=True)
+                errs += [f"ledger: {k}" for k in lost]
             if len(capped):
                 r.loc[capped, "status"] = f"cap: {MAX_OPEN} open trades"
                 f = f.drop(index=capped)
