@@ -1,0 +1,2 @@
+key,base_sym,dir,line,break_t,conf_t,fill_t,E,S,T,T1,T_src,status,rule,partial_t,exit_t,exit_px,stop_fill_1m,last_px,r_open,risk_gbp,pnl_gbp
+ZECUSDT|687|1|2026-12-22T20:00:00+00:00|b1,ZECUSDT,1,687.0,2026-12-22 20:00:00+00:00,2026-12-22 21:00:00+00:00,2026-12-23 14:35:00+00:00,700.3457341269841,673.6542658730159,,727.0372023809523,none (trailing stop only),open,band1,,2026-12-23 14:35:00+00:00,,,685.9,-0.5412116706931807,10.0,
