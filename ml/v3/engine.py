@@ -291,7 +291,10 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
             fi = first_fill(mlo, mhi, start, s, lim, stop_at)
             if EST and ONCE_ZONE > 0:
                 if NEAR_WICK:
-                    n5 = second_return(mlo, mhi, start, s, edge, a1h[k])
+                    # price must first have left the zone: a 1h close beyond it after the confirmation
+                    away = np.flatnonzero(s * C[conf: send + 1] > s * edge + ONCE_ZONE * a1h[k])
+                    n5 = second_return(mlo, mhi, int(midx.searchsorted(hidx[conf + int(away[0])] + pd.Timedelta("1h"))),
+                                       s, edge, a1h[k]) if away.size else None
                     if n5 is not None and (fi is None or fi > n5):
                         recs.append(rec | {"status": "line used: turned back near the entry", "used_t": midx[n5]})
                         pos += 1
