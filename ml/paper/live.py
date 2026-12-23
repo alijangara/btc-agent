@@ -63,6 +63,7 @@ BAND_OLD, BAND_NEW = 8.0, 4.0
 # into the zone between the entry and 0.5 x ATR(1h) beyond it and turned away. Trades filled before ONCE_FROM stay.
 ONCE_MODE, ONCE_FROM = "dir", pd.Timestamp("2026-12-23T06:35:00Z")
 ONCE_FIX = pd.Timestamp("2026-12-23T09:25:00Z")  # see EN.ONCE_FIX_FROM
+ONCE_BACK, ONCE_BACK_FROM = 3 * 365, pd.Timestamp("2026-12-23T10:50:00Z")  # also the chart before the line was recognised
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper_fx" if FX else "data/paper"))
@@ -258,12 +259,12 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
             out.append(y | {"status": "replaced: purple band halved"})
     live = [x for x in out if x.get("status") in DONE + ("open",)]
     EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_NEW, False, ONCE_MODE, ONCE_FROM
-    EN.ONCE_FIX_FROM = ONCE_FIX
+    EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM = ONCE_FIX, ONCE_BACK, ONCE_BACK_FROM
     try:
         new, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, EN.prep(h, m5), n_complete=n, lines_cache=lines)
     finally:
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
-        EN.ONCE_FIX_FROM = None
+        EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM = None, 0, None
     for x in new:
         ft = x.get("fill_t")
         if ft is not None and pd.Timestamp(ft) < SWITCH:
@@ -513,8 +514,9 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             if u.any():
                 w = pd.to_datetime(c["used_t"], utc=True) if "used_t" in c else pd.Series(pd.NaT, index=c.index)
                 c.loc[u, "when"] = w[u].fillna(pd.to_datetime(c.conf_t[u], utc=True)).clip(lower=ONCE_FROM)
-                fx_ = u & (c["by_fix"].eq(True) if "by_fix" in c else False)
-                c.loc[fx_, "when"] = c.when[fx_].clip(lower=ONCE_FIX)
+                for tag, t0_ in (("fix", ONCE_FIX), ("history", ONCE_BACK_FROM)):
+                    m_ = u & (c["by_fix"].eq(tag) if "by_fix" in c else False)
+                    c.loc[m_, "when"] = c.when[m_].clip(lower=t0_)
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
             canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}

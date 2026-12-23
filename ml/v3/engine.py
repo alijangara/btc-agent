@@ -30,6 +30,8 @@ ONCE_FROM = None  # live use: trades filled before this time are left alone
 # moved 1 x ATR(1h) away, its next return uses the line up as well. Trades filled before ONCE_FIX_FROM keep the first form.
 ONCE_FIX_FROM = None
 ONCE_BACK = 0  # days of history before the line was recognised that also count (0 = none)
+ONCE_BACK_FROM = None  # live use: trades filled before this time are judged without that older history
+ATR_5M_1H = 0.25  # typical ATR(5m) / ATR(1h): band width for old hours that have no stored 5-minute bars
 
 
 def first_use(C, H, L, p, b5, a1h, k0, send, strict=False):
@@ -39,6 +41,8 @@ def first_use(C, H, L, p, b5, a1h, k0, send, strict=False):
     nz = nz[nz >= k0]
     out, last = {}, 0
     for n_, k in enumerate(nz):
+        if len(out) == 2:
+            break
         s = int(side[k])
         if last == 0 or s == last:
             last = s
@@ -116,6 +120,9 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
     send = end if sig_end_bar is None else min(end, sig_end_bar)
     pit = mode == "pit"
     recs = []
+    b5x = b5
+    if ONCE and ONCE_BACK:
+        b5x = np.where(np.isnan(b5), BAND_K * ATR_5M_1H * pd.Series(a1h).rolling(24, min_periods=1).mean().values, b5)
 
     def target(s, E, hk, line):
         g = green_hour(hk)
@@ -144,11 +151,14 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
         kend = send if line["ret"] is None else min(send, line["ret"] - 1)
         if k0 > kend:
             continue
-        u0 = line["act"] + (1 if pit else 0)
-        if ONCE_BACK:  # also count breakouts and returns from before the line was recognised
-            u0 = int(hidx.searchsorted(hidx[min(line["act"], end)] - pd.Timedelta(days=ONCE_BACK)))
-        used = first_use(C, H, L, p, b5, a1h, u0, send) if ONCE else {}
-        used1 = first_use(C, H, L, p, b5, a1h, u0, send, True) if ONCE and ONCE_FIX_FROM is not None else used
+        used = used_b = used_s = {}
+        if ONCE:
+            u0 = line["act"] + (1 if pit else 0)
+            used = used_b = first_use(C, H, L, p, b5, a1h, u0, send)
+            used_s = first_use(C, H, L, p, b5, a1h, u0, send, True) if ONCE_FIX_FROM is not None else used
+            if ONCE_BACK:  # breakouts and returns from before the line was recognised count as well
+                u1 = int(hidx.searchsorted(hidx[min(line["act"], end)] - pd.Timedelta(days=ONCE_BACK)))
+                used_b = first_use(C, H, L, p, b5x, a1h, min(u1, u0), send)
         side = np.where(C > p + b5, 1, np.where(C < p - b5, -1, 0))
         nzi = np.flatnonzero(side[: kend + 1] != 0)
         pos = int(np.searchsorted(nzi, k0))
@@ -185,10 +195,10 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 stop_at = int(midx.searchsorted(hidx[line["ret"]]))
             fi = first_fill(mlo, mhi, start, s, lim, stop_at)
             if ONCE and (fi is None or ONCE_FROM is None or midx[fi] >= ONCE_FROM):
-                now_ = fi is None or ONCE_FIX_FROM is None or midx[fi] >= ONCE_FIX_FROM
-                ud = used if now_ else used1
+                since = lambda t: fi is None or t is None or midx[fi] >= t  # noqa: E731
+                ud = used_b if since(ONCE_BACK_FROM) else used if since(ONCE_FIX_FROM) else used_s
                 us = [ud[q] for q in ((1, -1) if ONCE == "any" else (s,)) if q in ud]
-                late = not (s in used1 and used1[s][0] < k)
+                late = "history" if not (s in used and used[s][0] < k) else "" if s in used_s and used_s[s][0] < k else "fix"
                 if any(u[0] < k for u in us):
                     recs.append(rec | {"status": "line already used", "by_fix": late})
                     pos += 1

@@ -35,8 +35,8 @@ def main():
     L.GO_LIVE, L.RN.SIG_START, L.CAP_FROM, L.EN.USE_TARGET = s, s - pd.Timedelta("1h"), s, False
     pend = {}
     for k in (4, 8):
-        for name, mode, z, back in (("off", "dir", .5, 0), ("back 14d", "dir", .5, 14), ("back 60d", "dir", .5, 60),
-                                    ("back 365d", "dir", .5, 365)):
+        for name, mode, z, back in (("off", "dir", .5, 0), ("back 90d", "dir", .5, 90),
+                                    ("back 365d", "dir", .5, 365), ("back 3y", "dir", .5, 1095)):
             L.EN.ONCE_BACK = back
             L.EN.BAND_K, L.EN.ONCE, L.EN.ONCE_ZONE, L.OUT = float(k), mode, z, Path("/tmp/ot") / f"{k}{name}"
             L.OUT.mkdir(parents=True, exist_ok=True)
@@ -58,7 +58,7 @@ def main():
             print(f"RES K{k} {name:20s} all closed {len(a)} avg {a.r.mean():+.3f} win {(a.r > 0).mean():.2f} | cap20 taken {len(t)} "
                   f"closed {len(c)} win {(c.r1 > 0).mean():.2f} avg {c.r1.mean():+.3f} gbp {c.pnl_gbp.sum():+.0f} | queue {len(key)} "
                   f"removed {len(gone)} | used {vc.get('line already used', 0)} near {vc.filter(like='turned').sum()} "
-                  f"doge {r[(r.sym == 'ALLOUSDT')][['break_t', 'dir', 'status']].astype(str).values.tolist()}", flush=True)
+                  f"live queue {sorted(set(q[q.break_t >= pd.Timestamp('2026-12-16T14:00Z')].sym))}", flush=True)
 
 
 if __name__ == "__main__":
