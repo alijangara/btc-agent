@@ -11,6 +11,8 @@ import pandas as pd
 
 import ml.paper.live as L
 
+L.SWITCH = None  # study of the rules before 23 Dec 2026
+
 EN, RN = L.EN, L.RN
 SIM, RUNV, UPD = EN.simulate, RN.run_version, L.update_cache
 FRAC = 1.0

@@ -9,6 +9,8 @@ from pathlib import Path
 import pandas as pd
 
 import ml.paper.live as L
+
+L.SWITCH = None  # study of the rules before 23 Dec 2026
 from ml import history as HI
 
 DUMP = {}

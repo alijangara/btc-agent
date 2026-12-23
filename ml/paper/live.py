@@ -53,6 +53,12 @@ START_GBP, RISK = 1000.0, 0.01
 NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
 # Max open trades at the same time (user, 2026-12-20), risk stays 1% each; applies to fills from CAP_FROM on,
 # so earlier results stay as they were.
+# New rules (user, 2026-12-23), crypto account: purple band halved (+-4xATR5m = about +-1xATR1h); target 1 = one full
+# band width from the entry (= the stop distance, +1R): half is closed there and the rest runs on the trailing stop
+# with no final target. Trades filled before SWITCH keep the old band and targets until they close; orders still
+# waiting at SWITCH are cancelled and rebuilt with the new band.
+SWITCH = None if FX else pd.Timestamp("2026-12-23T06:00:00Z")
+BAND_OLD, BAND_NEW = 8.0, 4.0
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper_fx" if FX else "data/paper"))
@@ -224,6 +230,49 @@ def key_of(x):
     return f"{x['base_sym']}|{x['line']:.10g}|{x['dir']}|{pd.Timestamp(x['break_t']).isoformat()}"
 
 
+def stop_now(x, m5):
+    """Current stop of an open trade: initial stop, or after target 1 the trailing stop."""
+    if x.get("half_i") is None:
+        return float(x["S"])
+    s, E, R = x["dir"], x["E"], abs(x["E"] - x["S"])
+    b = m5.iloc[int(x["half_i"]):]
+    best = max(E + R, b.high.max()) if s == 1 else min(E - R, b.low.min())
+    a, c = E + s * 0.3 * R, best - s * 0.7 * R
+    return float(max(a, c) if s == 1 else min(a, c))
+
+
+def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
+    """Records under the old rules up to SWITCH plus records under the new rules after it."""
+    out = []
+    for x in old:
+        x["rule"] = "band2"
+        ft = x.get("fill_t")
+        if ft is not None and pd.Timestamp(ft) < SWITCH:
+            out.append(x)
+        elif pd.Timestamp(x["conf_t"]) + pd.Timedelta("1h") <= SWITCH:  # was waiting when the rules changed
+            y = {k: x.get(k) for k in ("sym", "line", "dir", "break_t", "conf_t", "E", "S", "rule")}
+            out.append(y | {"status": "replaced: purple band halved"})
+    live = [x for x in out if x.get("status") in DONE + ("open",)]
+    EN.BAND_K, EN.USE_TARGET = BAND_NEW, False
+    try:
+        new, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, EN.prep(h, m5), n_complete=n, lines_cache=lines)
+    finally:
+        EN.BAND_K, EN.USE_TARGET = BAND_OLD, True
+    for x in new:
+        ft = x.get("fill_t")
+        if ft is not None and pd.Timestamp(ft) < SWITCH:
+            continue
+        x["rule"], x["T1"] = "band1", x["E"] + x["dir"] * abs(x["E"] - x["S"])
+        if x["status"] == "no return yet":
+            x["T_conf"] = None
+        if ft is not None and x["status"] in DONE + ("open",) and any(
+                y["line"] == x["line"] and y["dir"] == x["dir"] and
+                (y["status"] == "open" or pd.Timestamp(y["exit_t"]) > pd.Timestamp(ft)) for y in live):
+            x["status"] = "already open on this line"
+        out.append(x)
+    return out
+
+
 def work(args):
     sym, months, sy, known_fills = args
     try:
@@ -267,6 +316,8 @@ def work(args):
             CACHE.mkdir(parents=True, exist_ok=True)
             with open(lf, "wb") as fh:
                 pickle.dump({"key": lkey, "n": len(hc), "v": (sets, hist, reds)}, fh)
+        if SWITCH is not None:
+            recs = two_rules(sym, m5, h, d, uni, tick, len(hc), (sets, hist, reds), recs)
         if FX and recs:  # recent bars for the app's charts (no live gold/forex feed in the browser)
             bd = OUT / "bars"
             bd.mkdir(parents=True, exist_ok=True)
@@ -283,7 +334,7 @@ def work(args):
                 x["status"] = "weekend: not taken"
             elif x.get("fill_t") is not None and pd.Timestamp(x["fill_t"]).strftime("%Y-%m-%d") in NO_TRADE_DAYS:
                 x["status"] = "holiday: not taken"
-            x["key"] = key_of(x)
+            x["key"] = key_of(x) + ("|b1" if x.get("rule") == "band1" else "")
             if x.get("status") in ("stop", "trail", "be+0.3"):
                 level = x["S"] if (x["status"] == "stop" and x.get("half_i") is None) else x.get("exit_px")
                 bars = FXD.minute_bars(m1, pd.Timestamp(x["exit_t"])) if FX else \
@@ -292,6 +343,7 @@ def work(args):
                 x["stop_fill_1m"] = RN.stop_fill(bars, x["dir"], level) if bars else None
             if x.get("status") == "open":
                 x["last_px"] = live_px
+                x["stop_now"] = stop_now(x, m5)
             if x.get("fill_t") is not None and x.get("status") in DONE + ("open",) and x["key"] not in known_fills:
                 hk = int(h.index.searchsorted(pd.Timestamp(x["fill_t"]).floor("h")))
                 j = dpos[min(hk, len(dpos) - 1)]
@@ -363,6 +415,11 @@ def open_r(x):
     return 0.5 * 1.0 + 0.5 * u if x.get("half_i") is not None and not pd.isna(x.get("half_i")) else u
 
 
+def tgt(x):
+    v = x.get("T1") if x.get("rule") == "band1" else x.get("T")
+    return "—" if v is None or pd.isna(v) else f"{v:.6g}"
+
+
 def tg(method, **kw):
     import requests
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
@@ -409,6 +466,13 @@ def _lst(v):
     return [float(z) for z in v] if isinstance(v, (list, tuple, np.ndarray)) else []
 
 
+def _t1(x):
+    """Target shown in the app: target 1 under the new rules (nothing left once it is reached), else the old target."""
+    if x.get("rule") == "band1":
+        return None if x.get("status") == "open" and not pd.isna(x.get("partial_t")) else _j(x.get("T1"))
+    return _j(x.get("T"))
+
+
 def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     """Everything the phone app needs, in one file (data/paper/app_data.json)."""
     risk_now = RISK * eq
@@ -418,7 +482,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
         for _, x in opn.iterrows():
             lx = lines.loc[x.key] if x.key in lines.index else {}
             pos.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_src", "fill_t",
-                                                   "partial_t", "risk_gbp", "last_px")}
+                                                   "partial_t", "risk_gbp", "last_px", "rule", "stop_now")} | {"T": _t1(x)}
                        | {"greens": _lst(lx.get("greens")), "reds": _lst(lx.get("reds"))})
     pend, early = [], []
     if len(r) and "status" in r:
@@ -426,7 +490,8 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             Tc = x.get("T_conf")
             Tc = None if Tc is None or (isinstance(Tc, float) and np.isnan(Tc)) else float(Tc)
             d = {k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "break_t", "conf_t", "last_px")} \
-                | {"T": Tc, "T_src": _j(x.get("T_src_conf")), "T_line": _j(x.get("T_line_conf")), "T_est": True,
+                | {"T": _t1(x) if x.get("rule") == "band1" else Tc, "T_src": _j(x.get("T_src_conf")),
+                   "T_line": _j(x.get("T_line_conf")), "T_est": x.get("rule") != "band1", "rule": _j(x.get("rule")),
                    "greens": _lst(x.get("greens")), "reds": _lst(x.get("reds")), "risk_gbp": risk_now}
             if EN.USE_ROOM and Tc is not None and x["dir"] * (Tc - x["E"]) < EN.MIN_ROOM * abs(x["E"] - x["S"]):
                 early.append(d | {"status": "no room: next line too close", "when": _j(x.get("conf_t"))})
@@ -436,6 +501,8 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     if len(r) and "status" in r:
         c = r[~r.status.isin(DONE + ("open", "no return yet"))].copy()
         c["when"] = pd.to_datetime(c.get("fill_t"), utc=True).fillna(pd.to_datetime(c.break_t, utc=True))
+        if SWITCH is not None:
+            c.loc[c.status.astype(str).str.startswith("replaced"), "when"] = SWITCH
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
             canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}
@@ -445,12 +512,14 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     if len(closed):
         for _, x in closed.sort_values("exit_t", ascending=False).head(300).iterrows():
             hist.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "fill_t", "exit_t",
-                                                   "status", "r1", "pnl_gbp", "partial_t")}
+                                                   "status", "r1", "pnl_gbp", "partial_t", "rule")} | {"T": _t1(x)}
                         | {"greens": _lst(x.get("greens")), "reds": _lst(x.get("reds"))})
     ef = OUT / "equity.csv"
     eqs = pd.read_csv(ef, dtype={"t": str}).tail(24 * 60) if ef.exists() else pd.DataFrame()
     data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "start_gbp": START_GBP, "risk": RISK,
             "market": MARKET,
+            "rules": {"band": "1 ATR", "target1": "one band width (+1R), half off, rest trailing",
+                      "since": SWITCH.isoformat()} if SWITCH is not None else None,
             "filters": {"trend_1h": EN.USE_TREND, "room_1p5R": EN.USE_ROOM},
             "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
             "avg_r": _j(float(closed.r1.mean())) if len(closed) else None, "symbols": nsyms, "errors": errs[:20],
@@ -609,8 +678,8 @@ def cycle(a):
                 continue
             side = "خرید" if x.dir == 1 else "فروش"
             if "fill" not in e:
-                send(f"🟢 معامله دمو باز شد: {x.base_sym} {side}\nورود {x.E:.6g} | استاپ {x.S:.6g} | هدف "
-                     f"{('—' if pd.isna(x["T"]) else f"{x['T']:.6g}")}\nریسک £{x.risk_gbp:.2f} (۱٪ حساب)",
+                send(f"🟢 معامله دمو باز شد: {x.base_sym} {side}\nورود {x.E:.6g} | استاپ {x.S:.6g} | {'تارگت ۱' if x.get('rule') == 'band1' else 'هدف'} "
+                     f"{tgt(x)}\nریسک £{x.risk_gbp:.2f} (۱٪ حساب)",
                      x.get("chart") if isinstance(x.get("chart"), str) else None)
                 e.append("fill")
             if not pd.isna(x.half_i) and "partial" not in e:
@@ -638,7 +707,7 @@ def cycle(a):
     pd.concat([pd.read_csv(ef, dtype={"t": str}) if ef.exists() else pd.DataFrame(), pd.DataFrame([row])]).drop_duplicates(
         "t", keep="last").to_csv(ef, index=False)
     if len(trades):
-        keep = ["key", "base_sym", "dir", "line", "break_t", "conf_t", "fill_t", "E", "S", "T", "T_src", "status",
+        keep = ["key", "base_sym", "dir", "line", "break_t", "conf_t", "fill_t", "E", "S", "T", "T1", "T_src", "status", "rule",
                 "partial_t", "exit_t", "exit_px", "stop_fill_1m", "last_px", "r1", "r_open", "risk_gbp", "pnl_gbp"]
         trades[[c for c in keep if c in trades]].to_csv(OUT / "trades.csv", index=False)
     wins = int((closed.r1 > 0).sum()) if len(closed) else 0

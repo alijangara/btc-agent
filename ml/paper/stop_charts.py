@@ -11,6 +11,8 @@ import pandas as pd
 
 import ml.paper.live as L
 
+L.SWITCH = None  # study of the rules before 23 Dec 2026
+
 DUMP = {}
 C = ["key", "base_sym", "line", "dir", "break_t", "conf_t", "fill_t", "E", "S", "T", "status", "exit_t", "partial_t",
      "exit_px", "r1", "r_open", "band"]
