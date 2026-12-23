@@ -8,7 +8,7 @@ import pandas as pd
 import ml.paper.live as L
 
 sym = os.environ.get("SYM") or "DOGEUSDT"
-for iv, days in (("1h", 45), ("5m", 8)):
+for iv, days in (("1h", 200), ("5m", 12)):
     d = L._fetch(sym, iv, pd.Timestamp.now(tz="UTC").floor("1h") - pd.Timedelta(days=days))
     b = base64.b64encode(gzip.compress(d.to_csv().encode())).decode()
     for i in range(0, len(b), 4000):
