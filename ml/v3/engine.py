@@ -34,7 +34,35 @@ ONCE_BACK_FROM = None  # live use: trades filled before this time are judged wit
 ATR_5M_1H = 0.25  # typical ATR(5m) / ATR(1h): band width for old hours that have no stored 5-minute bars
 
 
-def first_use(C, H, L, p, b5, a1h, k0, send, strict=False):
+# Real breakouts only (off by default). A close beyond the band is a breakout only if price was settled on the other
+# side before: at least EST_H hours there, and a 1h close at least EST_ATR x ATR(1h) beyond the band. A short poke
+# through the band and back is then not a breakout of the line.
+EST = False
+EST_H, EST_ATR = 12, 2.0
+EST_LOOK = 90  # days before a line was recognised, used to know on which side price was settled
+
+
+def breakouts(C, p, b5, a1h, k0, send):
+    """Bars (and directions) of real breakouts from k0 on."""
+    c = C[k0: send + 1]
+    side = np.where(c > p + b5[k0: send + 1], 1, np.where(c < p - b5[k0: send + 1], -1, 0))
+    est = run = start = 0
+    far, out = 0.0, []
+    for i in np.flatnonzero(side):
+        s, k = int(side[i]), int(i) + k0
+        if s != run:
+            run, start, far = s, k, 0.0
+            if est == -s:
+                out.append((k, s))
+        if est != s:
+            if a1h[k] > 0:
+                far = max(far, (s * (C[k] - p) - b5[k]) / a1h[k])
+            if k - start >= EST_H and far >= EST_ATR:
+                est = s
+    return out
+
+
+def first_use(C, H, L, p, b5, a1h, k0, send, strict=False, brk=None):
     """{direction: (bar at which the line was used up, "touch" or "near")}; whole history since the line is known."""
     side = np.where(C[: send + 1] > p + b5[: send + 1], 1, np.where(C[: send + 1] < p - b5[: send + 1], -1, 0))
     nz = np.flatnonzero(side != 0)
@@ -44,7 +72,10 @@ def first_use(C, H, L, p, b5, a1h, k0, send, strict=False):
         if len(out) == 2:
             break
         s = int(side[k])
-        if last == 0 or s == last:
+        if brk is not None:
+            if k not in brk:
+                continue
+        elif last == 0 or s == last:
             last = s
             continue
         last = s
@@ -121,7 +152,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
     pit = mode == "pit"
     recs = []
     b5x = b5
-    if ONCE and ONCE_BACK:
+    if EST or (ONCE and ONCE_BACK):
         b5x = np.where(np.isnan(b5), BAND_K * ATR_5M_1H * pd.Series(a1h).rolling(24, min_periods=1).mean().values, b5)
 
     def target(s, E, hk, line):
@@ -151,22 +182,29 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
         kend = send if line["ret"] is None else min(send, line["ret"] - 1)
         if k0 > kend:
             continue
+        brk = None
+        if EST:
+            e0 = int(hidx.searchsorted(hidx[min(line["act"], end)] - pd.Timedelta(days=EST_LOOK)))
+            ev = breakouts(C, p, b5x, a1h, e0, send)
+            brk = {k for k, _ in ev}
         used = used_b = used_s = {}
         if ONCE:
             u0 = line["act"] + (1 if pit else 0)
-            used = used_b = first_use(C, H, L, p, b5, a1h, u0, send)
-            used_s = first_use(C, H, L, p, b5, a1h, u0, send, True) if ONCE_FIX_FROM is not None else used
+            used = used_b = first_use(C, H, L, p, b5x, a1h, u0, send, brk=brk)
+            used_s = first_use(C, H, L, p, b5x, a1h, u0, send, True, brk=brk) if ONCE_FIX_FROM is not None else used
             if ONCE_BACK:  # breakouts and returns from before the line was recognised count as well
                 u1 = int(hidx.searchsorted(hidx[min(line["act"], end)] - pd.Timedelta(days=ONCE_BACK)))
-                used_b = first_use(C, H, L, p, b5x, a1h, min(u1, u0), send)
+                used_b = first_use(C, H, L, p, b5x, a1h, min(u1, u0), send, brk=brk)
         side = np.where(C > p + b5, 1, np.where(C < p - b5, -1, 0))
         nzi = np.flatnonzero(side[: kend + 1] != 0)
+        if EST:
+            nzi = np.array([k for k, _ in ev if k <= kend], int)
         pos = int(np.searchsorted(nzi, k0))
         last_out = 0
         while pos < len(nzi):
             k = int(nzi[pos])
             s = int(side[k])
-            if last_out == 0 or s == last_out:
+            if not EST and (last_out == 0 or s == last_out):
                 last_out = s
                 pos += 1
                 continue
