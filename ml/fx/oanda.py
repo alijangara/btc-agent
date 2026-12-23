@@ -139,6 +139,10 @@ class Client:
         r = self._req("PUT", f"/accounts/{self.acc}/trades/{trade_id}/orders", json=body)
         return r.status_code, r.json()
 
+    def close_trade(self, trade_id):
+        r = self._req("PUT", f"/accounts/{self.acc}/trades/{trade_id}/close", json={"units": "ALL"})
+        return r.status_code, r.json()
+
     def transactions_since(self, tid):
         return self.get(f"/accounts/{self.acc}/transactions/sinceid", id=str(tid))
 

@@ -89,11 +89,14 @@ def breakouts(C, H, L, p, b5, a1h, k0, send):
 NEAR_WICK, NEAR_BACK = False, 1.0  # turned away: judged by a 1h close (False) or by any price (True), in ATR(1h) beyond the zone
 
 
-def second_return(lo, hi, start, s, edge, a):
+NEAR_LIM = False  # True (OANDA agent): the first return ends at the real fill level, not at a mere touch of the entry
+
+
+def second_return(lo, hi, start, s, edge, a, lim=None):
     """First 5m bar at which price, having come within ONCE_ZONE x ATR(1h) of the entry without touching it, was
     NEAR_BACK x ATR(1h) away from that zone again: the first return is over, a later touch would be the second."""
     x, f, e = (lo[start:], hi[start:], edge) if s == 1 else (-hi[start:], -lo[start:], -edge)
-    t = np.flatnonzero(x <= e)
+    t = np.flatnonzero(x <= (e if lim is None else s * lim))
     t = int(t[0]) if t.size else len(x)
     z = e + ONCE_ZONE * a
     i = np.flatnonzero(x[:t] <= z)
@@ -294,7 +297,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                     # price must first have left the zone: a 1h close beyond it after the confirmation
                     away = np.flatnonzero(s * C[conf: send + 1] > s * edge + ONCE_ZONE * a1h[k])
                     n5 = second_return(mlo, mhi, int(midx.searchsorted(hidx[conf + int(away[0])] + pd.Timedelta("1h"))),
-                                       s, edge, a1h[k]) if away.size else None
+                                       s, edge, a1h[k], lim if NEAR_LIM else None) if away.size else None
                     if n5 is not None and (fi is None or fi > n5):
                         recs.append(rec | {"status": "line used: turned back near the entry", "used_t": midx[n5]})
                         pos += 1
