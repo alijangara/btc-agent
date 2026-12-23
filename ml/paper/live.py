@@ -57,7 +57,7 @@ NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
 # band width from the entry (= the stop distance, +1R): half is closed there and the rest runs on the trailing stop
 # with no final target. Trades filled before SWITCH keep the old band and targets until they close; orders still
 # waiting at SWITCH are cancelled and rebuilt with the new band.
-SWITCH = None if FX else pd.Timestamp("2026-12-23T06:00:00Z")
+SWITCH = None if FX else pd.Timestamp("2026-12-23T05:20:00Z")
 BAND_OLD, BAND_NEW = 8.0, 4.0
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
