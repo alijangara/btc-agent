@@ -2,6 +2,10 @@ name: OANDA check (read-only)
 
 on:
   workflow_dispatch:
+    inputs:
+      study:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,5 +28,6 @@ jobs:
           OANDA_CACHE: /tmp/diagcache
           OANDA_OUT: /tmp/diagout
         run: |
+          if [ "${{ inputs.study }}" = "true" ]; then python -m ml.fx.study; exit; fi
           python -m ml.fx.oanda check
           python -m ml.fx.agent --diag EURUSD,GBPJPY,XAUUSD,AUDCAD,EURNZD,USDJPY

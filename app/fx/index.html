@@ -122,7 +122,7 @@ const px = n => n == null ? "—" : (n >= 1000 ? n.toFixed(2) : n >= 50 ? n.toFi
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago"; };
 const when = iso => iso ? new Date(iso).toLocaleString("en-GB", {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London"}) : "—";
-const EXIT = {stop: "Stop", trail: "Trailing stop", "be+0.3": "Stop at +0.3R", target: "Target", "delisted close": "Delisted"};
+const EXIT = {stop: "Stop", trail: "Trailing stop", "be+0.3": "Stop at +0.3R", target: "Target", "delisted close": "Delisted", closed: "Closed", "margin closeout": "Margin closeout"};
 let pseg = "w", D = null, prices = {}, tab = "open", cur = null, tf = "1h", chart = null, series = null, timer = null;
 
 async function getJSON(urls) {
@@ -184,7 +184,7 @@ function renderOpen() {
     return `<button class="card" data-k="o${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div>
       <div class="pnl num ${r >= 0 ? "up" : "dn"}">${sgn(r)}R</div></div>
       <div class="row mute" style="font-size:13px"><span>Opened ${when(p.fill_t)}${p.partial_t ? " · half closed" : ""}</span><span class="num ${g >= 0 ? "up" : "dn"}">${g >= 0 ? "+" : "−"}£${fa(Math.abs(g))}</span></div>
-      <div class="meta"><div><span>Price</span><b class="num">${px(lastPx(p))}</b></div><div><span>Entry</span><b class="num">${px(p.E)}</b></div><div><span>Stop / target</span><b class="num">${px(p.S)} / ${px(p.T)}</b></div></div>${track(p)}</button>`;
+      <div class="meta"><div><span>Price</span><b class="num">${px(lastPx(p))}</b></div><div><span>Entry</span><b class="num">${px(p.E)}</b></div><div><span>Stop / target${p.rule === "band1" ? " 1" : ""}</span><b class="num">${px(p.S)} / ${px(p.T)}</b></div></div>${track(p)}</button>`;
   }).join("") : `<div class="empty">No open trades right now.<br>The agent checks gold and 28 forex pairs every 5 minutes while the market is open (Sun 22:00 – Fri 22:00 UK).</div>`;
 }
 function renderPend() {
@@ -198,7 +198,7 @@ function renderPend() {
   }
   $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. ${D.filters && !D.filters.trend_1h && !D.filters.room_1p5R ? "With the filters off, each one opens a trade when price returns." : "They can still be cancelled at entry by the trend or room filters."}</p>` + pe.map((p, i) =>
     `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
-      <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.T_est ? " (est.)" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
+      <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.rule === "band1" ? " 1" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
       <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div></button>`).join("")
     : `<div class="empty">No pending orders.</div>`);
   const c = [];
@@ -208,6 +208,12 @@ function renderPend() {
 }
 function why(s) {
   s = String(s || "");
+  if (s.startsWith("second return")) return "Second return: price came close to the entry before and turned back";
+  if (s.startsWith("paused: no")) return "Paused: no new trades now (weekend or holiday)";
+  if (s.startsWith("paused")) return "Paused: all 20 places taken";
+  if (s.startsWith("cancelled: replaced")) return "Replaced by the new breakout rules";
+  if (s.startsWith("cancelled: price returned")) return "Price returned while no new trades were allowed";
+  if (s.startsWith("skipped: already")) return "A trade is already open on this line";
   if (s.startsWith("no room: next")) return "Next line too close: target not beyond the entry";
   if (s.startsWith("no room")) return "Not enough room to target (1.5R rule)";
   if (s.startsWith("against")) return "Against the 1h trend";
@@ -244,7 +250,7 @@ function head() {
   else if (p.status && p.status !== "no return yet" && !isHist) { $("cPnl").textContent = "Cancelled"; $("cPnl").className = "pnl mute"; }
   else { $("cPnl").textContent = "Pending"; $("cPnl").className = "pnl mute"; }
   const R = Math.abs(p.E - p.S);
-  $("cInfo").innerHTML = [["Entry", px(p.E)], ["Stop", px(p.S)], ["Target", px(p.T)], ["Risk", p.risk_gbp ? "£" + fa(p.risk_gbp) : "—"]]
+  $("cInfo").innerHTML = [["Entry", px(p.E)], ["Stop", px(p.S)], [p.rule === "band1" ? "Target 1" : "Target", p.T == null ? "open" : px(p.T)], ["Risk", p.risk_gbp ? "£" + fa(p.risk_gbp) : "—"]]
     .map(([a, b]) => `<div><span>${a}</span><b class="num">${b}</b></div>`).join("") +
     (p.status && p.status !== "no return yet" && !isHist && !isOpen ? `<div style="grid-column:1/-1;color:var(--warn);font-size:13px">Cancelled: ${esc(why(p.status))}${String(p.status).startsWith("no room") ? (p.T_line != null ? ` The next line (${px(p.T_line)}) is so close that its reaction zone starts at ${px(p.T)}, which is not far enough beyond the entry.` : " The next line is too close to the entry.") : ""}</div>` : "");
 }

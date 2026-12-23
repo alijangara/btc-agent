@@ -1,14 +1,16 @@
 """Gold & forex agent on the OANDA demo account (real demo orders, practice server only).
 
-Strategy: v3 (lines from the past only, volatility-scaled for each instrument), 1h-trend and 1.5R-room filters off,
-exactly as the paper accounts. Every 5 minutes the engine is re-run on OANDA's mid candles: each signal that is
+Strategy: v3 (lines from the past only, volatility-scaled for each instrument), 1h-trend and 1.5R-room filters off.
+Signal rules since 23 Dec 2026 (same as the crypto agent, see rules()): purple band halved, only real breakouts,
+confirmation by one step of the instrument, one return per breakout, target 1 = one band width, no final target. Every 5 minutes the engine is re-run on OANDA's mid candles: each signal that is
 confirmed and waiting for price to come back to the entry becomes two half-size LIMIT orders at the entry with the
 stop on fill:
-  A: take profit at +1R (or at the target if that is nearer)     -> "close half at +1R"
-  B: take profit at the target (none if there is no line ahead)
+  A: take profit at target 1 = +1R = one band width              -> "close half at +1R"
+  B: no take profit, managed by the stop only
 Every minute: once A has closed at its take profit, B's stop moves to +0.3R and a 0.7R trailing stop is added
 ("stop to +0.3R, then trail 0.7R"). Risk: 0.25% of the account's NAV per signal. Max 20 signals open at once. No new
-entries on weekends and on 25 Dec, 28 Dec and 1 Jan (pending entry orders are cancelled then).
+entries on weekends and on 25 Dec, 28 Dec and 1 Jan (entry orders are taken off then and put back afterwards if price
+has not returned meanwhile; the same when all places are taken).
 
 python -m ml.fx.agent --loop-minutes 330 [--telegram]
 State and app data: data/paper_fx/ (the Gold & FX app reads app_data.json and bars/*.json).
@@ -38,6 +40,8 @@ GO_LIVE = pd.Timestamp(os.environ.get("OANDA_GO_LIVE", "2026-12-21T21:00:00Z"))
 RN.SIG_START = GO_LIVE - pd.Timedelta("1h")
 RISK, MAX_OPEN = 0.0025, 20  # 0.25% of NAV (user 2026-12-21: more trades within OANDA margin)
 NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
+M5_FROM = GO_LIVE - pd.Timedelta(days=30)  # fixed, so that bands and breakouts of the past never change
+RULE = "b1"  # suffix of the keys of signals made by the rules of 23 Dec 2026
 HIST_FROM = pd.Timestamp("2012-01-01", tz="UTC")
 CACHE = Path(os.environ.get("OANDA_CACHE", "/tmp/oanda_cache"))
 OUT = Path(os.environ.get("OANDA_OUT", "data/paper_fx"))
@@ -45,6 +49,13 @@ AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
 INSTR = FXD.INSTRUMENTS
 EXIT = {"TAKE_PROFIT_ORDER": "target", "STOP_LOSS_ORDER": "stop", "TRAILING_STOP_LOSS_ORDER": "trail",
         "MARKET_ORDER_TRADE_CLOSE": "closed", "MARGIN_CLOSEOUT": "margin closeout"}
+
+
+def rules(sc, new=True):
+    """Signal rules of the crypto agent (user, 23 Dec 2026); sc = volatility scale of the instrument."""
+    EN.BAND_K, EN.USE_TARGET = (4.0, False) if new else (8.0, True)
+    EN.EST = EN.CONF_STEP = EN.NEAR_WICK = EN.NEAR_LIM = new
+    EN.STEP_DEFAULT = 0.037 * sc
 
 
 def log(*a):
@@ -78,11 +89,13 @@ def update_data(c, sym):
     h = h_new if h is None else pd.concat([h, h_new])
     h = h[~h.index.duplicated(keep="last")].sort_index()
     m5 = pd.read_parquet(f5) if f5.exists() else None
-    start = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=35) if m5 is None else m5.index[-1] + pd.Timedelta("1s")
+    if m5 is not None and (not len(m5) or m5.index[0] > M5_FROM + pd.Timedelta(days=4)):
+        m5 = None  # cache starts too late: load again
+    start = M5_FROM if m5 is None else m5.index[-1] + pd.Timedelta("1s")
     m_new = c.history(sym, "M5", start)
     m5 = m_new if m5 is None else pd.concat([m5, m_new])
     m5 = m5[~m5.index.duplicated(keep="last")].sort_index()
-    m5 = m5[m5.index >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=35)]
+    m5 = m5[m5.index >= M5_FROM]
     h.to_parquet(fh)
     m5.to_parquet(f5)
 
@@ -99,7 +112,7 @@ def scale_of(sym, h):
     return sc[sym]
 
 
-def analyse(sym):
+def analyse(sym, new=True, raw=False):
     """Engine replay on the cached candles. Returns signal records with lines, last price and chart bars."""
     try:
         RN.SIG_START = GO_LIVE - pd.Timedelta("1h")  # only signals whose breakout closes after go-live
@@ -112,6 +125,7 @@ def analyse(sym):
             d = d.iloc[:-1]
         sc = scale_of(sym, hc)
         LN.G_TOL, LN.G_GAP, LN.R_TOL, LN.R_GAP = 0.015 * sc, 0.15 * sc, 0.005 * sc, 0.025 * sc
+        rules(sc, new)
         EN.THRU = FXD.spread(sym) / 2 / float(hc.close.values[-1])  # mid must pass the entry by half a spread
         tick = 1.0 / FXD.point(sym)
         pre = EN.prep(h, m5)
@@ -133,6 +147,8 @@ def analyse(sym):
                                                       n_complete=len(hc), lines_cache=lc, red_state=rs)
         if lc is None:
             lf.write_bytes(pickle.dumps({"key": lkey, "n": len(hc), "v": (sets, hist, reds)}))
+        if raw:
+            return recs, h, m5
         px = float(m5.close.values[-1])
         j = dpos[-1]
         greens = [float(g) for g in (sets[j] if j >= 0 else ())]
@@ -141,9 +157,9 @@ def analyse(sym):
                        and abs(r["p"] / px - 1) < 0.05})
         out = []
         for x in recs:
-            key = f"{sym}|{x['line']:.10g}|{x['dir']}|{pd.Timestamp(x['break_t']).isoformat()}"
+            key = f"{sym}|{x['line']:.10g}|{x['dir']}|{pd.Timestamp(x['break_t']).isoformat()}|{RULE}"
             out.append({"key": key, "sym": sym, "dir": int(x["dir"]), "line": float(x["line"]), "E": float(x["E"]),
-                        "S": float(x["S"]), "T_conf": None if x.get("T_conf") is None else float(x["T_conf"]),
+                        "S": float(x["S"]), "T_conf": None, "step": x.get("step"),
                         "status": x["status"], "conf_t": str(x.get("conf_t")), "break_t": str(x["break_t"])})
         enc = lambda df: [[int(i.timestamp()), *[float(f"{v:.6g}") for v in r]] for i, r in
                           zip(df.index, df[["open", "high", "low", "close"]].values)]
@@ -174,7 +190,7 @@ def no_trade_now(now):
 
 
 # ---------------------------------------------------------------- trading cycle
-def sync_orders(c, st, sigs, nav, conv, now):
+def sync_orders(c, st, sigs, nav, conv, now, ok_syms):
     """Place entry orders for waiting signals, cancel those no longer valid."""
     pend = [o for o in c.pending_orders() if o.get("type") == "LIMIT" and
             o.get("clientExtensions", {}).get("tag") == "v3"]
@@ -197,25 +213,41 @@ def sync_orders(c, st, sigs, nav, conv, now):
     # cancel: signal not waiting any more (unless the engine already counts it as filled and it may still fill),
     # weekend/holiday, or the open-trade cap is reached
     for key, orders in by_key.items():
+        if key.split("|")[0] not in ok_syms and not blocked and not full:
+            continue  # this instrument could not be analysed now: leave its orders as they are
         keep = (key in waiting or status.get(key) == "open") and not blocked and not full
         if not keep:
             for o in orders:
                 code, _ = c.cancel(o["id"])
                 log("cancel", key, o["id"], code)
             if key in st["keys"] and st["keys"][key].get("status") == "pending":
-                st["keys"][key]["status"] = "cancelled: " + ("no new trades now" if blocked else "max open trades"
-                                                             if full else f"signal ended ({status.get(key, '-')})")
+                was = str(status.get(key, "-"))
+                st["keys"][key]["status"] = (
+                    "cancelled: replaced by the new breakout rules" if not key.endswith("|" + RULE) else
+                    "second return" if was.startswith("line used") else f"cancelled: signal ended ({was})"
+                    if key not in waiting and key.split("|")[0] in ok_syms else "paused: no new trades now" if blocked else "paused: max open trades")
+                st["keys"][key]["ended"] = str(now)
+    # orders taken off for a weekend, holiday or full account: over once price has returned meanwhile
+    for key, k in st["keys"].items():
+        if str(k.get("status", "")).startswith("paused") and k["sym"] in ok_syms and key not in waiting:
+            k.update(status="second return" if str(status.get(key)).startswith("line used") else
+                     "cancelled: price returned while no new trades were allowed", ended=str(now))
     if blocked or full:
         return
     n_new = 0
     for key, s in waiting.items():
-        if key in by_key or key in st["keys"]:
+        old = st["keys"].get(key)
+        if key in by_key or (old and not str(old.get("status", "")).startswith("paused")):
             continue
         sym, sd, E, S = s["sym"], s["dir"], s["E"], s["S"]
         rec = {"sym": sym, "dir": sd, "E": E, "S": S, "R": abs(E - S), "line": s["line"], "created": str(now),
                "conf_t": s["conf_t"], "status": "pending"}
         if len(open_keys) + n_new >= MAX_OPEN:
             break
+        if any(st["keys"][q]["sym"] == sym and st["keys"][q]["dir"] == sd and
+               abs(st["keys"][q]["line"] / s["line"] - 1) < 1e-9 for q in open_keys if q in st["keys"]):
+            st["keys"][key] = rec | {"status": "skipped: already open on this line"}
+            continue
         if -sd in open_dir.get(sym, set()):
             st["skips"].append({"key": key, "sym": sym, "dir": sd, "E": E, "S": S, "when": str(now),
                                 "status": "opposite position open"})
@@ -234,7 +266,8 @@ def sync_orders(c, st, sigs, nav, conv, now):
         ub = c.units_round(sym, units - ua)
         if ua <= 0 or ub <= 0:
             continue
-        cid = kid(key)
+        n_try = (old or {}).get("tries", 0) + 1
+        cid = kid(key) + (f"r{n_try}" if n_try > 1 else "")
         res = []
         for part, u, tp in (("A", ua, TA), ("B", ub, TB)):
             code, j = c.limit_order(sym, sd * u, E, S, tp, cid + part, key)
@@ -242,7 +275,7 @@ def sync_orders(c, st, sigs, nav, conv, now):
                         j.get("orderRejectTransaction", {}).get("rejectReason") or j.get("errorMessage")))
         log("order", key, res)
         ok = all(code == 201 for _, code, _, _ in res)
-        rec.update({"risk": risk, "units": units, "TA": TA, "TB": TB, "T": T, "cid": cid,
+        rec.update({"risk": risk, "units": units, "TA": TA, "TB": TB, "T": T, "cid": cid, "rule": "band1", "tries": n_try,
                     "status": "pending" if ok else "rejected: " + str([r[3] for r in res if r[1] != 201])})
         if not ok:  # do not leave half an entry
             for part, code, oid, _ in res:
@@ -268,6 +301,14 @@ def manage(c, st, now):
             log("manage", key, code, j.get("errorMessage", ""))
             if code == 200:
                 k["managed"] = str(now)
+                continue
+            px = c.pricing([k["sym"]])[0].get(k["sym"], {})
+            px = px.get("bid" if sd == 1 else "ask")
+            if px is not None and sd * (px - (E + sd * 0.3 * R)) <= 0:  # already back beyond +0.3R: the stop is hit
+                code, j = c.close_trade(t["id"])
+                log("close rest at +0.3R stop", key, code, j.get("errorMessage", ""))
+                if code == 200:
+                    k["managed"] = str(now)
 
 
 def read_transactions(c, st):
@@ -293,7 +334,7 @@ def read_transactions(c, st):
                     k.update(status="open", fill_t=tx["time"], fill_px=float(tx["price"]))
                     side = "خرید" if k["dir"] == 1 else "فروش"
                     send(f"🟢 معامله باز شد: {k['sym']} {side}\nورود {tx['price']} | استاپ {k['S']:.6g} | "
-                         f"هدف {'—' if k.get('T') is None else format(k['T'], '.6g')}\n"
+                         f"تارگت ۱: {'—' if k.get('TA') is None else format(k['TA'], '.6g')}\n"
                          f"ریسک £{k["risk"]:,.0f} (۰٫۲۵٪ حساب)")
         for cl in (tx.get("tradesClosed") or []) + ([tx["tradeReduced"]] if tx.get("tradeReduced") else []):
             tr = st["trades"].get(cl["tradeID"])
@@ -331,25 +372,26 @@ def export(c, st, info, sigs, now):
                     "E": k.get("fill_px", k["E"]), "S": max(sl) if k["dir"] == 1 and sl else (min(sl) if sl else k["S"]),
                     "R": k["R"], "T": max(tp) if k["dir"] == 1 and tp else (min(tp) if tp else None),
                     "fill_t": k.get("fill_t"), "partial_t": k.get("partial"), "risk_gbp": k.get("risk"),
-                    "last_px": inf.get("px"), "upl": sum(float(t.get("unrealizedPL", 0)) for t in ts),
+                    "last_px": inf.get("px"), "rule": k.get("rule"), "upl": sum(float(t.get("unrealizedPL", 0)) for t in ts),
                     "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
     pend = []
     for key, k in st["keys"].items():
         if k.get("status") == "pending":
             inf = info.get(k["sym"]) or {}
             pend.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "line": k["line"], "E": k["E"],
-                         "S": k["S"], "T": k.get("T"), "conf_t": k.get("conf_t"), "last_px": inf.get("px"),
+                         "S": k["S"], "T": k.get("TA") if k.get("rule") else k.get("T"), "rule": k.get("rule"), "conf_t": k.get("conf_t"), "last_px": inf.get("px"),
                          "risk_gbp": k.get("risk"), "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
     canc = []
     for key, k in st["keys"].items():
         s = str(k.get("status", ""))
-        if s.startswith(("cancelled", "rejected", "skipped")):
+        if s.startswith(("cancelled", "rejected", "skipped", "paused", "second return")):
             inf = info.get(k["sym"]) or {}
             canc.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "E": k["E"], "S": k["S"],
-                         "T": k.get("T"), "status": s, "when": k.get("created"), "last_px": inf.get("px"),
+                         "T": k.get("TA") if k.get("rule") else k.get("T"), "status": s, "rule": k.get("rule"),
+                         "when": k.get("ended") or k.get("created"), "last_px": inf.get("px"),
                          "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
     hist = [{"key": key, "base_sym": k["sym"], "dir": k["dir"], "E": k.get("fill_px", k["E"]), "S": k["S"],
-             "T": k.get("T"), "fill_t": k.get("fill_t"), "exit_t": k.get("exit_t"), "status": k["status"],
+             "T": k.get("TA") if k.get("rule") else k.get("T"), "rule": k.get("rule"), "fill_t": k.get("fill_t"), "exit_t": k.get("exit_t"), "status": k["status"],
              "r1": k.get("r"), "pnl_gbp": k.get("pl"), "partial_t": k.get("partial"), "line": k.get("line"),
              "greens": (info.get(k["sym"]) or {}).get("greens", []), "reds": (info.get(k["sym"]) or {}).get("reds", [])}
             for key, k in st["keys"].items() if k.get("exit_t")]
@@ -364,6 +406,8 @@ def export(c, st, info, sigs, now):
     lasts = [v.get("last") for v in info.values() if v]
     data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "market": "oanda", "start_gbp":
             float(st.setdefault("start_nav", nav)), "risk": RISK, "filters": {"trend_1h": False, "room_1p5R": False},
+            "rules": {"band_atr1h": "about 1", "target1": "1 band width", "final_target": False, "confirm": "one step",
+                      "breakout": "price settled 12h and 2 ATR on the other side first; one return each"},
             "equity": round(bal, 2), "unrealised": round(upl, 2), "nav": round(nav, 2),
             "closed": len(closed), "wins": sum(1 for h in closed if h["r1"] > 0),
             "avg_r": (sum(h["r1"] for h in closed) / len(closed)) if closed else None,
@@ -450,7 +494,7 @@ def main():
                 sigs = [x for _, out, _ in res for x in out]
                 summ = c.summary()
                 _, conv = c.pricing(INSTR)  # home conversion factors for every quote currency
-                sync_orders(c, st, sigs, float(summ["NAV"]), conv, now)
+                sync_orders(c, st, sigs, float(summ["NAV"]), conv, now, {s for s, v in info.items() if v})
                 export(c, st, info, sigs, now)
                 log(f"full check {time.time() - t0:.0f}s: {len(sigs)} signal records, "
                     f"{sum(1 for s in sigs if s['status'] == 'no return yet')} waiting")
