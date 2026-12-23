@@ -325,11 +325,12 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         v1, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
         EN.EST = True
         v2, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
-        EN.CONF_STEP, EN.NEAR_WICK = True, True
+        EN.CONF_STEP, EN.NEAR_WICK, EN.NEAR_LIM = True, True, True
         v3, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
     finally:
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
         EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP, EN.NEAR_WICK = None, 0, None, False, False, False
+        EN.NEAR_LIM = False
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     close_all(out + new, m5)
     live = [x for x in out + new if x.get("status") in DONE + ("open",) and
@@ -496,6 +497,23 @@ def cap_open(f):
         taken[x.key] = 1
         book.append((x.t_, x.e_, x.status == "open"))
     return out
+
+
+def carry_over(f, prev):
+    """Booked trades that have no record in this check (a coin failed to load, or it left the monthly list) stay as
+    they were at the last check, so that balance, history and places do not change."""
+    if not len(prev) or "key" not in prev:
+        return f
+    p = prev[prev.key.isin(set(LEDGER.get("taken", {})) - set(f.key))].copy()
+    if not len(p):
+        return f
+    for c in ("fill_t", "exit_t", "partial_t"):
+        p[c] = pd.to_datetime(p[c], utc=True, format="mixed") if c in p else pd.NaT
+    p["half_i"] = np.where(p.partial_t.notna(), 0.0, np.nan)
+    p["carried"] = True
+    p.index = range(-len(p), 0)
+    print("carried over from the last check:", list(p.key), flush=True)
+    return pd.concat([f, p]) if len(f) else p
 
 
 def open_r(x):
@@ -729,7 +747,7 @@ def cycle(a):
     # open trades/pending signals of symbols that left the universe keep being managed
     prev = pd.read_csv(OUT / "trades.csv") if (OUT / "trades.csv").exists() else pd.DataFrame()
     if len(prev) and not a.syms:
-        syms += sorted(set(prev[prev.status == "open"].base_sym) - set(syms))
+        syms += sorted(set(prev.base_sym) - set(syms))  # closed ones too: they are part of the account
     sy = pd.read_csv(D.OUTD / "symbols.csv").set_index("sym")
     known = {k for k, v in state["events"].items() if "fill" in v}
     in_month = {m: set(month_universe(m).sym) for m in months}
@@ -763,6 +781,7 @@ def cycle(a):
         f = r[r.fill_t.notna() & r.status.isin(DONE + ("open",))].copy()
         if SWITCH is not None:
             f = f[f.fill_t >= RESET_AT]
+            f = carry_over(f, prev)
         if len(f):
             capped = cap_open(f)
             state["ledger"] = {k: dict(v) for k, v in LEDGER.items()}
@@ -771,15 +790,16 @@ def cycle(a):
                 print("LEDGER: booked trades without a record:", lost, flush=True)
                 errs += [f"ledger: {k}" for k in lost]
             if len(capped):
-                r.loc[capped, "status"] = f"cap: {MAX_OPEN} open trades"
+                r.loc[[k_ for k_ in capped if k_ in r.index], "status"] = f"cap: {MAX_OPEN} open trades"
                 f = f.drop(index=capped)
             for c in ("half_i", "exit_px", "exit_t", "partial_t", "stop_level", "stop_fill_1m", "last_px"):
                 if c not in f:
                     f[c] = np.nan
-            closed = f[f.status.isin(DONE)]
+            old = f["carried"].eq(True) if "carried" in f else pd.Series(False, index=f.index)
+            closed = f[f.status.isin(DONE) & ~old]
             if len(closed):
                 f.loc[closed.index, "r1"] = (fx_recompute(closed) if FX else recompute(closed)["r1"].values)
-            f["r_open"] = [open_r(x) if x["status"] == "open" else np.nan for _, x in f.iterrows()]
+            f["r_open"] = [x["r_open"] if x.get("carried") is True else open_r(x) if x["status"] == "open" else np.nan for _, x in f.iterrows()]
             trades = account(f)
     # ---- notifications
     ev = state["events"]
