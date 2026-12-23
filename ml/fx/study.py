@@ -11,12 +11,14 @@ import pandas as pd
 import ml.fx.agent as A
 from ml.daily_nodes import atr
 from ml.fx.oanda import Client, oname
-from ml.paper.live import fx_recompute
+import ml.paper.live as PL
+from ml.fx import data as FXD
 
 LIVE = pd.Timestamp("2026-12-21T21:00Z")
 
 
 def main():
+    PL.FXD = FXD
     c = Client()
     ins = c.instruments()
     res, charts = {True: [], False: []}, []
@@ -49,7 +51,7 @@ def main():
         for k in ("half_i", "exit_px", "stop_fill_1m", "stop_level"):
             if k not in d:
                 d[k] = np.nan
-        d["r1"] = fx_recompute(d)
+        d["r1"] = PL.fx_recompute(d)
         d = d.sort_values("fill_t")
         d = d[~d.fill_t.map(A.no_trade_now)]
         n = len(d) // 2
