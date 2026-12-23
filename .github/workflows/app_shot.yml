@@ -2,6 +2,9 @@ name: App screenshot check
 
 on:
   workflow_dispatch:
+    inputs:
+      app:
+        default: crypto
 
 permissions:
   contents: read
@@ -13,7 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright
-      - run: |
+      - env:
+          APP: ${{ inputs.app }}
+        run: |
           (cd app && python3 -m http.server 8099 >/dev/null 2>&1 &)
           sleep 2
           python3 ml/paper/app_shot.py

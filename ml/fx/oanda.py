@@ -37,7 +37,7 @@ class Client:
         for k in range(4):
             try:
                 r = self.s.request(method, url, timeout=30, **kw)
-                if r.status_code in (429, 500, 502, 503, 504):
+                if r.status_code in (429, 500, 502, 503, 504) or (method == "GET" and r.status_code >= 500):
                     raise requests.RequestException(f"HTTP {r.status_code}")
                 return r
             except requests.RequestException as e:
