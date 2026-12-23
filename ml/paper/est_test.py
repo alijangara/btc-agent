@@ -68,8 +68,7 @@ def main():
     kk = lambda q: q.sym + "|" + q.line.astype(str) + "|" + q.dir.astype(str) + "|" + q.break_t.astype(str)  # noqa: E731
     for k in (4,):
         old = None
-        for name, L.EN.ONCE_ZONE, L.EN.NEAR_WICK, L.EN.NEAR_BACK in (("now", .5, False, 1.), ("wick 1", .5, True, 1.), ("wick .5", .5, True, .5),
-                                                                    ("no near rule", 0, False, 1.)):
+        for name, L.EN.ONCE_ZONE, L.EN.NEAR_WICK, L.EN.NEAR_BACK in (("now", .5, False, 1.), ("price 5m", .5, True, 1.)):
             est, eh, ea, L.EN.CONF_STEP = True, 12, 2., True
             L.EN.BAND_K, L.EN.EST, L.EN.EST_H, L.EN.EST_ATR, L.OUT = float(k), est, eh, ea, Path("/tmp/et") / f"{k}{name.replace(" ", "")}"
             shutil.rmtree(L.OUT, ignore_errors=True)
@@ -92,7 +91,7 @@ def main():
                   f"queue {sorted(q.sym + q.dir.map({1: '+', -1: '-'}))}", flush=True)
             if old is None:
                 old = q
-            elif name == "wick 1" and k == 4:
+            elif name == "price 5m" and k == 4:
                 sheet(old[~kk(old).isin(kk(q))], "dropped")
                 sheet(q, "kept")
                 f = r[r.status.isin(L.DONE + ("open",))].sort_values("break_t")

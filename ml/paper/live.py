@@ -834,6 +834,8 @@ def cycle(a):
         keep = ["key", "base_sym", "dir", "line", "break_t", "conf_t", "fill_t", "E", "S", "T", "T1", "T_src", "status", "rule",
                 "partial_t", "exit_t", "exit_px", "stop_fill_1m", "last_px", "r1", "r_open", "risk_gbp", "pnl_gbp"]
         trades[[c for c in keep if c in trades]].to_csv(OUT / "trades.csv", index=False)
+    elif (OUT / "trades.csv").exists():  # no trades any more: keep only the header
+        pd.read_csv(OUT / "trades.csv").head(0).to_csv(OUT / "trades.csv", index=False)
     wins = int((closed.r1 > 0).sum()) if len(closed) else 0
     write_app_data(now, r, trades, closed, opn, eq, unreal, wins, len(syms), errs)
     status = (f"# Paper account (v3 strategy, demo only)\n\nFilters: 1h trend {'on' if EN.USE_TREND else 'OFF'}, 1.5R room {'on' if EN.USE_ROOM else 'OFF'}. Max open trades: {MAX_OPEN} (from {CAP_FROM:%d %b %H:%M} UTC).\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. Counting trades from {(RESET_AT if SWITCH is not None else GO_LIVE):%Y-%m-%d %H:%M} UTC.\n\n"
