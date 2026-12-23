@@ -6,7 +6,9 @@ on:
       module:
         default: stop_test
         type: choice
-        options: [stop_test, stop_charts, news_data, rules_test, mgmt_test]
+        options: [stop_test, stop_charts, news_data, rules_test, mgmt_test, candles]
+      sym:
+        default: DOGEUSDT
 
 permissions:
   contents: read
@@ -18,6 +20,7 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
+      SYM: ${{ inputs.sym }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
