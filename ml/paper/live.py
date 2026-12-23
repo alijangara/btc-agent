@@ -63,7 +63,7 @@ BAND_OLD, BAND_NEW = 8.0, 4.0
 # into the zone between the entry and 0.5 x ATR(1h) beyond it and turned away. Trades filled before ONCE_FROM stay.
 ONCE_MODE, ONCE_FROM = "dir", pd.Timestamp("2026-12-23T06:35:00Z")
 ONCE_FIX = pd.Timestamp("2026-12-23T09:25:00Z")  # see EN.ONCE_FIX_FROM
-ONCE_BACK, ONCE_BACK_FROM = 3 * 365, pd.Timestamp("2026-12-23T10:50:00Z")  # also the chart before the line was recognised
+ONCE_BACK, ONCE_BACK_FROM = 0, pd.Timestamp("2026-12-23T10:50:00Z")  # also the chart before the line was recognised
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper_fx" if FX else "data/paper"))

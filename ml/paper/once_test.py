@@ -34,9 +34,8 @@ def main():
     s = pd.Timestamp("2026-11-30T14:00Z")
     L.GO_LIVE, L.RN.SIG_START, L.CAP_FROM, L.EN.USE_TARGET = s, s - pd.Timedelta("1h"), s, False
     pend = {}
-    for k in (4, 8):
-        for name, mode, z, back in (("off", "dir", .5, 0), ("back 90d", "dir", .5, 90),
-                                    ("back 365d", "dir", .5, 365), ("back 3y", "dir", .5, 1095)):
+    for k in (4,):
+        for name, mode, z, back in (("off", "dir", .5, 0), ("back 3d", "dir", .5, 3), ("back 7d", "dir", .5, 7), ("back 14d", "dir", .5, 14), ("back 30d", "dir", .5, 30), ("back 60d", "dir", .5, 60)):
             L.EN.ONCE_BACK = back
             L.EN.BAND_K, L.EN.ONCE, L.EN.ONCE_ZONE, L.OUT = float(k), mode, z, Path("/tmp/ot") / f"{k}{name}"
             L.OUT.mkdir(parents=True, exist_ok=True)
