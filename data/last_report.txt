@@ -1,29 +1,29 @@
-<b>₿ 45,092</b> (-2.9%) | ⚪️ Neutral | Confidence low
-<i>BTC sits below all daily EMAs near 45.1k. A range between 43.7k and 46.2k is most likely, with a slight bearish tilt.</i>
-<code>NY open: Mon 21 Dec 14:30 London time</code>
+<b>₿ 46,881</b> (-2.4%) | ⚪️ Neutral | Confidence low
+<i>BTC is chopping between 46.5K and 48.2K, with a mild bearish lean and no proven directional edge.</i>
+<code>NY open: Wed 23 Dec 14:30 London time</code>
 
-📊 <b>Base range (55%):</b> 43,746 – 46,188
-📈 <b>Above 46,493</b> → 46,808 / 47,460 <i>(invalidation 45,649)</i>
-📉 <b>Below 44,900</b> → 43,746 / 42,507 <i>(invalidation 45,400)</i>
-Daily σ 3.7% | 95% range: 40,423–49,760
+📊 <b>Base range (55%):</b> 45,650 – 48,230
+📈 <b>Above 48,228</b> → 48,756 / 49,588 <i>(invalidation 47,460)</i>
+📉 <b>Below 46,493</b> → 45,562 / 44,640 <i>(invalidation 47,460)</i>
+Daily σ 4.07% | 95% range: 41,449–52,313
 
-💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>46,188</b> | Stop <b>46,750</b> (risk 1.22%)
-Targets: 44,900 (2.29R) / 43,746 (4.35R)
-<i>Selling a rally into 46.2k resistance below the Asia high, with the stop above 46.5k and targets at the London low and 43.7k support.</i>
+💼 <b>Trade idea: 🟢 LONG</b> · limit order
+Entry <b>45,562</b> | Stop <b>44,800</b> (risk 1.67%)
+Targets: 47,460 (2.49R) / 48,228 (3.5R)
+<i>Buy a pullback into fresh demand at 45.1K-45.6K, with the stop below the lower zone edge and the target at resistance.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the London low at 44.9k or the Asia high at 46.5k, then a reclaim or rejection. No high-impact US data today; CB Consumer Confidence is Tue 15:00 UTC.
+🕗 <b>NY open:</b> Core PCE and GDP came out at 13:30 UTC (08:30 NY), so watch how price reacted. Watch sweeps of the London high 47,477 and the Asia/London lows near 46,700 at the open.
 
 🎯 <b>Levels:</b>
-46,808 · Supply zone 46.8-47.3k
-46,493 · Asia high area
-46,188 · Twice-tested resistance
-44,900 · London low
+48,228 · Double-touch resistance
+47,460 · London high area
+46,698 · Asia session low
+46,493 · Nearest swing support
+45,562 · Demand zone top
 44,511 · 30-day POC
-43,746 · Twice-tested support
 
-⚠️ Bias has no proven edge; the range forecast is more reliable.
-⚠️ Thin Monday liquidity; Satoshi-coin headline risk.
-📒 Track record (14d): range 7% | bias 29% | 3 trades: win 33%, avg R +0.16
+⚠️ PCE/GDP data was released at 13:30 UTC; results are not in FACTS.
+⚠️ Thin holiday liquidity; the 25 Dec options expiry adds volatility.
+📒 Track record (15d): range 13% | bias 27% | 3 trades: win 33%, avg R +0.16
 <i>Probabilistic analysis, not financial advice.</i>
