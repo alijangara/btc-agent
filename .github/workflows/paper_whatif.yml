@@ -6,7 +6,7 @@ on:
       module:
         default: stop_test
         type: choice
-        options: [stop_test, stop_charts, news_data, rules_test, mgmt_test, candles]
+        options: [stop_test, stop_charts, news_data, rules_test, mgmt_test, candles, once_test]
       sym:
         default: DOGEUSDT
 

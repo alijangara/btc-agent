@@ -20,6 +20,56 @@ USE_ROOM = os.environ.get("USE_ROOM", "1") != "0"
 USE_TARGET = True  # False: no final target; half off at +1R, the rest only by the trailing stop
 
 
+# "One return per line" rule (off by default). After a confirmed breakout the line is used up for that direction once
+# price has come back into the zone [entry edge, entry edge + ONCE_ZONE x ATR(1h) at the breakout] and turned away:
+# either the entry edge itself was touched, or a 1h close came 1 x ATR(1h) beyond the zone again without touching it.
+ONCE = ""  # "" off, "dir" per direction, "any" one use for both directions
+ONCE_ZONE = 0.5  # 0 = only a touch of the entry edge uses the line
+ONCE_FROM = None  # live use: trades filled before this time are left alone
+
+
+def first_use(C, H, L, p, b5, a1h, k0, send):
+    """{direction: (bar at which the line was used up, "touch" or "near")}; whole history since the line is known."""
+    side = np.where(C[: send + 1] > p + b5[: send + 1], 1, np.where(C[: send + 1] < p - b5[: send + 1], -1, 0))
+    nz = np.flatnonzero(side != 0)
+    nz = nz[nz >= k0]
+    out, last = {}, 0
+    for k in nz:
+        s = int(side[k])
+        if last == 0 or s == last:
+            last = s
+            continue
+        last = s
+        if s in out:
+            continue
+        edge, a = p + s * b5[k], a1h[k]
+        x = (L if s == 1 else -H)[k + 1: send + 1]  # adverse extreme, direction-adjusted
+        f = (H if s == 1 else -L)[k + 1: send + 1]
+        c = s * C[k + 1: send + 1]
+        e = s * edge
+        t = np.flatnonzero(x <= e)
+        t = int(t[0]) if t.size else len(x)
+        g = np.flatnonzero(f[:t] >= e + CONF_ATR * a)
+        if not g.size:
+            continue  # never confirmed: not a real breakout, the line is still fresh
+        if ONCE_ZONE > 0:
+            z = e + ONCE_ZONE * a
+            i = int(g[0])
+            away = np.flatnonzero(c[i:t] > z)
+            if away.size:
+                i += int(away[0]) + 1
+                inz = np.flatnonzero(x[i:t] <= z)
+                if inz.size:
+                    i += int(inz[0])
+                    back = np.flatnonzero(c[i:t] >= z + a)
+                    if back.size:
+                        out[s] = (int(k + 1 + i + back[0]), "near")
+                        continue
+        if t < len(x):
+            out[s] = (int(k + 1 + t), "touch")
+    return out
+
+
 def prep(h, m5):
     a1h = atr(h)
     b5 = BAND_K * atr(m5).resample("1h").mean().rolling(24, min_periods=1).mean().reindex(h.index).ffill()
@@ -82,6 +132,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
         kend = send if line["ret"] is None else min(send, line["ret"] - 1)
         if k0 > kend:
             continue
+        used = first_use(C, H, L, p, b5, a1h, line["act"] + (1 if pit else 0), send) if ONCE else {}
         side = np.where(C > p + b5, 1, np.where(C < p - b5, -1, 0))
         nzi = np.flatnonzero(side[: kend + 1] != 0)
         pos = int(np.searchsorted(nzi, k0))
@@ -117,6 +168,17 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
             if pit and line["ret"] is not None:
                 stop_at = int(midx.searchsorted(hidx[line["ret"]]))
             fi = first_fill(mlo, mhi, start, s, lim, stop_at)
+            if ONCE and (fi is None or ONCE_FROM is None or midx[fi] >= ONCE_FROM):
+                us = [used[q] for q in ((1, -1) if ONCE == "any" else (s,)) if q in used]
+                if any(u[0] < k for u in us):
+                    recs.append(rec | {"status": "line already used"})
+                    pos += 1
+                    continue
+                nb = [u[0] for u in us if u[1] == "near" and u is used.get(s)]
+                if nb and (fi is None or midx[fi] >= hidx[nb[0]] + pd.Timedelta("1h")):
+                    recs.append(rec | {"status": "line used: turned back near the entry", "used_t": hidx[nb[0]]})
+                    pos += 1
+                    continue
             if fi is None:
                 rec["status"] = "cancelled: line retired" if stop_at is not None and stop_at < len(mlo) else "no return yet"
                 # information only (paper app): target as it stands at confirmation; the trade decision is still
