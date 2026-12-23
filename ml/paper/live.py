@@ -59,6 +59,9 @@ NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
 # waiting at SWITCH are cancelled and rebuilt with the new band.
 SWITCH = None if FX else pd.Timestamp("2026-12-23T05:20:00Z")
 BAND_OLD, BAND_NEW = 8.0, 4.0
+# One return per line and direction (user, 2026-12-23): see EN.first_use. The line is used up once price has come back
+# into the zone between the entry and 0.5 x ATR(1h) beyond it and turned away. Trades filled before ONCE_FROM stay.
+ONCE_MODE, ONCE_FROM = "dir", pd.Timestamp("2026-12-23T06:35:00Z")
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
 OUT = Path(os.environ.get("PAPER_OUT", "data/paper_fx" if FX else "data/paper"))
@@ -253,11 +256,11 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
             y = {k: x.get(k) for k in ("sym", "line", "dir", "break_t", "conf_t", "E", "S", "rule")}
             out.append(y | {"status": "replaced: purple band halved"})
     live = [x for x in out if x.get("status") in DONE + ("open",)]
-    EN.BAND_K, EN.USE_TARGET = BAND_NEW, False
+    EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_NEW, False, ONCE_MODE, ONCE_FROM
     try:
         new, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, EN.prep(h, m5), n_complete=n, lines_cache=lines)
     finally:
-        EN.BAND_K, EN.USE_TARGET = BAND_OLD, True
+        EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
     for x in new:
         ft = x.get("fill_t")
         if ft is not None and pd.Timestamp(ft) < SWITCH:
@@ -503,6 +506,10 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
         c["when"] = pd.to_datetime(c.get("fill_t"), utc=True).fillna(pd.to_datetime(c.break_t, utc=True))
         if SWITCH is not None:
             c.loc[c.status.astype(str).str.startswith("replaced"), "when"] = SWITCH
+            u = c.status.astype(str).str.startswith(("line already used", "line used"))
+            if u.any():
+                w = pd.to_datetime(c["used_t"], utc=True) if "used_t" in c else pd.Series(pd.NaT, index=c.index)
+                c.loc[u, "when"] = w[u].fillna(pd.to_datetime(c.conf_t[u], utc=True)).clip(lower=ONCE_FROM)
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
             canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}
@@ -519,6 +526,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
     data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "start_gbp": START_GBP, "risk": RISK,
             "market": MARKET,
             "rules": {"band": "1 ATR", "target1": "one band width (+1R), half off, rest trailing",
+                      "one_return_per_line": ONCE_MODE, "used_zone": f"entry to {EN.ONCE_ZONE} ATR(1h) beyond",
                       "since": SWITCH.isoformat()} if SWITCH is not None else None,
             "filters": {"trend_1h": EN.USE_TREND, "room_1p5R": EN.USE_ROOM},
             "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
