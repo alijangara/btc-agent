@@ -68,8 +68,8 @@ def main():
     kk = lambda q: q.sym + "|" + q.line.astype(str) + "|" + q.dir.astype(str) + "|" + q.break_t.astype(str)  # noqa: E731
     for k in (4,):
         old = None
-        for name, L.EN.ONCE_ZONE, L.EN.NEAR_WICK, L.EN.NEAR_BACK in (("now", .5, False, 1.), ("price 5m", .5, True, 1.)):
-            est, eh, ea, L.EN.CONF_STEP = True, 12, 2., True
+        for name, L.EN.ZONE, L.EN.ZONE_OUT in (("now", False, .3), ("zone 30%", True, .3), ("zone 0%", True, 0.), ("one-sided only", True, 99.)):
+            est, eh, ea, L.EN.CONF_STEP, L.EN.NEAR_WICK, L.EN.NEAR_LIM = True, 12, 2., True, True, True
             L.EN.BAND_K, L.EN.EST, L.EN.EST_H, L.EN.EST_ATR, L.OUT = float(k), est, eh, ea, Path("/tmp/et") / f"{k}{name.replace(" ", "")}"
             shutil.rmtree(L.OUT, ignore_errors=True)
             L.OUT.mkdir(parents=True, exist_ok=True)
@@ -88,10 +88,10 @@ def main():
             n = len(a) // 2
             print(f"RES K{k} {name:7s} all closed {len(a)} avg {a.r.mean():+.3f} (h1 {a.r[:n].mean():+.3f} h2 {a.r[n:].mean():+.3f}) win {(a.r > 0).mean():.2f} | "
                   f"cap20 closed {len(c)} win {(c.r1 > 0).mean():.2f} avg {c.r1.mean():+.3f} gbp {c.pnl_gbp.sum():+.0f} | "
-                  f"queue {sorted(q.sym + q.dir.map({1: '+', -1: '-'}))}", flush=True)
+                  f"zone ends {r.status.astype(str).str.startswith('zone').sum()} (one side {(r.status == 'zone: no green line on one side').sum()}) queue {sorted(q.sym + q.dir.map({1: '+', -1: '-'}))}", flush=True)
             if old is None:
                 old = q
-            elif name == "price 5m" and k == 4:
+            elif name == "zone 30%" and k == 4:
                 sheet(old[~kk(old).isin(kk(q))], "dropped")
                 sheet(q, "kept")
                 f = r[r.status.isin(L.DONE + ("open",))].sort_values("break_t")

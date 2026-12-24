@@ -56,6 +56,32 @@ def step_of(prices):
     return float(np.exp(np.median(x[x <= 2.5 * np.median(x)])) - 1)
 
 
+# Green-zone rule (off by default): a signal lives only while price is in the zone between the two green lines around
+# its red line. It ends for good at the first 1h close more than ZONE_OUT x the daily step beyond one of the two, or when
+# there is no green line on one side. Daily step = usual distance between neighbouring green lines of the coin.
+ZONE = False
+ZONE_OUT = 0.3
+ZONE_FROM = None  # live use: trades filled before this time are left alone
+
+
+def zone_end(green_hour, C, p, s, k, last):
+    """(bar, reason) at which the signal of the breakout at bar k ends under the green-zone rule, or None."""
+    q, seen, lim = p * (1 + s * 1e-9), None, None
+    for j in range(k, last + 1):
+        g = green_hour(j)
+        if g is not seen:
+            seen = g
+            z = zone_containing(g, q)
+            if z is None:
+                return j, "zone: no green line on one side"
+            gap = np.diff(np.log(sorted(g)))
+            st = float(np.exp(np.median(gap[gap <= 2.5 * np.median(gap)])) - 1)
+            lim = z[0] * (1 - ZONE_OUT * st), z[1] * (1 + ZONE_OUT * st)
+        if not lim[0] <= C[j] <= lim[1]:
+            return j, "zone: price left the green zone"
+    return None
+
+
 def breakouts(C, H, L, p, b5, a1h, k0, send):
     """Bars (and directions) of real breakouts from k0 on. Every real breakout has one return. Once price has moved
     1 x ATR(1h) away after a breakout, that breakout is spent: the next one in the same direction needs price to settle
@@ -305,6 +331,13 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 nb = None if NEAR_WICK else near_miss(C, H, L, p, b, a1h[k], s, k if not CONF_LOOSE else conf - 1, send, goal)
                 if nb is not None and (fi is None or midx[fi] >= hidx[nb] + pd.Timedelta("1h")):
                     recs.append(rec | {"status": "line used: turned back near the entry", "used_t": hidx[nb]})
+                    pos += 1
+                    continue
+            if ZONE and (fi is None or ZONE_FROM is None or midx[fi] >= ZONE_FROM):
+                zx = zone_end(green_hour, C, p, s, k, send if fi is None else min(send, int(hidx.get_loc(midx[fi].floor("h"))) - 1))
+                if zx is not None:
+                    t_ = hidx[zx[0]] + pd.Timedelta("1h")
+                    recs.append(rec | {"status": zx[1], "used_t": t_ if ZONE_FROM is None else max(t_, ZONE_FROM)})
                     pos += 1
                     continue
             if ONCE and not EST and (fi is None or ONCE_FROM is None or midx[fi] >= ONCE_FROM):
