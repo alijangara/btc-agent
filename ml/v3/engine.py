@@ -72,7 +72,7 @@ def zone_end(green_hour, C, p, s, k, last):
         if g is not seen:
             seen = g
             z = zone_containing(g, q)
-            if z is None:
+            if z is None or z[0] not in g or z[1] not in g:  # the outermost zones are open on one side
                 return j, "zone: no green line on one side"
             gap = np.diff(np.log(sorted(g)))
             st = float(np.exp(np.median(gap[gap <= 2.5 * np.median(gap)])) - 1)

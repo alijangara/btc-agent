@@ -68,7 +68,7 @@ def main():
     kk = lambda q: q.sym + "|" + q.line.astype(str) + "|" + q.dir.astype(str) + "|" + q.break_t.astype(str)  # noqa: E731
     for k in (4,):
         old = None
-        for name, L.EN.ZONE, L.EN.ZONE_OUT in (("now", False, .3), ("zone 30%", True, .3), ("zone 0%", True, 0.), ("one-sided only", True, 99.)):
+        for name, L.EN.ZONE, L.EN.ZONE_OUT in (("now", False, .3), ("zone 30%", True, .3), ("one-sided only", True, 99.)):
             est, eh, ea, L.EN.CONF_STEP, L.EN.NEAR_WICK, L.EN.NEAR_LIM = True, 12, 2., True, True, True
             L.EN.BAND_K, L.EN.EST, L.EN.EST_H, L.EN.EST_ATR, L.OUT = float(k), est, eh, ea, Path("/tmp/et") / f"{k}{name.replace(" ", "")}"
             shutil.rmtree(L.OUT, ignore_errors=True)
