@@ -78,6 +78,7 @@ SECOND = {"ZECUSDT|687|1|2026-12-22T20:00:00+00:00|b1": pd.Timestamp("2026-12-23
 # A signal lives only while price is between the two green lines around its red line; coins without a green line on one
 # side of the signal are not traded (user, 2026-12-24): EN.ZONE
 ZONE_FROM = pd.Timestamp("2026-12-24T14:20:00Z")
+ZONE_AGE_FROM = pd.Timestamp("2026-12-24T15:00:00Z")  # from here only coins with under 2 years of history need both lines (user)
 SHORT = "not confirmed: moved less than one step"
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
@@ -329,12 +330,12 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         EN.EST = True
         v2, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
         EN.CONF_STEP, EN.NEAR_WICK, EN.NEAR_LIM = True, True, True
-        EN.ZONE, EN.ZONE_FROM = True, ZONE_FROM
+        EN.ZONE, EN.ZONE_FROM, EN.ZONE_AGE_FROM = True, ZONE_FROM, ZONE_AGE_FROM
         v3, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
     finally:
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
         EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP, EN.NEAR_WICK = None, 0, None, False, False, False
-        EN.NEAR_LIM, EN.ZONE, EN.ZONE_FROM = False, False, None
+        EN.NEAR_LIM, EN.ZONE, EN.ZONE_FROM, EN.ZONE_AGE_FROM = False, False, None, None
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     close_all(out + new, m5)
     live = [x for x in out + new if x.get("status") in DONE + ("open",) and

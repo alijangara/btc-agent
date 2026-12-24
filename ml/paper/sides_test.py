@@ -23,3 +23,6 @@ print("RES coins", n, {k: len(v) for k, v in out.items()})
 for k, v in out.items():
     y = pd.Series([a for _, a in v], dtype=float)
     print("RES", k, "years of data: median", y.median(), "under 2 years:", int((y < 2).sum()), v)
+
+young = [x for k in out for x in out[k] if x[1] < 2]
+print("RES left out now (one side open and under 2 years):", len(young), young)
