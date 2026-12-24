@@ -714,6 +714,10 @@ def main():
             return
         if os.environ.get("PAPER_COMMIT") == "1":
             ok = commit() and ok
+        if ok and not FX and os.environ.get("ADVISERS") == "1":  # opinions on new orders: shown in the app, never used
+            from ml.paper import advisers
+            if advisers.run(OUT, CACHE) and os.environ.get("PAPER_COMMIT") == "1":
+                commit()
         fails = 0 if ok else fails + 1
         if fails >= 3 and not warned:
             send("⚠️ ایجنت دمو: سه بررسی پشت سر هم ناموفق بود. در حال تلاش دوباره است؛ اگر ادامه داشت خبر بدهید.")
