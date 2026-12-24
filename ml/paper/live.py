@@ -75,6 +75,9 @@ CLOSE_ALL = pd.Timestamp("2026-12-23T13:15:00Z")
 RESET_AT = CLOSE_ALL
 # Trades the user cancelled as "second return" (price had come close to the entry and turned away before): {key: time}
 SECOND = {"ZECUSDT|687|1|2026-12-22T20:00:00+00:00|b1": pd.Timestamp("2026-12-23T14:55:00Z")}
+# A signal lives only while price is between the two green lines around its red line; coins without a green line on one
+# side of the signal are not traded (user, 2026-12-24): EN.ZONE
+ZONE_FROM = pd.Timestamp("2026-12-24T14:20:00Z")
 SHORT = "not confirmed: moved less than one step"
 MAX_OPEN, CAP_FROM = 20, (GO_LIVE if FX else pd.Timestamp("2026-12-20T09:30:00Z"))
 CACHE = Path(os.environ.get("PAPER_CACHE", "/tmp/fx_cache" if FX else "/tmp/paper_cache"))
@@ -326,11 +329,12 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         EN.EST = True
         v2, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
         EN.CONF_STEP, EN.NEAR_WICK, EN.NEAR_LIM = True, True, True
+        EN.ZONE, EN.ZONE_FROM = True, ZONE_FROM
         v3, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
     finally:
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
         EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP, EN.NEAR_WICK = None, 0, None, False, False, False
-        EN.NEAR_LIM = False
+        EN.NEAR_LIM, EN.ZONE, EN.ZONE_FROM = False, False, None
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     close_all(out + new, m5)
     live = [x for x in out + new if x.get("status") in DONE + ("open",) and
@@ -613,7 +617,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             c.loc[c.status.astype(str).str.startswith("replaced"), "when"] = SWITCH
             c.loc[c.status == "not a real breakout", "when"] = EST_FROM
             c.loc[c.status == SHORT, "when"] = STEP_FROM
-            u = c.status.astype(str).str.startswith(("line already used", "line used"))
+            u = c.status.astype(str).str.startswith(("line already used", "line used", "zone:"))
             if u.any():
                 w = pd.to_datetime(c["used_t"], utc=True) if "used_t" in c else pd.Series(pd.NaT, index=c.index)
                 c.loc[u, "when"] = w[u].fillna(pd.to_datetime(c.conf_t[u], utc=True)).clip(lower=ONCE_FROM)
@@ -640,6 +644,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             "rules": {"band": "1 ATR", "target1": "one band width (+1R), half off, rest trailing",
                       "one_return_per_line": ONCE_MODE,
                       "confirm": "one step of the coin away from the line before returning",
+                      "zone": f"price between the two green lines; out = 1h close {EN.ZONE_OUT:.0%} of the daily step beyond",
                       "breakout": f"price settled {EN.EST_H}h and {EN.EST_ATR:g} ATR on the other side first; one return each",
                       "used_zone": f"entry to {EN.ONCE_ZONE} ATR(1h) beyond",
                       "since": SWITCH.isoformat()} if SWITCH is not None else None,
