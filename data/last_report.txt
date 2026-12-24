@@ -1,29 +1,29 @@
-<b>₿ 46,881</b> (-2.4%) | ⚪️ Neutral | Confidence low
-<i>BTC is chopping between 46.5K and 48.2K, with a mild bearish lean and no proven directional edge.</i>
-<code>NY open: Wed 23 Dec 14:30 London time</code>
+<b>₿ 48,624</b> (+3.3%) | ⚪️ Neutral | Confidence low
+<i>BTC consolidates near 48.6K under 48.76K resistance; direction unclear, range more reliable than bias.</i>
+<code>NY open: Thu 24 Dec 14:30 London time</code>
 
-📊 <b>Base range (55%):</b> 45,650 – 48,230
-📈 <b>Above 48,228</b> → 48,756 / 49,588 <i>(invalidation 47,460)</i>
-📉 <b>Below 46,493</b> → 45,562 / 44,640 <i>(invalidation 47,460)</i>
-Daily σ 4.07% | 95% range: 41,449–52,313
+📊 <b>Base range (52%):</b> 47,460 – 49,588
+📈 <b>Above 48,763</b> → 49,588 / 50,978 <i>(invalidation 48,228)</i>
+📉 <b>Below 47,802</b> → 47,460 / 46,890 <i>(invalidation 48,756)</i>
+Daily σ 3.44% | 95% range: 43,182–54,065
 
 💼 <b>Trade idea: 🟢 LONG</b> · limit order
-Entry <b>45,562</b> | Stop <b>44,800</b> (risk 1.67%)
-Targets: 47,460 (2.49R) / 48,228 (3.5R)
-<i>Buy a pullback into fresh demand at 45.1K-45.6K, with the stop below the lower zone edge and the target at resistance.</i>
+Entry <b>48,228</b> | Stop <b>47,400</b> (risk 1.72%)
+Targets: 49,588 (1.64R) / 50,978 (3.32R)
+<i>Buy a pullback into 48,228 support with the stop below 47,460 support; void if not filled by 16:00 NY.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Core PCE and GDP came out at 13:30 UTC (08:30 NY), so watch how price reacted. Watch sweeps of the London high 47,477 and the Asia/London lows near 46,700 at the open.
+🕗 <b>NY open:</b> Watch for a sweep of the 48,763 London high or 47,802 London low around the open, then a reversal or acceptance. No calendar events are listed, but liquidity is likely thin on Christmas Eve.
 
 🎯 <b>Levels:</b>
-48,228 · Double-touch resistance
-47,460 · London high area
-46,698 · Asia session low
-46,493 · Nearest swing support
-45,562 · Demand zone top
-44,511 · 30-day POC
+50,978 · Double-touch resistance
+49,588 · Next upside resistance
+48,756 · London high area
+48,228 · Nearest support
+47,460 · Double-touch support
+46,890 · Asia session low
 
-⚠️ PCE/GDP data was released at 13:30 UTC; results are not in FACTS.
-⚠️ Thin holiday liquidity; the 25 Dec options expiry adds volatility.
-📒 Track record (15d): range 13% | bias 27% | 3 trades: win 33%, avg R +0.16
+⚠️ Directional edge unproven; low confidence, thin holiday liquidity.
+⚠️ Hot inflation and rate-hike headlines can trigger sudden volatility.
+📒 Track record (16d): range 12% | bias 25% | 4 trades: win 25%, avg R -0.13
 <i>Probabilistic analysis, not financial advice.</i>
