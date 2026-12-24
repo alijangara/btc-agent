@@ -157,7 +157,7 @@ function advice(p) {
   const list = (t, c, v) => `<h4 class="${c}">${t}</h4><ul>${(v || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
   el.dataset.k = p.key; el.scrollTop = 0;
   el.innerHTML = `<div><b class="${a.verdict === "yes" ? "up" : "dn"}" style="font-size:16px">Judge: ${a.verdict === "yes" ? "Yes" : "No"}</b> <span class="num mute">· ${+a.score}/100</span></div><p>${esc(a.summary)}</p>` +
-    list("Against", "dn", a.against) + list("For", "up", a.for) + `<p class="mute" style="font-size:12px">Written ${when(a.made_at)}, before the trade. Trial: it does not affect trades.</p>`;
+    list("Against", "dn", a.against) + list("For", "up", a.for) + `<p class="mute" style="font-size:12px">Written ${when(a.made_at)}, before the trade. 50 = a typical order of this system. Trial: it does not affect trades.</p>`;
 }
 const lastPx = p => prices[p.base_sym] ?? p.last_px;
 const sl = p => p.stop_now ?? p.S;

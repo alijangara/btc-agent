@@ -1,7 +1,8 @@
 """Two advisers and a judge for every new waiting order of the crypto paper account (user, 24 Dec 2026).
 
 Pessimist: up to 3 reasons not to take the trade. Optimist: up to 3 reasons to take it. Judge: reads both and gives a
-score 0-100 (chance that the trade ends with a profit) and yes / no. All three see the same facts, computed here.
+score 0-100 and yes / no. 50 = as good as the typical order of this system; so the trial can show whether orders the judge
+prefers really do better than the others. All three see the same facts, computed here.
 
 TRIAL: opinions are recorded and shown only. Nothing in the agent reads them; trades follow the rules alone.
 An opinion is written once, while the order is still waiting, and never changed.
@@ -40,10 +41,14 @@ Give fewer rather than weak ones. Each reason: one sentence of at most 18 words,
 FORM = '\nAnswer with JSON only: {"reasons": ["...", "..."]}'
 JUDGE = COMMON + """
 YOU ARE THE JUDGE. Two colleagues were ordered to argue one side each, so a persuasive argument is not evidence by itself:
-weigh the facts behind it. Before any argument the chance is close to the base rate in the facts.
-Give `score`: your honest probability, 0 to 100, that this trade ends with a profit. 50 or more means yes, below 50 means no.
-Use the whole range only when the facts are clear. `summary`: at most 25 words, the reason that decided it.
-Answer with JSON only: {"score": 47, "summary": "..."}"""
+weigh the facts behind it. Every order here already passed the same rules, so do not judge the system: compare THIS order with a
+typical order of the system. What all orders share (a real breakout, one step travelled, first return) is no plus for it.
+Give `score`, 0 to 100: 50 = as likely to make a profit as a typical order, 100 = far more likely, 0 = far less likely.
+About half of all orders deserve more than 50 and about half less. Do not hide near 50: go to 30 or 70 when the specific facts
+lean one way, further when several independent facts agree. 50 or more means yes, below 50 means no.
+`summary`: at most 25 words, the reason that decided it.
+Answer with JSON only: {"score": 62, "summary": "..."}"""
+VERSION = 2  # version of the instructions above, stored with every opinion
 
 
 def r_(x, n=2):
@@ -126,7 +131,6 @@ def facts(p, app, h, btc, root, now):
         "account": {"open_trades": len(app["positions"]), "open_buys": sum(q["dir"] == 1 for q in app["positions"]),
                     "open_sells": sum(q["dir"] == -1 for q in app["positions"]), "waiting_buys": sum(q["dir"] == 1 for q in app["pending"]),
                     "waiting_sells": sum(q["dir"] == -1 for q in app["pending"])},
-        "base_rate": {"win_rate_pct": 47, "average_result_in_R": -0.13, "source": "replay of these rules, 30 Nov to 23 Dec 2026"},
         "daily_btc_brief": news(root, now),
     }
     d["volatility"]["now_vs_normal"] = r_(d["volatility"]["hourly_range_now_pct"] / d["volatility"]["hourly_range_30d_median_pct"], 1)
@@ -203,7 +207,7 @@ def review(p, fx, ask=call):
     i, o = sum(u[0] for u in usage), sum(u[1] for u in usage)
     pi, po = PRICE.get(MODEL, (0, 0))
     return {"score": score, "verdict": "yes" if score >= 50 else "no", "summary": " ".join(str(j["summary"]).split())[:260],
-            "against": against, "for": for_, "model": MODEL, "tokens": [i, o], "usd": round((i * pi + o * po) / 1e6, 4)}
+            "against": against, "for": for_, "model": MODEL, "v": VERSION, "tokens": [i, o], "usd": round((i * pi + o * po) / 1e6, 4)}
 
 
 def run(out, cache, root=Path("data"), ask=call, now=None):
