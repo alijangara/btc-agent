@@ -1,29 +1,29 @@
-<b>₿ 48,624</b> (+3.3%) | ⚪️ Neutral | Confidence low
-<i>BTC consolidates near 48.6K under 48.76K resistance; direction unclear, range more reliable than bias.</i>
-<code>NY open: Thu 24 Dec 14:30 London time</code>
+<b>₿ 49,597</b> (+0.8%) | ⚪️ Neutral | Confidence low
+<i>BTC is range-bound near $49.6K on a thin Christmas session, with $50.9K resistance above and $48.8K support below.</i>
+<code>NY open: Fri 25 Dec 14:30 London time</code>
 
-📊 <b>Base range (52%):</b> 47,460 – 49,588
-📈 <b>Above 48,763</b> → 49,588 / 50,978 <i>(invalidation 48,228)</i>
-📉 <b>Below 47,802</b> → 47,460 / 46,890 <i>(invalidation 48,756)</i>
-Daily σ 3.44% | 95% range: 43,182–54,065
+📊 <b>Base range (50%):</b> 48,756 – 50,978
+📈 <b>Above 51,000</b> → 51,648 / 52,762 <i>(invalidation 50,151)</i>
+📉 <b>Below 49,100</b> → 48,756 / 48,228 <i>(invalidation 50,000)</i>
+Daily σ 3.3% | 95% range: 45,257–53,937
 
 💼 <b>Trade idea: 🟢 LONG</b> · limit order
-Entry <b>48,228</b> | Stop <b>47,400</b> (risk 1.72%)
-Targets: 49,588 (1.64R) / 50,978 (3.32R)
-<i>Buy a pullback into 48,228 support with the stop below 47,460 support; void if not filled by 16:00 NY.</i>
+Entry <b>48,756</b> | Stop <b>48,150</b> (risk 1.24%)
+Targets: 49,965 (2.0R) / 50,978 (3.67R)
+<i>Buy a pullback into twice-tested 48,756 support, with the stop below 48,228, targeting the prior-day high and then resistance.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the 48,763 London high or 47,802 London low around the open, then a reversal or acceptance. No calendar events are listed, but liquidity is likely thin on Christmas Eve.
+🕗 <b>NY open:</b> US stock markets are closed for Christmas, so expect thin liquidity and possible false sweeps of the London high (50,705) or low (49,419). No US data is scheduled.
 
 🎯 <b>Levels:</b>
-50,978 · Double-touch resistance
-49,588 · Next upside resistance
-48,756 · London high area
-48,228 · Nearest support
-47,460 · Double-touch support
-46,890 · Asia session low
+51,119 · Supply zone base
+50,978 · Twice-tested resistance
+50,705 · London high
+49,100 · Asia low
+48,756 · Twice-tested support
+47,821 · Demand zone top
 
-⚠️ Directional edge unproven; low confidence, thin holiday liquidity.
-⚠️ Hot inflation and rate-hike headlines can trigger sudden volatility.
-📒 Track record (16d): range 12% | bias 25% | 4 trades: win 25%, avg R -0.13
+⚠️ Holiday thin liquidity raises the risk of false breakouts.
+⚠️ Backtests show no proven directional edge, so confidence is low.
+📒 Track record (17d): range 12% | bias 24% | 4 trades: win 25%, avg R -0.13
 <i>Probabilistic analysis, not financial advice.</i>

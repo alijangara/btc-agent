@@ -1,0 +1,772 @@
+{
+ "facts": {
+  "generated_utc": "2026-12-25T13:44+00:00",
+  "window": {
+   "ny_open_utc": "2026-12-25T14:30:00+00:00",
+   "start_utc": "2026-12-25T14:30:00+00:00",
+   "end_utc": "2026-12-26T14:30:00+00:00",
+   "trade_valid_until_utc": "2026-12-25T21:00:00+00:00",
+   "ny_open_london_time": "Fri 25 Dec 14:30",
+   "ny_close_london_time": "21:00",
+   "now_london_time": "13:44",
+   "is_monday": false
+  },
+  "indicators": {
+   "price": 49596.7,
+   "ema20_d": 48637.9,
+   "ema50_d": 55732.3,
+   "ema200_d": 67803.4,
+   "rsi14_d": 48.3,
+   "rsi14_4h": 62.5,
+   "macd_hist_d": 1168.1,
+   "macd_hist_4h": 234.0,
+   "atr14_d": 2838.1,
+   "atr14_4h": 1027.0,
+   "chg_24h_pct": 0.78,
+   "chg_7d_pct": 8.43
+  },
+  "sessions": {
+   "asia_high": 50262,
+   "asia_low": 49100,
+   "london_high_so_far": 50705,
+   "london_low_so_far": 49419,
+   "prev_day_high": 49965,
+   "prev_day_low": 46890,
+   "week_open": 46443,
+   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  },
+  "levels": {
+   "supports": [
+    {
+     "price": 49588.0,
+     "touches": 1
+    },
+    {
+     "price": 48756.0,
+     "touches": 2
+    },
+    {
+     "price": 48228.0,
+     "touches": 2
+    },
+    {
+     "price": 47460.0,
+     "touches": 2
+    }
+   ],
+   "resistances": [
+    {
+     "price": 50978.0,
+     "touches": 2
+    },
+    {
+     "price": 55130.0,
+     "touches": 1
+    }
+   ]
+  },
+  "zones": {
+   "demand": [
+    {
+     "low": 47133,
+     "high": 47821,
+     "tests": 0,
+     "formed": "12-24 04:00"
+    },
+    {
+     "low": 45073,
+     "high": 45562,
+     "tests": 0,
+     "formed": "12-22 12:00"
+    },
+    {
+     "low": 44953,
+     "high": 45562,
+     "tests": 0,
+     "formed": "12-22 16:00"
+    }
+   ],
+   "supply": [
+    {
+     "low": 51119,
+     "high": 52762,
+     "tests": 0,
+     "formed": "12-04 12:00"
+    },
+    {
+     "low": 58935,
+     "high": 59640,
+     "tests": 0,
+     "formed": "12-03 00:00"
+    },
+    {
+     "low": 61663,
+     "high": 62249,
+     "tests": 0,
+     "formed": "11-27 08:00"
+    }
+   ]
+  },
+  "volume_profile": {
+   "days": 30,
+   "poc": 44496,
+   "vah": 51648,
+   "val": 42833,
+   "low_volume_nodes": [
+    42667,
+    50151,
+    51315,
+    51981,
+    53644,
+    54143
+   ]
+  },
+  "derivatives": {
+   "hyperliquid": {
+    "funding_hourly": 6.8554e-06,
+    "funding_annualized_pct": 6.01,
+    "open_interest_btc": 49021.18744,
+    "open_interest_usd": 2430225367,
+    "mark_price": 49575.0,
+    "day_volume_usd": 3477151290.7712584
+   },
+   "deribit_perp": {
+    "funding_8h": 6.355e-05,
+    "funding_annualized_pct": 6.96,
+    "open_interest_usd": 715286860
+   },
+   "options": {
+    "put_call_oi_ratio": 0.772,
+    "key_expiry": "2027-01-01",
+    "key_expiry_oi_btc": 14062,
+    "max_pain": 46000.0
+   },
+   "dvol": {
+    "dvol": 59.59,
+    "dvol_7d_avg": 66.31,
+    "dvol_24h_change": -3.64
+   },
+   "funding_annualized_pct_avg": 6.48,
+   "hl_oi_btc": 49021.18744
+  },
+  "coinbase_premium": {
+   "premium_now_pct": -0.0534,
+   "premium_24h_avg_pct": -0.0611
+  },
+  "macro": {
+   "DXY": {
+    "last": 106.06,
+    "chg_1d_pct": -0.291,
+    "chg_5d_pct": 0.009,
+    "corr_30d_with_btc": -0.24,
+    "as_of": "2026-12-24"
+   },
+   "Nasdaq100_fut": {
+    "last": 28272.5,
+    "chg_1d_pct": 0.462,
+    "chg_5d_pct": 3.238,
+    "corr_30d_with_btc": 0.29,
+    "as_of": "2026-12-24"
+   },
+   "SP500_fut": {
+    "last": 7494.25,
+    "chg_1d_pct": 0.709,
+    "chg_5d_pct": 4.141,
+    "corr_30d_with_btc": 0.32,
+    "as_of": "2026-12-24"
+   },
+   "Gold": {
+    "last": 3646.7,
+    "chg_1d_pct": 0.777,
+    "chg_5d_pct": -2.354,
+    "corr_30d_with_btc": 0.08,
+    "as_of": "2026-12-24"
+   },
+   "US10Y": {
+    "last": 5.028,
+    "chg_1d_pct": 0.0,
+    "chg_5d_pct": 1.147,
+    "corr_30d_with_btc": 0.1,
+    "as_of": "2026-12-24"
+   },
+   "USDJPY": {
+    "last": 161.8,
+    "chg_1d_pct": -0.006,
+    "chg_5d_pct": 0.188,
+    "corr_30d_with_btc": -0.12,
+    "as_of": "2026-12-25"
+   }
+  },
+  "fear_greed": {
+   "value": 15,
+   "label": "Extreme Fear",
+   "week_ago": 12
+  },
+  "calendar": [],
+  "signals": {
+   "trend": {
+    "score": -0.6,
+    "why": "قیمت بالای 1 از ۳ میانگین EMA20/50/200 روزانه"
+   },
+   "momentum": {
+    "score": 1.12,
+    "why": "RSI 4h=62.5، MACD 4h مثبت"
+   },
+   "funding": {
+    "score": 0.0,
+    "why": "فاندینگ سالانه ≈ 6.48٪"
+   },
+   "open_interest": {
+    "score": 0.0,
+    "why": "OI تقریباً ثابت؛ تغییر OI -0.8٪ از اجرای قبل"
+   },
+   "fear_greed": {
+    "score": 1.0,
+    "why": "شاخص ترس و طمع 15 (Extreme Fear)"
+   },
+   "dxy": {
+    "score": 0.97,
+    "why": "DXY روز قبل -0.29٪"
+   },
+   "nasdaq": {
+    "score": 0.27,
+    "why": "نزدک فیوچرز +0.46٪، همبستگی ۳۰ روزه 0.29"
+   },
+   "coinbase_premium": {
+    "score": -1.22,
+    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.061٪"
+   },
+   "news": {
+    "score": -0.05,
+    "why": "امتیاز وزنی اخبار -0.05"
+   }
+  },
+  "composite_score": 0.046,
+  "bias": "neutral",
+  "range": {
+   "sigma_pct": 3.3,
+   "sigma_iv_pct": 3.12,
+   "sigma_atr_pct": 3.58,
+   "event_multiplier": 1.0,
+   "k68": 1.2,
+   "k95": 2.65,
+   "center": 49597,
+   "range_68": [
+    47631,
+    51562
+   ],
+   "range_95": [
+    45257,
+    53937
+   ],
+   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
+  },
+  "news_features": {
+   "news_n": 28,
+   "news_pos": 2,
+   "news_neg": 2,
+   "news_weighted_fresh": -2.0,
+   "news_max_importance": 3.0,
+   "news_priced_in_share": 0.893,
+   "news_etf_flows_n": 1,
+   "news_etf_flows_score": 3.0,
+   "news_macro_fed_n": 1,
+   "news_regulation_n": 2,
+   "news_exchange_hack_n": 2,
+   "news_exchange_hack_score": -5.0,
+   "news_adoption_n": 1,
+   "news_geopolitics_n": 1,
+   "news_altcoins_n": 2,
+   "news_other_n": 18,
+   "news_other_score": 2.0
+  },
+  "track_record": {
+   "n": 17,
+   "range_hit_pct": 12,
+   "close_in_range_pct": 41,
+   "in_95_pct": 88,
+   "bias_hit_pct": 24,
+   "trades": {
+    "proposed": 16,
+    "n": 4,
+    "win_pct": 25,
+    "avg_r": -0.13,
+    "total_r": -0.53
+   }
+  },
+  "data_status": {
+   "binance_1h": "ok",
+   "binance_1d": "ok",
+   "coinbase_premium": "ok",
+   "hyperliquid": "ok",
+   "deribit_perp": "ok",
+   "deribit_dvol": "ok",
+   "deribit_options": "ok",
+   "macro_yahoo": "ok",
+   "fear_greed": "ok",
+   "calendar": "ok",
+   "news": "ok",
+   "news_llm": "ok"
+  }
+ },
+ "news_all_scored": [
+  {
+   "title": "Coinbase confirms exploit on Christmas, says user funds safe",
+   "summary": "Coinbase said a deposit processing bug led to the theft of corporate cash but said the attackers did not gain access to its systems or customer accounts.",
+   "source": "cointelegraph.com",
+   "published": "12-25 13:31",
+   "id": 1,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Coinbase corporate cash theft; customer funds said safe, limited direct BTC impact."
+  },
+  {
+   "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+   "summary": "US spot Bitcoin ETFs ended the holiday-shortened trading week with $7.6 million in net inflows after investors withdrew nearly $294 million on Monday and Tuesday.",
+   "source": "cointelegraph.com",
+   "published": "12-25 08:44",
+   "id": 7,
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "etf_flows",
+   "reason_fa": "Net ETF inflows on Christmas Eve, reversing prior outflows; modestly bullish."
+  },
+  {
+   "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
+   "summary": "Bitcoin climbed to its highest level since Dec. 10 on Christmas Day, but a potential “death cross” in January could signal further weakness.",
+   "source": "cointelegraph.com",
+   "published": "12-25 09:42",
+   "id": 6,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Price recap of Santa rally; BTC move already happened."
+  },
+  {
+   "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
+   "summary": "A smart contract exploit involving Butter Network has drained an estimated $3.2 million from crypto wallets.",
+   "source": "cointelegraph.com",
+   "published": "12-24 17:31",
+   "id": 20,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Smaller DeFi exploit, $3.2M; minor, not BTC-relevant."
+  },
+  {
+   "title": "Shawn Owen: Next Fed Print “Inevitable” — Bitcoin Investing Outlook 2027",
+   "summary": "&#9654;Bitcoin Magazine\n\nShawn Owen: Next Fed Print “Inevitable” — Bitcoin Investing Outlook 2027\nSALT Lending co-founder and CEO Shawn Owen shares his 2027 outlook for Bitcoin investors after a volatile year.\nThis post Shawn Owen: Next Fed",
+   "source": "bitcoinmagazine.com",
+   "published": "12-24 17:30",
+   "id": 21,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Analyst outlook on Fed liquidity; speculative, widely discussed."
+  },
+  {
+   "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
+   "summary": "Bitcoin climbed as geopolitical tensions eased, but lower trading activity over Christmas and weak ETF demand could put its recovery at risk.",
+   "source": "cointelegraph.com",
+   "published": "12-24 16:26",
+   "id": 24,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "geopolitics",
+   "reason_fa": "Price-level article; easing tensions already reflected in market."
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph.com",
+   "published": "12-25 13:33",
+   "id": 0,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Generic daily news roundup; no specific market-moving content."
+  },
+  {
+   "title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?",
+   "summary": "“I have no other income beyond Social Security, which I started receiving at 62.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-25 13:30",
+   "id": 2,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance column, unrelated to crypto markets."
+  },
+  {
+   "title": "I’m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of ‘How to Win Friends and Influence People’?",
+   "summary": "“All he does is grunt and groan, and give people side-eye and the silent treatment.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-25 12:30",
+   "id": 3,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance/holiday gift column, not crypto-relevant."
+  },
+  {
+   "title": "The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart",
+   "summary": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-25 11:30",
+   "id": 4,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance column recap, not crypto-relevant."
+  },
+  {
+   "title": "Johnny Depp’s property portfolio: From L.A. and the Bahamas to a French estate",
+   "summary": "Johnny Depp is the latest A-lister to invite cameras into his home for a probing documentary. These are some of his properties.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-25 10:05",
+   "id": 5,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Celebrity property story, not crypto-relevant."
+  },
+  {
+   "title": "Asia’s tokenization push gains momentum in 2026 as Singapore and Hong Kong lead the way",
+   "summary": "Singapore and Hong Kong led Asia's efforts to tokenize real-world assets and build out supporting infrastructure.",
+   "source": "theblock.co",
+   "published": "12-25 02:01",
+   "id": 8,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Regional tokenization trend; long-term, no near-term BTC effect."
+  },
+  {
+   "title": "6 of the biggest crypto security questions this year",
+   "summary": "With over $9 billion in crypto stolen this year, we ask security experts the burning questions on holders’ minds heading into 2027.",
+   "source": "cointelegraph.com",
+   "published": "12-25 01:49",
+   "id": 9,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Security Q&A feature piece; no new market information."
+  },
+  {
+   "title": "An inside look at OpenAI’s viral wedding of AI agents: ‘These are alien minds’",
+   "summary": "OpenAI released comprehensive details and artwork of a recent episode in which advanced AI agents married one another, featuring 71 rings and a plea to stay together “FOREVER.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-24 21:03",
+   "id": 10,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AI agent story, unrelated to Bitcoin price."
+  },
+  {
+   "title": "Is the stock market open on Christmas? Will the post office deliver mail?",
+   "summary": "Friday, Dec. 25, will see plenty of closures for the holiday. Here’s how financial markets, banks and mail delivery will be affected.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-24 21:00",
+   "id": 11,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Holiday market closure schedule; low-volume backdrop only."
+  },
+  {
+   "title": "I put $5,000 in a 529 plan for my nephew — his mother then adopted a $1,000 dog. Do I retaliate?",
+   "summary": "“If they can afford a $1,000 dog, they don’t need my help.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-24 20:30",
+   "id": 12,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance column, not crypto-relevant."
+  },
+  {
+   "title": "The year in data: 5 charts that show how crypto changed in 2026",
+   "summary": "Tracking crypto's biggest shifts, from ETF withdrawals and stalled stablecoin growth to prediction market records and corporate treasuries.",
+   "source": "theblock.co",
+   "published": "12-24 20:01",
+   "id": 13,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Year-in-review data recap; backward-looking, no new catalyst."
+  },
+  {
+   "title": "How to Talk Bitcoin to Your Relatives Over the Holidays",
+   "summary": "&#9654;Bitcoin Magazine\n\nHow to Talk Bitcoin to Your Relatives Over the Holidays\nGrace Remington and Sean Hagan bring you BMTV's survival guide for the only Bitcoiner at the Christmas dinner table.\nThis post How to Talk Bitcoin to Your Rela",
+   "source": "bitcoinmagazine.com",
+   "published": "12-24 19:30",
+   "id": 14,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Promotional holiday video content; no market impact."
+  },
+  {
+   "title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
+   "summary": "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-24 19:30",
+   "id": 15,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance family dispute, not crypto-relevant."
+  },
+  {
+   "title": "SpaceX stands to be the biggest contributor to the AI buildout — and these stocks could benefit",
+   "summary": "SpaceX’s big spending is key to revving power stocks once more, according to Jefferies analysts.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-24 19:08",
+   "id": 16,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Equities/AI buildout analysis; no direct BTC relevance."
+  },
+  {
+   "title": "This new $2,000 charitable tax deduction is another great reason to donate before Dec. 31",
+   "summary": "The new deduction could help millions of people reap some tax savings when they donate money to charity. Here’s the simple way to use it.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-24 18:33",
+   "id": 17,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Tax deduction article, not crypto-relevant."
+  },
+  {
+   "title": "The Best AI Large Language Models of 2026",
+   "summary": "From building apps with natural language to writing fiction and running autonomous agents, these are our favorite AI models of 2026, including affordable and uncensored alternatives to the industry giants.",
+   "source": "decrypt.co",
+   "published": "12-24 18:01",
+   "id": 18,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AI model listicle; no crypto market relevance."
+  },
+  {
+   "title": "AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan",
+   "summary": "AI advances are pushing banks to upgrade their security systems years earlier than expected, according to Etherealize co-founder Danny Ryan.",
+   "source": "cointelegraph.com",
+   "published": "12-24 18:00",
+   "id": 19,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Long-term quantum security commentary; no near-term price effect."
+  },
+  {
+   "title": "XRP and SOL dominate altcoin ETF flows in 2026 as ZEC, HYPE emerge as new contenders",
+   "summary": "Newer altcoin ETFs are showing strong investor demand despite their shorter trading histories.",
+   "source": "theblock.co",
+   "published": "12-24 17:01",
+   "id": 22,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "Altcoin ETF flow recap; no direct BTC impact."
+  },
+  {
+   "title": "One Token Is a Third of Tokenized Commodities",
+   "summary": "One Share, Two Formats SEC staff opened a path last week for the same security to exist as both a traditional share and a token, with investors free to switch between the two. The first letter came on Dec. 15. It lets WisdomTree offer token",
+   "source": "theblock.co",
+   "published": "12-24 17:00",
+   "id": 23,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Tokenized securities SEC staff letter; sector-specific, no BTC effect."
+  },
+  {
+   "title": "Decrypt's Top 10 WTF Moments in Crypto and Tech 2026",
+   "summary": "From an international affair scandal that shook Wall Street to AI agents finding religion and a $43 billion Bitcoin giveaway, 2026 was anything but a normal year in tech.",
+   "source": "decrypt.co",
+   "published": "12-24 16:01",
+   "id": 25,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Year-end retrospective listicle; no new information."
+  },
+  {
+   "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
+   "summary": "Solana shipped the biggest upgrade in its history and won over Western Union, but SOL couldn't escape the market's slide.",
+   "source": "decrypt.co",
+   "published": "12-24 14:01",
+   "id": 26,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "Solana year-in-review; backward-looking, no BTC catalyst."
+  },
+  {
+   "title": "Asia’s crypto regulation enters new phase of maturity in 2026 as stablecoins take center stage",
+   "summary": "Regulatory progress in major Asian markets helped pave the way for broader institutional adoption, experts said.",
+   "source": "theblock.co",
+   "published": "12-24 14:01",
+   "id": 27,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Asia regulatory trend commentary; long-term, no near-term effect."
+  }
+ ],
+ "news_features": {
+  "news_n": 28,
+  "news_n_important": 0,
+  "news_pos": 2,
+  "news_neg": 2,
+  "news_weighted": 0.0,
+  "news_weighted_fresh": -2.0,
+  "news_max_importance": 3.0,
+  "news_priced_in_share": 0.893,
+  "news_etf_flows_n": 1,
+  "news_etf_flows_score": 3.0,
+  "news_macro_fed_n": 1,
+  "news_macro_fed_score": 0.0,
+  "news_regulation_n": 2,
+  "news_regulation_score": 0.0,
+  "news_whales_onchain_n": 0,
+  "news_whales_onchain_score": 0.0,
+  "news_exchange_hack_n": 2,
+  "news_exchange_hack_score": -5.0,
+  "news_adoption_n": 1,
+  "news_adoption_score": 0.0,
+  "news_derivatives_n": 0,
+  "news_derivatives_score": 0.0,
+  "news_mining_n": 0,
+  "news_mining_score": 0.0,
+  "news_geopolitics_n": 1,
+  "news_geopolitics_score": 0.0,
+  "news_altcoins_n": 2,
+  "news_altcoins_score": 0.0,
+  "news_other_n": 18,
+  "news_other_score": 2.0
+ },
+ "llm_output": {
+  "bias": "neutral",
+  "confidence": "low",
+  "headline_fa": "BTC is range-bound near $49.6K on a thin Christmas session, with $50.9K resistance above and $48.8K support below.",
+  "base_case": {
+   "low": 48756,
+   "high": 50978,
+   "probability_pct": 50,
+   "text_fa": "Price likely chops between 48,756 support and 50,978 resistance in thin holiday trade."
+  },
+  "bull_case": {
+   "trigger": 51000,
+   "targets": [
+    51648,
+    52762
+   ],
+   "invalidation": 50151,
+   "probability_pct": 25,
+   "text_fa": "A move above 50,978 could open a run toward the 51,119–52,762 supply zone."
+  },
+  "bear_case": {
+   "trigger": 49100,
+   "targets": [
+    48756,
+    48228
+   ],
+   "invalidation": 50000,
+   "probability_pct": 25,
+   "text_fa": "Losing the Asia low at 49,100 could drag price toward 48,756 and 48,228."
+  },
+  "open_playbook_fa": "US stock markets are closed for Christmas, so expect thin liquidity and possible false sweeps of the London high (50,705) or low (49,419). No US data is scheduled.",
+  "trade": {
+   "action": "long",
+   "entry_type": "limit",
+   "entry": 48756,
+   "stop": 48150,
+   "targets": [
+    49965,
+    50978
+   ],
+   "rr": [
+    2.0,
+    3.67
+   ],
+   "risk_pct": 1.24,
+   "rationale_fa": "Buy a pullback into twice-tested 48,756 support, with the stop below 48,228, targeting the prior-day high and then resistance."
+  },
+  "key_levels": [
+   {
+    "price": 50978,
+    "type": "resistance",
+    "note_fa": "Twice-tested resistance"
+   },
+   {
+    "price": 50705,
+    "type": "resistance",
+    "note_fa": "London high"
+   },
+   {
+    "price": 49100,
+    "type": "support",
+    "note_fa": "Asia low"
+   },
+   {
+    "price": 48756,
+    "type": "support",
+    "note_fa": "Twice-tested support"
+   },
+   {
+    "price": 47821,
+    "type": "demand",
+    "note_fa": "Demand zone top"
+   },
+   {
+    "price": 51119,
+    "type": "supply",
+    "note_fa": "Supply zone base"
+   }
+  ],
+  "drivers_fa": [
+   "Extreme Fear (15) and a 7-day gain of +8.4% fit a relief bounce.",
+   "Coinbase premium is negative, which signals weak US spot demand.",
+   "Holiday liquidity is thin, and DVOL is falling to 59.6."
+  ],
+  "warnings_fa": [
+   "Holiday thin liquidity raises the risk of false breakouts.",
+   "Backtests show no proven directional edge, so confidence is low."
+  ]
+ },
+ "report_text": "<b>₿ 49,597</b> (+0.8%) | ⚪️ Neutral | Confidence low\n<i>BTC is range-bound near $49.6K on a thin Christmas session, with $50.9K resistance above and $48.8K support below.</i>\n<code>NY open: Fri 25 Dec 14:30 London time</code>\n\n📊 <b>Base range (50%):</b> 48,756 – 50,978\n📈 <b>Above 51,000</b> → 51,648 / 52,762 <i>(invalidation 50,151)</i>\n📉 <b>Below 49,100</b> → 48,756 / 48,228 <i>(invalidation 50,000)</i>\nDaily σ 3.3% | 95% range: 45,257–53,937\n\n💼 <b>Trade idea: 🟢 LONG</b> · limit order\nEntry <b>48,756</b> | Stop <b>48,150</b> (risk 1.24%)\nTargets: 49,965 (2.0R) / 50,978 (3.67R)\n<i>Buy a pullback into twice-tested 48,756 support, with the stop below 48,228, targeting the prior-day high and then resistance.</i>\n⏱ valid until 16:00 NY (21:00 London time)\n\n🕗 <b>NY open:</b> US stock markets are closed for Christmas, so expect thin liquidity and possible false sweeps of the London high (50,705) or low (49,419). No US data is scheduled.\n\n🎯 <b>Levels:</b>\n51,119 · Supply zone base\n50,978 · Twice-tested resistance\n50,705 · London high\n49,100 · Asia low\n48,756 · Twice-tested support\n47,821 · Demand zone top\n\n⚠️ Holiday thin liquidity raises the risk of false breakouts.\n⚠️ Backtests show no proven directional edge, so confidence is low.\n📒 Track record (17d): range 12% | bias 24% | 4 trades: win 25%, avg R -0.13\n<i>Probabilistic analysis, not financial advice.</i>"
+}
