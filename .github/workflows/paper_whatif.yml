@@ -6,7 +6,7 @@ on:
       module:
         default: stop_test
         type: choice
-        options: [stop_test, stop_charts, news_data, rules_test, mgmt_test, candles, once_test, fixed_test, est_test, ledger_test, sides_test, half_test, band_sweep]
+        options: [stop_test, stop_charts, news_data, rules_test, mgmt_test, candles, once_test, fixed_test, est_test, ledger_test, sides_test, half_test, band_sweep, band_fixed_target]
       sym:
         default: DOGEUSDT
 
