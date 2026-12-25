@@ -355,6 +355,41 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
     return out
 
 
+def coin_lines(sym, hc, px, sets, reds, dpos):
+    """Lines in force now, for the Coins tab of the app (one small file per coin; collected by write_coins)."""
+    try:
+        k = len(hc) - 1
+        j = dpos[min(k, len(dpos) - 1)]
+        r6 = lambda v: float(f"{float(v):.6g}")  # noqa: E731
+        g = sorted(r6(v) for v in (sets[j] if j >= 0 else ()))
+        red = sorted({r6(r["p"]) for r in reds if r["act"] <= k and (r["ret"] is None or r["ret"] > k)
+                      and abs(r["p"] / px - 1) < 0.6})
+        young = hc.index[-1] - hc.index[0] < pd.Timedelta(days=EN.ZONE_AGE)
+        one_side = not g or px <= g[0] or px >= g[-1]
+        CACHE.mkdir(parents=True, exist_ok=True)
+        (CACHE / f"{sym}_coin.json").write_text(json.dumps({"s": sym, "px": r6(px), "g": g, "r": red,
+                                                            "off": 1 if young and one_side else 0}))
+    except Exception:
+        traceback.print_exc()
+
+
+def write_coins(now, syms):
+    """data/paper/coins.json: this month's coins with their lines. Written only when a line or a status changed."""
+    out = []
+    for s in sorted(syms):
+        try:
+            out.append(json.loads((CACHE / f"{s}_coin.json").read_text()))
+        except Exception:
+            out.append({"s": s, "px": None, "g": [], "r": [], "off": 2})  # no lines yet
+    f, key = OUT / "coins.json", lambda c: [(x["s"], x["g"], x["r"], x["off"]) for x in c]  # noqa: E731
+    try:
+        if key(json.loads(f.read_text())["coins"]) == key(out):
+            return
+    except Exception:
+        pass
+    f.write_text(json.dumps({"updated": now.isoformat(), "coins": out}, separators=(",", ":")))
+
+
 def work(args):
     sym, months, sy, known_fills = args
     try:
@@ -407,6 +442,8 @@ def work(args):
                               zip(df.index, df[["open", "high", "low", "close"]].values)]
             (bd / f"{sym}.json").write_text(json.dumps({"h1": enc(h.tail(900)), "m5": enc(m5.tail(300))},
                                                        separators=(",", ":")))
+        if not FX:
+            coin_lines(sym, hc, live_px, sets, reds, dpos)
         out = []
         for x in recs:
             x["base_sym"], x["tick"] = sym, tick
@@ -783,6 +820,8 @@ def cycle(a):
                 errs.append(sym)
             else:
                 last[sym] = lt
+    if not FX and not a.syms:
+        write_coins(now, uni.sym.tolist())
     print(f"{len(syms)} symbols, {len(recs)} records, {len(errs)} errors, {time.time() - t0:.0f}s")
     r = pd.DataFrame(recs)
     trades = pd.DataFrame()
