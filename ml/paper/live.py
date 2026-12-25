@@ -73,6 +73,8 @@ CLOSE_ALL = pd.Timestamp("2026-12-23T13:15:00Z")
 # Fresh start for the corrected rules (user, 2026-12-23): the account counts only trades filled from here, from
 # START_GBP again. Everything before is archived in data/paper_archive/2026-12-23.
 RESET_AT = CLOSE_ALL
+# Single trades closed by hand at the market price on the user's request: {key without "|b1": time}
+MANUAL = {"INJUSDT|5.1|1|2026-12-24T08:00:00+00:00": pd.Timestamp("2026-12-25T20:10:00Z")}
 # Trades the user cancelled as "second return" (price had come close to the entry and turned away before): {key: time}
 SECOND = {"ZECUSDT|687|1|2026-12-22T20:00:00+00:00|b1": pd.Timestamp("2026-12-23T14:55:00Z")}
 # A signal lives only while price is between the two green lines around its red line; coins without a green line on one
@@ -87,7 +89,7 @@ PREFIX = "🥇 طلا/فارکس — " if FX else ""
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
 BY_USER = "closed by user"
 DONE = ("stop", "trail", "be+0.3", "target", "delisted close", BY_USER)
-NAME = {"stop": "استاپ", "trail": "تریلینگ استاپ", "be+0.3": "استاپ +0.3R", "target": "هدف", "delisted close": "حذف از صرافی", BY_USER: "بسته شده به دستور شما"}
+NAME = {"stop": "استاپ", "trail": "تریلینگ استاپ", "be+0.3": "استاپ +0.3R", "target": "هدف", "delisted close": "حذف از صرافی", BY_USER: "به صورت دستی بسته شده"}
 
 
 # ---------------------------------------------------------------- gold / forex helpers
@@ -289,8 +291,16 @@ def join_rule(v1, v2, t0, label):
     return out
 
 
-def close_all(recs, m5):
-    """Trades still running at CLOSE_ALL end there at the market price (last complete 5m close)."""
+def close_manual(recs, m5):
+    for k, at in MANUAL.items():
+        q = [x for x in recs if key_of(x) == k]
+        if q:
+            close_all(q, m5, at)
+
+
+def close_all(recs, m5, at=None):
+    """Trades still running at CLOSE_ALL (or `at`) end there at the market price (last complete 5m close)."""
+    CLOSE_ALL = at if at is not None else globals()["CLOSE_ALL"]
     if m5.index[-1] + pd.Timedelta("5min") < CLOSE_ALL:
         return
     px = float(m5.close.values[m5.index.searchsorted(CLOSE_ALL - pd.Timedelta("5min"), "right") - 1])
@@ -338,6 +348,7 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         EN.NEAR_LIM, EN.ZONE, EN.ZONE_FROM, EN.ZONE_AGE_FROM = False, False, None, None
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     close_all(out + new, m5)
+    close_manual(new, m5)
     live = [x for x in out + new if x.get("status") in DONE + ("open",) and
             (x.get("rule") == "band2" or pd.Timestamp(x["fill_t"]) >= SWITCH)]
     for x in new:
@@ -880,7 +891,8 @@ def cycle(a):
                      f"نتیجه {x.r1:+.2f}R  =  £{x.pnl_gbp:+.2f}")
                 e.append("exit")
     if by_user:
-        send(f"⚪️ {len(by_user)} معاملهٔ باز به دستور شما به قیمت بازار بسته شد.\n"
+        send(f"⚪️ {len(by_user)} معامله به صورت دستی به قیمت بازار بسته شد: "
+             f"{', '.join(x.base_sym for x in by_user)}\n"
              f"نتیجه: {sum(x.r1 for x in by_user):+.2f}R  =  £{sum(x.pnl_gbp for x in by_user):+.2f}")
     if revived:
         rv = pd.DataFrame(revived)
