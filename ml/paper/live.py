@@ -293,7 +293,7 @@ def join_rule(v1, v2, t0, label):
 
 def close_manual(recs, m5):
     for k, at in MANUAL.items():
-        q = [x for x in recs if key_of(x) == k]
+        q = [x for x in recs if key_of({"base_sym": x["sym"], **x}) == k]
         if q:
             close_all(q, m5, at)
 
