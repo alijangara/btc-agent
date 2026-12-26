@@ -2,7 +2,7 @@
 
 Filters: 1h trend OFF, 1.5R room OFF. Max open trades: 20 (from 20 Dec 09:30 UTC).
 
-Updated 2026-12-26 01:55 UTC. Counting trades from 2026-12-23 13:15 UTC.
+Updated 2026-12-26 02:00 UTC. Counting trades from 2026-12-23 13:15 UTC.
 
 - Equity (realised): £1,014.08  | with open trades: £1,014.08
 - Closed trades: 14 (wins 8), open: 0
