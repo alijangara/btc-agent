@@ -22,6 +22,7 @@ import os
 import pickle
 import time
 import traceback
+import contextlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -335,15 +336,18 @@ def close_by_hand(c, st, ctrl, now):
             o["given"] = False
             continue
         k["by_user"] = True
-        bad, left = "", 0
+        bad, left, unsure = "", 0, False
         for t in ours:
-            code, j = c.close_trade(t["id"])
+            try:
+                code, j = c.close_trade(t["id"])
+            except Exception as e:
+                code, j, unsure = type(e).__name__, {}, True  # no answer: it may still have been closed
             if code != 200 or not j.get("orderFillTransaction"):
                 left += 1
                 bad = str(j.get("errorMessage") or (j.get("orderCancelTransaction") or {}).get("reason") or code)
         log("close by hand", key, len(ours), "trades", bad)
         if left:
-            if left == len(ours):
+            if left == len(ours) and not unsure:
                 k.pop("by_user")
             send(f"⚠️ {k['sym']} بسته نشد" + ("، چون بازار بسته است. وقتی باز شد دوباره امتحان کنید." if "HALT" in bad.upper() else f": {bad}"))
             ctrl.drop(key)
@@ -520,7 +524,7 @@ def main():
     global CTRL
     if a.loop_minutes > 0 and os.environ.get("TELEGRAM_CHAT_ID"):
         from ml.paper.control import Control
-        snap = {"p": []}
+        snap, c2 = {"p": []}, Client()  # own connection: prices are read in the control thread
 
         def positions():
             try:
@@ -530,7 +534,7 @@ def main():
             return snap["p"]
 
         def price(p):
-            return float(c.pricing([p["base_sym"]])[0][p["base_sym"]]["bid" if p["dir"] == 1 else "ask"])
+            return float(c2.pricing([p["base_sym"]])[0][p["base_sym"]]["bid" if p["dir"] == 1 else "ask"])
         CTRL = Control("🥇 طلا/فارکس — ", positions, price, last=st.get("tg_last")).start()
     while True:
         now = pd.Timestamp.now(tz="UTC")
@@ -554,7 +558,9 @@ def main():
                     except Exception as e:
                         log("data", sym, e)
                 with ProcessPoolExecutor(a.workers) as ex:
-                    res = list(ex.map(analyse, INSTR))
+                    with CTRL.io if CTRL is not None else contextlib.nullcontext():  # no fork in the middle of a Telegram call
+                        res = ex.map(analyse, INSTR)
+                    res = list(res)
                 info = {s: inf for s, _, inf in res}
                 sigs = [x for _, out, _ in res for x in out]
                 summ = c.summary()
