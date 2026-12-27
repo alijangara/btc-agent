@@ -19,6 +19,7 @@ import subprocess
 import os
 import time
 import traceback
+import contextlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -291,6 +292,77 @@ def join_rule(v1, v2, t0, label):
     return out
 
 
+HAND = {}  # closings confirmed in Telegram, kept in manual.json: {key: {"at": iso time, "px": price, "half": bool}}
+CTRL = None
+
+
+def close_hand(recs, m5):
+    """Trades the user closed through Telegram: they end at that moment, at the live price of that moment."""
+    for x in recs:
+        o = HAND.get(key_of({"base_sym": x["sym"], **x}) + "|b1")
+        if o is None or x.get("status") not in DONE + ("open",):
+            continue
+        at = pd.Timestamp(o["at"])
+        bar = at.floor("5min")
+        if x["status"] != "open" and pd.Timestamp(x["exit_t"]) < bar:
+            continue  # stop or target came first
+        hi = x.get("half_i")
+        if hi is not None and not pd.isna(hi) and (m5.index[int(hi)] > bar or m5.index[int(hi)] == bar and not o.get("half")):
+            x["half_i"] = None
+        x.update(status=BY_USER, exit_t=at, exit_px=float(o["px"]))
+
+
+def live_price(sym):
+    import requests
+    for b in ("https://data-api.binance.vision", "https://api.binance.com"):
+        try:
+            return float(requests.get(f"{b}/api/v3/ticker/price", params={"symbol": sym}, timeout=10).json()["price"])
+        except Exception:
+            continue
+    raise RuntimeError("no live price")
+
+
+def _cid(key):
+    from ml.paper.control import tid
+    return tid(key)
+
+
+def start_control():
+    """Telegram control for closing open trades by hand (see ml/paper/control.py)."""
+    global CTRL
+    from ml.paper.control import Control, tid
+    f, snap = OUT / "manual.json", {"p": []}
+    try:
+        d = json.loads(f.read_text())
+    except Exception:
+        d = {}
+    HAND.update(d.get("close", {}))
+
+    def positions():
+        try:
+            snap["p"] = [p | {"S0": p["S"]} for p in json.loads((OUT / "app_data.json").read_text())["positions"]]
+        except Exception:
+            pass  # file is being written: use the last copy
+        return snap["p"]
+
+    def others():
+        try:
+            return {tid(p["key"]) for p in json.loads(Path("data/paper_fx/app_data.json").read_text())["positions"]}
+        except Exception:
+            return set()
+    CTRL = Control(PREFIX, positions, lambda p: live_price(p["base_sym"]), last=d.get("last"), others=others, lead=True).start()
+
+
+def hand_over():
+    """Before each check: closings confirmed since the last one go to HAND and to manual.json."""
+    if CTRL is None:
+        return
+    for o in CTRL.take():
+        HAND[o["key"]] = {"at": pd.Timestamp(int(o["at"]), unit="s", tz="UTC").isoformat(), "px": o["px"], "half": o["half"]}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "manual.json").write_text(json.dumps({"last": CTRL.last, "close": HAND}, indent=0))
+
+
 def close_manual(recs, m5):
     for k, at in MANUAL.items():
         q = [x for x in recs if key_of({"base_sym": x["sym"], **x}) == k]
@@ -349,6 +421,7 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     close_all(out + new, m5)
     close_manual(new, m5)
+    close_hand(new, m5)
     live = [x for x in out + new if x.get("status") in DONE + ("open",) and
             (x.get("rule") == "band2" or pd.Timestamp(x["fill_t"]) >= SWITCH)]
     for x in new:
@@ -643,7 +716,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
         for _, x in opn.iterrows():
             lx = lines.loc[x.key] if x.key in lines.index else {}
             pos.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_src", "fill_t",
-                                                   "partial_t", "risk_gbp", "last_px", "rule", "stop_now")} | {"T": _t1(x)}
+                                                   "partial_t", "risk_gbp", "last_px", "rule", "stop_now")} | {"T": _t1(x), "id": _cid(x.key)}
                        | {"greens": _lst(lx.get("greens")), "reds": _lst(lx.get("reds"))})
     pend, early = [], []
     if len(r) and "status" in r:
@@ -700,6 +773,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             "filters": {"trend_1h": EN.USE_TREND, "room_1p5R": EN.USE_ROOM},
             "equity": round(eq, 2), "unrealised": round(unreal, 2), "closed": len(closed), "wins": wins,
             "avg_r": _j(float(closed.r1.mean())) if len(closed) else None, "symbols": nsyms, "errors": errs[:20],
+            "bot": CTRL.bot if CTRL is not None else None,
             "positions": pos, "pending": pend, "cancelled": canc, "history": hist,
             "equity_series": eqs[["t", "equity_realised", "equity_with_open"]].to_dict("records") if len(eqs) else []}
     (OUT / "app_data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str))
@@ -756,10 +830,16 @@ def main():
     if os.environ.get("PAPER_COMMIT") == "1":
         sync()
     fails, warned = 0, False
+    if not FX and a.loop_minutes > 0 and os.environ.get("TELEGRAM_CHAT_ID"):
+        start_control()
     while True:
         t0 = time.time()
         try:
+            hand_over()
             cycle(a)
+            if CTRL is not None:
+                from ml.paper.control import tid
+                CTRL.forget({tid(p["key"]) for p in CTRL.positions()})
             ok = True
         except Exception:
             traceback.print_exc()
@@ -780,11 +860,14 @@ def main():
             warned = False
         # next check at the next 5-minute mark (+40 s so the 5m candle is published), if time is left
         nxt = (int(time.time() // (60 * a.every)) + 1) * 60 * a.every + 40
-        if nxt + 6 * 60 > t_end:
+        if nxt + 6 * 60 > t_end and not (CTRL is not None and CTRL.wake.is_set()):  # a confirmed closing is done first
             print(f"loop done after {(time.time() - t_end) / 60 + a.loop_minutes:.0f} min")
             return
         print(f"check took {time.time() - t0:.0f}s; next at {pd.Timestamp(nxt, unit='s', tz='UTC'):%H:%M:%S}")
-        time.sleep(max(0, nxt - time.time()))
+        if CTRL is None:
+            time.sleep(max(0, nxt - time.time()))
+        else:
+            CTRL.wake.wait(max(0, nxt - time.time()))  # a closing confirmed in Telegram starts the next check at once
 
 
 def cycle(a):
@@ -825,7 +908,9 @@ def cycle(a):
     t0 = time.time()
     recs, errs, last = [], [], {}
     with ProcessPoolExecutor(a.workers) as ex:
-        for sym, out, lt in ex.map(work, jobs):
+        with CTRL.io if CTRL is not None else contextlib.nullcontext():  # no fork in the middle of a Telegram call
+            done = ex.map(work, jobs)
+        for sym, out, lt in done:
             recs += out
             if lt and lt.startswith("error"):
                 errs.append(sym)

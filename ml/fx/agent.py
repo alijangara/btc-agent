@@ -67,6 +67,14 @@ def kid(key):
 
 
 # ---------------------------------------------------------------- telegram
+CTRL = None
+
+
+def CTRL_ID(key):
+    from ml.paper.control import tid
+    return tid(key)
+
+
 def send(text):
     import requests
     text = "🥇 طلا/فارکس (OANDA دمو) — " + text
@@ -311,6 +319,44 @@ def manage(c, st, now):
                     k["managed"] = str(now)
 
 
+def close_by_hand(c, st, ctrl, now):
+    """Trades the user closed through Telegram (see ml/paper/control.py): both halves at the market."""
+    n = 0
+    for o in ctrl.take():
+        key = o["key"]
+        k = st["keys"].get(key)
+        if not k:
+            ctrl.drop(key)
+            continue
+        try:
+            ours = [t for t in c.open_trades() if t.get("clientExtensions", {}).get("comment", "") == key]
+        except Exception as e:  # OANDA not reachable: try again at the next check
+            log("close by hand: retry", type(e).__name__)
+            o["given"] = False
+            continue
+        k["by_user"] = True
+        bad, left = "", 0
+        for t in ours:
+            code, j = c.close_trade(t["id"])
+            if code != 200 or not j.get("orderFillTransaction"):
+                left += 1
+                bad = str(j.get("errorMessage") or (j.get("orderCancelTransaction") or {}).get("reason") or code)
+        log("close by hand", key, len(ours), "trades", bad)
+        if left:
+            if left == len(ours):
+                k.pop("by_user")
+            send(f"⚠️ {k['sym']} بسته نشد" + ("، چون بازار بسته است. وقتی باز شد دوباره امتحان کنید." if "HALT" in bad.upper() else f": {bad}"))
+            ctrl.drop(key)
+        else:  # a half whose entry order never filled must not keep the trade open
+            for q in c.pending_orders():
+                if (q.get("tradeClientExtensions") or q.get("clientExtensions") or {}).get("comment", "") == key and q.get("type") == "LIMIT":
+                    c.cancel(q["id"])
+            have = {t.get("clientExtensions", {}).get("id", "?")[-1] for t in ours} | set(k.get("closed_parts", []))
+            k.setdefault("closed_parts", []).extend(sorted({"A", "B"} - have))
+        n += 1
+    return n
+
+
 def read_transactions(c, st):
     """Fills and closes from OANDA's own record: realised P&L, exits, messages."""
     if st["last_tid"] is None:
@@ -347,10 +393,10 @@ def read_transactions(c, st):
                 k["partial"] = tx["time"]
                 send(f"🟡 {k['sym']}: نصف حجم در +1R بسته شد؛ استاپ بقیه به +0.3R می‌رود و تریلینگ 0.7R فعال می‌شود.")
             if set(k["closed_parts"]) >= {"A", "B"} and k["status"] == "open":
-                k.update(status=EXIT.get(reason, reason.lower()), exit_t=tx["time"], exit_px=float(tx["price"]),
+                k.update(status="closed by user" if k.get("by_user") and reason == "MARKET_ORDER_TRADE_CLOSE" else EXIT.get(reason, reason.lower()), exit_t=tx["time"], exit_px=float(tx["price"]),
                          r=k["pl"] / k["risk"] if k.get("risk") else None)
                 send(f"🔴 معامله بسته شد: {k['sym']} {'خرید' if k['dir'] == 1 else 'فروش'}\n"
-                     f"خروج: {k['status']}\nنتیجه {k['r']:+.2f}R = £{k['pl']:+,.2f}")
+                     f"خروج: {'به صورت دستی بسته شد' if k['status'] == 'closed by user' else k['status']}\nنتیجه {k['r']:+.2f}R = £{k['pl']:+,.2f}")
 
 
 def export(c, st, info, sigs, now):
@@ -368,7 +414,7 @@ def export(c, st, info, sigs, now):
         sl = [float(t["stopLossOrder"]["price"]) for t in ts if t.get("stopLossOrder")]
         tp = [float(t["takeProfitOrder"]["price"]) for t in ts if t.get("takeProfitOrder")]
         inf = info.get(k["sym"]) or {}
-        pos.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "line": k["line"],
+        pos.append({"key": key, "id": CTRL_ID(key), "base_sym": k["sym"], "dir": k["dir"], "line": k["line"],
                     "E": k.get("fill_px", k["E"]), "S": max(sl) if k["dir"] == 1 and sl else (min(sl) if sl else k["S"]),
                     "R": k["R"], "T": max(tp) if k["dir"] == 1 and tp else (min(tp) if tp else None),
                     "fill_t": k.get("fill_t"), "partial_t": k.get("partial"), "risk_gbp": k.get("risk"),
@@ -413,7 +459,7 @@ def export(c, st, info, sigs, now):
             "avg_r": (sum(h["r1"] for h in closed) / len(closed)) if closed else None,
             "symbols": len(INSTR), "errors": [s for s, v in info.items() if v is None],
             "data_until": min(lasts) if lasts else None,
-            "positions": pos, "pending": pend, "cancelled": sorted(canc, key=lambda x: x["when"] or "",
+            "bot": CTRL.bot if CTRL is not None else None, "positions": pos, "pending": pend, "cancelled": sorted(canc, key=lambda x: x["when"] or "",
                                                                    reverse=True)[:100],
             "history": hist[:300], "equity_series": eqs.to_dict("records")}
     OUT.mkdir(parents=True, exist_ok=True)
@@ -471,10 +517,29 @@ def main():
     st = load_state()
     t_end = time.time() + 60 * a.loop_minutes
     info, sigs, fails, last_full = {}, [], 0, 0.0
+    global CTRL
+    if a.loop_minutes > 0 and os.environ.get("TELEGRAM_CHAT_ID"):
+        from ml.paper.control import Control
+        snap = {"p": []}
+
+        def positions():
+            try:
+                snap["p"] = [p | {"S0": p["E"] - p["dir"] * p["R"]} for p in json.loads((OUT / "app_data.json").read_text())["positions"]]
+            except Exception:
+                pass  # file is being written: use the last copy
+            return snap["p"]
+
+        def price(p):
+            return float(c.pricing([p["base_sym"]])[0][p["base_sym"]]["bid" if p["dir"] == 1 else "ask"])
+        CTRL = Control("🥇 طلا/فارکس — ", positions, price, last=st.get("tg_last")).start()
     while True:
         now = pd.Timestamp.now(tz="UTC")
         try:
             n_ev = len(json.dumps(st["keys"], default=str))
+            if CTRL is not None:
+                if close_by_hand(c, st, CTRL, now):
+                    last_full = 0.0  # refresh the app at once
+                st["tg_last"] = CTRL.last
             read_transactions(c, st)
             manage(c, st, now)
             dirty = len(json.dumps(st["keys"], default=str)) != n_ev  # a fill or exit: save it now
@@ -510,7 +575,11 @@ def main():
         if a.loop_minutes <= 0 or time.time() + 90 > t_end:
             save_state(st)
             return
-        time.sleep(max(5, 60 - (time.time() % 60) + 10))
+        if CTRL is None:
+            time.sleep(max(5, 60 - (time.time() % 60) + 10))
+        else:
+            CTRL.forget({CTRL_ID(p["key"]) for p in CTRL.positions()})
+            CTRL.wake.wait(max(5, 60 - (time.time() % 60) + 10))
 
 
 if __name__ == "__main__":
