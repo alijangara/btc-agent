@@ -1,49 +1,49 @@
 {
- "generated_utc": "2026-12-25T13:44+00:00",
+ "generated_utc": "2026-12-28T13:54+00:00",
  "window": {
-  "ny_open_utc": "2026-12-25T14:30:00+00:00",
-  "start_utc": "2026-12-25T14:30:00+00:00",
-  "end_utc": "2026-12-26T14:30:00+00:00",
-  "trade_valid_until_utc": "2026-12-25T21:00:00+00:00",
-  "ny_open_london_time": "Fri 25 Dec 14:30",
+  "ny_open_utc": "2026-12-28T14:30:00+00:00",
+  "start_utc": "2026-12-28T14:30:00+00:00",
+  "end_utc": "2026-12-29T14:30:00+00:00",
+  "trade_valid_until_utc": "2026-12-28T21:00:00+00:00",
+  "ny_open_london_time": "Mon 28 Dec 14:30",
   "ny_close_london_time": "21:00",
-  "now_london_time": "13:44",
-  "is_monday": false
+  "now_london_time": "13:54",
+  "is_monday": true
  },
  "indicators": {
-  "price": 49596.7,
-  "ema20_d": 48637.9,
-  "ema50_d": 55732.3,
-  "ema200_d": 67803.4,
-  "rsi14_d": 48.3,
-  "rsi14_4h": 62.5,
-  "macd_hist_d": 1168.1,
-  "macd_hist_4h": 234.0,
-  "atr14_d": 2838.1,
-  "atr14_4h": 1027.0,
-  "chg_24h_pct": 0.78,
-  "chg_7d_pct": 8.43
+  "price": 48662.3,
+  "ema20_d": 48772.9,
+  "ema50_d": 54991.6,
+  "ema200_d": 67311.3,
+  "rsi14_d": 45.8,
+  "rsi14_4h": 48.9,
+  "macd_hist_d": 1073.3,
+  "macd_hist_4h": -260.8,
+  "atr14_d": 2587.9,
+  "atr14_4h": 827.6,
+  "chg_24h_pct": -1.26,
+  "chg_7d_pct": 8.02
  },
  "sessions": {
-  "asia_high": 50262,
-  "asia_low": 49100,
-  "london_high_so_far": 50705,
-  "london_low_so_far": 49419,
-  "prev_day_high": 49965,
-  "prev_day_low": 46890,
-  "week_open": 46443,
-  "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  "asia_high": 49442,
+  "asia_low": 47676,
+  "london_high_so_far": 48935,
+  "london_low_so_far": 47919,
+  "prev_day_high": 50419,
+  "prev_day_low": 48915,
+  "week_open": 49282,
+  "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report.",
+  "weekend": {
+   "cme_friday_close_approx": 49940,
+   "cme_sunday_open_approx": 49282,
+   "cme_gap_pct": -1.32,
+   "weekend_high": 50419,
+   "weekend_low": 48688,
+   "note": "CME gap between Friday close and Sunday open often (not always) gets filled."
+  }
  },
  "levels": {
   "supports": [
-   {
-    "price": 49588.0,
-    "touches": 1
-   },
-   {
-    "price": 48756.0,
-    "touches": 2
-   },
    {
     "price": 48228.0,
     "touches": 2
@@ -51,16 +51,32 @@
    {
     "price": 47460.0,
     "touches": 2
+   },
+   {
+    "price": 46493.0,
+    "touches": 1
+   },
+   {
+    "price": 46107.0,
+    "touches": 4
    }
   ],
   "resistances": [
    {
-    "price": 50978.0,
+    "price": 48733.0,
+    "touches": 3
+   },
+   {
+    "price": 49661.0,
     "touches": 2
    },
    {
-    "price": 55130.0,
+    "price": 50419.0,
     "touches": 1
+   },
+   {
+    "price": 50887.0,
+    "touches": 3
    }
   ]
  },
@@ -69,7 +85,7 @@
    {
     "low": 47133,
     "high": 47821,
-    "tests": 0,
+    "tests": 1,
     "formed": "12-24 04:00"
    },
    {
@@ -87,6 +103,12 @@
   ],
   "supply": [
    {
+    "low": 49940,
+    "high": 50419,
+    "tests": 0,
+    "formed": "12-27 16:00"
+   },
+   {
     "low": 51119,
     "high": 52762,
     "tests": 0,
@@ -97,352 +119,362 @@
     "high": 59640,
     "tests": 0,
     "formed": "12-03 00:00"
-   },
-   {
-    "low": 61663,
-    "high": 62249,
-    "tests": 0,
-    "formed": "11-27 08:00"
    }
   ]
  },
  "volume_profile": {
   "days": 30,
-  "poc": 44496,
-  "vah": 51648,
-  "val": 42833,
+  "poc": 44584,
+  "vah": 50240,
+  "val": 42807,
   "low_volume_nodes": [
-   42667,
-   50151,
-   51315,
-   51981,
-   53644,
-   54143
+   42645,
+   51371,
+   52502,
+   53633,
+   56218,
+   58318
   ]
  },
  "derivatives": {
   "hyperliquid": {
-   "funding_hourly": 6.8554e-06,
-   "funding_annualized_pct": 6.01,
-   "open_interest_btc": 49021.18744,
-   "open_interest_usd": 2430225367,
-   "mark_price": 49575.0,
-   "day_volume_usd": 3477151290.7712584
+   "funding_hourly": 1.25e-05,
+   "funding_annualized_pct": 10.95,
+   "open_interest_btc": 50345.8532,
+   "open_interest_usd": 2448973337,
+   "mark_price": 48643.0,
+   "day_volume_usd": 2962590765.0564027
   },
   "deribit_perp": {
-   "funding_8h": 6.355e-05,
-   "funding_annualized_pct": 6.96,
-   "open_interest_usd": 715286860
+   "funding_8h": 4.751e-05,
+   "funding_annualized_pct": 5.2,
+   "open_interest_usd": 657076680
   },
   "options": {
-   "put_call_oi_ratio": 0.772,
+   "put_call_oi_ratio": 0.784,
    "key_expiry": "2027-01-01",
-   "key_expiry_oi_btc": 14062,
-   "max_pain": 46000.0
+   "key_expiry_oi_btc": 17642,
+   "max_pain": 47000.0
   },
   "dvol": {
-   "dvol": 59.59,
-   "dvol_7d_avg": 66.31,
-   "dvol_24h_change": -3.64
+   "dvol": 63.53,
+   "dvol_7d_avg": 64.37,
+   "dvol_24h_change": 0.6
   },
-  "funding_annualized_pct_avg": 6.48,
-  "hl_oi_btc": 49021.18744
+  "funding_annualized_pct_avg": 8.07,
+  "hl_oi_btc": 50345.8532
  },
  "coinbase_premium": {
-  "premium_now_pct": -0.0534,
-  "premium_24h_avg_pct": -0.0611
+  "premium_now_pct": -0.1011,
+  "premium_24h_avg_pct": -0.0842
  },
  "macro": {
   "DXY": {
-   "last": 106.06,
-   "chg_1d_pct": -0.291,
-   "chg_5d_pct": 0.009,
-   "corr_30d_with_btc": -0.24,
-   "as_of": "2026-12-24"
+   "last": 106.395,
+   "chg_1d_pct": 0.316,
+   "chg_5d_pct": 0.099,
+   "corr_30d_with_btc": -0.23,
+   "as_of": "2026-12-28"
   },
   "Nasdaq100_fut": {
-   "last": 28272.5,
-   "chg_1d_pct": 0.462,
-   "chg_5d_pct": 3.238,
+   "last": 28069.5,
+   "chg_1d_pct": -0.718,
+   "chg_5d_pct": 2.553,
    "corr_30d_with_btc": 0.29,
-   "as_of": "2026-12-24"
+   "as_of": "2026-12-28"
   },
   "SP500_fut": {
-   "last": 7494.25,
-   "chg_1d_pct": 0.709,
-   "chg_5d_pct": 4.141,
+   "last": 7457.0,
+   "chg_1d_pct": -0.497,
+   "chg_5d_pct": 3.353,
    "corr_30d_with_btc": 0.32,
-   "as_of": "2026-12-24"
+   "as_of": "2026-12-28"
   },
   "Gold": {
-   "last": 3646.7,
-   "chg_1d_pct": 0.777,
-   "chg_5d_pct": -2.354,
-   "corr_30d_with_btc": 0.08,
-   "as_of": "2026-12-24"
+   "last": 3604.1001,
+   "chg_1d_pct": -1.168,
+   "chg_5d_pct": -2.007,
+   "corr_30d_with_btc": 0.06,
+   "as_of": "2026-12-28"
   },
   "US10Y": {
-   "last": 5.028,
-   "chg_1d_pct": 0.0,
-   "chg_5d_pct": 1.147,
-   "corr_30d_with_btc": 0.1,
-   "as_of": "2026-12-24"
+   "last": 5.018,
+   "chg_1d_pct": -0.199,
+   "chg_5d_pct": 0.783,
+   "corr_30d_with_btc": 0.14,
+   "as_of": "2026-12-28"
   },
   "USDJPY": {
-   "last": 161.8,
-   "chg_1d_pct": -0.006,
-   "chg_5d_pct": 0.188,
-   "corr_30d_with_btc": -0.12,
-   "as_of": "2026-12-25"
+   "last": 162.712,
+   "chg_1d_pct": 0.558,
+   "chg_5d_pct": 0.753,
+   "corr_30d_with_btc": -0.11,
+   "as_of": "2026-12-28"
   }
  },
  "fear_greed": {
-  "value": 15,
+  "value": 13,
   "label": "Extreme Fear",
   "week_ago": 12
  },
- "calendar": [],
+ "calendar": [
+  {
+   "time_utc": "Mon 14:30",
+   "event": "President Trump Speaks",
+   "impact": "Medium",
+   "forecast": "",
+   "previous": ""
+  }
+ ],
  "signals": {
   "trend": {
-   "score": -0.6,
-   "why": "قیمت بالای 1 از ۳ میانگین EMA20/50/200 روزانه"
+   "score": -1.8,
+   "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
   },
   "momentum": {
-   "score": 1.12,
-   "why": "RSI 4h=62.5، MACD 4h مثبت"
+   "score": -0.56,
+   "why": "RSI 4h=48.9، MACD 4h منفی"
   },
   "funding": {
    "score": 0.0,
-   "why": "فاندینگ سالانه ≈ 6.48٪"
+   "why": "فاندینگ سالانه ≈ 8.07٪"
   },
   "open_interest": {
    "score": 0.0,
-   "why": "OI تقریباً ثابت؛ تغییر OI -0.8٪ از اجرای قبل"
+   "why": "OI تقریباً ثابت؛ تغییر OI +2.7٪ از اجرای قبل"
   },
   "fear_greed": {
    "score": 1.0,
-   "why": "شاخص ترس و طمع 15 (Extreme Fear)"
+   "why": "شاخص ترس و طمع 13 (Extreme Fear)"
   },
   "dxy": {
-   "score": 0.97,
-   "why": "DXY روز قبل -0.29٪"
+   "score": -1.05,
+   "why": "DXY روز قبل +0.32٪"
   },
   "nasdaq": {
-   "score": 0.27,
-   "why": "نزدک فیوچرز +0.46٪، همبستگی ۳۰ روزه 0.29"
+   "score": -0.42,
+   "why": "نزدک فیوچرز -0.72٪، همبستگی ۳۰ روزه 0.29"
   },
   "coinbase_premium": {
-   "score": -1.22,
-   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.061٪"
+   "score": -1.68,
+   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.084٪"
   },
   "news": {
-   "score": -0.05,
-   "why": "امتیاز وزنی اخبار -0.05"
+   "score": -0.43,
+   "why": "امتیاز وزنی اخبار -0.43"
   }
  },
- "composite_score": 0.046,
- "bias": "neutral",
+ "composite_score": -0.724,
+ "bias": "bearish",
  "range": {
-  "sigma_pct": 3.3,
-  "sigma_iv_pct": 3.12,
-  "sigma_atr_pct": 3.58,
+  "sigma_pct": 3.32,
+  "sigma_iv_pct": 3.33,
+  "sigma_atr_pct": 3.32,
   "event_multiplier": 1.0,
-  "k68": 1.2,
-  "k95": 2.65,
-  "center": 49597,
+  "k68": 1.5,
+  "k95": 2.8,
+  "center": 48662,
   "range_68": [
-   47631,
-   51562
+   46235,
+   51089
   ],
   "range_95": [
-   45257,
-   53937
+   44132,
+   53192
   ],
   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
  },
  "news_scored": [
   {
-   "title": "Coinbase confirms exploit on Christmas, says user funds safe",
-   "source": "cointelegraph.com",
-   "published": "12-25 13:31",
+   "title": "Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause",
+   "source": "theblock.co",
+   "published": "12-28 07:01",
+   "sentiment": -1,
+   "importance": 4,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Mt. Gox $1.66B move raises sell-pressure fears; coins still moving"
+  },
+  {
+   "title": "U.S. strikes Cuba. Why tech stocks were already falling.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-28 12:16",
    "sentiment": -1,
    "importance": 3,
    "priced_in": false,
-   "category": "exchange_hack",
-   "reason_fa": "Coinbase corporate cash theft; customer funds said safe, limited direct BTC impact."
+   "category": "geopolitics",
+   "reason_fa": "US strikes on Cuba add risk-off sentiment, weighs on BTC"
   },
   {
-   "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+   "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
    "source": "cointelegraph.com",
-   "published": "12-25 08:44",
-   "sentiment": 1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "etf_flows",
-   "reason_fa": "Net ETF inflows on Christmas Eve, reversing prior outflows; modestly bullish."
-  },
-  {
-   "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
-   "source": "cointelegraph.com",
-   "published": "12-25 09:42",
-   "sentiment": 1,
-   "importance": 2,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Price recap of Santa rally; BTC move already happened."
-  },
-  {
-   "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
-   "source": "cointelegraph.com",
-   "published": "12-24 17:31",
+   "published": "12-28 10:36",
    "sentiment": -1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "exchange_hack",
-   "reason_fa": "Smaller DeFi exploit, $3.2M; minor, not BTC-relevant."
-  },
-  {
-   "title": "Shawn Owen: Next Fed Print “Inevitable” — Bitcoin Investing Outlook 2027",
-   "source": "bitcoinmagazine.com",
-   "published": "12-24 17:30",
-   "sentiment": 0,
-   "importance": 2,
-   "priced_in": true,
-   "category": "macro_fed",
-   "reason_fa": "Analyst outlook on Fed liquidity; speculative, widely discussed."
-  },
-  {
-   "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
-   "source": "cointelegraph.com",
-   "published": "12-24 16:26",
-   "sentiment": 0,
-   "importance": 2,
+   "importance": 3,
    "priced_in": true,
    "category": "geopolitics",
-   "reason_fa": "Price-level article; easing tensions already reflected in market."
+   "reason_fa": "Recap of Cuba strikes and Mt. Gox move; already reflected"
   },
   {
-   "title": "Here’s what happened in crypto today",
+   "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
    "source": "cointelegraph.com",
-   "published": "12-25 13:33",
-   "sentiment": 0,
-   "importance": 1,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Generic daily news roundup; no specific market-moving content."
+   "published": "12-28 04:50",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Record holiday hacks and Asian banking suspensions; risk-off sentiment"
   },
   {
-   "title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-25 13:30",
-   "sentiment": 0,
-   "importance": 1,
+   "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
+   "source": "cointelegraph.com",
+   "published": "12-27 12:00",
+   "sentiment": -1,
+   "importance": 3,
    "priced_in": true,
-   "category": "other",
-   "reason_fa": "Personal finance column, unrelated to crypto markets."
+   "category": "whales_onchain",
+   "reason_fa": "Government BTC sale threats weighed on sentiment; retrospective"
   },
   {
-   "title": "I’m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of ‘How to Win Friends and Influence People’?",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-25 12:30",
-   "sentiment": 0,
-   "importance": 1,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Personal finance/holiday gift column, not crypto-relevant."
-  },
-  {
-   "title": "The most popular Moneyist column of 2026 came from a man in his 70s working at Walmart",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-25 11:30",
-   "sentiment": 0,
-   "importance": 1,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Personal finance column recap, not crypto-relevant."
-  },
-  {
-   "title": "Johnny Depp’s property portfolio: From L.A. and the Bahamas to a French estate",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-25 10:05",
-   "sentiment": 0,
-   "importance": 1,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Celebrity property story, not crypto-relevant."
-  },
-  {
-   "title": "Asia’s tokenization push gains momentum in 2026 as Singapore and Hong Kong lead the way",
+   "title": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
    "source": "theblock.co",
-   "published": "12-25 02:01",
-   "sentiment": 0,
-   "importance": 1,
+   "published": "12-26 19:09",
+   "sentiment": -1,
+   "importance": 3,
    "priced_in": true,
-   "category": "adoption",
-   "reason_fa": "Regional tokenization trend; long-term, no near-term BTC effect."
+   "category": "exchange_hack",
+   "reason_fa": "Old Bybit-style breach report; already known, mild sentiment hit"
   },
   {
-   "title": "6 of the biggest crypto security questions this year",
+   "title": "Coinbase loses $86 million, more than last quarter’s operating income, to Christmas Day hack: onchain data",
+   "source": "theblock.co",
+   "published": "12-26 18:12",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Coinbase $86M hack reported Dec 26; mostly priced in"
+  },
+  {
+   "title": "eCash warns Cashtab breach may have exposed users’ seed phrases",
    "source": "cointelegraph.com",
-   "published": "12-25 01:49",
-   "sentiment": 0,
-   "importance": 1,
-   "priced_in": true,
-   "category": "other",
-   "reason_fa": "Security Q&A feature piece; no new market information."
+   "published": "12-28 12:16",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "eCash wallet breach; affects eCash users, not BTC directly"
   },
   {
-   "title": "An inside look at OpenAI’s viral wedding of AI agents: ‘These are alien minds’",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-24 21:03",
-   "sentiment": 0,
-   "importance": 1,
-   "priced_in": true,
+   "title": "China warns of crypto mining malware targeting AI developers",
+   "source": "cointelegraph.com",
+   "published": "12-28 08:33",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
    "category": "other",
-   "reason_fa": "AI agent story, unrelated to Bitcoin price."
+   "reason_fa": "Crypto-mining malware warning; limited direct BTC price impact"
   },
   {
-   "title": "Is the stock market open on Christmas? Will the post office deliver mail?",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-24 21:00",
-   "sentiment": 0,
-   "importance": 1,
+   "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
+   "source": "cointelegraph.com",
+   "published": "12-28 03:28",
+   "sentiment": -1,
+   "importance": 2,
    "priced_in": true,
-   "category": "other",
-   "reason_fa": "Holiday market closure schedule; low-volume backdrop only."
+   "category": "derivatives",
+   "reason_fa": "Rally fading; seasonal weakness already visible in price"
+  },
+  {
+   "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
+   "source": "theblock.co",
+   "published": "12-27 21:20",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "mining",
+   "reason_fa": "Difficulty drop and miner stress; largely known, mildly bearish"
+  },
+  {
+   "title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
+   "source": "theblock.co",
+   "published": "12-27 18:59",
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "etf_flows",
+   "reason_fa": "Modest ETF inflows over holiday; small, already reported"
+  },
+  {
+   "title": "Vietnam grants first crypto exchange license to SCEX",
+   "source": "cointelegraph.com",
+   "published": "12-28 13:48",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Vietnam licenses first exchange; minor, local-market impact on BTC"
+  },
+  {
+   "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
+   "source": "cointelegraph.com",
+   "published": "12-28 13:02",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Quantum-risk listing checks planned for 2027; long-dated, minimal impact"
+  },
+  {
+   "title": "The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks",
+   "source": "decrypt.co",
+   "published": "12-28 12:01",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Year-in-review on stablecoins; backward-looking, largely known"
   }
  ],
  "news_features": {
-  "news_n": 28,
-  "news_pos": 2,
-  "news_neg": 2,
-  "news_weighted_fresh": -2.0,
-  "news_max_importance": 3.0,
-  "news_priced_in_share": 0.893,
+  "news_n": 40,
+  "news_n_important": 1,
+  "news_pos": 1,
+  "news_neg": 11,
+  "news_weighted": -28.0,
+  "news_weighted_fresh": -14.0,
+  "news_max_importance": 4.0,
+  "news_priced_in_share": 0.775,
   "news_etf_flows_n": 1,
-  "news_etf_flows_score": 3.0,
+  "news_etf_flows_score": 2.0,
   "news_macro_fed_n": 1,
-  "news_regulation_n": 2,
-  "news_exchange_hack_n": 2,
-  "news_exchange_hack_score": -5.0,
-  "news_adoption_n": 1,
-  "news_geopolitics_n": 1,
-  "news_altcoins_n": 2,
-  "news_other_n": 18,
-  "news_other_score": 2.0
+  "news_regulation_n": 6,
+  "news_whales_onchain_n": 2,
+  "news_whales_onchain_score": -7.0,
+  "news_exchange_hack_n": 7,
+  "news_exchange_hack_score": -11.0,
+  "news_adoption_n": 3,
+  "news_derivatives_n": 1,
+  "news_derivatives_score": -2.0,
+  "news_mining_n": 1,
+  "news_mining_score": -2.0,
+  "news_geopolitics_n": 2,
+  "news_geopolitics_score": -6.0,
+  "news_other_n": 16,
+  "news_other_score": -2.0
  },
  "track_record": {
-  "n": 17,
-  "range_hit_pct": 12,
-  "close_in_range_pct": 41,
-  "in_95_pct": 88,
-  "bias_hit_pct": 24,
+  "n": 19,
+  "range_hit_pct": 11,
+  "close_in_range_pct": 47,
+  "in_95_pct": 89,
+  "bias_hit_pct": 26,
   "trades": {
-   "proposed": 16,
-   "n": 4,
-   "win_pct": 25,
-   "avg_r": -0.13,
-   "total_r": -0.53
+   "proposed": 18,
+   "n": 5,
+   "win_pct": 40,
+   "avg_r": 0.22,
+   "total_r": 1.11
   }
  },
  "data_status": {
