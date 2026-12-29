@@ -52,11 +52,15 @@ EXIT = {"TAKE_PROFIT_ORDER": "target", "STOP_LOSS_ORDER": "stop", "TRAILING_STOP
         "MARKET_ORDER_TRADE_CLOSE": "closed", "MARGIN_CLOSEOUT": "margin closeout"}
 
 
+CONF_FRAC = 0.8  # a breakout is confirmed after 80% of one step (user, 29 Dec 2026; before: a full step)
+
+
 def rules(sc, new=True):
     """Signal rules of the crypto agent (user, 23 Dec 2026); sc = volatility scale of the instrument."""
     EN.BAND_K, EN.USE_TARGET = (4.0, False) if new else (8.0, True)
     EN.EST = EN.CONF_STEP = EN.NEAR_WICK = EN.NEAR_LIM = new
     EN.STEP_DEFAULT = 0.037 * sc
+    EN.CONF_FRAC = CONF_FRAC
 
 
 def log(*a):
@@ -484,7 +488,7 @@ def export(c, st, info, sigs, now):
     lasts = [v.get("last") for v in info.values() if v]
     data = {"updated": now.isoformat(), "go_live": GO_LIVE.isoformat(), "market": "oanda", "start_gbp":
             float(st.setdefault("start_nav", nav)), "risk": RISK, "filters": {"trend_1h": False, "room_1p5R": False},
-            "rules": {"band_atr1h": "about 1", "target1": "1 band width", "final_target": False, "confirm": "one step",
+            "rules": {"band_atr1h": "about 1", "target1": "1 band width", "final_target": False, "confirm": "80% of one step",
                       "breakout": "price settled 12h and 2 ATR on the other side first; one return each"},
             "equity": round(bal, 2), "unrealised": round(upl, 2), "nav": round(nav, 2),
             "closed": len(closed), "wins": sum(1 for h in closed if h["r1"] > 0),

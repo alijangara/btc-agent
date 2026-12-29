@@ -28,7 +28,7 @@ def main():
         w = h.iloc[k + 1:]
         x = (w.low.min() if s == -1 else w.high.max()) if len(w) else None
         v = steps[-1]
-        print(f"RES line {p:.6f} dir {s} break {h.index[k]} close {h.close.iloc[k]:.5f} edge {p + s * b:.6f} atr1h {a:.6f} goal step {p * (1 + v) if s == 1 else p / (1 + v):.6f} goal atr {p + s * (b + a):.6f} furthest {x} last complete {h.index[send]}")
+        print(f"RES line {p:.6f} dir {s} break {h.index[k]} close {h.close.iloc[k]:.5f} edge {p + s * b:.6f} atr1h {a:.6f} goal step {p * (1 + A.CONF_FRAC * v) if s == 1 else p / (1 + A.CONF_FRAC * v):.6f} goal atr {p + s * (b + a):.6f} furthest {x} last complete {h.index[send]}")
     for x in recs:
         if pd.Timestamp(x["break_t"]) > h.index[-1] - pd.Timedelta("4D"):
             print("RES signal", {k: str(x.get(k)) for k in ("line", "dir", "break_t", "conf_t", "E", "S", "step", "status", "used_t", "fill_t")})

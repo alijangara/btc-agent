@@ -45,6 +45,7 @@ EST_LOOK = 90  # days before a line was recognised, used to know on which side p
 # Confirmation by one step (off by default): after the breakout price must travel at least one "step" of the coin from
 # the line before it returns to the entry. Step = usual distance between neighbouring red lines known at that moment.
 CONF_STEP = False
+CONF_FRAC = 1.0  # share of that step which is enough (0.8 for gold/forex, user 29 Dec 2026)
 CONF_LOOSE = False  # study only: a touch of the entry before the step is reached does not end the breakout
 STEP_DEFAULT = 0.037  # median over the coins (23 Dec 2026), for coins with fewer than 4 active red lines
 
@@ -297,7 +298,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
             conf, goal, stp = None, edge + s * CONF_ATR * a1h[k], None
             if CONF_STEP:
                 stp = step_of([x["p"] for x in reds if x["act"] <= k and (x["ret"] is None or x["ret"] > k)])
-                goal = max(goal, p * (1 + stp)) if s == 1 else min(goal, p / (1 + stp))
+                goal = max(goal, p * (1 + CONF_FRAC * stp)) if s == 1 else min(goal, p / (1 + CONF_FRAC * stp))
             for j in range(k + 1, send + 1):
                 if CONF_LOOSE:
                     if s * (C[j] - p) < -b5[j]:
