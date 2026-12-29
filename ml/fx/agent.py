@@ -162,8 +162,8 @@ def analyse(sym, new=True, raw=False):
         j = dpos[-1]
         greens = [float(g) for g in (sets[j] if j >= 0 else ())]
         lk = len(h) - 1
-        redl = sorted({float(r["p"]) for r in reds if r["act"] <= lk and (r["ret"] is None or r["ret"] > lk)
-                       and abs(r["p"] / px - 1) < 0.05})
+        reda = sorted({float(r["p"]) for r in reds if r["act"] <= lk and (r["ret"] is None or r["ret"] > lk)})
+        redl = [r for r in reda if abs(r / px - 1) < 0.05]
         out = []
         for x in recs:
             key = f"{sym}|{x['line']:.10g}|{x['dir']}|{pd.Timestamp(x['break_t']).isoformat()}|{RULE}"
@@ -172,8 +172,9 @@ def analyse(sym, new=True, raw=False):
                         "status": x["status"], "conf_t": str(x.get("conf_t")), "break_t": str(x["break_t"])})
         enc = lambda df: [[int(i.timestamp()), *[float(f"{v:.6g}") for v in r]] for i, r in
                           zip(df.index, df[["open", "high", "low", "close"]].values)]
-        bars = {"h1": enc(h.tail(900)), "m5": enc(m5.tail(300))}
-        return sym, out, {"greens": greens, "reds": redl, "px": px, "bars": bars, "last": str(hc.index[-1])}
+        bars = {"h1": enc(h.tail(900)), "m5": enc(m5.tail(300)),
+                "d1": enc(h.tail(24 * 420).resample("1D").agg(AGG).dropna())}
+        return sym, out, {"greens": greens, "reds": redl, "reds_all": reda, "px": px, "bars": bars, "last": str(hc.index[-1])}
     except Exception:
         traceback.print_exc()
         return sym, [], None
@@ -403,6 +404,33 @@ def read_transactions(c, st):
                      f"خروج: {'به صورت دستی بسته شد' if k['status'] == 'closed by user' else k['status']}\nنتیجه {k['r']:+.2f}R = £{k['pl']:+,.2f}")
 
 
+BARS_AT = 0.0
+
+
+def write_pairs(info, now, done):
+    """Pairs tab of the app: every instrument with the lines in force (pairs.json) and its candles (every 15 minutes;
+    instruments with a trade or an order get theirs at every check, see export)."""
+    global BARS_AT
+    r6 = lambda v: float(f"{v:.6g}")  # noqa: E731
+    f = OUT / "pairs.json"
+    try:
+        old = {c["s"]: c for c in json.loads(f.read_text())["pairs"]}
+    except Exception:
+        old = {}
+    out = []
+    for s in INSTR:
+        v = info.get(s)
+        out.append({"s": s, "px": r6(v["px"]), "g": sorted(map(r6, v["greens"])), "r": [r6(x) for x in v["reds_all"]]} if v
+                   else old.get(s, {"s": s, "px": None, "g": [], "r": []}))
+    f.write_text(json.dumps({"updated": now.isoformat(), "pairs": out}, separators=(",", ":")))
+    if time.time() - BARS_AT < 14 * 60:
+        return
+    BARS_AT = time.time()
+    for s in INSTR:
+        if info.get(s) and s not in done:
+            (OUT / "bars" / f"{s}.json").write_text(json.dumps(info[s]["bars"], separators=(",", ":")))
+
+
 def export(c, st, info, sigs, now):
     a = c.summary()
     nav, bal, upl = float(a["NAV"]), float(a["balance"]), float(a["unrealizedPL"])
@@ -474,6 +502,10 @@ def export(c, st, info, sigs, now):
     for sym in want:
         if info.get(sym):
             (bd / f"{sym}.json").write_text(json.dumps(info[sym]["bars"], separators=(",", ":")))
+    try:
+        write_pairs(info, now, want)
+    except Exception:  # display only: must never stop the agent
+        traceback.print_exc()
     (OUT / "status.md").write_text(
         f"# Gold & FX on OANDA demo (v3, filters off, real demo orders)\n\nUpdated {now:%Y-%m-%d %H:%M} UTC. "
         f"Go-live {GO_LIVE:%Y-%m-%d %H:%M} UTC.\n\n- NAV £{nav:,.2f} (balance £{bal:,.2f}, open P&L £{upl:,.2f})\n"

@@ -35,9 +35,9 @@ header{padding:calc(14px + env(safe-area-inset-top)) 16px 18px;background:linear
 .stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--mute)}
 #spark{width:100%;height:56px;margin-top:12px;display:block}
 nav{position:sticky;top:0;z-index:5;display:flex;background:var(--bg);border-bottom:1px solid var(--line)}
-nav button{flex:1;padding:12px 4px;font-size:15px;color:var(--mute);border-bottom:2px solid transparent;min-height:48px}
+nav button{flex:1 1 auto;white-space:nowrap;padding:12px 3px;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;min-height:48px}
 nav button.on{color:var(--ink);border-color:var(--acc);font-weight:600}
-nav .c{font-size:12px;margin-inline-start:6px!important;background:var(--line);border-radius:10px;padding:0 7px;margin-inline-start:4px}
+nav .c{font-size:12px;margin-inline-start:4px!important;background:var(--line);border-radius:10px;padding:0 6px;margin-inline-start:4px}
 main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 .empty{text-align:center;color:var(--mute);padding:40px 16px;font-size:15px}
 .err{background:#3a1d1d;color:#fecaca;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
@@ -59,6 +59,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   <button data-t="open" class="on">Open<span class="c num" id="cOpen">0</span></button>
   <button data-t="pend">Orders<span class="c num" id="cPend">0</span></button>
   <button data-t="hist">History<span class="c num" id="cHist">0</span></button>
+  <button data-t="pairs">Pairs</button>
 </nav>
 <style>
 .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;display:block;width:100%;text-align:start}
@@ -78,12 +79,20 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 .seg{display:flex;gap:6px;background:var(--card);border-radius:12px;padding:4px;margin-bottom:12px}
 .seg button{flex:1;min-height:40px;border-radius:9px;color:var(--mute);font-size:14px}
 .seg button.on{background:var(--line);color:var(--ink);font-weight:600}
+#q{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,system-ui,sans-serif;padding:0 14px;margin-bottom:8px}
+#q:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.tag{font-size:11px;border-radius:7px;padding:1px 7px;background:var(--line);white-space:nowrap}
 </style>
 <main>
   <div id="msg"></div>
   <section id="open"></section>
   <section id="pend" hidden></section>
   <section id="hist" hidden></section>
+  <section id="pairs" hidden>
+    <input id="q" type="search" placeholder="Search, e.g. gold or EUR" aria-label="Search pair" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
+    <p class="mute" id="qn" style="font-size:13px;margin:0 4px 6px"></p>
+    <div id="clist"></div>
+  </section>
 </main>
 <style>
 #sheet{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
@@ -98,6 +107,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 .tf button.on{background:var(--acc);color:#06142e;font-weight:600}
 #chart{flex:1;min-height:0}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.legend.coin .tr{display:none}
 .legend b{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:4px}
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;padding:8px 12px;font-size:12px}
 .info span{display:block;color:var(--mute);font-size:11px}
@@ -110,7 +120,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   <a id="cl" class="cl" hidden target="_blank" rel="noopener">Close trade…</a>
   <div class="tf"><button data-tf="5m">5m</button><button data-tf="1h" class="on">1h</button><button data-tf="4h">4h</button><button data-tf="1d">1D</button></div>
   <div id="chart"></div>
-  <div class="legend"><span><b style="background:#22c55e"></b>Green line</span><span><b style="background:#ef4444"></b>Red line</span><span><b style="background:#c084fc"></b>108h midline</span><span><b style="background:#60a5fa"></b>Entry</span><span><b style="background:#f59e0b"></b>Stop</span><span><b style="background:#a3e635"></b>Target</span></div>
+  <div class="legend" id="lgd"><span><b style="background:#22c55e"></b>Green line</span><span><b style="background:#ef4444"></b>Red line</span><span><b style="background:#c084fc"></b>108h midline</span><span class="tr"><b style="background:#60a5fa"></b>Entry</span><span class="tr"><b style="background:#f59e0b"></b>Stop</span><span class="tr"><b style="background:#a3e635"></b>Target</span></div>
 </div>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -147,6 +157,32 @@ async function loadPrices() {
   const j = await bin(`/ticker/price?symbols=${encodeURIComponent(JSON.stringify(syms))}`);
   for (const t of j) prices[t.symbol] = +t.price;
 }
+/* Pairs tab: gold and every forex pair with the lines the agent has drawn */
+let PAIRS = [], pairsAt = 0, pairsUpd = null;
+const NAME = s => s === "XAUUSD" ? "Gold" : s.slice(0, 3) + "/" + s.slice(3);
+async function loadPairs() {
+  if (PAIRS.length && Date.now() - pairsAt < 60000) return;
+  const j = await getJSON([`https://raw.githubusercontent.com/${REPO}/main/data/paper_fx/pairs.json?t=${Date.now()}`]);
+  PAIRS = j.pairs || []; pairsUpd = j.updated; pairsAt = Date.now();
+}
+const around = (v, x) => [Math.max(...v.filter(y => y <= x)), Math.min(...v.filter(y => y > x))].map(y => isFinite(y) ? y : null);
+const cnt = (l, s) => (l || []).filter(x => x.base_sym === s).length;
+function renderPairs() {
+  const q = $("q").value.trim().toUpperCase().replace(/[^A-Z]/g, "");
+  const l = PAIRS.filter(c => !q || c.s.includes(q) || NAME(c.s).toUpperCase().includes(q));
+  $("qn").textContent = !PAIRS.length ? "" : (q ? `${l.length} of ${PAIRS.length}` : `Gold and ${PAIRS.length - 1} forex pairs`) + " · prices " + ago(pairsUpd);
+  $("clist").innerHTML = l.length ? l.map(c => {
+    const [a, b] = c.px == null ? [null, null] : around(c.g, c.px), o = cnt(D?.positions, c.s), w = cnt(D?.pending, c.s);
+    return `<button class="hrow" style="grid-template-columns:minmax(0,1fr) auto" data-k="k${esc(c.s)}"><div><span class="sym">${esc(NAME(c.s))}</span> ${o ? `<span class="tag up">${o} open</span>` : ""} ${w ? `<span class="tag">${w} waiting</span>` : ""}
+      <div class="mute" style="font-size:12px">Green zone: <span class="num">${a == null ? "open" : px(a)} – ${b == null ? "open" : px(b)}</span></div></div><b class="num">${px(c.px)}</b></button>`;
+  }).join("") : `<div class="empty">${PAIRS.length ? "No pair with this name." : "Loading the pairs…"}</div>`;
+}
+async function showPairs() {
+  renderPairs();
+  try { await loadPairs(); renderPairs(); }
+  catch (e) { if (!PAIRS.length) $("clist").innerHTML = `<div class="empty">Could not load the pairs. Tap refresh to try again.</div>`; }
+}
+
 const lastPx = p => prices[p.base_sym] ?? p.last_px;
 function rNow(p) {
   const R = p.R || Math.abs(p.E - p.S), u = p.dir * (lastPx(p) - p.E) / R;
@@ -233,18 +269,27 @@ function renderHist() {
     <div class="mute" style="font-size:13px">${EXIT[p.status] || esc(p.status)}</div><div style="text-align:end"><b class="num ${p.r1 >= 0 ? "up" : "dn"}">${sgn(p.r1)}R</b><div class="num mute" style="font-size:12px">${p.pnl_gbp >= 0 ? "+" : "−"}£${fa(Math.abs(p.pnl_gbp))}</div></div></button>`).join("")
     : `<div class="empty">No closed trades yet.</div>`;
 }
-function render() { renderTop(); renderOpen(); renderPend(); renderHist(); if (cur) head(); }
+function render() { renderTop(); renderOpen(); renderPend(); renderHist(); if (tab === "pairs") renderPairs(); if (cur) head(); }
 
 async function refresh(full = true) {
   $("refresh").classList.add("spin"); $("msg").innerHTML = "";
-  try { if (full || !D) await loadData(); try { await loadPrices(); } catch (e) { $("msg").innerHTML = `<div class="err">Live prices from Binance unavailable; showing prices from the last scan.</div>`; } render(); }
+  try { if (full || !D) await Promise.all([loadData(), tab === "pairs" ? loadPairs().catch(() => {}) : 0]); try { await loadPrices(); } catch (e) { $("msg").innerHTML = `<div class="err">Live prices from Binance unavailable; showing prices from the last scan.</div>`; } render(); }
   catch (e) { $("msg").innerHTML = `<div class="err">Could not load the agent data. Check your connection and tap refresh.</div>`; }
   $("refresh").classList.remove("spin");
 }
 
 /* ---------- chart ---------- */
-function pick(k) { const i = +k.slice(1); return k[0] === "o" ? D.positions[i] : k[0] === "p" ? D.pending[i] : k[0] === "c" ? D.cancelled[i] : D.history[i]; }
+function pick(k) { if (k[0] === "k") { const c = PAIRS.find(x => x.s === k.slice(1)); return c && {coin: c, key: k, base_sym: c.s, greens: c.g, reds: c.r, last_px: c.px}; }
+  const i = +k.slice(1); return k[0] === "o" ? D.positions[i] : k[0] === "p" ? D.pending[i] : k[0] === "c" ? D.cancelled[i] : D.history[i]; }
+function pairHead(p) {
+  const x = p.last_px, [ga, gb] = around(p.greens, x), [ra, rb] = around(p.reds, x), f = v => v == null ? "none" : `${px(v)}<span>${sgn((v / x - 1) * 100, 2)}%</span>`;
+  const o = cnt(D?.positions, p.base_sym), w = cnt(D?.pending, p.base_sym);
+  $("cSym").textContent = NAME(p.base_sym); $("cSide").textContent = ""; $("cSide").className = ""; $("cPnl").className = "mute"; $("cPnl").textContent = [o && o + " open", w && w + " waiting"].filter(Boolean).join(" · ");
+  $("cPx").textContent = "Price: " + px(x); $("cl").hidden = true;
+  $("cInfo").innerHTML = x == null ? "" : [["Green below", ga], ["Red below", ra], ["Red above", rb], ["Green above", gb]].map(([a, b]) => `<div><span>${a}</span><b class="num">${f(b)}</b></div>`).join("");
+}
 function head() {
+  $("lgd").classList.toggle("coin", !!cur.coin); if (cur.coin) return pairHead(cur);
   const p = cur; $("cSym").textContent = p.base_sym; $("cSide").textContent = p.dir === 1 ? "Long" : "Short"; $("cSide").className = "side " + (p.dir === 1 ? "l" : "s");
   const isOpen = (D.positions || []).some(x => x.key === p.key), isHist = p.r1 != null;
   const live = isOpen && D.bot && p.id; $("cl").hidden = !live; if (live) $("cl").href = `https://t.me/${encodeURIComponent(D.bot)}?start=close_${encodeURIComponent(p.id)}`;
@@ -294,12 +339,13 @@ async function drawMid(sym, bars) {
 }
 async function draw(update = false) {
   const p = cur; if (!p) return;
-  let bars;
+  let bars; const t1 = tf;
   try { bars = await fxBars(p.base_sym, tf); }
-  catch (e) { $("chart").innerHTML = `<div class="empty">Could not load the chart data.</div>`; chart = null; return; }
+  catch (e) { if (cur !== p || tf !== t1) return; $("chart").innerHTML = `<div class="empty">Could not load the chart data.</div>`; chart = null; return; }
+  if (cur !== p || tf !== t1) return;  // another chart was opened meanwhile
   if (!bars.length) { $("chart").innerHTML = `<div class="empty">No chart data yet.</div>`; chart = null; return; }
-  prices[p.base_sym] = bars[bars.length - 1].close; head();
-  if (update && chart) { drawMid(p.base_sym, bars); return; }
+  if (!p.coin) { prices[p.base_sym] = bars[bars.length - 1].close; head(); }
+  if (update && chart) { series.setData(bars); drawMid(p.base_sym, bars); return; }
   if (chart) chart.remove();
   midS = null; $("chart").innerHTML = "";
   const el = $("chart");
@@ -315,7 +361,7 @@ async function draw(update = false) {
   const same = r => p.line != null && Math.abs(r / p.line - 1) < 1e-9;
   for (const r of (p.reds || [])) if (near(r) && !same(r)) L(r, "#ef4444", 2, 0, "");
   if (p.line != null) L(p.line, "#ff2d55", 3, 0, "line");
-  L(p.E, "#60a5fa", 2, 2, "entry"); L(p.S, "#f59e0b", 2, 2, "stop"); if (p.T != null) L(p.T, "#a3e635", 2, 2, "target");
+  if (!p.coin) { L(p.E, "#60a5fa", 2, 2, "entry"); L(p.S, "#f59e0b", 2, 2, "stop"); if (p.T != null) L(p.T, "#a3e635", 2, 2, "target"); }
   const marks = [];
   if (p.fill_t) marks.push({time: snap(p.fill_t), position: p.dir === 1 ? "belowBar" : "aboveBar", color: "#60a5fa", shape: p.dir === 1 ? "arrowUp" : "arrowDown", text: "Entry"});
   if (p.exit_t) marks.push({time: snap(p.exit_t), position: p.dir === 1 ? "aboveBar" : "belowBar", color: "#f59e0b", shape: "circle", text: "Exit"});
@@ -333,6 +379,7 @@ async function fxBars(sym, tf) {
   if (tf === "5m") return d.m5.map(toBar);
   const h = d.h1.map(toBar);
   if (tf === "1h") return h;
+  if (tf === "1d" && d.d1) return d.d1.map(toBar);
   const s = tf === "4h" ? 14400 : 86400, out = [];
   for (const b of h) { const t = Math.floor(b.time / s) * s, l = out[out.length - 1];
     if (l && l.time === t) { l.high = Math.max(l.high, b.high); l.low = Math.min(l.low, b.low); l.close = b.close; }
@@ -343,7 +390,9 @@ function snap(iso) { const s = {"5m": 300, "1h": 3600, "4h": 14400, "1d": 86400}
 
 /* ---------- events ---------- */
 document.querySelector("nav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t;
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); for (const s of ["open", "pend", "hist"]) $(s).hidden = s !== tab; });
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); for (const s of ["open", "pend", "hist", "pairs"]) $(s).hidden = s !== tab; if (tab === "pairs") showPairs(); });
+$("q").addEventListener("input", renderPairs);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
 document.querySelector("main").addEventListener("click", e => { const sg = e.target.closest("[data-seg]"); if (sg) { pseg = sg.dataset.seg; renderPend(); return; }
   const b = e.target.closest("[data-k]"); if (b) openChart(b.dataset.k); });
 document.querySelector(".tf").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tf = b.dataset.tf;
