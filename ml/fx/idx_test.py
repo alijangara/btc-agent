@@ -8,6 +8,7 @@ import ml.paper.live as PL
 from ml.fx import data as FXD
 
 IDX = {"NAS100USD": "NAS100_USD", "US30USD": "US30_USD", "SPX500USD": "SPX500_USD"}
+HC = {}
 REF = ["XAUUSD", "EURUSD", "USDJPY", "GBPJPY"]
 
 
@@ -63,7 +64,21 @@ def main():
         us = (g.dt.hour * 60 + g.dt.minute).between(570, 959)
         print(f"RES {s} closed {len(d)} win {(d.r1 > 0).mean():.2f} avg {d.r1.mean():+.3f}R total {d.r1.sum():+.1f}R halves {d.r1[:n].mean():+.3f} {d.r1[n:].mean():+.3f} | US session {us.sum()} {d.r1[us].mean():+.3f} other {d.r1[~us].mean():+.3f}", flush=True)
         al.append(d.assign(idx=s in IDX))
+        if s in IDX:
+            HC[s] = h.close
+            for x in d.itertuples():
+                print(f"RES TRD {s} {'buy' if x.dir == 1 else 'sell'} line {x.line:.1f} fill {x.fill_t:%m-%d %H:%M} exit {pd.Timestamp(x.exit_t):%m-%d %H:%M} {x.status} {x.r1:+.2f}")
+    q = pd.DataFrame(HC).dropna()
+    q = q[q.index >= "2026-01-05"]
+    print("RES change this year %", ((q.iloc[-1] / q.iloc[0] - 1) * 100).round(1).to_dict())
+    for n, r in (("1h", q.pct_change()), ("1d", q.resample("1D").last().dropna().pct_change())):
+        print("RES corr", n, r.corr().round(2).values.tolist())
     d = pd.concat(al)
+    z = d[d.idx]
+    for s in have:
+        o, w = z[z.base_sym == s], z[z.base_sym != s]
+        k = [((w.dir == x.dir) & ((w.fill_t - x.fill_t).abs() < pd.Timedelta("48h"))).any() for x in o.itertuples()]
+        print("RES", s, "trades with a same-direction trade on another index within 48h:", sum(k), "of", len(o), "sd", round(o.r1.std(), 2))
     for k, x in d.groupby("idx"):
         print(f"RES {'indices' if k else 'reference'} {len(x)} avg {x.r1.mean():+.3f} se {x.r1.std() / len(x) ** .5:.3f} buys {x.r1[x.dir == 1].mean():+.3f} ({(x.dir == 1).sum()}) sells {x.r1[x.dir == -1].mean():+.3f}")
 
