@@ -120,7 +120,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   <a id="cl" class="cl" hidden target="_blank" rel="noopener">Close trade…</a>
   <div class="tf"><button data-tf="5m">5m</button><button data-tf="1h" class="on">1h</button><button data-tf="4h">4h</button><button data-tf="1d">1D</button></div>
   <div id="chart"></div>
-  <div class="legend" id="lgd"><span><b style="background:#22c55e"></b>Green line</span><span><b style="background:#ef4444"></b>Red line</span><span><b style="background:#c084fc"></b>108h midline</span><span class="st"><b style="background:#fb923c"></b>Step line (not traded)</span><span class="tr"><b style="background:#60a5fa"></b>Entry</span><span class="tr"><b style="background:#f59e0b"></b>Stop</span><span class="tr"><b style="background:#a3e635"></b>Target</span></div>
+  <div class="legend" id="lgd"><span><b style="background:#22c55e"></b>Green line</span><span><b style="background:#ef4444"></b>Red line</span><span><b style="background:#c084fc"></b>108h midline</span><span class="st"><b style="background:#fb923c"></b>Step line</span><span class="tr"><b style="background:#60a5fa"></b>Entry</span><span class="tr"><b style="background:#f59e0b"></b>Stop</span><span class="tr"><b style="background:#a3e635"></b>Target</span></div>
 </div>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -220,7 +220,7 @@ function renderOpen() {
   const pos = D.positions || [];
   $("open").innerHTML = pos.length ? pos.map((p, i) => {
     const r = rNow(p), g = p.upl != null ? p.upl : r * p.risk_gbp;
-    return `<button class="card" data-k="o${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div>
+    return `<button class="card" data-k="o${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span>${p.syn ? ` <span class="tag" style="color:#fb923c">step</span>` : ""}</div>
       <div class="pnl num ${r >= 0 ? "up" : "dn"}">${sgn(r)}R</div></div>
       <div class="row mute" style="font-size:13px"><span>Opened ${when(p.fill_t)}${p.partial_t ? " · half closed" : ""}</span><span class="num ${g >= 0 ? "up" : "dn"}">${g >= 0 ? "+" : "−"}£${fa(Math.abs(g))}</span></div>
       <div class="meta"><div><span>Price</span><b class="num">${px(lastPx(p))}</b></div><div><span>Entry</span><b class="num">${px(p.E)}</b></div><div><span>Stop / target${p.rule === "band1" ? " 1" : ""}</span><b class="num">${px(p.S)} / ${px(p.T)}</b></div></div>${track(p)}</button>`;
@@ -231,18 +231,18 @@ function renderPend() {
   const seg = `<div class="seg"><button data-seg="w" class="${pseg === "w" ? "on" : ""}">Waiting <span class="num">${pe.length}</span></button><button data-seg="c" class="${pseg === "c" ? "on" : ""}">Cancelled <span class="num">${cc.length}</span></button></div>`;
   if (pseg === "c") {
     $("pend").innerHTML = seg + (cc.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Price came back to the entry, but a filter said no, so no trade was opened.</p>` +
-      cc.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
+      cc.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span>${p.syn ? ` <span class="tag" style="color:#fb923c">step</span>` : ""}<div class="mute" style="font-size:12px">${when(p.when)}</div></div>
       <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("") : `<div class="empty">No cancelled orders.</div>`);
     return;
   }
   $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. ${D.filters && !D.filters.trend_1h && !D.filters.room_1p5R ? "With the filters off, each one opens a trade when price returns." : "They can still be cancelled at entry by the trend or room filters."}</p>` + pe.map((p, i) =>
-    `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
+    `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span>${p.syn ? ` <span class="tag" style="color:#fb923c">step</span>` : ""}</div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
       <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.rule === "band1" ? " 1" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
       <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div></button>`).join("")
     : `<div class="empty">No pending orders.</div>`);
   const c = [];
   if (c.length) $("pend").innerHTML += `<h3 style="font-size:15px;margin:22px 4px 6px">Cancelled at entry <span class="mute" style="font-weight:400">(price came back, but a filter said no)</span></h3>` +
-    c.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
+    c.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span>${p.syn ? ` <span class="tag" style="color:#fb923c">step</span>` : ""}<div class="mute" style="font-size:12px">${when(p.when)}</div></div>
       <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("");
 }
 function why(s) {
@@ -266,7 +266,7 @@ function why(s) {
 }
 function renderHist() {
   const h = D.history || [];
-  $("hist").innerHTML = h.length ? h.map((p, i) => `<button class="hrow" data-k="h${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.exit_t)}</div></div>
+  $("hist").innerHTML = h.length ? h.map((p, i) => `<button class="hrow" data-k="h${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span>${p.syn ? ` <span class="tag" style="color:#fb923c">step</span>` : ""}<div class="mute" style="font-size:12px">${when(p.exit_t)}</div></div>
     <div class="mute" style="font-size:13px">${EXIT[p.status] || esc(p.status)}</div><div style="text-align:end"><b class="num ${p.r1 >= 0 ? "up" : "dn"}">${sgn(p.r1)}R</b><div class="num mute" style="font-size:12px">${p.pnl_gbp >= 0 ? "+" : "−"}£${fa(Math.abs(p.pnl_gbp))}</div></div></button>`).join("")
     : `<div class="empty">No closed trades yet.</div>`;
 }
@@ -294,7 +294,7 @@ function head() {
   const p = cur; $("cSym").textContent = p.base_sym; $("cSide").textContent = p.dir === 1 ? "Long" : "Short"; $("cSide").className = "side " + (p.dir === 1 ? "l" : "s");
   const isOpen = (D.positions || []).some(x => x.key === p.key), isHist = p.r1 != null;
   const live = isOpen && D.bot && p.id; $("cl").hidden = !live; if (live) $("cl").href = `https://t.me/${encodeURIComponent(D.bot)}?start=close_${encodeURIComponent(p.id)}`;
-  $("cPx").textContent = "Price: " + px(lastPx(p));
+  $("cPx").textContent = "Price: " + px(lastPx(p)) + (p.syn ? " · step line" : "");
   if (isHist) { $("cPnl").textContent = sgn(p.r1) + "R"; $("cPnl").className = "pnl num " + (p.r1 >= 0 ? "up" : "dn"); }
   else if (isOpen) { const r = rNow(p); $("cPnl").textContent = sgn(r) + "R"; $("cPnl").className = "pnl num " + (r >= 0 ? "up" : "dn"); }
   else if (p.status && p.status !== "no return yet" && !isHist) { $("cPnl").textContent = "Cancelled"; $("cPnl").className = "pnl mute"; }

@@ -53,6 +53,7 @@ EXIT = {"TAKE_PROFIT_ORDER": "target", "STOP_LOSS_ORDER": "stop", "TRAILING_STOP
         "MARKET_ORDER_TRADE_CLOSE": "closed", "MARGIN_CLOSEOUT": "margin closeout"}
 
 
+STEP_LINES = True  # trade the step lines of empty areas too (user, 29 Dec 2026, demo; the 2026 replay was negative)
 CONF_FRAC = 0.8  # a breakout is confirmed after 80% of one step (user, 29 Dec 2026; before: a full step)
 
 
@@ -62,6 +63,7 @@ def rules(sc, new=True):
     EN.EST = EN.CONF_STEP = EN.NEAR_WICK = EN.NEAR_LIM = new
     EN.STEP_DEFAULT = 0.037 * sc
     EN.CONF_FRAC = CONF_FRAC
+    RN.STEP_LINES = STEP_LINES
 
 
 def log(*a):
@@ -164,12 +166,8 @@ def analyse(sym, new=True, raw=False):
         if raw:
             return recs, h, m5
         px = float(m5.close.values[-1])
-        syn = []
-        try:  # step lines in empty areas: shown in the app only, no signals on them (user, 29 Dec 2026: test first)
-            gh = lambda k: sets[dpos[k]] if dpos[k] >= 0 else ()  # noqa: E731
-            syn = sorted(x["p"] for x in LN.step_lines(hc, gh, reds, EN.step_of) if x["ret"] is None)
-        except Exception:
-            traceback.print_exc()
+        syn = sorted(x["p"] for x in RN.LAST_SYN if x["ret"] is None) if RN.STEP_LINES else []
+        was_syn = {x["p"] for x in RN.LAST_SYN} if RN.STEP_LINES else set()
         j = dpos[-1]
         greens = [float(g) for g in (sets[j] if j >= 0 else ())]
         lk = len(h) - 1
@@ -179,7 +177,7 @@ def analyse(sym, new=True, raw=False):
         for x in recs:
             key = f"{sym}|{x['line']:.10g}|{x['dir']}|{pd.Timestamp(x['break_t']).isoformat()}|{RULE}"
             out.append({"key": key, "sym": sym, "dir": int(x["dir"]), "line": float(x["line"]), "E": float(x["E"]),
-                        "S": float(x["S"]), "T_conf": None, "step": x.get("step"),
+                        "S": float(x["S"]), "T_conf": None, "step": x.get("step"), "syn": x["line"] in was_syn,
                         "status": x["status"], "conf_t": str(x.get("conf_t")), "break_t": str(x["break_t"])})
         enc = lambda df: [[int(i.timestamp()), *[float(f"{v:.6g}") for v in r]] for i, r in
                           zip(df.index, df[["open", "high", "low", "close"]].values)]
@@ -290,7 +288,7 @@ def sync_orders(c, st, sigs, nav, conv, now, ok_syms):
             continue
         sym, sd, E, S = s["sym"], s["dir"], s["E"], s["S"]
         rec = {"sym": sym, "dir": sd, "E": E, "S": S, "R": abs(E - S), "line": s["line"], "created": str(now),
-               "conf_t": s["conf_t"], "status": "pending"}
+               "conf_t": s["conf_t"], "status": "pending", "syn": bool(s.get("syn"))}
         if len(open_keys) + n_new >= MAX_OPEN:
             break
         if any(st["keys"][q]["sym"] == sym and st["keys"][q]["dir"] == sd and
@@ -488,7 +486,7 @@ def export(c, st, info, sigs, now):
         sl = [float(t["stopLossOrder"]["price"]) for t in ts if t.get("stopLossOrder")]
         tp = [float(t["takeProfitOrder"]["price"]) for t in ts if t.get("takeProfitOrder")]
         inf = info.get(k["sym"]) or {}
-        pos.append({"key": key, "id": CTRL_ID(key), "base_sym": k["sym"], "dir": k["dir"], "line": k["line"],
+        pos.append({"key": key, "id": CTRL_ID(key), "base_sym": k["sym"], "dir": k["dir"], "syn": bool(k.get("syn")), "line": k["line"],
                     "E": k.get("fill_px", k["E"]), "S": max(sl) if k["dir"] == 1 and sl else (min(sl) if sl else k["S"]),
                     "R": k["R"], "T": max(tp) if k["dir"] == 1 and tp else (min(tp) if tp else None),
                     "fill_t": k.get("fill_t"), "partial_t": k.get("partial"), "risk_gbp": k.get("risk"),
@@ -498,7 +496,7 @@ def export(c, st, info, sigs, now):
     for key, k in st["keys"].items():
         if k.get("status") == "pending":
             inf = info.get(k["sym"]) or {}
-            pend.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "line": k["line"], "E": k["E"],
+            pend.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "syn": bool(k.get("syn")), "line": k["line"], "E": k["E"],
                          "S": k["S"], "T": k.get("TA") if k.get("rule") else k.get("T"), "rule": k.get("rule"), "conf_t": k.get("conf_t"), "last_px": inf.get("px"),
                          "risk_gbp": k.get("risk"), "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
     canc = []
@@ -506,11 +504,11 @@ def export(c, st, info, sigs, now):
         s = str(k.get("status", ""))
         if s.startswith(("cancelled", "rejected", "skipped", "paused", "second return")):
             inf = info.get(k["sym"]) or {}
-            canc.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "E": k["E"], "S": k["S"],
+            canc.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "syn": bool(k.get("syn")), "E": k["E"], "S": k["S"],
                          "T": k.get("TA") if k.get("rule") else k.get("T"), "status": s, "rule": k.get("rule"),
                          "when": k.get("ended") or k.get("created"), "last_px": inf.get("px"),
                          "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
-    hist = [{"key": key, "base_sym": k["sym"], "dir": k["dir"], "E": k.get("fill_px", k["E"]), "S": k["S"],
+    hist = [{"key": key, "base_sym": k["sym"], "dir": k["dir"], "syn": bool(k.get("syn")), "E": k.get("fill_px", k["E"]), "S": k["S"],
              "T": k.get("TA") if k.get("rule") else k.get("T"), "rule": k.get("rule"), "fill_t": k.get("fill_t"), "exit_t": k.get("exit_t"), "status": k["status"],
              "r1": k.get("r"), "pnl_gbp": k.get("pl"), "partial_t": k.get("partial"), "line": k.get("line"),
              "greens": (info.get(k["sym"]) or {}).get("greens", []), "reds": (info.get(k["sym"]) or {}).get("reds", [])}

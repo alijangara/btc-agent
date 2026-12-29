@@ -36,7 +36,7 @@ jobs:
           case "$SYM" in gap:*) OANDA_GO_LIVE=2026-12-21T21:00:00Z python -m ml.fx.gap; exit;; esac
           if [ "$SYM" = step ]; then OANDA_GO_LIVE=2026-01-05T00:00:00Z python -m ml.fx.step_test; exit; fi
           if [ "$SYM" = conf ]; then python -m ml.fx.conf_test; exit; fi
-          if [ -n "$SYM" ]; then python -m ml.fx.why; exit; fi
+          if [ -n "$SYM" ]; then OANDA_GO_LIVE=2026-12-21T21:00:00Z python -m ml.fx.why; exit; fi
           if [ "${{ inputs.study }}" = "true" ]; then python -m ml.fx.study; exit; fi
           python -m ml.fx.oanda check
           python -m ml.fx.agent --diag EURUSD,GBPJPY,XAUUSD,AUDCAD,EURNZD,USDJPY
