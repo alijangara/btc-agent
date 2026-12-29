@@ -297,7 +297,7 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
             edge = p + s * b
             conf, goal, stp = None, edge + s * CONF_ATR * a1h[k], None
             if CONF_STEP:
-                stp = step_of([x["p"] for x in reds if x["act"] <= k and (x["ret"] is None or x["ret"] > k)])
+                stp = step_of([x["p"] for x in reds if not x.get("syn") and x["act"] <= k and (x["ret"] is None or x["ret"] > k)])
                 goal = max(goal, p * (1 + CONF_FRAC * stp)) if s == 1 else min(goal, p / (1 + CONF_FRAC * stp))
             for j in range(k + 1, send + 1):
                 if CONF_LOOSE:

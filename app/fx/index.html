@@ -107,7 +107,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
 .tf button.on{background:var(--acc);color:#06142e;font-weight:600}
 #chart{flex:1;min-height:0}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
-.legend.coin .tr{display:none}
+.legend.coin .tr,.legend:not(.coin) .st{display:none}
 .legend b{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:4px}
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;padding:8px 12px;font-size:12px}
 .info span{display:block;color:var(--mute);font-size:11px}
@@ -120,7 +120,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   <a id="cl" class="cl" hidden target="_blank" rel="noopener">Close trade…</a>
   <div class="tf"><button data-tf="5m">5m</button><button data-tf="1h" class="on">1h</button><button data-tf="4h">4h</button><button data-tf="1d">1D</button></div>
   <div id="chart"></div>
-  <div class="legend" id="lgd"><span><b style="background:#22c55e"></b>Green line</span><span><b style="background:#ef4444"></b>Red line</span><span><b style="background:#c084fc"></b>108h midline</span><span class="tr"><b style="background:#60a5fa"></b>Entry</span><span class="tr"><b style="background:#f59e0b"></b>Stop</span><span class="tr"><b style="background:#a3e635"></b>Target</span></div>
+  <div class="legend" id="lgd"><span><b style="background:#22c55e"></b>Green line</span><span><b style="background:#ef4444"></b>Red line</span><span><b style="background:#c084fc"></b>108h midline</span><span class="st"><b style="background:#fb923c"></b>Step line (not traded)</span><span class="tr"><b style="background:#60a5fa"></b>Entry</span><span class="tr"><b style="background:#f59e0b"></b>Stop</span><span class="tr"><b style="background:#a3e635"></b>Target</span></div>
 </div>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -280,7 +280,7 @@ async function refresh(full = true) {
 }
 
 /* ---------- chart ---------- */
-function pick(k) { if (k[0] === "k") { const c = PAIRS.find(x => x.s === k.slice(1)); return c && {coin: c, key: k, base_sym: c.s, greens: c.g, reds: c.r, last_px: c.px}; }
+function pick(k) { if (k[0] === "k") { const c = PAIRS.find(x => x.s === k.slice(1)); return c && {coin: c, key: k, base_sym: c.s, greens: c.g, reds: c.r, steps: c.y, last_px: c.px}; }
   const i = +k.slice(1); return k[0] === "o" ? D.positions[i] : k[0] === "p" ? D.pending[i] : k[0] === "c" ? D.cancelled[i] : D.history[i]; }
 function pairHead(p) {
   const x = p.last_px, [ga, gb] = around(p.greens, x), [ra, rb] = around(p.reds, x), f = v => v == null ? "none" : `${px(v)}<span>${sgn((v / x - 1) * 100, 2)}%</span>`;
@@ -361,6 +361,7 @@ async function draw(update = false) {
   for (const g of (p.greens || [])) if (near(g)) L(g, "#22c55e", 3, 0, "");
   const same = r => p.line != null && Math.abs(r / p.line - 1) < 1e-9;
   for (const r of (p.reds || [])) if (near(r) && !same(r)) L(r, "#ef4444", 2, 0, "");
+  for (const r of (p.steps || [])) if (near(r)) L(r, "#fb923c", 1, 2, "");
   if (p.line != null) L(p.line, "#ff2d55", 3, 0, "line");
   if (!p.coin) { L(p.E, "#60a5fa", 2, 2, "entry"); L(p.S, "#f59e0b", 2, 2, "stop"); if (p.T != null) L(p.T, "#a3e635", 2, 2, "target"); }
   const marks = [];

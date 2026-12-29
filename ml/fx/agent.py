@@ -164,6 +164,12 @@ def analyse(sym, new=True, raw=False):
         if raw:
             return recs, h, m5
         px = float(m5.close.values[-1])
+        syn = []
+        try:  # step lines in empty areas: shown in the app only, no signals on them (user, 29 Dec 2026: test first)
+            gh = lambda k: sets[dpos[k]] if dpos[k] >= 0 else ()  # noqa: E731
+            syn = sorted(x["p"] for x in LN.step_lines(hc, gh, reds, EN.step_of) if x["ret"] is None)
+        except Exception:
+            traceback.print_exc()
         j = dpos[-1]
         greens = [float(g) for g in (sets[j] if j >= 0 else ())]
         lk = len(h) - 1
@@ -179,7 +185,7 @@ def analyse(sym, new=True, raw=False):
                           zip(df.index, df[["open", "high", "low", "close"]].values)]
         bars = {"h1": enc(h.tail(900)), "m5": enc(m5.tail(300)),
                 "d1": enc(h.tail(24 * 420).resample("1D").agg(AGG).dropna())}
-        return sym, out, {"greens": greens, "reds": redl, "reds_all": reda, "px": px, "bars": bars, "last": str(hc.index[-1])}
+        return sym, out, {"greens": greens, "reds": redl, "reds_all": reda, "syn": syn, "px": px, "bars": bars, "last": str(hc.index[-1])}
     except Exception:
         traceback.print_exc()
         return sym, [], None
@@ -455,7 +461,8 @@ def write_pairs(info, now, done):
     out = []
     for s in INSTR:
         v = info.get(s)
-        out.append({"s": s, "px": r6(v["px"]), "g": sorted(map(r6, v["greens"])), "r": [r6(x) for x in v["reds_all"]]} if v
+        out.append({"s": s, "px": r6(v["px"]), "g": sorted(map(r6, v["greens"])), "r": [r6(x) for x in v["reds_all"]],
+                    "y": [r6(x) for x in v["syn"]]} if v
                    else old.get(s, {"s": s, "px": None, "g": [], "r": []}))
     f.write_text(json.dumps({"updated": now.isoformat(), "pairs": out}, separators=(",", ":")))
     if time.time() - BARS_AT < 14 * 60:

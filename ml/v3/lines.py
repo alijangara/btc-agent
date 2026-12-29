@@ -218,6 +218,59 @@ def red_pit(h, green_hour, start_bar=0, state=None):
     return active
 
 
+# ---------------------------------------------------------------- step lines (gold/forex/indices, user 29 Dec 2026)
+GAP_STEPS = 3.0
+
+
+def fill_gap(a, b, a_red, b_red, st):
+    """Prices between two neighbouring lines a < b, one step apart: counted from the red line towards the green one (not
+    nearer than half a step to it); between two lines of the same colour the gap is divided evenly."""
+    n = np.log(b / a) / np.log(1 + st)
+    if n <= GAP_STEPS:
+        return []
+    if a_red == b_red:
+        m = int(round(n))
+        return [a * (b / a) ** (i / m) for i in range(1, m)]
+    m = int(np.floor(n - 0.5))
+    return [a * (1 + st) ** i for i in range(1, m + 1)] if a_red else [b / (1 + st) ** i for i in range(m, 0, -1)]
+
+
+def step_lines(h, green_hour, reds, step_of):
+    """Extra lines where two neighbouring lines (red or green) are more than GAP_STEPS steps apart. Point-in-time: rebuilt
+    when the set of real lines changes, and only in gaps whose two edges changed; otherwise the lines stay as they were."""
+    idx, end = h.index, len(h) - 1
+    p = np.array([r["p"] for r in reds], float)
+    act = np.array([r["act"] for r in reds], int)
+    ret = np.array([end + 1 if r["ret"] is None else r["ret"] for r in reds], int)
+    ev, last = set(act[act <= end].tolist()) | set(ret[ret <= end].tolist()), None
+    for k in np.flatnonzero(np.r_[True, idx.normalize()[1:] != idx.normalize()[:-1]]):
+        g = green_hour(int(k))
+        if g != last:
+            ev.add(int(k))
+            last = g
+    gaps, out = {}, []
+    for k in sorted(ev):
+        red = set(p[(act <= k) & (ret > k)].tolist())
+        new = {}
+        if len(red) >= 4:
+            al = sorted(red | set(green_hour(k)))
+            st = step_of(sorted(red))
+            for a, b in zip(al, al[1:]):
+                key = (a, b, a in red, b in red)
+                if key in gaps:
+                    new[key] = gaps[key]
+                    continue
+                new[key] = [{"p": float(q), "act": k, "ret": None, "zlo": a, "zhi": b, "touches": 0, "born_t": idx[k],
+                             "syn": True} for q in fill_gap(*key, st)]
+                out += new[key]
+        for key, ls in gaps.items():
+            if key not in new:
+                for ln in ls:
+                    ln["ret"] = k
+        gaps = new
+    return [x for x in out if x["ret"] is None or x["ret"] > x["act"]]
+
+
 # ---------------------------------------------------------------- v2 full-period lines (regression switch)
 def v2_lines(h, d, start="2023-10-01"):
     """Exactly ml.bt_zones_all.run_coin's green and red lines."""

@@ -19,6 +19,7 @@ import pandas as pd
 from ..bt_strategy import FEE_LIM, FEE_STOP, PART_FRAC, PART_R
 from . import engine as EN
 from .data import API, ARCH, DATA_END, OUTD, TMP, get, rel_get
+from . import lines as LN_
 from .lines import G_TOL, green_pit, red_pit, v2_lines
 
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
@@ -84,6 +85,10 @@ def stop_fill(bars, s, level):
     return None
 
 
+LAST_SYN = []
+STEP_LINES = False  # signals also on step lines in empty areas (ml.v3.lines.step_lines)
+
+
 def run_version(inst, sym, m5, h, d, steady, uni_in, tick, pre, n_complete=None, lines_cache=None, red_state=None):
     """n_complete (live): number of complete hours in h (h may end with one still-open hour).
     lines_cache (live): (sets, hist, reds) computed earlier for the same complete hours, reused if given.
@@ -111,7 +116,12 @@ def run_version(inst, sym, m5, h, d, steady, uni_in, tick, pre, n_complete=None,
     if lines_cache is None:
         reds = red_pit(h if n_complete is None else h.iloc[:n_complete], green_hour, state=red_state)
     sig = int(h.index.searchsorted(SIG_START))
-    recs = EN.run(inst, h, m5, green_hour, reds, mode="pit", sig_start_bar=sig,
+    use = reds
+    if STEP_LINES:
+        hc = h if n_complete is None else h.iloc[:n_complete]
+        LAST_SYN[:] = LN_.step_lines(hc, green_hour, reds, EN.step_of)
+        use = reds + LAST_SYN
+    recs = EN.run(inst, h, m5, green_hour, use, mode="pit", sig_start_bar=sig,
                   in_universe=lambda ft: (ft.strftime("%Y-%m"), inst) in uni_in, tick=tick, green_known=green_known,
                   pre=pre, sig_end_bar=None if n_complete is None else n_complete - 1)
     return recs, sets, hist, reds, dpos
