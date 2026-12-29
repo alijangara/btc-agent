@@ -28,6 +28,7 @@ CROSSES = ["EURGBP", "EURJPY", "EURCHF", "EURAUD", "EURCAD", "EURNZD", "GBPJPY",
            "GBPNZD", "AUDJPY", "AUDCHF", "AUDCAD", "AUDNZD", "CADJPY", "CADCHF", "CHFJPY", "NZDJPY", "NZDCHF",
            "NZDCAD"]
 INSTRUMENTS = ["XAUUSD"] + MAJORS + CROSSES
+INDICES = ["NAS100USD", "US30USD", "SPX500USD"]  # only for the OANDA agent (user, 29 Dec 2026)
 HIST_FROM = date(2012, 1, 1)
 RECENT_DAYS = 35
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
@@ -39,17 +40,24 @@ SPREAD_PIPS = {"EURUSD": 1.0, "GBPUSD": 1.4, "USDJPY": 1.2, "AUDUSD": 1.2, "USDC
                "AUDJPY": 2.0, "AUDCHF": 2.5, "AUDCAD": 2.4, "AUDNZD": 2.8, "CADJPY": 2.4, "CADCHF": 2.8,
                "CHFJPY": 2.8, "NZDJPY": 2.6, "NZDCHF": 3.0, "NZDCAD": 3.0}
 GOLD_SPREAD = 0.35
+INDEX_SPREAD = {"NAS100USD": 2.6, "US30USD": 3.5, "SPX500USD": 0.4}  # median on OANDA, Dec 2026
 
 
 def point(sym):
+    if sym in INDICES:
+        return 10
     return 1000 if (sym.endswith("JPY") or sym.startswith("XAU")) else 100000
 
 
 def pip(sym):
+    if sym in INDICES:
+        return INDEX_SPREAD[sym]
     return 0.01 if sym.endswith("JPY") else (0.1 if sym.startswith("XAU") else 0.0001)
 
 
 def spread(sym):
+    if sym in INDICES:
+        return INDEX_SPREAD[sym]
     return GOLD_SPREAD if sym.startswith("XAU") else SPREAD_PIPS[sym] * pip(sym)
 
 

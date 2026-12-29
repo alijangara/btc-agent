@@ -47,7 +47,8 @@ HIST_FROM = pd.Timestamp("2012-01-01", tz="UTC")
 CACHE = Path(os.environ.get("OANDA_CACHE", "/tmp/oanda_cache"))
 OUT = Path(os.environ.get("OANDA_OUT", "data/paper_fx"))
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last"}
-INSTR = FXD.INSTRUMENTS
+INSTR = FXD.INSTRUMENTS + FXD.INDICES
+TWINS = {"NAS100USD", "SPX500USD"}  # move almost as one (0.94): one open trade per direction for the two (user, 29 Dec 2026)
 EXIT = {"TAKE_PROFIT_ORDER": "target", "STOP_LOSS_ORDER": "stop", "TRAILING_STOP_LOSS_ORDER": "trail",
         "MARKET_ORDER_TRADE_CLOSE": "closed", "MARGIN_CLOSEOUT": "margin closeout"}
 
@@ -204,6 +205,34 @@ def no_trade_now(now):
 
 
 # ---------------------------------------------------------------- trading cycle
+def twin_taken(st, open_keys, sym, sd, key):
+    return sym in TWINS and any(q != key and st["keys"][q]["sym"] in TWINS and st["keys"][q]["dir"] == sd
+                                for q in open_keys if q in st["keys"])
+
+
+def twin_guard(c, st, now):
+    """Every minute: once one of the two index twins has a trade, waiting orders in the same direction are taken off.
+    They come back when that trade is closed, if the signal is still waiting."""
+    keys = [q for q, k in st["keys"].items() if k["sym"] in TWINS and k.get("status") == "pending"]
+    if not keys:
+        return
+    open_keys = {t.get("clientExtensions", {}).get("comment", "") for t in c.open_trades()}
+    hit = [q for q in keys if q not in open_keys and twin_taken(st, open_keys, st["keys"][q]["sym"], st["keys"][q]["dir"], q)]
+    if not hit:
+        return
+    left = set()
+    for o in c.pending_orders():
+        q = o.get("clientExtensions", {}).get("comment", "")
+        if o.get("type") == "LIMIT" and q in hit:
+            code, _ = c.cancel(o["id"])
+            log("index twin has a trade: cancel", q, o["id"], code)
+            if code != 200:
+                left.add(q)  # try again next minute
+    for q in hit:
+        if q not in left:
+            st["keys"][q].update(status="paused: index twin has a trade", ended=str(now))
+
+
 def sync_orders(c, st, sigs, nav, conv, now, ok_syms):
     """Place entry orders for waiting signals, cancel those no longer valid."""
     pend = [o for o in c.pending_orders() if o.get("type") == "LIMIT" and
@@ -262,6 +291,8 @@ def sync_orders(c, st, sigs, nav, conv, now, ok_syms):
                abs(st["keys"][q]["line"] / s["line"] - 1) < 1e-9 for q in open_keys if q in st["keys"]):
             st["keys"][key] = rec | {"status": "skipped: already open on this line"}
             continue
+        if twin_taken(st, open_keys, sym, sd, key):
+            continue  # looked at again at the next check
         if -sd in open_dir.get(sym, set()):
             st["skips"].append({"key": key, "sym": sym, "dir": sd, "E": E, "S": S, "when": str(now),
                                 "status": "opposite position open"})
@@ -272,7 +303,7 @@ def sync_orders(c, st, sigs, nav, conv, now, ok_syms):
         T = s["T_conf"]
         T = None if T is None or sd * (T - E) <= 0 else T
         TA, TB = (T, T) if T is not None and sd * (T - one) <= 0 else (one, T)
-        quote = sym[3:]
+        quote = sym[-3:]
         per_unit = R * (conv.get(quote, 1.0) if quote != "GBP" else 1.0)
         risk = RISK * nav
         units = c.units_round(sym, risk / per_unit)
@@ -582,6 +613,7 @@ def main():
                 st["tg_last"] = CTRL.last
             read_transactions(c, st)
             manage(c, st, now)
+            twin_guard(c, st, now)
             dirty = len(json.dumps(st["keys"], default=str)) != n_ev  # a fill or exit: save it now
             did_full = False
             if time.time() - last_full >= 290 or not info:

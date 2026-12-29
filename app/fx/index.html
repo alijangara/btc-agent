@@ -89,7 +89,7 @@ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
   <section id="pend" hidden></section>
   <section id="hist" hidden></section>
   <section id="pairs" hidden>
-    <input id="q" type="search" placeholder="Search, e.g. gold or EUR" aria-label="Search pair" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
+    <input id="q" type="search" placeholder="Search, e.g. gold, US30, EUR" aria-label="Search pair" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
     <p class="mute" id="qn" style="font-size:13px;margin:0 4px 6px"></p>
     <div id="clist"></div>
   </section>
@@ -159,7 +159,7 @@ async function loadPrices() {
 }
 /* Pairs tab: gold and every forex pair with the lines the agent has drawn */
 let PAIRS = [], pairsAt = 0, pairsUpd = null;
-const NAME = s => s === "XAUUSD" ? "Gold" : s.slice(0, 3) + "/" + s.slice(3);
+const NAME = s => ({XAUUSD: "Gold", NAS100USD: "NAS100", US30USD: "US30", SPX500USD: "SPX500"})[s] || s.slice(0, 3) + "/" + s.slice(3);
 async function loadPairs() {
   if (PAIRS.length && Date.now() - pairsAt < 60000) return;
   const j = await getJSON([`https://raw.githubusercontent.com/${REPO}/main/data/paper_fx/pairs.json?t=${Date.now()}`]);
@@ -168,9 +168,9 @@ async function loadPairs() {
 const around = (v, x) => [Math.max(...v.filter(y => y <= x)), Math.min(...v.filter(y => y > x))].map(y => isFinite(y) ? y : null);
 const cnt = (l, s) => (l || []).filter(x => x.base_sym === s).length;
 function renderPairs() {
-  const q = $("q").value.trim().toUpperCase().replace(/[^A-Z]/g, "");
+  const q = $("q").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   const l = PAIRS.filter(c => !q || c.s.includes(q) || NAME(c.s).toUpperCase().includes(q));
-  $("qn").textContent = !PAIRS.length ? "" : (q ? `${l.length} of ${PAIRS.length}` : `Gold and ${PAIRS.length - 1} forex pairs`) + " · prices " + ago(pairsUpd);
+  $("qn").textContent = !PAIRS.length ? "" : (q ? `${l.length} of ${PAIRS.length}` : `${PAIRS.length} instruments: gold, indices, forex`) + " · prices " + ago(pairsUpd);
   $("clist").innerHTML = l.length ? l.map(c => {
     const [a, b] = c.px == null ? [null, null] : around(c.g, c.px), o = cnt(D?.positions, c.s), w = cnt(D?.pending, c.s);
     return `<button class="hrow" style="grid-template-columns:minmax(0,1fr) auto" data-k="k${esc(c.s)}"><div><span class="sym">${esc(NAME(c.s))}</span> ${o ? `<span class="tag up">${o} open</span>` : ""} ${w ? `<span class="tag">${w} waiting</span>` : ""}
@@ -220,35 +220,36 @@ function renderOpen() {
   const pos = D.positions || [];
   $("open").innerHTML = pos.length ? pos.map((p, i) => {
     const r = rNow(p), g = p.upl != null ? p.upl : r * p.risk_gbp;
-    return `<button class="card" data-k="o${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div>
+    return `<button class="card" data-k="o${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div>
       <div class="pnl num ${r >= 0 ? "up" : "dn"}">${sgn(r)}R</div></div>
       <div class="row mute" style="font-size:13px"><span>Opened ${when(p.fill_t)}${p.partial_t ? " · half closed" : ""}</span><span class="num ${g >= 0 ? "up" : "dn"}">${g >= 0 ? "+" : "−"}£${fa(Math.abs(g))}</span></div>
       <div class="meta"><div><span>Price</span><b class="num">${px(lastPx(p))}</b></div><div><span>Entry</span><b class="num">${px(p.E)}</b></div><div><span>Stop / target${p.rule === "band1" ? " 1" : ""}</span><b class="num">${px(p.S)} / ${px(p.T)}</b></div></div>${track(p)}</button>`;
-  }).join("") : `<div class="empty">No open trades right now.<br>The agent checks gold and 28 forex pairs every 5 minutes while the market is open (Sun 22:00 – Fri 22:00 UK).</div>`;
+  }).join("") : `<div class="empty">No open trades right now.<br>The agent checks gold, 3 US indices and 28 forex pairs every 5 minutes while the market is open (Sun 22:00 – Fri 22:00 UK).</div>`;
 }
 function renderPend() {
   const pe = D.pending || [], cc = D.cancelled || [];
   const seg = `<div class="seg"><button data-seg="w" class="${pseg === "w" ? "on" : ""}">Waiting <span class="num">${pe.length}</span></button><button data-seg="c" class="${pseg === "c" ? "on" : ""}">Cancelled <span class="num">${cc.length}</span></button></div>`;
   if (pseg === "c") {
     $("pend").innerHTML = seg + (cc.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Price came back to the entry, but a filter said no, so no trade was opened.</p>` +
-      cc.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
+      cc.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
       <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("") : `<div class="empty">No cancelled orders.</div>`);
     return;
   }
   $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. ${D.filters && !D.filters.trend_1h && !D.filters.room_1p5R ? "With the filters off, each one opens a trade when price returns." : "They can still be cancelled at entry by the trend or room filters."}</p>` + pe.map((p, i) =>
-    `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
+    `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
       <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.rule === "band1" ? " 1" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
       <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div></button>`).join("")
     : `<div class="empty">No pending orders.</div>`);
   const c = [];
   if (c.length) $("pend").innerHTML += `<h3 style="font-size:15px;margin:22px 4px 6px">Cancelled at entry <span class="mute" style="font-weight:400">(price came back, but a filter said no)</span></h3>` +
-    c.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
+    c.map((p, i) => `<button class="hrow" data-k="c${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.when)}</div></div>
       <div class="mute" style="font-size:13px;grid-column:span 2;text-align:end">${esc(why(p.status))}</div></button>`).join("");
 }
 function why(s) {
   s = String(s || "");
   if (s.startsWith("second return")) return "Second return: price came close to the entry before and turned back";
   if (s.startsWith("paused: no")) return "Paused: no new trades now (weekend or holiday)";
+  if (s.startsWith("paused: index")) return "Paused: NAS100 or SPX500 already has a trade in this direction";
   if (s.startsWith("paused")) return "Paused: all 20 places taken";
   if (s.startsWith("cancelled: replaced")) return "Replaced by the new breakout rules";
   if (s.startsWith("cancelled: price returned")) return "Price returned while no new trades were allowed";
@@ -265,7 +266,7 @@ function why(s) {
 }
 function renderHist() {
   const h = D.history || [];
-  $("hist").innerHTML = h.length ? h.map((p, i) => `<button class="hrow" data-k="h${i}"><div><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.exit_t)}</div></div>
+  $("hist").innerHTML = h.length ? h.map((p, i) => `<button class="hrow" data-k="h${i}"><div><span class="sym">${esc(p.base_sym.replace(/(\d)USD$/, "$1"))}</span> <span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span><div class="mute" style="font-size:12px">${when(p.exit_t)}</div></div>
     <div class="mute" style="font-size:13px">${EXIT[p.status] || esc(p.status)}</div><div style="text-align:end"><b class="num ${p.r1 >= 0 ? "up" : "dn"}">${sgn(p.r1)}R</b><div class="num mute" style="font-size:12px">${p.pnl_gbp >= 0 ? "+" : "−"}£${fa(Math.abs(p.pnl_gbp))}</div></div></button>`).join("")
     : `<div class="empty">No closed trades yet.</div>`;
 }

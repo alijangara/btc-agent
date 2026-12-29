@@ -15,8 +15,8 @@ LIVE = "https://api-fxtrade.oanda.com"
 
 
 def oname(sym):
-    """XAUUSD -> XAU_USD"""
-    return f"{sym[:3]}_{sym[3:]}"
+    """XAUUSD -> XAU_USD, NAS100USD -> NAS100_USD"""
+    return f"{sym[:-3]}_{sym[-3:]}"
 
 
 def sname(inst):
