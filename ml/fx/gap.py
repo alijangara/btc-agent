@@ -30,6 +30,15 @@ def main():
             if x[2] >= 3 and all(abs(x[1] / q - 1) > LN.R_GAP for q in kept):
                 kept.append(x[1])
         print(f"RES tolerance {tol * 100:.3f}% (+-{P * tol:.0f} points): most pivots together {max(x[2] for x in c)}, lines {[round(q) for q in sorted(kept)]}")
+    import pickle
+    c = pickle.loads((A.CACHE / f"{s}_lines.pkl").read_bytes())
+    for x in c["v"][2]:
+        if lo < x["p"] < hi * 1.01:
+            print("RES engine line", {q: (str(h.index[v]) if q in ("act", "ret") and v is not None else v) for q, v in x.items()})
+    k = [(sc, round(m, 2), n) for sc, m, n, _, _ in LN.candidates(px, kd, LN.R_TOL) if n >= 3]
+    print("RES clusters now", k)
+    for x in c["v"][1][-14:]:
+        print("RES green", x)
     d = h.resample("1D").agg(A.AGG).dropna()
     print("RES daily pivots in zone", [(f"{d.index[a]:%Y-%m-%d}", round(p), k) for a, p, k in LN.pivots(d, LN.G_N) if lo * .99 < p < hi * 1.01])
 
