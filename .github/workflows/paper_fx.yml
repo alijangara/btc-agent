@@ -4,9 +4,14 @@ on:
   schedule:
     - cron: "7 * * * *"      # hourly start; each run checks every minute for ~5.5 h, a queued run takes over after it
   workflow_dispatch:
+    inputs:
+      minutes:
+        description: "how long this run keeps checking"
+        default: "330"
 
 permissions:
   contents: write
+  actions: write      # to start the next run (user, 29 Dec 2026)
 
 concurrency:
   group: paper-fx
@@ -17,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - run: echo "T_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -39,7 +45,7 @@ jobs:
           OANDA_ACCOUNT: ${{ secrets.OANDA_ACCOUNT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m ml.fx.agent --telegram --workers 4 --loop-minutes 330
+        run: python -m ml.fx.agent --telegram --workers 4 --loop-minutes "${{ inputs.minutes || 330 }}"
       - name: Save
         if: always()
         run: python -c "import ml.paper.live as P; from pathlib import Path; P.OUT = Path('data/paper_fx'); P.commit()"
@@ -49,3 +55,15 @@ jobs:
         with:
           path: /tmp/oanda_cache
           key: oanda-${{ github.run_id }}
+      # The hourly schedule of GitHub stopped for 8 hours on 29 Dec 2026, so each run starts its successor itself (and the
+      # other agent, if that one is down). Not after a run of under 8 minutes: a crash at the start must not loop.
+      - name: Start the next run
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ $(( $(date +%s) - T_START )) -lt 480 ] && { echo "short run: left to the schedule"; exit 0; }
+          for w in paper.yml paper_fx.yml; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w/runs?per_page=20" -q "[.workflow_runs[]|select(.status!=\"completed\" and .id!=$GITHUB_RUN_ID)]|length")
+            if [ "$n" = 0 ]; then gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w/dispatches" -f ref=main && echo "started $w"; else echo "$w: $n already there"; fi
+          done

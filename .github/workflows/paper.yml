@@ -8,9 +8,13 @@ on:
       dry_go_live:
         description: "dry run only: go-live time to replay (no Telegram, nothing saved)"
         default: ""
+      minutes:
+        description: "how long this run keeps checking"
+        default: "330"
 
 permissions:
   contents: write
+  actions: write      # to start the next run (user, 29 Dec 2026)
 
 concurrency:
   group: paper
@@ -21,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - run: echo "T_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -50,8 +55,20 @@ jobs:
             PAPER_GO_LIVE="${{ inputs.dry_go_live }}" PAPER_OUT=/tmp/dry python -m ml.paper.live --workers 4
             cat /tmp/dry/status.md; head -40 /tmp/dry/trades.csv || true
           else
-            python -m ml.paper.live --telegram --workers 4 --loop-minutes 330 --every 5
+            python -m ml.paper.live --telegram --workers 4 --loop-minutes "${{ inputs.minutes || 330 }}" --every 5
           fi
       - name: Save
         if: always() && inputs.dry_go_live == ''
         run: python -c "from ml.paper.live import commit; commit()"
+      # The hourly schedule of GitHub stopped for 8 hours on 29 Dec 2026, so each run starts its successor itself (and the
+      # other agent, if that one is down). Not after a run of under 8 minutes: a crash at the start must not loop.
+      - name: Start the next run
+        if: ${{ !cancelled() && inputs.dry_go_live == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ $(( $(date +%s) - T_START )) -lt 480 ] && { echo "short run: left to the schedule"; exit 0; }
+          for w in paper.yml paper_fx.yml; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w/runs?per_page=20" -q "[.workflow_runs[]|select(.status!=\"completed\" and .id!=$GITHUB_RUN_ID)]|length")
+            if [ "$n" = 0 ]; then gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w/dispatches" -f ref=main && echo "started $w"; else echo "$w: $n already there"; fi
+          done
