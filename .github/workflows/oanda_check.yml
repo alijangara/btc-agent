@@ -6,6 +6,9 @@ on:
       study:
         type: boolean
         default: false
+      why:
+        description: "instrument: why (no) signal"
+        default: ""
 
 permissions:
   contents: read
@@ -27,7 +30,9 @@ jobs:
           OANDA_GO_LIVE: "2026-11-01T00:00:00Z"
           OANDA_CACHE: /tmp/diagcache
           OANDA_OUT: /tmp/diagout
+          SYM: ${{ inputs.why }}
         run: |
+          if [ -n "$SYM" ]; then python -m ml.fx.why; exit; fi
           if [ "${{ inputs.study }}" = "true" ]; then python -m ml.fx.study; exit; fi
           python -m ml.fx.oanda check
           python -m ml.fx.agent --diag EURUSD,GBPJPY,XAUUSD,AUDCAD,EURNZD,USDJPY
