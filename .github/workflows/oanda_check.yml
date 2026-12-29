@@ -33,6 +33,7 @@ jobs:
           SYM: ${{ inputs.why }}
         run: |
           if [ "$SYM" = idx ]; then OANDA_GO_LIVE=2026-01-05T00:00:00Z python -m ml.fx.idx_test; exit; fi
+          case "$SYM" in gap:*) python -m ml.fx.gap; exit;; esac
           if [ "$SYM" = conf ]; then python -m ml.fx.conf_test; exit; fi
           if [ -n "$SYM" ]; then python -m ml.fx.why; exit; fi
           if [ "${{ inputs.study }}" = "true" ]; then python -m ml.fx.study; exit; fi
