@@ -13,6 +13,10 @@ on:
         description: "فقط اجرا، بدون ارسال به تلگرام"
         type: boolean
         default: false
+      gate:
+        description: "started by the crypto agent: respect the time gate (one brief a day)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write           # برای ذخیرهٔ پیش‌بینی‌ها در data/
@@ -31,7 +35,7 @@ jobs:
       - name: Time gate
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.gate }}" != "true" ]; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             python3 btc_agent/gate.py

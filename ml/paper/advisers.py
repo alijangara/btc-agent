@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ml.paper.watch import key_problem
 from ml.v3.engine import step_of
 
 MODEL = os.environ.get("ADVISER_MODEL", "claude-sonnet-5-6")
@@ -247,12 +248,18 @@ def run(out, cache, root=Path("data"), ask=call, now=None):
         n = 0
         with ThreadPoolExecutor(PER_CHECK) as ex:
             for p, fx, v in ex.map(one, todo):
+                bad = key_problem(v) if isinstance(v, str) else None
+                if bad:  # the key, not the order: try again at the next check (warning: ml/paper/watch.py)
+                    st["key_error"] = bad
+                    print("adviser: key trouble", bad, flush=True)
+                    continue
                 if isinstance(v, str):
                     st["failed"][p["key"]] = [st["failed"].get(p["key"], [0])[0] + 1, now.isoformat()]
                     print("adviser failed:", p["key"], v, flush=True)
                     continue
                 st["advice"][p["key"]] = v
                 st["failed"].pop(p["key"], None)
+                st.pop("key_error", None)
                 n += 1
                 with open(out / "advice_facts.jsonl", "a") as fh:
                     fh.write(json.dumps({"key": p["key"], "made_at": v["made_at"], "facts": fx}, ensure_ascii=False) + "\n")

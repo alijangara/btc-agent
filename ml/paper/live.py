@@ -852,6 +852,10 @@ def main():
             from ml.paper import advisers
             if advisers.run(OUT, CACHE) and os.environ.get("PAPER_COMMIT") == "1":
                 commit()
+        if not FX and os.environ.get("PAPER_COMMIT") == "1":  # daily brief on time, warning if the Anthropic key fails
+            from ml.paper import watch
+            watch.brief()
+            watch.key(OUT, send)
         fails = 0 if ok else fails + 1
         if fails >= 3 and not warned:
             send("⚠️ ایجنت دمو: سه بررسی پشت سر هم ناموفق بود. در حال تلاش دوباره است؛ اگر ادامه داشت خبر بدهید.")
