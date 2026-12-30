@@ -31,7 +31,7 @@ import pandas as pd
 
 os.environ["USE_TREND"] = "0"
 os.environ["USE_ROOM"] = "0"
-from ml.v3.mains import main_lines  # noqa: E402
+from ml.v3.mains import third_lines  # noqa: E402
 from ml.v3 import engine as EN  # noqa: E402
 from ml.v3 import lines as LN  # noqa: E402
 from ml.v3 import run as RN  # noqa: E402
@@ -187,7 +187,7 @@ def analyse(sym, new=True, raw=False):
                           zip(df.index, df[["open", "high", "low", "close"]].values)]
         bars = {"h1": enc(h.tail(900)), "m5": enc(m5.tail(300)),
                 "d1": enc(h.tail(24 * 420).resample("1D").agg(AGG).dropna())}
-        return sym, out, {"greens": greens, "reds": redl, "reds_all": reda, "syn": syn, "mains": main_lines(hc, m5, reds + (RN.LAST_SYN if RN.STEP_LINES else [])), "px": px, "bars": bars, "last": str(hc.index[-1])}
+        return sym, out, {"greens": greens, "reds": redl, "reds_all": reda, "syn": syn, "mains": third_lines(greens, reds + (RN.LAST_SYN if RN.STEP_LINES else []), len(hc) - 1), "px": px, "bars": bars, "last": str(hc.index[-1])}
     except Exception:
         traceback.print_exc()
         return sym, [], None

@@ -42,3 +42,27 @@ def main_lines(h, m5, lines, at=None):
     except Exception:
         traceback.print_exc()
         return []
+
+
+def third_lines(greens, lines, K):
+    """The rule in use since 30 Dec 2026 (user): the room between two neighbouring green lines is cut into three equal parts;
+    the red line nearest to 1/3 and the one nearest to 2/3 are the main lines, if not more than half a step away.
+    lines: dicts with p, act, ret; K: last complete hour. Display only."""
+    try:
+        on = [x for x in lines if x["act"] <= K and (x["ret"] is None or x["ret"] > K)]
+        real = [float(x["p"]) for x in on if not x.get("syn")]
+        if not real or len(greens) < 2:
+            return []
+        far = 0.5 * np.log(1 + EN.step_of(real))
+        p, g, out = np.array(sorted({float(x["p"]) for x in on})), sorted(float(v) for v in greens), set()
+        for lo, hi in zip(g, g[1:]):
+            q = p[(p > lo) & (p < hi)]
+            for b in (lo + (hi - lo) / 3, lo + 2 * (hi - lo) / 3):
+                if q.size:
+                    d = np.abs(np.log(q / b))
+                    if d.min() <= far + 1e-12:
+                        out.add(float(q[int(d.argmin())]))
+        return sorted(out)
+    except Exception:
+        traceback.print_exc()
+        return []

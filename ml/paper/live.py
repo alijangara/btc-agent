@@ -42,7 +42,7 @@ from ml.v3 import engine as EN  # noqa: E402
 from ml.v3 import run as RN  # noqa: E402
 from ml.v3.post import recompute  # noqa: E402
 from ml.v3 import lines as LN  # noqa: E402
-from ml.v3.mains import main_lines  # noqa: E402
+from ml.v3.mains import third_lines  # noqa: E402
 if FX:
     from ml.fx import data as FXD  # noqa: E402
 
@@ -529,7 +529,8 @@ def work(args):
             (bd / f"{sym}.json").write_text(json.dumps({"h1": enc(h.tail(900)), "m5": enc(m5.tail(300))},
                                                        separators=(",", ":")))
         if not FX:
-            mains_now = main_lines(hc, m5, reds)
+            green_at = lambda k: sets[dpos[k]] if dpos[k] >= 0 else ()  # noqa: E731
+            mains_now = third_lines(green_at(len(hc) - 1), reds, len(hc) - 1)
             coin_lines(sym, hc, live_px, sets, reds, dpos, mains_now)
         else:
             mains_now = []
@@ -575,8 +576,10 @@ def work(args):
                 x["reds"] = sorted({float(r["p"]) for r in reds if r["act"] <= last_k
                                     and (r["ret"] is None or r["ret"] > last_k) and abs(r["p"] / px - 1) < 0.3})
                 # main lines (display only): now, or for a closed trade as they were just before its entry
-                x["mains"] = mains_now if not closed_ else main_lines(
-                    hc, m5, reds, int(hc.index.searchsorted(pd.Timestamp(x["fill_t"]).floor("h"))) - 1)
+                x["mains"] = mains_now
+                if closed_ and not FX:
+                    k0 = int(hc.index.searchsorted(pd.Timestamp(x["fill_t"]).floor("h"))) - 1
+                    x["mains"] = third_lines(green_at(k0), reds, k0)
                 if not closed_:
                     x["last_px"] = px
             out.append(x)
