@@ -1,0 +1,935 @@
+{
+ "facts": {
+  "generated_utc": "2026-12-30T13:33+00:00",
+  "window": {
+   "ny_open_utc": "2026-12-30T14:30:00+00:00",
+   "start_utc": "2026-12-30T14:30:00+00:00",
+   "end_utc": "2026-12-31T14:30:00+00:00",
+   "trade_valid_until_utc": "2026-12-30T21:00:00+00:00",
+   "ny_open_london_time": "Wed 30 Dec 14:30",
+   "ny_close_london_time": "21:00",
+   "now_london_time": "13:33",
+   "is_monday": false
+  },
+  "indicators": {
+   "price": 48638.4,
+   "ema20_d": 48728.1,
+   "ema50_d": 54495.0,
+   "ema200_d": 66979.7,
+   "rsi14_d": 46.1,
+   "rsi14_4h": 50.7,
+   "macd_hist_d": 880.0,
+   "macd_hist_4h": -39.4,
+   "atr14_d": 2427.4,
+   "atr14_4h": 707.3,
+   "chg_24h_pct": 1.17,
+   "chg_7d_pct": 3.34
+  },
+  "sessions": {
+   "asia_high": 48880,
+   "asia_low": 47703,
+   "london_high_so_far": 48995,
+   "london_low_so_far": 48537,
+   "prev_day_high": 49300,
+   "prev_day_low": 47736,
+   "week_open": 49282,
+   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  },
+  "levels": {
+   "supports": [
+    {
+     "price": 48228.0,
+     "touches": 2
+    },
+    {
+     "price": 47532.0,
+     "touches": 3
+    },
+    {
+     "price": 46493.0,
+     "touches": 1
+    },
+    {
+     "price": 46107.0,
+     "touches": 4
+    }
+   ],
+   "resistances": [
+    {
+     "price": 48733.0,
+     "touches": 3
+    },
+    {
+     "price": 49300.0,
+     "touches": 1
+    },
+    {
+     "price": 49661.0,
+     "touches": 2
+    },
+    {
+     "price": 50419.0,
+     "touches": 1
+    }
+   ]
+  },
+  "zones": {
+   "demand": [
+    {
+     "low": 47133,
+     "high": 47821,
+     "tests": 3,
+     "formed": "12-24 04:00"
+    },
+    {
+     "low": 45073,
+     "high": 45562,
+     "tests": 0,
+     "formed": "12-22 12:00"
+    },
+    {
+     "low": 44953,
+     "high": 45562,
+     "tests": 0,
+     "formed": "12-22 16:00"
+    }
+   ],
+   "supply": [
+    {
+     "low": 49940,
+     "high": 50419,
+     "tests": 0,
+     "formed": "12-27 16:00"
+    },
+    {
+     "low": 51119,
+     "high": 52762,
+     "tests": 0,
+     "formed": "12-04 12:00"
+    },
+    {
+     "low": 58935,
+     "high": 59640,
+     "tests": 0,
+     "formed": "12-03 00:00"
+    }
+   ]
+  },
+  "volume_profile": {
+   "days": 30,
+   "poc": 44584,
+   "vah": 49916,
+   "val": 43453,
+   "low_volume_nodes": [
+    42645,
+    51371,
+    52502,
+    53633,
+    56218,
+    58318
+   ]
+  },
+  "derivatives": {
+   "hyperliquid": {
+    "funding_hourly": 1.25e-05,
+    "funding_annualized_pct": 10.95,
+    "open_interest_btc": 53952.86216,
+    "open_interest_usd": 2623188158,
+    "mark_price": 48620.0,
+    "day_volume_usd": 2124090260.2317684
+   },
+   "deribit_perp": {
+    "funding_8h": 7.196e-05,
+    "funding_annualized_pct": 7.88,
+    "open_interest_usd": 611248740
+   },
+   "options": {
+    "put_call_oi_ratio": 0.791,
+    "key_expiry": "2027-01-01",
+    "key_expiry_oi_btc": 18219,
+    "max_pain": 48000.0
+   },
+   "dvol": {
+    "dvol": 59.62,
+    "dvol_7d_avg": 62.5,
+    "dvol_24h_change": -1.08
+   },
+   "funding_annualized_pct_avg": 9.41,
+   "hl_oi_btc": 53952.86216
+  },
+  "coinbase_premium": {
+   "premium_now_pct": -0.1123,
+   "premium_24h_avg_pct": -0.1054
+  },
+  "macro": {
+   "DXY": {
+    "last": 106.972,
+    "chg_1d_pct": 0.152,
+    "chg_5d_pct": 0.812,
+    "corr_30d_with_btc": -0.22,
+    "as_of": "2026-12-30"
+   },
+   "Nasdaq100_fut": {
+    "last": 28167.5,
+    "chg_1d_pct": 0.524,
+    "chg_5d_pct": 1.269,
+    "corr_30d_with_btc": 0.3,
+    "as_of": "2026-12-30"
+   },
+   "SP500_fut": {
+    "last": 7465.75,
+    "chg_1d_pct": 0.144,
+    "chg_5d_pct": 1.114,
+    "corr_30d_with_btc": 0.33,
+    "as_of": "2026-12-30"
+   },
+   "Gold": {
+    "last": 3533.8999,
+    "chg_1d_pct": -0.85,
+    "chg_5d_pct": -2.035,
+    "corr_30d_with_btc": 0.06,
+    "as_of": "2026-12-30"
+   },
+   "US10Y": {
+    "last": 5.064,
+    "chg_1d_pct": 0.556,
+    "chg_5d_pct": 1.078,
+    "corr_30d_with_btc": 0.17,
+    "as_of": "2026-12-29"
+   },
+   "USDJPY": {
+    "last": 162.463,
+    "chg_1d_pct": -0.074,
+    "chg_5d_pct": 0.477,
+    "corr_30d_with_btc": -0.12,
+    "as_of": "2026-12-30"
+   }
+  },
+  "fear_greed": {
+   "value": 10,
+   "label": "Extreme Fear",
+   "week_ago": 13
+  },
+  "calendar": [
+   {
+    "time_utc": "Wed 19:00",
+    "event": "FOMC Meeting Minutes",
+    "impact": "High",
+    "forecast": "",
+    "previous": ""
+   }
+  ],
+  "signals": {
+   "trend": {
+    "score": -1.8,
+    "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
+   },
+   "momentum": {
+    "score": -0.46,
+    "why": "RSI 4h=50.7، MACD 4h منفی"
+   },
+   "funding": {
+    "score": 0.0,
+    "why": "فاندینگ سالانه ≈ 9.41٪"
+   },
+   "open_interest": {
+    "score": -0.75,
+    "why": "قیمت↓ و OI↑ (شورت‌های جدید)؛ تغییر OI +7.2٪ از اجرای قبل"
+   },
+   "fear_greed": {
+    "score": 1.0,
+    "why": "شاخص ترس و طمع 10 (Extreme Fear)"
+   },
+   "dxy": {
+    "score": -0.51,
+    "why": "DXY روز قبل +0.15٪"
+   },
+   "nasdaq": {
+    "score": 0.31,
+    "why": "نزدک فیوچرز +0.52٪، همبستگی ۳۰ روزه 0.3"
+   },
+   "coinbase_premium": {
+    "score": -2.0,
+    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.105٪"
+   },
+   "news": {
+    "score": -0.41,
+    "why": "امتیاز وزنی اخبار -0.41"
+   }
+  },
+  "composite_score": -0.701,
+  "bias": "bearish",
+  "range": {
+   "sigma_pct": 3.43,
+   "sigma_iv_pct": 3.12,
+   "sigma_atr_pct": 3.12,
+   "event_multiplier": 1.1,
+   "k68": 1.4,
+   "k95": 2.85,
+   "center": 48638,
+   "range_68": [
+    46301,
+    50975
+   ],
+   "range_95": [
+    43881,
+    53396
+   ],
+   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
+  },
+  "news_features": {
+   "news_n": 40,
+   "news_pos": 2,
+   "news_neg": 11,
+   "news_weighted": -25.0,
+   "news_weighted_fresh": -15.0,
+   "news_max_importance": 3.0,
+   "news_priced_in_share": 0.75,
+   "news_etf_flows_n": 2,
+   "news_etf_flows_score": -2.0,
+   "news_macro_fed_n": 2,
+   "news_macro_fed_score": 2.0,
+   "news_regulation_n": 9,
+   "news_regulation_score": -14.0,
+   "news_whales_onchain_n": 3,
+   "news_exchange_hack_n": 7,
+   "news_exchange_hack_score": -11.0,
+   "news_adoption_n": 2,
+   "news_mining_n": 1,
+   "news_altcoins_n": 2,
+   "news_other_n": 12
+  },
+  "track_record": {
+   "n": 20,
+   "range_hit_pct": 15,
+   "close_in_range_pct": 50,
+   "in_95_pct": 90,
+   "bias_hit_pct": 30,
+   "trades": {
+    "proposed": 19,
+    "n": 5,
+    "win_pct": 40,
+    "avg_r": 0.22,
+    "total_r": 1.11
+   }
+  },
+  "data_status": {
+   "binance_1h": "ok",
+   "binance_1d": "ok",
+   "coinbase_premium": "ok",
+   "hyperliquid": "ok",
+   "deribit_perp": "ok",
+   "deribit_dvol": "ok",
+   "deribit_options": "ok",
+   "macro_yahoo": "ok",
+   "fear_greed": "ok",
+   "calendar": "ok",
+   "news": "ok",
+   "news_llm": "ok"
+  }
+ },
+ "news_all_scored": [
+  {
+   "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
+   "summary": "CFTC Chairman Michael Selig said the agency plans to appeal the ruling, which affects contracts on Coinbase, Bitnomial and Kalshi.",
+   "source": "cointelegraph.com",
+   "published": "12-30 13:07",
+   "id": 2,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Court freeze on Coinbase/Kalshi stock perps; CFTC plans appeal."
+  },
+  {
+   "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+   "summary": "About $39 million worth of TAO left five Bittensor accounts before block production stopped, while Wrapped TAO plunged 77%.",
+   "source": "cointelegraph.com",
+   "published": "12-30 10:01",
+   "id": 17,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Bittensor exploit; TAO-specific, modest contagion risk to sentiment."
+  },
+  {
+   "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
+   "summary": "The largest losses stemmed primarily from failures in key management, infrastructure, and processes rather than isolated smart-contract bugs.",
+   "source": "theblock.co",
+   "published": "12-30 09:01",
+   "id": 18,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Record 2026 hack losses tally; retrospective, largely known."
+  },
+  {
+   "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+   "summary": "Coinbase said it detected the fraudulent deposits within eight minutes and has since introduced an automated safeguard to halt Solana processing.",
+   "source": "cointelegraph.com",
+   "published": "12-30 03:58",
+   "id": 21,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Coinbase $87.5M loss confirmed; mostly known from prior reports."
+  },
+  {
+   "title": "CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets",
+   "summary": "Judge Lorna Schofield stayed the CFTC's approval of never-expiring single-stock futures, finding the agency likely overstepped and that the products are probably SEC-regulated security-based swaps.",
+   "source": "decrypt.co",
+   "published": "12-29 20:08",
+   "id": 32,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Court halts CFTC stock perps; regulatory uncertainty for crypto venues."
+  },
+  {
+   "title": "Judge Halts Single-Stock Perpetuals at Coinbase (COIN), Kalshi and Bitnomial, Citing Investor Risks",
+   "summary": "Bitcoin Magazine\n\nJudge Halts Single-Stock Perpetuals at Coinbase (COIN), Kalshi and Bitnomial, Citing Investor Risks\nJudge Lorna G. Schofield gave the Commodity Futures Trading Commission seven days to comply, suspending approvals for cont",
+   "source": "bitcoinmagazine.com",
+   "published": "12-29 19:43",
+   "id": 34,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Same stock-perps halt as headline 32; regulatory overhang, duplicate."
+  },
+  {
+   "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
+   "summary": "Following the CFTC's green light for single-stock perpetuals, the Capital Markets Alliance, including Citadel Securities, sued the agency.",
+   "source": "theblock.co",
+   "published": "12-29 18:54",
+   "id": 37,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Judge halts CFTC approval as unlawful; same event, regulatory risk."
+  },
+  {
+   "title": "The Fed may be finished hiking rates sooner than markets think. Why this strategist sees a dovish pivot coming.",
+   "summary": "Tom Lee forecast the Federal Reserve becoming neutral in 2027 before starting to loosen monetary policy.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 11:47",
+   "id": 8,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Strategist forecasts dovish Fed pivot in 2027; distant, weak signal."
+  },
+  {
+   "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+   "summary": "Morgan Stanley, BlackRock and Bitwise all launched new crypto funds this year. Meanwhile, spot Bitcoin ETFs are all but certain to post their first year of net outflows.",
+   "source": "decrypt.co",
+   "published": "12-30 11:01",
+   "id": 12,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "etf_flows",
+   "reason_fa": "Spot BTC ETFs heading for first annual net outflow; already known."
+  },
+  {
+   "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+   "summary": "Buyers could propel Bitcoin past $50,000 amid relatively weak selling pressure near the top of its trading range, according to Glassnode.",
+   "source": "cointelegraph.com",
+   "published": "12-30 10:25",
+   "id": 14,
+   "sentiment": 1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "whales_onchain",
+   "reason_fa": "Glassnode notes weak selling near range top; mild bullish bias."
+  },
+  {
+   "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
+   "summary": "Strategy spent $1.17 billion repurchasing preferred stock in four weeks, more than 10 times its investment in Bitcoin.",
+   "source": "cointelegraph.com",
+   "published": "12-29 22:12",
+   "id": 25,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Strategy buying BTC but prioritizing preferred buybacks; mildly negative signal."
+  },
+  {
+   "title": "India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax",
+   "summary": "Bitcoin Magazine\n\nIndia’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax\nIndia's Standing Committee on Finance presented its report on virtual digital assets to Parliam",
+   "source": "bitcoinmagazine.com",
+   "published": "12-29 19:50",
+   "id": 33,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "India committee says not ready for crypto rules; mildly negative."
+  },
+  {
+   "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+   "summary": "The incident comes less than three weeks after the Brazilian exchange published its first proof-of-reserves report following a court order.",
+   "source": "cointelegraph.com",
+   "published": "12-29 17:41",
+   "id": 39,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Brasil Bitcoin $6.7M hack; small, localized, halted operations."
+  },
+  {
+   "title": "Wall Street faces two ‘death crosses.’ Can Santa Claus still deliver a rally?",
+   "summary": "The S&P 500 and Dow saw their first ‘death crosses’ since April 2025 — but is an end-of-year rally out of reach? Plus, why Wall Street isn’t giving up on Aptiv.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 12:01",
+   "id": 6,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Equity technical death crosses; minor spillover to risk sentiment."
+  },
+  {
+   "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+   "summary": "Coinbase director Conor Grogan analyzed Bitcoin’s earliest mining activity and identified another 20,800 BTC potentially belonging to Satoshi Nakamoto.",
+   "source": "cointelegraph.com",
+   "published": "12-30 11:44",
+   "id": 9,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "whales_onchain",
+   "reason_fa": "Speculative Satoshi-wallet attribution; old coins, no selling pressure."
+  },
+  {
+   "title": "Massachusetts judge holds firm, denies Kalshi’s bid to dismiss state’s sports betting lawsuit",
+   "summary": "A judge denied Kalshi’s motion to dismiss the state’s complaint, which alleges the platform illegally offered sports betting.",
+   "source": "theblock.co",
+   "published": "12-30 01:07",
+   "id": 23,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": false,
+   "category": "regulation",
+   "reason_fa": "Kalshi state lawsuit denied dismissal; prediction-market niche impact."
+  },
+  {
+   "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
+   "summary": "Analytics firm BitOK traced 340 test operations and at least 57 Coinbase accounts behind the Christmas Day exploit. The exchange has not said how much it lost.",
+   "source": "decrypt.co",
+   "published": "12-29 21:36",
+   "id": 28,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Follow-up analysis on known Coinbase exploit; already priced in."
+  },
+  {
+   "title": "One of the World's Top Bitcoin Mining Nations Is Now Mining for the State",
+   "summary": "Under Kazakhstan's new \"strategic mining\" program, investors who build unsubsidized data centers hand 10% of the Bitcoin they mine to the state—deepening the country's year-long push to build a national crypto reserve.",
+   "source": "decrypt.co",
+   "published": "12-29 19:16",
+   "id": 35,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "mining",
+   "reason_fa": "Kazakhstan state mining share; supply impact small and known."
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph.com",
+   "published": "12-30 13:20",
+   "id": 0,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Generic daily crypto roundup; no specific news content."
+  },
+  {
+   "title": "My brother kindly took in our father — but now he’s evicting my sisters from our family home. What can I do?",
+   "summary": "“He has given them until March 2027 to move out.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 13:15",
+   "id": 1,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance advice; irrelevant to crypto markets."
+  },
+  {
+   "title": "Would Bitcoin survive a zombie apocalypse? Big Questions",
+   "summary": "The Bitcoin network has seen a near 100% uptime since it launched, and its advocates say not even a zombie apocalypse could bring it down",
+   "source": "cointelegraph.com",
+   "published": "12-30 13:03",
+   "id": 3,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Opinion/feature piece on Bitcoin resilience; no market impact."
+  },
+  {
+   "title": "6 stocks that look attractive because they are beaten down by tax-loss selling",
+   "summary": "January can be a good time for investors to get healthy discounts on quality stocks",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 12:30",
+   "id": 4,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Equity stock-picking article; not crypto-relevant."
+  },
+  {
+   "title": "Retirees fear their 401(k)s will run dry. So why do the rest of us treat our paychecks as infinite?",
+   "summary": "“It’s far easier to live off a pile of money than to wonder if you will even earn that pile.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 12:15",
+   "id": 5,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance opinion; no crypto relevance."
+  },
+  {
+   "title": "The SpaceX ‘safety net’ is gone. Now Tesla has to turn hype into reality.",
+   "summary": "In 2027, investors will be looking for Tesla to achieve milestones and not just bank on a nice “narrative.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 12:00",
+   "id": 7,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Tesla/SpaceX equity commentary; no direct BTC relevance."
+  },
+  {
+   "title": "AI’s top CEOs to face off with new Democratic-led Congress. Why more safety rules could benefit Big Tech.",
+   "summary": "Some experts see the coming hearings as just ‘political theater,’ while others say new AI safety regulations could actually help Big Tech by raising costs for their rivals.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 11:27",
+   "id": 10,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "AI policy hearings; not directly relevant to Bitcoin price."
+  },
+  {
+   "title": "My late brother left 70% of his estate to his favorite charities. How can I undo this?",
+   "summary": "“Both of my brothers have struggled with mental illness throughout their lives.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 11:15",
+   "id": 11,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal estate question; no crypto relevance."
+  },
+  {
+   "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
+   "summary": "Tokenized financial assets, institutional Bitcoin investments and prediction markets emerging as new financial data tools are some of the crypto trends that may shape the sector’s adoption in 2027.",
+   "source": "cointelegraph.com",
+   "published": "12-30 11:00",
+   "id": 13,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Speculative 2027 outlook piece; promotional, no immediate impact."
+  },
+  {
+   "title": "‘I found him researching a trip to Japan’: My husband, 62, wants to retire. Is it selfish to ask him to wait?",
+   "summary": "“I don’t like the idea of him being retired while I’m still working.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 10:15",
+   "id": 15,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance advice; no crypto relevance."
+  },
+  {
+   "title": "How NFL star Rob Gronkowski built this $13 million real estate portfolio after frugal lifestyle in his rookie years",
+   "summary": "Rob Gronkowski may be known for his larger-than-life personality, Super Bowl rings, and party-boy reputation, but the NFL legend has revealed that when it comes to money, he has been surprisingly conservative.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-30 10:03",
+   "id": 16,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Celebrity real estate profile; no crypto relevance."
+  },
+  {
+   "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
+   "summary": "EU crypto platforms face a Friday deadline to collect tax residency details from existing users, with missing information potentially blocking withdrawals.",
+   "source": "cointelegraph.com",
+   "published": "12-30 08:09",
+   "id": 19,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "EU tax residency deadline; routine compliance, no market impact."
+  },
+  {
+   "title": "South Korea blocks Naver Financial’s bid for Upbit operator Dunamu",
+   "summary": "The FTC warned that the deal could restrict competition in eight markets, including crypto trading, online payments and won-denominated stablecoin issuance.",
+   "source": "cointelegraph.com",
+   "published": "12-30 07:44",
+   "id": 20,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Korean merger block affects local exchange sector only."
+  },
+  {
+   "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
+   "summary": "Mustafa Suleyman predicts AI agents will be able to run entire companies in 2027, earn their own keep and purchase resources needed to keep themselves running.",
+   "source": "cointelegraph.com",
+   "published": "12-30 01:54",
+   "id": 22,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "AI policy commentary; no direct Bitcoin price effect."
+  },
+  {
+   "title": "21Shares to shutter 9 US crypto ETFs in January",
+   "summary": "The latest closures include Ethereum and Solana staking ETFs and a Dogecoin ETF, following a “routine review” of the asset manager’s US product lineup.",
+   "source": "cointelegraph.com",
+   "published": "12-29 23:02",
+   "id": 24,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "etf_flows",
+   "reason_fa": "Closure of altcoin ETFs; minor, mostly altcoin-specific."
+  },
+  {
+   "title": "Polygon’s $1T stablecoin year follows shift toward payments",
+   "summary": "Polygon processed a record 2.4 billion transactions in 2026 as it expanded its payments business in emerging markets and sought new sources of revenue.",
+   "source": "cointelegraph.com",
+   "published": "12-29 22:09",
+   "id": 26,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "Polygon stablecoin stats; promotional, no BTC relevance."
+  },
+  {
+   "title": "Solana lender Save to shut down after exploit, citing AI security risks",
+   "summary": "Save is winding down after more than five years of operations, following a $10,000 exploit affecting three of its lending pools.",
+   "source": "cointelegraph.com",
+   "published": "12-29 21:59",
+   "id": 27,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Small $10K exploit on Save; negligible market impact."
+  },
+  {
+   "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
+   "summary": "With customer withdrawals suspended since August, uncertainty over BitMart’s remaining assets is growing ahead of a January court hearing.",
+   "source": "cointelegraph.com",
+   "published": "12-29 21:25",
+   "id": 29,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "BitMart insolvency dispute; old news, limited BTC impact."
+  },
+  {
+   "title": "Ethereum to pause attester slashing amid AI security concerns",
+   "summary": "The Jan. 7 upgrade aims to protect validators from mass financial penalties while Ethereum transitions to quantum-resistant signatures.",
+   "source": "cointelegraph.com",
+   "published": "12-29 20:35",
+   "id": 30,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "altcoins",
+   "reason_fa": "Ethereum technical upgrade; ETH-specific, no BTC effect."
+  },
+  {
+   "title": "FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model",
+   "summary": "Google confirmed a hacker stole code from two Gemini models over Christmas but hasn't disclosed whether the attacker also obtained the weights that could allow someone to recreate them independently.",
+   "source": "decrypt.co",
+   "published": "12-29 20:34",
+   "id": 31,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Google AI model code theft; no crypto market relevance."
+  },
+  {
+   "title": "Argentina rules out crypto payments for citizenship amid economic recession",
+   "summary": "The decision comes as Bitcoin heads for a second consecutive annual loss and Argentina seeks foreign capital to meet its debt obligations.",
+   "source": "cointelegraph.com",
+   "published": "12-29 19:07",
+   "id": 36,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "Argentina rules out crypto citizenship payments; minimal market effect."
+  },
+  {
+   "title": "Would You Let an AI Agent Trade Without Asking? One in Eight Brits Say Yes",
+   "summary": "A Financial Conduct Authority survey shows some Britons are ready to hand AI agents investing decisions, while many expect no protection or don't know what would apply to losses.",
+   "source": "decrypt.co",
+   "published": "12-29 18:31",
+   "id": 38,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "UK survey on AI trading; no direct market impact."
+  }
+ ],
+ "news_features": {
+  "news_n": 40,
+  "news_n_important": 0,
+  "news_pos": 2,
+  "news_neg": 11,
+  "news_weighted": -25.0,
+  "news_weighted_fresh": -15.0,
+  "news_max_importance": 3.0,
+  "news_priced_in_share": 0.75,
+  "news_etf_flows_n": 2,
+  "news_etf_flows_score": -2.0,
+  "news_macro_fed_n": 2,
+  "news_macro_fed_score": 2.0,
+  "news_regulation_n": 9,
+  "news_regulation_score": -14.0,
+  "news_whales_onchain_n": 3,
+  "news_whales_onchain_score": 0.0,
+  "news_exchange_hack_n": 7,
+  "news_exchange_hack_score": -11.0,
+  "news_adoption_n": 2,
+  "news_adoption_score": 0.0,
+  "news_derivatives_n": 0,
+  "news_derivatives_score": 0.0,
+  "news_mining_n": 1,
+  "news_mining_score": 0.0,
+  "news_geopolitics_n": 0,
+  "news_geopolitics_score": 0.0,
+  "news_altcoins_n": 2,
+  "news_altcoins_score": 0.0,
+  "news_other_n": 12,
+  "news_other_score": 0.0
+ },
+ "llm_output": {
+  "bias": "bearish",
+  "confidence": "low",
+  "headline_fa": "BTC is stuck under 48.7K resistance with a mild bearish tilt, but the edge is weak and a range day is more likely.",
+  "base_case": {
+   "low": 47800,
+   "high": 49300,
+   "probability_pct": 52,
+   "text_fa": "Chop between the Asia low area and the prior-day high is the most likely path."
+  },
+  "bull_case": {
+   "trigger": 49300,
+   "targets": [
+    49661,
+    49940
+   ],
+   "invalidation": 48733,
+   "probability_pct": 22,
+   "text_fa": "An acceptance above 49.3K could squeeze toward the supply zone at 49.9K."
+  },
+  "bear_case": {
+   "trigger": 48228,
+   "targets": [
+    47821,
+    47532
+   ],
+   "invalidation": 48733,
+   "probability_pct": 26,
+   "text_fa": "Losing 48.2K after a London low sweep opens a move into the demand zone."
+  },
+  "open_playbook_fa": "Watch for sweeps of the London high (48995) or low (48537) at the open. FOMC Minutes are at 19:00 UTC, and there is no 08:30 NY release.",
+  "trade": {
+   "action": "short",
+   "entry_type": "limit",
+   "entry": 49300,
+   "stop": 49850,
+   "targets": [
+    48228,
+    47532
+   ],
+   "rr": [
+    1.95,
+    3.21
+   ],
+   "risk_pct": 1.12,
+   "rationale_fa": "Sell a rally into the prior-day high and resistance, with the stop above 49,661 and below the supply zone; void if not filled by 16:00 NY."
+  },
+  "key_levels": [
+   {
+    "price": 49940,
+    "type": "supply",
+    "note_fa": "Supply zone 49.9-50.4K"
+   },
+   {
+    "price": 49300,
+    "type": "resistance",
+    "note_fa": "Prior-day high"
+   },
+   {
+    "price": 48733,
+    "type": "resistance",
+    "note_fa": "Triple-touch resistance"
+   },
+   {
+    "price": 48228,
+    "type": "support",
+    "note_fa": "Near support"
+   },
+   {
+    "price": 47821,
+    "type": "demand",
+    "note_fa": "Demand zone top"
+   },
+   {
+    "price": 47532,
+    "type": "support",
+    "note_fa": "Triple-touch support"
+   }
+  ],
+  "drivers_fa": [
+   "Coinbase premium is negative (-0.11%), which signals weak US spot demand.",
+   "OI is rising while price is flat or down, and the news flow is negative (regulation and hacks).",
+   "Extreme Fear (10) is a contrarian offset, and DVOL is falling."
+  ],
+  "warnings_fa": [
+   "FOMC Minutes at 19:00 UTC; direction has no proven edge.",
+   "Recent bias hit rate is only 30%; trade small."
+  ]
+ },
+ "report_text": "<b>₿ 48,638</b> (+1.2%) | 🔴 Bearish | Confidence low\n<i>BTC is stuck under 48.7K resistance with a mild bearish tilt, but the edge is weak and a range day is more likely.</i>\n<code>NY open: Wed 30 Dec 14:30 London time</code>\n\n📊 <b>Base range (52%):</b> 47,800 – 49,300\n📈 <b>Above 49,300</b> → 49,661 / 49,940 <i>(invalidation 48,733)</i>\n📉 <b>Below 48,228</b> → 47,821 / 47,532 <i>(invalidation 48,733)</i>\nDaily σ 3.43% | 95% range: 43,881–53,396\n\n💼 <b>Trade idea: 🔴 SHORT</b> · limit order\nEntry <b>49,300</b> | Stop <b>49,850</b> (risk 1.12%)\nTargets: 48,228 (1.95R) / 47,532 (3.21R)\n<i>Sell a rally into the prior-day high and resistance, with the stop above 49,661 and below the supply zone; void if not filled by 16:00 NY.</i>\n⏱ valid until 16:00 NY (21:00 London time)\n\n🕗 <b>NY open:</b> Watch for sweeps of the London high (48995) or low (48537) at the open. FOMC Minutes are at 19:00 UTC, and there is no 08:30 NY release.\n\n🎯 <b>Levels:</b>\n49,940 · Supply zone 49.9-50.4K\n49,300 · Prior-day high\n48,733 · Triple-touch resistance\n48,228 · Near support\n47,821 · Demand zone top\n47,532 · Triple-touch support\n\n⚠️ FOMC Minutes at 19:00 UTC; direction has no proven edge.\n⚠️ Recent bias hit rate is only 30%; trade small.\n📒 Track record (20d): range 15% | bias 30% | 5 trades: win 40%, avg R +0.22\n<i>Probabilistic analysis, not financial advice.</i>"
+}
