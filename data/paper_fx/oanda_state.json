@@ -397,7 +397,7 @@
 "line": 1.44136,
 "created": "2026-12-30 12:02:10.000168+00:00",
 "conf_t": "2026-12-30 11:00:00+00:00",
-"status": "pending",
+"status": "second return",
 "syn": false,
 "risk": 249.04117900000003,
 "units": 157316,
@@ -406,7 +406,8 @@
 "T": null,
 "cid": "v34cf45ebede",
 "rule": "band1",
-"tries": 1
+"tries": 1,
+"ended": "2026-12-30 13:12:10.000130+00:00"
 }
 },
 "trades": {
