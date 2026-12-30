@@ -44,6 +44,10 @@ def main():
         if pd.Timestamp(x["break_t"]) > hc.index[-1] - pd.Timedelta("6D"):
             print("RES signal", {k: str(x.get(k)) for k in ("line", "dir", "break_t", "conf_t", "E", "S", "status", "used_t", "fill_t", "exit_t")})
     print(hc.tail(16).to_string())
+    import json
+    op = m5[m5.index >= hc.index[-1] + pd.Timedelta("1h")]
+    h = pd.concat([hc, op.resample("1h").agg(L.AGG).dropna()]) if len(op) else hc
+    print("BARS " + json.dumps([[int(t.timestamp()), *(float(f"{q:.7g}") for q in r)] for t, r in zip(h.tail(360).index, h.tail(360)[["open", "high", "low", "close"]].values)], separators=(",", ":")))
 
 
 if __name__ == "__main__":
