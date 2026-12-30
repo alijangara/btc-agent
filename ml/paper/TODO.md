@@ -7,3 +7,5 @@
    A breakout ends before the step is reached only by a 1h close back across the line, not by a touch of the entry
    (`EN.CONF_LOOSE = "line"`, on gold/FX since 30 Dec 2026). Only for breakouts from that moment on, new trades marked.
    Until then crypto stays as it is: full step (100%), touch of the entry ends the breakout.
+3. **Review with the user (30 Dec 2026):** ARBUSDT sell, line 0.0974, break 29 Dec 17:00 UTC, filled 30 Dec 05:15 UTC, entry 0.096158,
+   stop 0.098642, target 1 0.093674, judge 53 (yes). At 14:15 UTC: price 0.0976 (-0.58R), no part closed yet.
