@@ -1,4 +1,4 @@
-"""Read-only: breakout confirmed after 80% of one step against a full step; crypto replay since 30 Nov, current rules."""
+"""Read-only: what ends a breakout before the step is reached (touch of the entry / 1h close across the line); crypto replay since 30 Nov, current rules."""
 import argparse
 import shutil
 from pathlib import Path
@@ -28,7 +28,7 @@ def replay(frac):
     L.OUT.mkdir(parents=True, exist_ok=True)
     for f in Path("data/paper").glob("universe_*.csv"):
         shutil.copy(f, L.OUT)
-    E.CONF_FRAC = frac
+    E.CONF_LOOSE = frac
     L.cycle(argparse.Namespace(syms="", workers=4))
     f = got["f"]
     f = f[f.status.isin(L.DONE)].copy()
@@ -49,12 +49,12 @@ def replay(frac):
 
 def main():
     r = {}
-    for v in (1.0, .8):
+    for v in (False, "line", True):
         f = r[v] = replay(v)
         d = f.fill_t < pd.Timestamp("2026-12-15", tz="UTC")
-        print(f"RES step x{v}: closed {len(f)} win {(f.fut > 0).mean():.2f} avg {f.fut.mean():+.3f}R total {f.fut.sum():+.1f}R | halves {f.fut[d].mean():+.3f} ({d.sum()}) {f.fut[~d].mean():+.3f} ({(~d).sum()})", flush=True)
-    a, b = r[1.0], r[.8]
-    for n, x in (("only at 80%", b[~b.key.isin(a.key)]), ("only at 100%", a[~a.key.isin(b.key)]), ("both", a[a.key.isin(b.key)])):
+        print(f"RES loose {v}: closed {len(f)} win {(f.fut > 0).mean():.2f} avg {f.fut.mean():+.3f}R total {f.fut.sum():+.1f}R | halves {f.fut[d].mean():+.3f} ({d.sum()}) {f.fut[~d].mean():+.3f} ({(~d).sum()})", flush=True)
+    a, b = r[False], r["line"]
+    for n, x in (("added by line", b[~b.key.isin(a.key)]), ("lost by line", a[~a.key.isin(b.key)]), ("both", a[a.key.isin(b.key)])):
         print(f"RES {n}: {len(x)} win {(x.fut > 0).mean():.2f} avg {x.fut.mean():+.3f}R total {x.fut.sum():+.1f}R")
 
 

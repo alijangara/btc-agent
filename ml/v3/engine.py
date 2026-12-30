@@ -300,8 +300,8 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 stp = step_of([x["p"] for x in reds if not x.get("syn") and x["act"] <= k and (x["ret"] is None or x["ret"] > k)])
                 goal = max(goal, p * (1 + CONF_FRAC * stp)) if s == 1 else min(goal, p / (1 + CONF_FRAC * stp))
             for j in range(k + 1, send + 1):
-                if CONF_LOOSE:
-                    if s * (C[j] - p) < -b5[j]:
+                if CONF_LOOSE:  # "line": ended by a 1h close back across the line; True: by one beyond the whole band
+                    if s * (C[j] - p) < (0 if CONF_LOOSE == "line" else -b5[j]):
                         break
                 elif (L[j] <= edge) if s == 1 else (H[j] >= edge):
                     break
