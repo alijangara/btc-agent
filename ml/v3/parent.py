@@ -34,8 +34,9 @@ def annotate(recs, ev, arr, idx):
                 continue  # no first return yet
             n = abs(np.log(l0 / p)) / np.log(1 + (r.get("step") or EN.STEP_DEFAULT))
             if best is None or n < best[0]:
-                best = (n, p, idx[kp])
-        r["sec_n"], r["sec_p"], r["sec_t"] = best or (np.nan, np.nan, None)
+                j = away[0] + 1 + int(np.flatnonzero(y[away[0] + 1:] <= edge)[0])
+                best = (n, p, idx[kp], idx[kp + 1 + j], edge)
+        r["sec_n"], r["sec_p"], r["sec_t"], r["sec_r"], r["sec_e"] = best or (np.nan, np.nan, None, None, np.nan)
     return recs
 
 
