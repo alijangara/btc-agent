@@ -42,6 +42,7 @@ from ml.v3 import engine as EN  # noqa: E402
 from ml.v3 import run as RN  # noqa: E402
 from ml.v3.post import recompute  # noqa: E402
 from ml.v3 import lines as LN  # noqa: E402
+from ml.v3.mains import main_lines  # noqa: E402
 if FX:
     from ml.fx import data as FXD  # noqa: E402
 
@@ -439,7 +440,7 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
     return out
 
 
-def coin_lines(sym, hc, px, sets, reds, dpos):
+def coin_lines(sym, hc, px, sets, reds, dpos, mains=()):
     """Lines in force now, for the Coins tab of the app (one small file per coin; collected by write_coins)."""
     try:
         k = len(hc) - 1
@@ -452,6 +453,7 @@ def coin_lines(sym, hc, px, sets, reds, dpos):
         one_side = not g or px <= g[0] or px >= g[-1]
         CACHE.mkdir(parents=True, exist_ok=True)
         (CACHE / f"{sym}_coin.json").write_text(json.dumps({"s": sym, "px": r6(px), "g": g, "r": red,
+                                                            "m": [r6(v) for v in mains],
                                                             "off": 1 if young and one_side else 0}))
     except Exception:
         traceback.print_exc()
@@ -465,7 +467,7 @@ def write_coins(now, syms):
             out.append(json.loads((CACHE / f"{s}_coin.json").read_text()))
         except Exception:
             out.append({"s": s, "px": None, "g": [], "r": [], "off": 2})  # no lines yet
-    f, key = OUT / "coins.json", lambda c: [(x["s"], x["g"], x["r"], x["off"]) for x in c]  # noqa: E731
+    f, key = OUT / "coins.json", lambda c: [(x["s"], x["g"], x["r"], x.get("m"), x["off"]) for x in c]  # noqa: E731
     try:
         if key(json.loads(f.read_text())["coins"]) == key(out):
             return
@@ -527,7 +529,10 @@ def work(args):
             (bd / f"{sym}.json").write_text(json.dumps({"h1": enc(h.tail(900)), "m5": enc(m5.tail(300))},
                                                        separators=(",", ":")))
         if not FX:
-            coin_lines(sym, hc, live_px, sets, reds, dpos)
+            mains_now = main_lines(hc, m5, reds)
+            coin_lines(sym, hc, live_px, sets, reds, dpos, mains_now)
+        else:
+            mains_now = []
         out = []
         for x in recs:
             x["base_sym"], x["tick"] = sym, tick
@@ -569,6 +574,9 @@ def work(args):
                 x["greens"] = [float(g) for g in (sets[j] if j >= 0 else ())]
                 x["reds"] = sorted({float(r["p"]) for r in reds if r["act"] <= last_k
                                     and (r["ret"] is None or r["ret"] > last_k) and abs(r["p"] / px - 1) < 0.3})
+                # main lines (display only): now, or for a closed trade as they were just before its entry
+                x["mains"] = mains_now if not closed_ else main_lines(
+                    hc, m5, reds, int(hc.index.searchsorted(pd.Timestamp(x["fill_t"]).floor("h"))) - 1)
                 if not closed_:
                     x["last_px"] = px
             out.append(x)
@@ -717,7 +725,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             lx = lines.loc[x.key] if x.key in lines.index else {}
             pos.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_src", "fill_t",
                                                    "partial_t", "risk_gbp", "last_px", "rule", "stop_now")} | {"T": _t1(x), "id": _cid(x.key)}
-                       | {"greens": _lst(lx.get("greens")), "reds": _lst(lx.get("reds"))})
+                       | {"greens": _lst(lx.get("greens")), "reds": _lst(lx.get("reds")), "mains": _lst(lx.get("mains"))})
     pend, early = [], []
     if len(r) and "status" in r:
         for _, x in r[r.status == "no return yet"].iterrows():
@@ -726,7 +734,7 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
             d = {k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "break_t", "conf_t", "last_px")} \
                 | {"T": _t1(x) if x.get("rule") == "band1" else Tc, "T_src": _j(x.get("T_src_conf")),
                    "T_line": _j(x.get("T_line_conf")), "T_est": x.get("rule") != "band1", "rule": _j(x.get("rule")),
-                   "greens": _lst(x.get("greens")), "reds": _lst(x.get("reds")), "risk_gbp": risk_now}
+                   "greens": _lst(x.get("greens")), "reds": _lst(x.get("reds")), "mains": _lst(x.get("mains")), "risk_gbp": risk_now}
             if EN.USE_ROOM and Tc is not None and x["dir"] * (Tc - x["E"]) < EN.MIN_ROOM * abs(x["E"] - x["S"]):
                 early.append(d | {"status": "no room: next line too close", "when": _j(x.get("conf_t"))})
             else:
@@ -751,14 +759,14 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
             canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}
-                        | {"greens": _lst(x.get("greens")), "reds": _lst(x.get("reds"))})
+                        | {"greens": _lst(x.get("greens")), "reds": _lst(x.get("reds")), "mains": _lst(x.get("mains"))})
     canc = sorted(early + canc, key=lambda c: c.get("when") or "", reverse=True)[:100]
     hist = []
     if len(closed):
         for _, x in closed.sort_values("exit_t", ascending=False).head(300).iterrows():
             hist.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "fill_t", "exit_t",
                                                    "status", "r1", "pnl_gbp", "partial_t", "rule")} | {"T": _t1(x)}
-                        | {"greens": _lst(x.get("greens")), "reds": _lst(x.get("reds"))})
+                        | {"greens": _lst(x.get("greens")), "reds": _lst(x.get("reds")), "mains": _lst(x.get("mains"))})
     ef = OUT / "equity.csv"
     eqs = pd.read_csv(ef, dtype={"t": str}).tail(24 * 60) if ef.exists() else pd.DataFrame()
     data = {"updated": now.isoformat(), "go_live": (RESET_AT if SWITCH is not None else GO_LIVE).isoformat(), "start_gbp": START_GBP, "risk": RISK,

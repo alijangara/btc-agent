@@ -31,6 +31,7 @@ import pandas as pd
 
 os.environ["USE_TREND"] = "0"
 os.environ["USE_ROOM"] = "0"
+from ml.v3.mains import main_lines  # noqa: E402
 from ml.v3 import engine as EN  # noqa: E402
 from ml.v3 import lines as LN  # noqa: E402
 from ml.v3 import run as RN  # noqa: E402
@@ -186,7 +187,7 @@ def analyse(sym, new=True, raw=False):
                           zip(df.index, df[["open", "high", "low", "close"]].values)]
         bars = {"h1": enc(h.tail(900)), "m5": enc(m5.tail(300)),
                 "d1": enc(h.tail(24 * 420).resample("1D").agg(AGG).dropna())}
-        return sym, out, {"greens": greens, "reds": redl, "reds_all": reda, "syn": syn, "px": px, "bars": bars, "last": str(hc.index[-1])}
+        return sym, out, {"greens": greens, "reds": redl, "reds_all": reda, "syn": syn, "mains": main_lines(hc, m5, reds + (RN.LAST_SYN if RN.STEP_LINES else [])), "px": px, "bars": bars, "last": str(hc.index[-1])}
     except Exception:
         traceback.print_exc()
         return sym, [], None
@@ -463,7 +464,7 @@ def write_pairs(info, now, done):
     for s in INSTR:
         v = info.get(s)
         out.append({"s": s, "px": r6(v["px"]), "g": sorted(map(r6, v["greens"])), "r": [r6(x) for x in v["reds_all"]],
-                    "y": [r6(x) for x in v["syn"]]} if v
+                    "y": [r6(x) for x in v["syn"]], "m": [r6(x) for x in v["mains"]]} if v
                    else old.get(s, {"s": s, "px": None, "g": [], "r": []}))
     f.write_text(json.dumps({"updated": now.isoformat(), "pairs": out}, separators=(",", ":")))
     if time.time() - BARS_AT < 14 * 60:
@@ -494,14 +495,16 @@ def export(c, st, info, sigs, now):
                     "R": k["R"], "T": max(tp) if k["dir"] == 1 and tp else (min(tp) if tp else None),
                     "fill_t": k.get("fill_t"), "partial_t": k.get("partial"), "risk_gbp": k.get("risk"),
                     "last_px": inf.get("px"), "rule": k.get("rule"), "upl": sum(float(t.get("unrealizedPL", 0)) for t in ts),
-                    "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
+                    "greens": inf.get("greens", []), "reds": inf.get("reds", []), "mains": inf.get("mains", [])})
     pend = []
     for key, k in st["keys"].items():
         if k.get("status") == "pending":
             inf = info.get(k["sym"]) or {}
+            if "mains" in inf:
+                k["mains"] = inf["mains"]  # kept from the last check before the entry, for the history
             pend.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "syn": bool(k.get("syn")), "line": k["line"], "E": k["E"],
                          "S": k["S"], "T": k.get("TA") if k.get("rule") else k.get("T"), "rule": k.get("rule"), "conf_t": k.get("conf_t"), "last_px": inf.get("px"),
-                         "risk_gbp": k.get("risk"), "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
+                         "risk_gbp": k.get("risk"), "greens": inf.get("greens", []), "reds": inf.get("reds", []), "mains": inf.get("mains", [])})
     canc = []
     for key, k in st["keys"].items():
         s = str(k.get("status", ""))
@@ -510,11 +513,12 @@ def export(c, st, info, sigs, now):
             canc.append({"key": key, "base_sym": k["sym"], "dir": k["dir"], "syn": bool(k.get("syn")), "E": k["E"], "S": k["S"],
                          "T": k.get("TA") if k.get("rule") else k.get("T"), "status": s, "rule": k.get("rule"),
                          "when": k.get("ended") or k.get("created"), "last_px": inf.get("px"),
-                         "greens": inf.get("greens", []), "reds": inf.get("reds", [])})
+                         "greens": inf.get("greens", []), "reds": inf.get("reds", []), "mains": inf.get("mains", [])})
     hist = [{"key": key, "base_sym": k["sym"], "dir": k["dir"], "syn": bool(k.get("syn")), "E": k.get("fill_px", k["E"]), "S": k["S"],
              "T": k.get("TA") if k.get("rule") else k.get("T"), "rule": k.get("rule"), "fill_t": k.get("fill_t"), "exit_t": k.get("exit_t"), "status": k["status"],
              "r1": k.get("r"), "pnl_gbp": k.get("pl"), "partial_t": k.get("partial"), "line": k.get("line"),
-             "greens": (info.get(k["sym"]) or {}).get("greens", []), "reds": (info.get(k["sym"]) or {}).get("reds", [])}
+             "greens": (info.get(k["sym"]) or {}).get("greens", []), "reds": (info.get(k["sym"]) or {}).get("reds", []),
+             "mains": k.get("mains", [])}
             for key, k in st["keys"].items() if k.get("exit_t")]
     hist.sort(key=lambda x: x["exit_t"], reverse=True)
     closed = [h for h in hist if h["r1"] is not None]
