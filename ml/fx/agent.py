@@ -54,6 +54,8 @@ EXIT = {"TAKE_PROFIT_ORDER": "target", "STOP_LOSS_ORDER": "stop", "TRAILING_STOP
 
 
 STEP_LINES = True  # trade the step lines of empty areas too (user, 29 Dec 2026, demo; the 2026 replay was negative)
+CONF_LOOSE = "line"  # before the step is reached only a 1h close back across the line ends a breakout, not a touch of
+# the entry (user, 30 Dec 2026)
 CONF_FRAC = 0.8  # a breakout is confirmed after 80% of one step (user, 29 Dec 2026; before: a full step)
 
 
@@ -63,6 +65,7 @@ def rules(sc, new=True):
     EN.EST = EN.CONF_STEP = EN.NEAR_WICK = EN.NEAR_LIM = new
     EN.STEP_DEFAULT = 0.037 * sc
     EN.CONF_FRAC = CONF_FRAC
+    EN.CONF_LOOSE = CONF_LOOSE
     RN.STEP_LINES = STEP_LINES
 
 

@@ -16,13 +16,12 @@ V = {"now": False, "line": "line", "band": True}
 def one(s):
     out = []
     for v, q in V.items():
-        A.EN.CONF_LOOSE = q
+        A.CONF_LOOSE = q
         recs, h, m5 = A.analyse(s, True, True)
         if m5 is None:
             print("RES failed", s, v)
             continue
         out += [x | {"base_sym": s, "v": v, "k": f"{s}|{x['line']:.8g}|{x['dir']}|{x['break_t']}"} for x in recs]
-    A.EN.CONF_LOOSE = False
     return out
 
 
