@@ -5,7 +5,9 @@ Top (bottom is the mirror image); a = average true range of the ATR_N bars befor
 2. return:   price fell at least BACK x a from the highest high;
 3. cover:    a bar closed below the open of the last rising master candle of that leg.
    Single-candle pivot ("tabsareh"): the candle of the high does it alone: master candle, upper shadow >= PIN of its range.
-A turn that meets 2 and 3 but not 1 only ends the leg (minor turn, not a pivot).
+A turn that meets 2 and 3 but not 1 is only a minor turn. A move that goes on after minor turns, or that goes beyond an earlier
+pivot of the same side, is still the same move: it is measured from the last pivot on the other side (else the real extreme after an
+early pivot would be missed). The earlier pivot stays in the list; `beyond` marks the later one.
 Zone: from the tip of the shadow to the body of the candle at the extreme (normally about half an ATR).
 Everything is known at the close of bar `conf`; nothing is changed later (no repainting).
 Own choices, not in the notes: ATR_N = 24 (one day of 1h bars) and PIN."""
@@ -29,7 +31,7 @@ def find(h, all_turns=False):
         return pd.DataFrame(out)
     # mirrored series so that a top and a bottom use the same code
     view = {1: (O, H, L, C), -1: (-O, -L, -H, -C)}
-    s, last = 0, None  # s: side of the running leg (1 rising); last: price of the last turn
+    s = 0  # side of the running leg (1 rising)
     k0 = ATR_N + 1
     ext = {1: k0, -1: k0}
     start = {1: L[k0], -1: -H[k0]}  # where the leg began, in the mirrored view
@@ -50,7 +52,11 @@ def find(h, all_turns=False):
         return (e, "cover") if c[i] < lo[e] else None  # leg without a master candle: below the candle of the extreme
 
     begin = {1: k0, -1: k0}
+    base, best = {1: None, -1: None}, {1: -np.inf, -1: -np.inf}  # last pivot on the other side; furthest pivot of this side since
     for i in range(k0, n):
+        if s and view[s][2][i] < start[s]:  # price went beyond the last turn: the move before it was not over
+            s = -s
+            ext[s] = i
         for d in ((s,) if s else (1, -1)):
             hi = view[d][1]
             if hi[i] > hi[ext[d]]:
@@ -64,11 +70,17 @@ def find(h, all_turns=False):
             continue
         e, kind = hit
         o, hi, lo, c = view[d]
-        leg = (hi[e] - start[d]) / A[e]
+        leg, beyond = (hi[e] - start[d]) / A[e], False
+        # same move as before: no pivot on the other side since `base`, and a new extreme
+        if base[d] is not None and hi[e] > best[d]:
+            beyond = best[d] > -np.inf
+            leg = max(leg, (hi[e] - base[d]) / A[e])
         if s and (leg >= LEG or all_turns):
             tip, body = d * hi[e], d * max(o[e], c[e])
             out.append({"side": d, "bar": e, "t": h.index[e], "conf": i, "conf_t": h.index[i], "price": tip, "body": body, "atr": A[e],
-                        "leg_atr": leg, "back_atr": (hi[e] - lo[i]) / A[e], "zone_atr": abs(tip - body) / A[e], "kind": kind, "pivot": leg >= LEG})
+                        "leg_atr": leg, "back_atr": (hi[e] - lo[i]) / A[e], "zone_atr": abs(tip - body) / A[e], "kind": kind, "pivot": leg >= LEG, "beyond": beyond})
+        if leg >= LEG:
+            best[d], base[-d], best[-d] = hi[e], -hi[e], -np.inf  # a pivot: the other side is measured from here
         # the new leg runs the other way, from this extreme
         s = -d
         start[s], begin[s] = -hi[e], e
