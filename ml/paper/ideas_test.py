@@ -70,10 +70,10 @@ def one(sym):
         last = {}
 
         def add(v, line, s, i, E, S, taker, key):
-            if i >= len(sim.o) or not GO <= sim.t[i] < END or closed_day(sim.t[i]) or s * (E - S) <= 0 or last.get((v, key), -1) >= i:
+            if i >= len(sim.o) or not GO <= sim.t[i] < END or closed_day(sim.t[i]) or s * (E - S) <= 0 or last.get((v, key, s), -1) >= i:
                 return
             st, r, g, j = sim.run(i, s, E, S, taker)
-            last[(v, key)] = j
+            last[(v, key, s)] = j  # one trade per line and side at a time
             out.append({"v": v, "sym": sym, "dir": s, "line": line, "fill": f"{sim.t[i]:%Y-%m-%d %H:%M}", "risk": abs(E - S) / E * 100, "st": st, "r": r, "gross": g, "days": (j - i) / 288})
 
         g0 = int(ix.searchsorted(GO))
