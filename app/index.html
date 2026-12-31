@@ -250,7 +250,7 @@ function renderPend() {
   }
   $("pend").innerHTML = seg + (pe.length ? `<p class="mute" style="font-size:13px;margin:0 4px 10px">Confirmed signals waiting for price to return to the entry. ${D.filters && !D.filters.trend_1h && !D.filters.room_1p5R ? "With the filters off, each one opens a trade when price returns." : "They can still be cancelled at entry by the trend or room filters."}</p>` + pe.map((p, i) =>
     `<button class="card" data-k="p${i}"><div class="row"><div class="row" style="gap:8px"><span class="sym">${esc(p.base_sym.replace("USDT", ""))}</span><span class="side ${p.dir === 1 ? "l" : "s"}">${p.dir === 1 ? "Long" : "Short"}</span></div><span class="mute num" style="font-size:13px">${px(lastPx(p))}</span></div>
-      <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.T_est ? " (est.)" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
+      <div class="meta"><div><span>Entry (limit)</span><b class="num">${px(p.E)}</b></div><div><span>Stop</span><b class="num">${px(p.S)}</b></div><div><span>Target${p.rule === "band1" ? " 1" : ""}${p.T_est ? " (est.)" : ""}</span><b class="num">${p.T == null || (D.filters && !D.filters.room_1p5R && p.dir * (p.T - p.E) <= 0) ? "open" : px(p.T)}</b></div></div>
       <div class="mute" style="font-size:12px;margin-top:6px">Confirmed ${when(p.conf_t)} · distance to entry: <span class="num">${sgn((lastPx(p) / p.E - 1) * 100, 1)}%</span></div>${chip(p)}</button>`).join("")
     : `<div class="empty">No pending orders.</div>`);
   const c = [];
@@ -315,7 +315,7 @@ function head() {
   else if (p.status && p.status !== "no return yet" && !isHist) { $("cPnl").textContent = "Cancelled"; $("cPnl").className = "pnl mute"; }
   else { $("cPnl").textContent = "Pending"; $("cPnl").className = "pnl mute"; }
   advice(p);
-  $("cInfo").innerHTML = [["Entry", px(p.E)], [p.partial_t && p.stop_now ? "Trail stop" : "Stop", px(sl(p))], ["Target", p.rule === "band1" && p.T == null ? "trailing" : px(p.T)], ["Risk", p.risk_gbp ? "£" + fa(p.risk_gbp) : "—"]]
+  $("cInfo").innerHTML = [["Entry", px(p.E)], [p.partial_t && p.stop_now ? "Trail stop" : "Stop", px(sl(p))], [p.rule === "band1" ? "Target 1" : "Target", p.rule === "band1" && p.T == null ? "trailing" : px(p.T)], ["Risk", p.risk_gbp ? "£" + fa(p.risk_gbp) : "—"]]
     .map(([a, b]) => `<div><span>${a}</span><b class="num">${b}</b></div>`).join("") +
     (p.status && p.status !== "no return yet" && !isHist && !isOpen ? `<div style="grid-column:1/-1;color:var(--warn);font-size:13px">Cancelled: ${esc(why(p.status))}${String(p.status).startsWith("no room") ? (p.T_line != null ? ` The next line (${px(p.T_line)}) is so close that its reaction zone starts at ${px(p.T)}, which is not far enough beyond the entry.` : " The next line is too close to the entry.") : ""}</div>` : "");
 }
@@ -383,7 +383,7 @@ async function draw(update = false) {
     if (near(v)) L(v, "#2f6bff", 2, 3, ref > gs[i - 1] && ref <= gs[i] ? n + "/3" : "");
   }
   if (p.line != null) L(p.line, "#ff2d55", 3, 0, "line");
-  if (!p.coin) { L(p.E, "#60a5fa", 2, 2, "entry"); L(sl(p), "#f59e0b", 2, 2, p.partial_t && p.stop_now ? "trail stop" : "stop"); if (p.T != null) L(p.T, "#a3e635", 2, 2, "target"); }
+  if (!p.coin) { L(p.E, "#60a5fa", 2, 2, "entry"); L(sl(p), "#f59e0b", 2, 2, p.partial_t && p.stop_now ? "trail stop" : "stop"); if (p.T != null) L(p.T, "#a3e635", 2, 2, p.rule === "band1" ? "target 1" : "target"); }
   const marks = [];
   if (p.fill_t) marks.push({time: snap(p.fill_t), position: p.dir === 1 ? "belowBar" : "aboveBar", color: "#60a5fa", shape: p.dir === 1 ? "arrowUp" : "arrowDown", text: "Entry"});
   if (p.exit_t) marks.push({time: snap(p.exit_t), position: p.dir === 1 ? "aboveBar" : "belowBar", color: "#f59e0b", shape: "circle", text: "Exit"});

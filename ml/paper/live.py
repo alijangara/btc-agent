@@ -60,10 +60,7 @@ NO_TRADE_DAYS = {"2026-12-25", "2026-12-28", "2027-01-01"}
 # with no final target. Trades filled before SWITCH keep the old band and targets until they close; orders still
 # waiting at SWITCH are cancelled and rebuilt with the new band.
 SWITCH = None if FX else pd.Timestamp("2026-12-23T05:20:00Z")
-# Since 31 Dec 2026, 21:30 UTC (user; no trade was open or booked since the restart): the band is 60% of the last one, the
-# target PRICE stays where target 1 was (line + 3 x the former half band = entry + 2R now) and the whole trade closes there.
-BAND_OLD, BAND_NEW, FULL_R = 8.0, 4.0 * 0.6, 2.0
-BAND_FROM = pd.Timestamp("2026-12-31T21:10:00Z")  # entries the new band would have had before this moment are not booked
+BAND_OLD, BAND_NEW = 8.0, 4.0
 # One return per line and direction (user, 2026-12-23): see EN.first_use. The line is used up once price has come back
 # into the zone between the entry and 0.5 x ATR(1h) beyond it and turned away. Trades filled before ONCE_FROM stay.
 ONCE_MODE, ONCE_FROM = "dir", pd.Timestamp("2026-12-23T06:35:00Z")
@@ -419,7 +416,6 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
             out.append(y | {"status": "replaced: purple band halved"})
     EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_NEW, False, ONCE_MODE, ONCE_FROM
     EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM = ONCE_FIX, ONCE_BACK, ONCE_BACK_FROM
-    EN.FULL_R = FULL_R
     try:
         pre = EN.prep(h, m5)
         v1, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
@@ -433,7 +429,7 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
         EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP, EN.NEAR_WICK = None, 0, None, False, False, False
         EN.NEAR_LIM, EN.ZONE, EN.ZONE_FROM, EN.ZONE_AGE_FROM = False, False, None, None
-        EN.CONF_LOOSE, EN.CONF_LOOSE_FROM, EN.FULL_R = False, None, None
+        EN.CONF_LOOSE, EN.CONF_LOOSE_FROM = False, None
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     close_all(out + new, m5)
     close_manual(new, m5)
@@ -444,7 +440,7 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         ft = x.get("fill_t")
         if ft is not None and pd.Timestamp(ft) < SWITCH:
             continue
-        x["rule"], x["T1"] = "band1", x["E"] + x["dir"] * FULL_R * abs(x["E"] - x["S"])
+        x["rule"], x["T1"] = "band1", x["E"] + x["dir"] * abs(x["E"] - x["S"])
         if x["status"] == "no return yet":
             x["T_conf"] = None
         if ft is not None and x["status"] in DONE + ("open",) and any(
@@ -955,7 +951,7 @@ def cycle(a):
         r["fill_t"] = pd.to_datetime(r.fill_t, utc=True)
         f = r[r.fill_t.notna() & r.status.isin(DONE + ("open",))].copy()
         if SWITCH is not None:
-            f = f[f.fill_t >= max(RESET_AT, BAND_FROM)]
+            f = f[f.fill_t >= RESET_AT]
             f = carry_over(f, prev)
         if len(f):
             capped = cap_open(f)
@@ -990,7 +986,7 @@ def cycle(a):
                 continue
             side = "خرید" if x.dir == 1 else "فروش"
             if "fill" not in e:
-                send(f"🟢 معامله دمو باز شد: {x.base_sym} {side}\nورود {x.E:.6g} | استاپ {x.S:.6g} | تارگت "
+                send(f"🟢 معامله دمو باز شد: {x.base_sym} {side}\nورود {x.E:.6g} | استاپ {x.S:.6g} | {'تارگت ۱' if x.get('rule') == 'band1' else 'هدف'} "
                      f"{tgt(x)}\nریسک £{x.risk_gbp:.2f} (۱٪ حساب)",
                      x.get("chart") if isinstance(x.get("chart"), str) else None)
                 e.append("fill")

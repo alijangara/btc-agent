@@ -4,9 +4,6 @@
 31 Dec 17:15 UTC, with the 53 old coins and GBP 1,000). To check on the next 50 trades: BTC already moved over 0.5% in the
 direction of the trade in the 4 hours before the entry (worse in both samples); distance of 2R or more before the return.
 
-31 Dec 2026, 21:30 UTC (user): band 60% of the former one (K 2.4), target at the former target 1 price (= 2R now), the whole
-trade closes there, stop fixed. The band test had shown no gain from this. Compare on the next 50 trades.
-
 1. **Band test**, when about 50 trades are closed and the user says "تست مرز را انجام بده": bands 100%, 80%, 62% with a full
    close at the current target 1 price and a fixed stop, against the current method; first 13 trades also shown separately;
    INJ of 24 Dec (closed by hand) with its real price path. Also: full close at target 1, Kraken spot fees, judge score.
