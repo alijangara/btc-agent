@@ -1,29 +1,29 @@
-<b>₿ 48,638</b> (+1.2%) | 🔴 Bearish | Confidence low
-<i>BTC is stuck under 48.7K resistance with a mild bearish tilt, but the edge is weak and a range day is more likely.</i>
-<code>NY open: Wed 30 Dec 14:30 London time</code>
+<b>₿ 50,886</b> (+1.8%) | ⚪️ Neutral | Confidence low
+<i>BTC is stuck under supply near $50.9K, with a neutral bias and low confidence.</i>
+<code>NY open: Thu 31 Dec 14:30 London time</code>
 
-📊 <b>Base range (52%):</b> 47,800 – 49,300
-📈 <b>Above 49,300</b> → 49,661 / 49,940 <i>(invalidation 48,733)</i>
-📉 <b>Below 48,228</b> → 47,821 / 47,532 <i>(invalidation 48,733)</i>
-Daily σ 3.43% | 95% range: 43,881–53,396
+📊 <b>Base range (50%):</b> 49,661 – 51,692
+📈 <b>Above 51,692</b> → 52,762 / 55,130 <i>(invalidation 50,419)</i>
+📉 <b>Below 49,952</b> → 49,661 / 48,892 <i>(invalidation 51,305)</i>
+Daily σ 3.05% | 95% range: 45,837–55,935
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>49,300</b> | Stop <b>49,850</b> (risk 1.12%)
-Targets: 48,228 (1.95R) / 47,532 (3.21R)
-<i>Sell a rally into the prior-day high and resistance, with the stop above 49,661 and below the supply zone; void if not filled by 16:00 NY.</i>
+Entry <b>51,692</b> | Stop <b>52,900</b> (risk 2.34%)
+Targets: 49,661 (1.68R) / 48,892 (2.32R)
+<i>Selling a rally into the Asia high and supply zone, with a stop above the zone and targets at support and demand.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for sweeps of the London high (48995) or low (48537) at the open. FOMC Minutes are at 19:00 UTC, and there is no 08:30 NY release.
+🕗 <b>NY open:</b> Watch for a sweep of the Asia high (51,692) or London high (51,305) and whether it gets rejected. No US data is scheduled, and New Year&#x27;s Eve liquidity may be thin.
 
 🎯 <b>Levels:</b>
-49,940 · Supply zone 49.9-50.4K
-49,300 · Prior-day high
-48,733 · Triple-touch resistance
-48,228 · Near support
-47,821 · Demand zone top
-47,532 · Triple-touch support
+52,762 · Supply zone top
+51,692 · Asia high, supply
+50,419 · Minor support
+49,952 · Asia low
+49,661 · Double-touch support
+48,892 · Fresh demand zone top
 
-⚠️ FOMC Minutes at 19:00 UTC; direction has no proven edge.
-⚠️ Recent bias hit rate is only 30%; trade small.
+⚠️ Directional edge is unproven; the range matters more than the bias.
+⚠️ Holiday liquidity is thin, so expect false breakouts.
 📒 Track record (20d): range 15% | bias 30% | 5 trades: win 40%, avg R +0.22
 <i>Probabilistic analysis, not financial advice.</i>

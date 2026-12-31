@@ -1,65 +1,43 @@
 {
- "generated_utc": "2026-12-30T13:33+00:00",
+ "generated_utc": "2026-12-31T13:33+00:00",
  "window": {
-  "ny_open_utc": "2026-12-30T14:30:00+00:00",
-  "start_utc": "2026-12-30T14:30:00+00:00",
-  "end_utc": "2026-12-31T14:30:00+00:00",
-  "trade_valid_until_utc": "2026-12-30T21:00:00+00:00",
-  "ny_open_london_time": "Wed 30 Dec 14:30",
+  "ny_open_utc": "2026-12-31T14:30:00+00:00",
+  "start_utc": "2026-12-31T14:30:00+00:00",
+  "end_utc": "2027-01-01T14:30:00+00:00",
+  "trade_valid_until_utc": "2026-12-31T21:00:00+00:00",
+  "ny_open_london_time": "Thu 31 Dec 14:30",
   "ny_close_london_time": "21:00",
   "now_london_time": "13:33",
   "is_monday": false
  },
  "indicators": {
-  "price": 48638.4,
-  "ema20_d": 48728.1,
-  "ema50_d": 54495.0,
-  "ema200_d": 66979.7,
-  "rsi14_d": 46.1,
-  "rsi14_4h": 50.7,
-  "macd_hist_d": 880.0,
-  "macd_hist_4h": -39.4,
-  "atr14_d": 2427.4,
-  "atr14_4h": 707.3,
-  "chg_24h_pct": 1.17,
-  "chg_7d_pct": 3.34
+  "price": 50886.1,
+  "ema20_d": 49051.0,
+  "ema50_d": 54404.7,
+  "ema200_d": 66848.5,
+  "rsi14_d": 52.9,
+  "rsi14_4h": 64.6,
+  "macd_hist_d": 997.9,
+  "macd_hist_4h": 298.4,
+  "atr14_d": 2454.9,
+  "atr14_4h": 810.4,
+  "chg_24h_pct": 1.77,
+  "chg_7d_pct": 3.4
  },
  "sessions": {
-  "asia_high": 48880,
-  "asia_low": 47703,
-  "london_high_so_far": 48995,
-  "london_low_so_far": 48537,
-  "prev_day_high": 49300,
-  "prev_day_low": 47736,
+  "asia_high": 51692,
+  "asia_low": 49952,
+  "london_high_so_far": 51305,
+  "london_low_so_far": 50680,
+  "prev_day_high": 50150,
+  "prev_day_low": 47703,
   "week_open": 49282,
   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
  },
  "levels": {
   "supports": [
    {
-    "price": 48228.0,
-    "touches": 2
-   },
-   {
-    "price": 47532.0,
-    "touches": 3
-   },
-   {
-    "price": 46493.0,
-    "touches": 1
-   },
-   {
-    "price": 46107.0,
-    "touches": 4
-   }
-  ],
-  "resistances": [
-   {
-    "price": 48733.0,
-    "touches": 3
-   },
-   {
-    "price": 49300.0,
+    "price": 50419.0,
     "touches": 1
    },
    {
@@ -67,7 +45,25 @@
     "touches": 2
    },
    {
-    "price": 50419.0,
+    "price": 49300.0,
+    "touches": 1
+   },
+   {
+    "price": 48733.0,
+    "touches": 3
+   }
+  ],
+  "resistances": [
+   {
+    "price": 50887.0,
+    "touches": 3
+   },
+   {
+    "price": 51692.0,
+    "touches": 1
+   },
+   {
+    "price": 55130.0,
     "touches": 1
    }
   ]
@@ -75,35 +71,29 @@
  "zones": {
   "demand": [
    {
+    "low": 48547,
+    "high": 48892,
+    "tests": 0,
+    "formed": "12-30 12:00"
+   },
+   {
+    "low": 48198,
+    "high": 48892,
+    "tests": 0,
+    "formed": "12-30 16:00"
+   },
+   {
     "low": 47133,
     "high": 47821,
     "tests": 3,
     "formed": "12-24 04:00"
-   },
-   {
-    "low": 45073,
-    "high": 45562,
-    "tests": 0,
-    "formed": "12-22 12:00"
-   },
-   {
-    "low": 44953,
-    "high": 45562,
-    "tests": 0,
-    "formed": "12-22 16:00"
    }
   ],
   "supply": [
    {
-    "low": 49940,
-    "high": 50419,
-    "tests": 0,
-    "formed": "12-27 16:00"
-   },
-   {
     "low": 51119,
     "high": 52762,
-    "tests": 0,
+    "tests": 3,
     "formed": "12-04 12:00"
    },
    {
@@ -111,344 +101,344 @@
     "high": 59640,
     "tests": 0,
     "formed": "12-03 00:00"
+   },
+   {
+    "low": 61663,
+    "high": 62249,
+    "tests": 0,
+    "formed": "11-27 08:00"
    }
   ]
  },
  "volume_profile": {
   "days": 30,
-  "poc": 44584,
-  "vah": 49916,
-  "val": 43453,
+  "poc": 44526,
+  "vah": 50374,
+  "val": 43736,
   "low_volume_nodes": [
-   42645,
-   51371,
-   52502,
-   53633,
-   56218,
-   58318
+   42630,
+   51954,
+   52587,
+   53535,
+   54167,
+   56222
   ]
  },
  "derivatives": {
   "hyperliquid": {
    "funding_hourly": 1.25e-05,
    "funding_annualized_pct": 10.95,
-   "open_interest_btc": 53952.86216,
-   "open_interest_usd": 2623188158,
-   "mark_price": 48620.0,
-   "day_volume_usd": 2124090260.2317684
+   "open_interest_btc": 54318.78616,
+   "open_interest_usd": 2763305290,
+   "mark_price": 50872.0,
+   "day_volume_usd": 3961232849.661252
   },
   "deribit_perp": {
-   "funding_8h": 7.196e-05,
-   "funding_annualized_pct": 7.88,
-   "open_interest_usd": 611248740
+   "funding_8h": 0.00013861,
+   "funding_annualized_pct": 15.18,
+   "open_interest_usd": 566466110
   },
   "options": {
-   "put_call_oi_ratio": 0.791,
-   "key_expiry": "2027-01-01",
-   "key_expiry_oi_btc": 18219,
-   "max_pain": 48000.0
+   "put_call_oi_ratio": 0.798,
+   "key_expiry": "2027-01-08",
+   "key_expiry_oi_btc": 10183,
+   "max_pain": 49000.0
   },
   "dvol": {
-   "dvol": 59.62,
-   "dvol_7d_avg": 62.5,
-   "dvol_24h_change": -1.08
+   "dvol": 58.81,
+   "dvol_7d_avg": 61.61,
+   "dvol_24h_change": -0.51
   },
-  "funding_annualized_pct_avg": 9.41,
-  "hl_oi_btc": 53952.86216
+  "funding_annualized_pct_avg": 13.06,
+  "hl_oi_btc": 54318.78616
  },
  "coinbase_premium": {
-  "premium_now_pct": -0.1123,
-  "premium_24h_avg_pct": -0.1054
+  "premium_now_pct": -0.1535,
+  "premium_24h_avg_pct": -0.1248
  },
  "macro": {
   "DXY": {
-   "last": 106.972,
-   "chg_1d_pct": 0.152,
-   "chg_5d_pct": 0.812,
-   "corr_30d_with_btc": -0.22,
-   "as_of": "2026-12-30"
+   "last": 107.171,
+   "chg_1d_pct": 0.16,
+   "chg_5d_pct": 0.753,
+   "corr_30d_with_btc": -0.2,
+   "as_of": "2026-12-31"
   },
   "Nasdaq100_fut": {
-   "last": 28167.5,
-   "chg_1d_pct": 0.524,
-   "chg_5d_pct": 1.269,
-   "corr_30d_with_btc": 0.3,
-   "as_of": "2026-12-30"
+   "last": 27601.5,
+   "chg_1d_pct": -0.783,
+   "chg_5d_pct": -1.922,
+   "corr_30d_with_btc": 0.27,
+   "as_of": "2026-12-31"
   },
   "SP500_fut": {
-   "last": 7465.75,
-   "chg_1d_pct": 0.144,
-   "chg_5d_pct": 1.114,
-   "corr_30d_with_btc": 0.33,
-   "as_of": "2026-12-30"
+   "last": 7349.25,
+   "chg_1d_pct": -0.572,
+   "chg_5d_pct": -1.24,
+   "corr_30d_with_btc": 0.29,
+   "as_of": "2026-12-31"
   },
   "Gold": {
-   "last": 3533.8999,
-   "chg_1d_pct": -0.85,
-   "chg_5d_pct": -2.035,
+   "last": 3564.0,
+   "chg_1d_pct": 0.86,
+   "chg_5d_pct": -1.509,
    "corr_30d_with_btc": 0.06,
-   "as_of": "2026-12-30"
+   "as_of": "2026-12-31"
   },
   "US10Y": {
-   "last": 5.064,
-   "chg_1d_pct": 0.556,
-   "chg_5d_pct": 1.078,
-   "corr_30d_with_btc": 0.17,
-   "as_of": "2026-12-29"
+   "last": 5.056,
+   "chg_1d_pct": -0.158,
+   "chg_5d_pct": 0.898,
+   "corr_30d_with_btc": 0.16,
+   "as_of": "2026-12-30"
   },
   "USDJPY": {
-   "last": 162.463,
-   "chg_1d_pct": -0.074,
-   "chg_5d_pct": 0.477,
+   "last": 162.648,
+   "chg_1d_pct": -0.054,
+   "chg_5d_pct": 0.643,
    "corr_30d_with_btc": -0.12,
-   "as_of": "2026-12-30"
+   "as_of": "2026-12-31"
   }
  },
  "fear_greed": {
-  "value": 10,
+  "value": 19,
   "label": "Extreme Fear",
-  "week_ago": 13
+  "week_ago": 15
  },
- "calendar": [
-  {
-   "time_utc": "Wed 19:00",
-   "event": "FOMC Meeting Minutes",
-   "impact": "High",
-   "forecast": "",
-   "previous": ""
-  }
- ],
+ "calendar": [],
  "signals": {
   "trend": {
-   "score": -1.8,
-   "why": "قیمت بالای 0 از ۳ میانگین EMA20/50/200 روزانه"
+   "score": -0.6,
+   "why": "قیمت بالای 1 از ۳ میانگین EMA20/50/200 روزانه"
   },
   "momentum": {
-   "score": -0.46,
-   "why": "RSI 4h=50.7، MACD 4h منفی"
+   "score": 1.23,
+   "why": "RSI 4h=64.6، MACD 4h مثبت"
   },
   "funding": {
    "score": 0.0,
-   "why": "فاندینگ سالانه ≈ 9.41٪"
+   "why": "فاندینگ سالانه ≈ 13.06٪"
   },
   "open_interest": {
-   "score": -0.75,
-   "why": "قیمت↓ و OI↑ (شورت‌های جدید)؛ تغییر OI +7.2٪ از اجرای قبل"
+   "score": 0.0,
+   "why": "OI تقریباً ثابت؛ تغییر OI +0.7٪ از اجرای قبل"
   },
   "fear_greed": {
    "score": 1.0,
-   "why": "شاخص ترس و طمع 10 (Extreme Fear)"
+   "why": "شاخص ترس و طمع 19 (Extreme Fear)"
   },
   "dxy": {
-   "score": -0.51,
-   "why": "DXY روز قبل +0.15٪"
+   "score": -0.53,
+   "why": "DXY روز قبل +0.16٪"
   },
   "nasdaq": {
-   "score": 0.31,
-   "why": "نزدک فیوچرز +0.52٪، همبستگی ۳۰ روزه 0.3"
+   "score": -0.42,
+   "why": "نزدک فیوچرز -0.78٪، همبستگی ۳۰ روزه 0.27"
   },
   "coinbase_premium": {
    "score": -2.0,
-   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.105٪"
+   "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.125٪"
   },
   "news": {
-   "score": -0.41,
-   "why": "امتیاز وزنی اخبار -0.41"
+   "score": -0.49,
+   "why": "امتیاز وزنی اخبار -0.49"
   }
  },
- "composite_score": -0.701,
- "bias": "bearish",
+ "composite_score": -0.288,
+ "bias": "neutral",
  "range": {
-  "sigma_pct": 3.43,
-  "sigma_iv_pct": 3.12,
-  "sigma_atr_pct": 3.12,
-  "event_multiplier": 1.1,
-  "k68": 1.4,
-  "k95": 2.85,
-  "center": 48638,
+  "sigma_pct": 3.05,
+  "sigma_iv_pct": 3.08,
+  "sigma_atr_pct": 3.02,
+  "event_multiplier": 1.0,
+  "k68": 1.5,
+  "k95": 3.25,
+  "center": 50886,
   "range_68": [
-   46301,
-   50975
+   48556,
+   53216
   ],
   "range_95": [
-   43881,
-   53396
+   45837,
+   55935
   ],
   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
  },
  "news_scored": [
   {
-   "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
+   "title": "Fed officials float larger rate hikes as inflation progress stalls",
    "source": "cointelegraph.com",
-   "published": "12-30 13:07",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "Court freeze on Coinbase/Kalshi stock perps; CFTC plans appeal."
-  },
-  {
-   "title": "Bittensor stops producing blocks amid suspected crypto exploit",
-   "source": "cointelegraph.com",
-   "published": "12-30 10:01",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "exchange_hack",
-   "reason_fa": "Bittensor exploit; TAO-specific, modest contagion risk to sentiment."
-  },
-  {
-   "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
-   "source": "theblock.co",
-   "published": "12-30 09:01",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "exchange_hack",
-   "reason_fa": "Record 2026 hack losses tally; retrospective, largely known."
-  },
-  {
-   "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-   "source": "cointelegraph.com",
-   "published": "12-30 03:58",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": true,
-   "category": "exchange_hack",
-   "reason_fa": "Coinbase $87.5M loss confirmed; mostly known from prior reports."
-  },
-  {
-   "title": "CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets",
-   "source": "decrypt.co",
-   "published": "12-29 20:08",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "Court halts CFTC stock perps; regulatory uncertainty for crypto venues."
-  },
-  {
-   "title": "Judge Halts Single-Stock Perpetuals at Coinbase (COIN), Kalshi and Bitnomial, Citing Investor Risks",
-   "source": "bitcoinmagazine.com",
-   "published": "12-29 19:43",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "Same stock-perps halt as headline 32; regulatory overhang, duplicate."
-  },
-  {
-   "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
-   "source": "theblock.co",
-   "published": "12-29 18:54",
-   "sentiment": -1,
-   "importance": 3,
-   "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "Judge halts CFTC approval as unlawful; same event, regulatory risk."
-  },
-  {
-   "title": "The Fed may be finished hiking rates sooner than markets think. Why this strategist sees a dovish pivot coming.",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-30 11:47",
-   "sentiment": 1,
-   "importance": 2,
+   "published": "12-30 21:46",
+   "sentiment": -2,
+   "importance": 4,
    "priced_in": false,
    "category": "macro_fed",
-   "reason_fa": "Strategist forecasts dovish Fed pivot in 2027; distant, weak signal."
+   "reason_fa": "Fed officials float rate hikes; hawkish macro bearish for risk assets."
   },
   {
-   "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
-   "source": "decrypt.co",
-   "published": "12-30 11:01",
+   "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+   "source": "cointelegraph.com",
+   "published": "12-31 08:38",
    "sentiment": -1,
-   "importance": 2,
+   "importance": 3,
    "priced_in": true,
    "category": "etf_flows",
-   "reason_fa": "Spot BTC ETFs heading for first annual net outflow; already known."
+   "reason_fa": "Small daily inflow, but year-long net outflows of $7.34B bearish."
   },
   {
-   "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+   "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
    "source": "cointelegraph.com",
-   "published": "12-30 10:25",
+   "published": "12-31 02:14",
    "sentiment": 1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "whales_onchain",
-   "reason_fa": "Glassnode notes weak selling near range top; mild bullish bias."
-  },
-  {
-   "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
-   "source": "cointelegraph.com",
-   "published": "12-29 22:12",
-   "sentiment": -1,
-   "importance": 2,
+   "importance": 3,
    "priced_in": true,
-   "category": "whales_onchain",
-   "reason_fa": "Strategy buying BTC but prioritizing preferred buybacks; mildly negative signal."
+   "category": "derivatives",
+   "reason_fa": "Short squeeze of $350M briefly lifted BTC; likely already faded."
   },
   {
-   "title": "India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax",
+   "title": "Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally",
    "source": "bitcoinmagazine.com",
-   "published": "12-29 19:50",
-   "sentiment": -1,
-   "importance": 2,
-   "priced_in": false,
-   "category": "regulation",
-   "reason_fa": "India committee says not ready for crypto rules; mildly negative."
+   "published": "12-30 22:36",
+   "sentiment": 1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "derivatives",
+   "reason_fa": "Late-day rally toward $50K; momentum move already occurred."
   },
   {
-   "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+   "title": "The Trillion-Dollar Haircut",
+   "source": "theblock.co",
+   "published": "12-30 17:35",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Recap of market drawdown; bearish backdrop already reflected in price."
+  },
+  {
+   "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
+   "source": "decrypt.co",
+   "published": "12-30 16:36",
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Coinbase $87.5M hack confirmed; exchange-security concern, mostly known."
+  },
+  {
+   "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
    "source": "cointelegraph.com",
-   "published": "12-29 17:41",
+   "published": "12-31 12:40",
    "sentiment": -1,
    "importance": 2,
    "priced_in": false,
    "category": "exchange_hack",
-   "reason_fa": "Brasil Bitcoin $6.7M hack; small, localized, halted operations."
+   "reason_fa": "Serial Bittensor exploiter linked to 19 incidents; TAO-specific risk."
   },
   {
-   "title": "Wall Street faces two ‘death crosses.’ Can Santa Claus still deliver a rally?",
-   "source": "feeds.content.dowjones.io",
-   "published": "12-30 12:01",
-   "sentiment": 0,
-   "importance": 2,
-   "priced_in": true,
-   "category": "macro_fed",
-   "reason_fa": "Equity technical death crosses; minor spillover to risk sentiment."
-  },
-  {
-   "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+   "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
    "source": "cointelegraph.com",
-   "published": "12-30 11:44",
-   "sentiment": 0,
+   "published": "12-31 10:25",
+   "sentiment": -1,
    "importance": 2,
    "priced_in": true,
    "category": "whales_onchain",
-   "reason_fa": "Speculative Satoshi-wallet attribution; old coins, no selling pressure."
+   "reason_fa": "Falling activity and fees signal weak network demand, mildly bearish."
+  },
+  {
+   "title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
+   "source": "theblock.co",
+   "published": "12-31 07:42",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Quantum migration warning; long-term narrative, small near-term impact."
+  },
+  {
+   "title": "NSA names cryptographic algorithms at risk from AI advances",
+   "source": "cointelegraph.com",
+   "published": "12-30 23:26",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Quantum-risk algorithm warning; long-term narrative, minor near-term effect."
+  },
+  {
+   "title": "NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s",
+   "source": "bitcoinmagazine.com",
+   "published": "12-30 22:32",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "NSA post-quantum warning; follow-up to known concern, low impact."
+  },
+  {
+   "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+   "source": "cointelegraph.com",
+   "published": "12-30 19:09",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Claimed faster elliptic-curve attack; unverified, no immediate threat."
+  },
+  {
+   "title": "Bittensor co-founder pledges to repay users after $39M hack",
+   "source": "cointelegraph.com",
+   "published": "12-30 18:25",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Bittensor hack affects TAO; limited spillover to BTC."
+  },
+  {
+   "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+   "source": "cointelegraph.com",
+   "published": "12-30 16:21",
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "derivatives",
+   "reason_fa": "CME legal challenge may disrupt Coinbase perpetuals clearing; modest risk."
+  },
+  {
+   "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+   "source": "cointelegraph.com",
+   "published": "12-31 12:30",
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Poland MiCA licensing stall is known; limited BTC effect."
   }
  ],
  "news_features": {
   "news_n": 40,
+  "news_n_important": 1,
   "news_pos": 2,
-  "news_neg": 11,
-  "news_weighted": -25.0,
-  "news_weighted_fresh": -15.0,
-  "news_max_importance": 3.0,
-  "news_priced_in_share": 0.75,
-  "news_etf_flows_n": 2,
-  "news_etf_flows_score": -2.0,
-  "news_macro_fed_n": 2,
-  "news_macro_fed_score": 2.0,
-  "news_regulation_n": 9,
-  "news_regulation_score": -14.0,
-  "news_whales_onchain_n": 3,
-  "news_exchange_hack_n": 7,
-  "news_exchange_hack_score": -11.0,
-  "news_adoption_n": 2,
-  "news_mining_n": 1,
-  "news_altcoins_n": 2,
-  "news_other_n": 12
+  "news_neg": 12,
+  "news_weighted": -27.0,
+  "news_weighted_fresh": -14.0,
+  "news_max_importance": 4.0,
+  "news_priced_in_share": 0.9,
+  "news_etf_flows_n": 1,
+  "news_etf_flows_score": -3.0,
+  "news_macro_fed_n": 1,
+  "news_macro_fed_score": -8.0,
+  "news_regulation_n": 5,
+  "news_whales_onchain_n": 1,
+  "news_whales_onchain_score": -2.0,
+  "news_exchange_hack_n": 3,
+  "news_exchange_hack_score": -7.0,
+  "news_derivatives_n": 3,
+  "news_derivatives_score": 4.0,
+  "news_altcoins_n": 3,
+  "news_other_n": 23,
+  "news_other_score": -11.0
  },
  "track_record": {
   "n": 20,
