@@ -123,34 +123,6 @@ def variants(x, m):
     return o
 
 
-from ml.paper.ichi_test import ichi  # noqa: E402
-
-
-def variants(x, m):
-    s, line, b = int(x["dir"]), float(x["line"]), abs(x["E"] - x["S"]) / 2
-    fill, brk = pd.Timestamp(x["fill_t"]), pd.Timestamp(x["break_t"])
-    h = m.resample("1h").agg(L.AGG).dropna()
-    c = h.close.shift()
-    a = pd.concat([h.high - h.low, (h.high - c).abs(), (h.low - c).abs()], axis=1).max(axis=1).rolling(14).mean()[brk]
-    m = m[m.index >= fill]
-    lo, hi = (m.low.values, m.high.values) if s == 1 else (-m.high.values, -m.low.values)
-    T, o = line + s * 3 * b, {}
-    for f in (1.0, .8, .6):
-        k, E, S = f"{f * 100:.0f}", line + s * b * f, line - s * b * f
-        w = np.flatnonzero(lo <= s * E - abs(E) * 0.0002) if f < 1 else np.array([0])
-        i = int(w[0]) if len(w) else None
-        if i is not None and f < 1:
-            near = np.flatnonzero(lo[:i] <= s * E + .5 * a)
-            if len(near) and (hi[near[0] + 1:i] >= s * E + 1.5 * a).any() or BT.closed_day(m.index[i]):
-                i = None
-        if i is None:
-            o |= {f"fs{k}": "none", f"fr{k}": 0.0, f"ts{k}": "none", f"tr{k}": 0.0, f"ft{k}": None}
-            continue
-        A, B = BT.full(m, s, E, S, T, i), BT.trail(m, s, E, S, i)
-        o |= {f"fs{k}": A[0], f"fr{k}": A[1], f"ts{k}": B[0], f"tr{k}": B[1], f"ft{k}": m.index[i]}
-    return o
-
-
 def main():
     P.install()
     rows = []
