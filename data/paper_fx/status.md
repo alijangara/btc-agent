@@ -1,7 +1,7 @@
 # Gold & FX on OANDA demo (v3, filters off, real demo orders)
 
-Updated 2026-12-31 16:35 UTC. Go-live 2026-12-21 21:00 UTC.
+Updated 2026-12-31 16:40 UTC. Go-live 2026-12-21 21:00 UTC.
 
-- NAV £99,485.20 (balance £99,327.90, open P&L £157.30)
+- NAV £99,471.29 (balance £99,327.90, open P&L £143.39)
 - Open: 1, waiting orders: 8, closed: 18
 - Instruments: 32, analysis errors: [], data up to 2026-12-31 15:00:00+00:00
