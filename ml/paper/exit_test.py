@@ -1,4 +1,5 @@
-"""Read-only: the band and exit of 31 Dec 2026 evening (60%, all out at 2R) against the ones before, same rules otherwise."""
+"""Read-only backtest (user, 31 Dec 2026): same signals as the agent; band 60% (entry and stop), target at today's target 1 price,
+whole trade closed there; with the confirmation conditions measured at the entry. Printed as CSV."""
 import argparse
 import os
 import shutil
@@ -10,11 +11,9 @@ import pandas as pd
 os.environ["PAPER_ALL_COINS"] = "1"  # the monthly list of the time, not the 53 coins
 import ml.paper.live as L  # noqa: E402
 from ml.v3 import parent as P
+from ml.paper import band_test as BT
 
 FEES = {}
-
-
-K = 4.0
 
 
 def replay(frac):
@@ -30,7 +29,7 @@ def replay(frac):
     s, E = pd.Timestamp("2026-11-30T14:00Z"), L.EN
     L.GO_LIVE, L.RN.SIG_START, L.CAP_FROM, E.USE_TARGET, E.ONCE = s, s - pd.Timedelta("1h"), s, False, "dir"
     E.ZONE, E.ZONE_AGE, E.CONF_STEP, E.NEAR_WICK, E.NEAR_LIM = True, 730, True, True, True
-    E.BAND_K, E.EST, E.EST_H, E.EST_ATR, L.OUT = K, True, 12, 2.0, Path(f"/tmp/ex{K}{frac}")
+    E.BAND_K, E.EST, E.EST_H, E.EST_ATR, L.OUT = 4.0, True, 12, 2.0, Path(f"/tmp/ct{frac}")
     L.OUT.mkdir(parents=True, exist_ok=True)
     for f in Path("data/paper").glob("universe_*.csv"):
         shutil.copy(f, L.OUT)
@@ -97,20 +96,62 @@ def feat(x, btc):
 from ml.paper.ichi_test import ichi  # noqa: E402
 
 
+def variants(x, m):
+    s, line, b = int(x["dir"]), float(x["line"]), abs(x["E"] - x["S"]) / 2
+    fill, brk = pd.Timestamp(x["fill_t"]), pd.Timestamp(x["break_t"])
+    h = m.resample("1h").agg(L.AGG).dropna()
+    c = h.close.shift()
+    a = pd.concat([h.high - h.low, (h.high - c).abs(), (h.low - c).abs()], axis=1).max(axis=1).rolling(14).mean()[brk]
+    m = m[m.index >= fill]
+    lo, hi = (m.low.values, m.high.values) if s == 1 else (-m.high.values, -m.low.values)
+    T, o = line + s * 3 * b, {}
+    for f in (1.0, .8, .6):
+        k, E, S = f"{f * 100:.0f}", line + s * b * f, line - s * b * f
+        w = np.flatnonzero(lo <= s * E - abs(E) * 0.0002) if f < 1 else np.array([0])
+        i = int(w[0]) if len(w) else None
+        if i is not None and f < 1:
+            near = np.flatnonzero(lo[:i] <= s * E + .5 * a)
+            if len(near) and (hi[near[0] + 1:i] >= s * E + 1.5 * a).any() or BT.closed_day(m.index[i]):
+                i = None
+        if i is None:
+            o |= {f"fs{k}": "none", f"fr{k}": 0.0, f"ts{k}": "none", f"tr{k}": 0.0, f"ft{k}": None}
+            continue
+        A, B = BT.full(m, s, E, S, T, i), BT.trail(m, s, E, S, i)
+        o |= {f"fs{k}": A[0], f"fr{k}": A[1], f"ts{k}": B[0], f"tr{k}": B[1], f"ft{k}": m.index[i]}
+    return o
+
+
 def main():
-    global K
     P.install()
-    got = {}
-    for name, K, full in (("before", 4.0, None), ("after", 2.4, 2.0)):
-        L.EN.FULL_R = full
-        f = replay("line")
+    rows = []
+    for name, loose in (("old", False), ("now", "line")):
+        f = replay(loose)
         f = f[f.fill_t < pd.Timestamp("2026-12-31T17:13Z")]
-        r = np.where(f.half_i.notna(), 2.0, 0)
-        for lab, g in (("all", f), ("53", f[f.base_sym.isin(L.FIXED)])):
-            print(f"RES {name} {lab}: {len(g)} trades win {(g.fut > 0).mean():.2f} avg {g.fut.mean():+.3f} total {g.fut.sum():+.1f} "
-                  f"stop% {((g.E - g.S).abs() / g.E).median() * 100:.2f} partial {g.half_i.notna().sum()} {g.status.value_counts().to_dict()}", flush=True)
-        t = f[f.status == "target"]
-        print("RES", name, "gross at target", ((t.exit_px.astype(float) - t.E) * t.dir / (t.E - t.S).abs()).round(3).unique()[:5])
+        print("RES", name, len(f), f"{f.fut.mean():+.3f}", flush=True)
+        btc = pd.read_parquet(L.CACHE / "BTCUSDT_5m.parquet").close
+        for x in f.to_dict("records"):
+            try:
+                m = pd.read_parquet(L.CACHE / f"{x['base_sym']}_5m.parquet")
+                g, p = sorted(x["greens"] or []), x["line"]
+                lo, hi = max([v for v in g if v <= p], default=np.nan), min([v for v in g if v > p], default=np.nan)
+                t = [lo + (hi - lo) / 3, lo + 2 * (hi - lo) / 3]
+                s, v = int(x["dir"]), variants(x, m)
+                o = feat(x, btc) | v | {"set": name, "cloud": ichi(m, pd.Timestamp(x["fill_t"]), x["E"], s, "1h")["cloud"],
+                                        "near": min(abs(np.log(p / q)) for q in t) / np.log(1 + float(x["step"])), "in53": x["base_sym"] in L.FIXED}
+                for k in ("80", "60"):
+                    ft, E = v[f"ft{k}"], p + s * abs(x["E"] - p) * int(k) / 100
+                    o[f"cloud{k}"], o[f"btc{k}"] = np.nan, np.nan
+                    if ft is not None:
+                        o[f"cloud{k}"] = ichi(m, ft, E, s, "1h")["cloud"]
+                        bi = int(btc.index.searchsorted(ft))
+                        o[f"btc{k}"] = s * (btc.values[bi - 1] / btc.values[bi - 49] - 1) * 100
+                rows.append(o)
+            except Exception as e:
+                print("RES failed", name, x["base_sym"], type(e).__name__, str(e)[:90])
+    d = pd.DataFrame(rows)
+    print("CSV," + ",".join(d.columns))
+    for r in d.itertuples(index=False):
+        print("CSV," + ",".join(f"{v:.6g}" if isinstance(v, float) else str(v) for v in r))
 
 
 if __name__ == "__main__":
