@@ -1,1 +1,2 @@
-key,base_sym,dir,line,break_t,conf_t,fill_t,E,S,T,T1,T_src,status,rule,partial_t,exit_t,exit_px,stop_fill_1m,last_px,r1,r_open,risk_gbp,pnl_gbp
+key,base_sym,dir,line,break_t,conf_t,fill_t,E,S,T,T1,T_src,status,rule,partial_t,exit_t,exit_px,stop_fill_1m,last_px,r_open,risk_gbp,pnl_gbp
+ALGOUSDT|0.1135|-1|2026-12-31T15:00:00+00:00|b1,ALGOUSDT,-1,0.1135,2026-12-31 15:00:00+00:00,2026-12-31 16:00:00+00:00,2026-12-31 18:55:00+00:00,0.11205976190476191,0.1149402380952381,0.10629880952380955,0.10629880952380955,fixed target,open,band1,,2026-12-31 21:00:00+00:00,,,0.1124,-0.11811869730533747,10.0,
