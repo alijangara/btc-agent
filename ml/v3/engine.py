@@ -17,6 +17,7 @@ THRU = 0.0002
 # Filter switches (paper agent can turn them off; backtests keep both on). Off = the check is skipped, code kept.
 USE_TREND = os.environ.get("USE_TREND", "1") != "0"
 USE_ROOM = os.environ.get("USE_ROOM", "1") != "0"
+FULL_R = None  # number: the whole trade closes at entry + FULL_R x R (fixed stop, no partial close, no trailing)
 USE_TARGET = True  # False: no final target; half off at +1R, the rest only by the trailing stop
 
 
@@ -395,7 +396,10 @@ def run(sym, h, m5, green_hour, reds, mode="v2", sig_start_bar=0, in_universe=No
                 if not USE_TARGET:
                     T = None
                     rec.update(T=None, T_src="none (trailing stop only)")
-                r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set())
+                if FULL_R is not None:
+                    T = E + s * FULL_R * R_
+                    rec.update(T=T, T_src="fixed target")
+                r, st, ie, ev = simulate(m5, fi, s, E, S, T, {}, set(), part=FULL_R is None)
                 rec.update(r=r, status=st, exit_t=midx[ie], fill_i=int(fi), exit_i=int(ie), half_i=ev["half_i"],
                            exit_px=ev.get("exit_px"))
             recs.append(rec)

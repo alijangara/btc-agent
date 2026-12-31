@@ -164,10 +164,10 @@ def bars_from(h, i0, m1):
 PART_R, PART_FRAC, BE_R, TRAIL_R = 1.0, 0.5, 0.3, 0.7  # مدیریت: بخشی در PART_R، استاپ به ورود+BE_R، متحرک TRAIL_R
 
 
-def simulate(h, i_fill, sign, E, S, T, m1, need):
+def simulate(h, i_fill, sign, E, S, T, m1, need, part=True):
     """از کندلی که سفارش در آن پر شده. خروجی: R خالص، وضعیت، ساعت خروج."""
     R = abs(E - S)
-    one = E + sign * PART_R * R
+    one = E + sign * PART_R * R if part else sign * float("inf")  # part=False: no partial close, everything out at T
     stop = S
     half = False
     best = E
