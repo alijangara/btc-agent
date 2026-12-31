@@ -16,3 +16,8 @@ Pass: average after fees > 0 in BOTH years, better than the trades left out, at 
 
 Result of the second test: FAILED. 3,423 trades -0.112R (left out: -0.051R); year 1 -0.045R, year 2 -0.169R; 7 of 24 months positive.
 All 8,754 trades of the current method in these two years: -0.075R each (95% range by weeks -0.128 to -0.022).
+
+## New entries with target 2R, whole trade closed there (ml/paper/ideas_test.py), search period Dec 2023 - Nov 2025, net per trade
+A1 breakout -0.006 (21,903) | A2 breakout after one step -0.011 (12,063) | B1 bounce -0.089 (17,548) | B2 bounce confirmed -0.061 (13,526)
+first return after a breakout: B1f -0.016, B2f -0.030 | C1 green line breakout -0.057 (501) | C2 first return to a broken green line +0.194 (356)
+Chosen, frozen: C2. One test on 1 Dec 2025 - 30 Dec 2026. Pass: average after fees > 0 and most months > 0. Best of 8, so luck is likely part of it.
