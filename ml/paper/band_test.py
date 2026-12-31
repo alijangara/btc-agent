@@ -18,7 +18,7 @@ from ml.bt_strategy import FEE_LIM, FEE_STOP
 FEES = {}
 SKIP = 6
 AS_OF = pd.Timestamp("2026-12-31T16:33Z")
-F = (1.0, .8, .62)
+F = (1.0, .62, .6)
 
 
 def replay(frac):
@@ -145,23 +145,15 @@ def main():
     t = t[t.exit_t < AS_OF].sort_values("exit_t")
     print("RES left out:", t.base_sym.tail(SKIP).tolist(), "all", len(t))
     t["real"], t["last6"] = t.r1.astype(float), [False] * (len(t) - SKIP) + [True] * SKIP
-    f = replay(False)
-    f = f[(f.fill_t < pd.Timestamp("2026-12-23T13:15Z"))].copy()
-    f["real"] = f.fut
     cols = ["base_sym", "dir", "line", "break_t", "fill_t", "E", "S", "real"]
     with ThreadPoolExecutor(6) as ex:
         A = pd.DataFrame([r for r in ex.map(one, t[cols + ["last6", "exit_t"]].to_dict("records")) if r])
-        B = pd.DataFrame([r for r in ex.map(one, f[cols].to_dict("records")) if r])
     A = A.sort_values("exit_t")
     X = A[~A.last6]
     report("A: 41 trades", X)
     report("A first 13", X.head(13))
     report("A later", X.iloc[13:])
     report("A with the last 6", A)
-    report("B: replay 30 Nov-23 Dec", B)
-    B = B.sort_values("fill_t")
-    report("B first half", B.head(len(B) // 2))
-    report("B second half", B.iloc[len(B) // 2:])
     for x in A.itertuples():
         print(f"TRD {x.base_sym} {x.dir} {'skip' if x.last6 else ''} real {x.real:+.2f} | " + " | ".join(f"{k:.0%} {o[0]} {o[1]:+.2f} / {o[2]} {o[3]:+.2f}" for k, o in x.o.items()))
 
