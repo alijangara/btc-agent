@@ -63,6 +63,7 @@ SWITCH = None if FX else pd.Timestamp("2026-12-23T05:20:00Z")
 # Since 31 Dec 2026, 21:30 UTC (user; no trade was open or booked since the restart): the band is 60% of the last one, the
 # target PRICE stays where target 1 was (line + 3 x the former half band = entry + 2R now) and the whole trade closes there.
 BAND_OLD, BAND_NEW, FULL_R = 8.0, 4.0 * 0.6, 2.0
+BAND_FROM = pd.Timestamp("2026-12-31T21:10:00Z")  # entries the new band would have had before this moment are not booked
 # One return per line and direction (user, 2026-12-23): see EN.first_use. The line is used up once price has come back
 # into the zone between the entry and 0.5 x ATR(1h) beyond it and turned away. Trades filled before ONCE_FROM stay.
 ONCE_MODE, ONCE_FROM = "dir", pd.Timestamp("2026-12-23T06:35:00Z")
@@ -954,7 +955,7 @@ def cycle(a):
         r["fill_t"] = pd.to_datetime(r.fill_t, utc=True)
         f = r[r.fill_t.notna() & r.status.isin(DONE + ("open",))].copy()
         if SWITCH is not None:
-            f = f[f.fill_t >= RESET_AT]
+            f = f[f.fill_t >= max(RESET_AT, BAND_FROM)]
             f = carry_over(f, prev)
         if len(f):
             capped = cap_open(f)
