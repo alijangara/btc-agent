@@ -3,7 +3,7 @@ several exits, and the plain price drift after the entry. Search on Dec 2025 - J
 import traceback
 from concurrent.futures import ProcessPoolExecutor
 
-from ml.paper.year_test import EN, L, RN, setup  # first: sets the cache folder
+from ml.paper.year_test import END, EN, L, RN, load, setup  # first: sets the cache folder
 import numpy as np
 import pandas as pd
 
@@ -23,9 +23,9 @@ def one(sym):
         setup()
         P.install()
         sy = pd.read_csv(L.D.OUTD / "symbols.csv").set_index("sym")
-        m5, h = L.update_cache(sym, sy)
+        m5, h = load(sym, sy)
         d = h.resample("1D").agg(L.AGG).dropna().iloc[:-1]
-        months = pd.period_range("2025-11", "2027-01", freq="M").strftime("%Y-%m")
+        months = pd.period_range("2023-11", "2027-01", freq="M").strftime("%Y-%m")
         recs, sets, _, reds, dpos = RN.run_version(sym, sym, m5, h, d, True, {(m, sym) for m in months}, RN.tick_of(sym, sy, m5), EN.prep(h, m5), n_complete=len(h))
         btc = pd.read_parquet(L.CACHE / "BTCUSDT_5m.parquet").close
         bh = pd.read_parquet(L.CACHE / "BTCUSDT_1h.parquet").close
@@ -40,7 +40,7 @@ def one(sym):
             if x.get("status") not in L.DONE:
                 continue
             ft, s, p = pd.Timestamp(x["fill_t"]), int(x["dir"]), float(x["line"])
-            if ft.dayofweek >= 5 or f"{ft:%Y-%m-%d}" in L.NO_TRADE_DAYS:
+            if ft >= END or ft.dayofweek >= 5 or f"{ft:%Y-%m-%d}" in L.NO_TRADE_DAYS:
                 continue
             k = int(h.index.searchsorted(ft.floor("h"))) - 1  # last complete hour before the entry
             g = list(sets[dpos[k]]) if dpos[k] >= 0 else []
@@ -75,7 +75,7 @@ def one(sym):
 
 def main():
     setup()
-    L.update_cache("BTCUSDT", None)
+    load("BTCUSDT")
     head = False
     with ProcessPoolExecutor(4) as ex:
         for sym, out, note in ex.map(one, L.FIXED):

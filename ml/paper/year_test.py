@@ -14,8 +14,9 @@ import ml.paper.live as L  # noqa: E402
 from ml.paper.exit_test import ichi, variants  # noqa: E402
 
 EN, RN = L.EN, L.RN
-GO = pd.Timestamp("2025-12-01T00:00Z")
-L.NO_TRADE_DAYS = set(L.NO_TRADE_DAYS) | {"2025-12-25", "2025-12-26", "2026-01-01"}
+_p = os.environ.get("SYM", "")  # "2023-12-01:2025-12-01" = another period (first day : day after the last)
+GO, END = (pd.Timestamp(v, tz="UTC") for v in (_p.split(":") if ":" in _p else ("2025-12-01", "2100-01-01")))
+L.NO_TRADE_DAYS = set(L.NO_TRADE_DAYS) | {f"{y}-{d}" for y in range(2023, 2027) for d in ("12-25", "12-26", "01-01")} - {"2026-12-26"}
 
 
 def setup():
@@ -23,6 +24,18 @@ def setup():
     EN.USE_TREND = EN.USE_ROOM = EN.USE_TARGET = False
     EN.BAND_K, EN.ONCE, EN.EST, EN.EST_H, EN.EST_ATR, EN.CONF_STEP = 4.0, "dir", True, 12, 2.0, True
     EN.NEAR_WICK, EN.NEAR_LIM, EN.ZONE, EN.ZONE_AGE, EN.CONF_LOOSE = True, True, True, 730, "line"
+
+
+def load(sym, sy=None):
+    """Bars up to 40 days after END (so that the last trades can finish)."""
+    f1, f5 = (L.CACHE / f"{sym}_{x}.parquet" for x in ("1h", "5m"))
+    if not f1.exists():
+        m5, h = L.update_cache(sym, sy)
+        stop = END + pd.Timedelta("40D")
+        m5, h = m5[m5.index < stop], h[h.index < stop]
+        m5.to_parquet(f5)
+        h.to_parquet(f1)
+    return pd.read_parquet(f5), pd.read_parquet(f1)
 
 
 def one(sym):

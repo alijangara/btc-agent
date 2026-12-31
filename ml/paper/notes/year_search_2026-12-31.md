@@ -8,3 +8,8 @@ Frozen rule (all three; current band, current exit):
 3. entry in the 40% of the 90-day range that lies in the direction of the trade (upper for a buy, lower for a sell).
 Search period: 621 trades, +0.082R, 4 of 8 months positive (so weak already).
 Pass: average after fees > 0, better than the trades left out, at least 3 of 4 months positive. Secondary, for information: rule 1 alone, 2R exit.
+
+Result of the test (Aug - Nov 2026): 374 trades +0.036R (left out: -0.113R), 3 of 4 months positive: passed, weakly. Dec 2026: 105 trades -0.183R.
+
+## Second test, fixed before it was run: 1 Dec 2023 - 30 Nov 2025, same 53 coins, same rule, nothing changed
+Pass: average after fees > 0 in BOTH years, better than the trades left out, at least 13 of 24 months positive.
