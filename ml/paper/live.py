@@ -74,7 +74,14 @@ STEP_FROM = pd.Timestamp("2026-12-23T12:30:00Z")
 CLOSE_ALL = pd.Timestamp("2026-12-23T13:15:00Z")
 # Fresh start for the corrected rules (user, 2026-12-23): the account counts only trades filled from here, from
 # START_GBP again. Everything before is archived in data/paper_archive/2026-12-23.
-RESET_AT = CLOSE_ALL
+# Second restart (user, 31 Dec 2026): GBP 1,000 again, only trades filled from here count; the account before it is archived
+# in data/paper_archive/2026-12-31. From here on also: only the 53 old coins (on Binance since 2020 or earlier, all of them in
+# the December list), and the softer confirmation (EN.CONF_LOOSE = "line") for breakout candles closing after it.
+RESET_AT = pd.Timestamp("2026-12-31T17:15:00Z")
+FIXED = [s + "USDT" for s in (
+    "BTC ETH ZEC SOL XRP NEAR BNB DOGE UNI AVAX TRX ADA LINK LTC AAVE XLM HBAR FET INJ BCH FIL DASH DOT LSK "
+    "ONE VTHO SAND CRV ZEN ALGO RUNE RLC ATOM ETC JST IOST COTI STX AVA OGN BAT NMR AXS RSR KAVA VET TRB ZIL "
+    "CHZ GRT XTZ COMP SKL ").split()]
 # Single trades closed by hand at the market price on the user's request: {key without "|b1": time}
 MANUAL = {"INJUSDT|5.1|1|2026-12-24T08:00:00+00:00": pd.Timestamp("2026-12-25T20:10:00Z")}
 # Trades the user cancelled as "second return" (price had come close to the entry and turned away before): {key: time}
@@ -133,6 +140,8 @@ def fx_recompute(t):
 def month_universe(month):
     if FX:
         return pd.DataFrame({"sym": FXD.INSTRUMENTS, "vol90": 0.0})
+    if os.environ.get("PAPER_ALL_COINS") != "1":  # studies set it to see the monthly list
+        return pd.DataFrame({"sym": FIXED, "vol90": 0.0})
     return _month_universe(month)
 
 
@@ -413,12 +422,14 @@ def two_rules(sym, m5, h, d, uni, tick, n, lines, old):
         EN.EST = True
         v2, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
         EN.CONF_STEP, EN.NEAR_WICK, EN.NEAR_LIM = True, True, True
+        EN.CONF_LOOSE, EN.CONF_LOOSE_FROM = "line", RESET_AT
         EN.ZONE, EN.ZONE_FROM, EN.ZONE_AGE_FROM = True, ZONE_FROM, ZONE_AGE_FROM
         v3, *_ = RN.run_version(sym, sym, m5, h, d, True, uni, tick, pre, n_complete=n, lines_cache=lines)
     finally:
         EN.BAND_K, EN.USE_TARGET, EN.ONCE, EN.ONCE_FROM = BAND_OLD, True, "", None
         EN.ONCE_FIX_FROM, EN.ONCE_BACK, EN.ONCE_BACK_FROM, EN.EST, EN.CONF_STEP, EN.NEAR_WICK = None, 0, None, False, False, False
         EN.NEAR_LIM, EN.ZONE, EN.ZONE_FROM, EN.ZONE_AGE_FROM = False, False, None, None
+        EN.CONF_LOOSE, EN.CONF_LOOSE_FROM = False, None
     new = join_rule(join_rule(v1, v2, EST_FROM, "not a real breakout"), v3, STEP_FROM, SHORT)
     close_all(out + new, m5)
     close_manual(new, m5)
@@ -757,8 +768,8 @@ def write_app_data(now, r, trades, closed, opn, eq, unreal, wins, nsyms, errs):
                 for tag, t0_ in (("fix", ONCE_FIX), ("history", ONCE_BACK_FROM)):
                     m_ = u & (c["by_fix"].eq(tag) if "by_fix" in c else False)
                     c.loc[m_, "when"] = c.when[m_].clip(lower=t0_)
-        if SWITCH is not None and now >= CLOSE_ALL:
-            c = c[c.when >= CLOSE_ALL]
+        if SWITCH is not None and now >= RESET_AT:
+            c = c[c.when >= RESET_AT]
         for _, x in c.sort_values("when", ascending=False).head(100).iterrows():
             canc.append({k: _j(x.get(k)) for k in ("key", "base_sym", "dir", "line", "E", "S", "T", "T_line", "break_t", "conf_t",
                                                    "status", "when", "last_px")}

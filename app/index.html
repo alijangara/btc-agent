@@ -188,7 +188,7 @@ function renderCoins() {
     const p = prices[c.s] ?? c.px, [a, b] = p == null ? [null, null] : around(c.g, p), o = (D?.positions || []).filter(x => x.base_sym === c.s).length, w = (D?.pending || []).filter(x => x.base_sym === c.s).length;
     return `<button class="hrow" style="grid-template-columns:minmax(0,1fr) auto" data-k="k${esc(c.s)}"><div><span class="sym">${esc(n(c.s))}</span> ${o ? `<span class="tag up">${o} open</span>` : ""} ${w ? `<span class="tag">${w} waiting</span>` : ""} ${c.off ? `<span class="tag" style="color:var(--warn)">not traded</span>` : ""}
       <div class="mute" style="font-size:12px">Green zone: <span class="num">${a == null ? "open" : px(a)} – ${b == null ? "open" : px(b)}</span></div></div><b class="num">${px(p)}</b></button>`;
-  }).join("") : `<div class="empty">${COINS.length ? "No coin with this name in this month's list." : "Loading the coins…"}</div>`;
+  }).join("") : `<div class="empty">${COINS.length ? "No coin with this name in the list." : "Loading the coins…"}</div>`;
 }
 async function showCoins() {
   renderCoins();

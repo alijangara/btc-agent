@@ -1,5 +1,9 @@
 # Crypto agent: agreed next steps
 
+31 Dec 2026: steps 1 and 2 are done (band test: no gain from a smaller band; softer confirmation on since the restart of
+31 Dec 17:15 UTC, with the 53 old coins and GBP 1,000). To check on the next 50 trades: BTC already moved over 0.5% in the
+direction of the trade in the 4 hours before the entry (worse in both samples); distance of 2R or more before the return.
+
 1. **Band test**, when about 50 trades are closed and the user says "تست مرز را انجام بده": bands 100%, 80%, 62% with a full
    close at the current target 1 price and a fixed stop, against the current method; first 13 trades also shown separately;
    INJ of 24 Dec (closed by hand) with its real price path. Also: full close at target 1, Kraken spot fees, judge score.
