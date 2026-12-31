@@ -1281,7 +1281,7 @@
 "line": 1.5307,
 "created": "2026-12-31 03:00:21.057349+00:00",
 "conf_t": "2026-12-31 02:00:00+00:00",
-"status": "pending",
+"status": "cancelled by OANDA (e.g. not enough margin)",
 "syn": false,
 "risk": 247.63527475,
 "units": 157577,
