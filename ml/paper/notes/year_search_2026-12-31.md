@@ -21,3 +21,8 @@ All 8,754 trades of the current method in these two years: -0.075R each (95% ran
 A1 breakout -0.006 (21,903) | A2 breakout after one step -0.011 (12,063) | B1 bounce -0.089 (17,548) | B2 bounce confirmed -0.061 (13,526)
 first return after a breakout: B1f -0.016, B2f -0.030 | C1 green line breakout -0.057 (501) | C2 first return to a broken green line +0.194 (356)
 Chosen, frozen: C2. One test on 1 Dec 2025 - 30 Dec 2026. Pass: average after fees > 0 and most months > 0. Best of 8, so luck is likely part of it.
+
+Test of C2 (Dec 2025 - Dec 2026): PASSED. 102 trades +0.488R net (95% by weeks +0.13 to +0.82), 9 of 13 months positive.
+Checks: random prices -0.039 +- 0.038 (no bias in the code); same rule on lines moved by 4-10%: 2,603 trades +0.007R, real lines
+458 trades +0.260R, difference +0.25R (95% +0.11 to +0.39). Whole period: 22 of 37 months positive, max drawdown 30R, at most 12 open.
+Open points: best of 8 ideas, only coins that still trade, results come in clusters. Not on any agent; needs the user's explicit order.
