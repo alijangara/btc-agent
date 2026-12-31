@@ -13,3 +13,6 @@ Result of the test (Aug - Nov 2026): 374 trades +0.036R (left out: -0.113R), 3 o
 
 ## Second test, fixed before it was run: 1 Dec 2023 - 30 Nov 2025, same 53 coins, same rule, nothing changed
 Pass: average after fees > 0 in BOTH years, better than the trades left out, at least 13 of 24 months positive.
+
+Result of the second test: FAILED. 3,423 trades -0.112R (left out: -0.051R); year 1 -0.045R, year 2 -0.169R; 7 of 24 months positive.
+All 8,754 trades of the current method in these two years: -0.075R each (95% range by weeks -0.128 to -0.022).
