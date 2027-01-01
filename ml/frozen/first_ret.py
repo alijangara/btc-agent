@@ -25,10 +25,10 @@ def first(C, H, L, e, s, a, k, last, Z):
     return (k + 1 + t, "touch") if t < len(lo) else None
 
 
-def state(C, H, L, p, b5, a1h, s, k0, last, Z):
+def state(C, H, L, p, b5, a1h, s, k0, last, Z, edge=None):
     """Last real breakout in direction s since bar k0 and its first return up to bar last."""
     b = [k for k, d in EN.breakouts(C, H, L, p, b5, a1h, k0, last) if d == s]
     if not b:
         return None, None
     k = b[-1]
-    return k, first(C, H, L, p + s * b5[k], s, a1h[k], k, last, Z)
+    return k, first(C, H, L, p + s * b5[k] if edge is None else edge, s, a1h[k], k, last, Z)
