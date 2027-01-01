@@ -58,3 +58,10 @@ Main variant V1 2R, blue + direction: 305 trades +0.064R (95% -0.10 to +0.23); p
 but better than the same trades without the direction (-0.055R, 1,483). Exit at the opposite green line: -0.096R.
 Found afterwards (not a test): only the direction that came from a reversal pivot at the green line: V1 +0.092 (158), V2 +0.236 (78),
 V3 +0.076 (376), each > 0 in all three periods; direction from a break: +0.034 / -0.078 / -0.196. All red lines: no such effect.
+All red lines with the direction rule: V1 -0.066 (5,495). By distance to the blue line the result does not fade but drops at once after 0.1 step: likely luck.
+
+## Final test on other coins, written before the run (1 Jan 2027)
+Coins: the December 2026 universe without the 53 traded ones (134). Dec 2021 - Dec 2026 (as far as a coin has data).
+Rule: zone_test V1 (one step, first return), blue <= 0.1, direction from a reversal pivot at the green line (src = 2), unchanged until the entry, 2R.
+Pass: net > 0 and better than the same red lines without the direction rule. Fail -> the idea is put aside. V2 and V3 are shown for information.
+For comparison on the same coins: C2 (daily green lines), unchanged, against lines moved by 7%.
