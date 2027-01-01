@@ -13,7 +13,7 @@ from concurrent.futures import ProcessPoolExecutor
 import ml.paper.ideas_test as I
 
 np, pd, EN, L, LN = I.np, I.pd, I.EN, I.L, I.LN
-H1 = I.H1
+H1, MULT = I.H1, 1.0  # MULT: size of the band against the agent's
 
 
 def one(sym):
@@ -26,7 +26,7 @@ def one(sym):
         dpos = d.index.searchsorted(h.index.normalize(), "left") - 1
         reds = LN.red_pit(h, lambda k: green[dpos[k]] if dpos[k] >= 0 else ())
         pre, sim, out, ix = EN.prep(h, m5), I.Sim(m5), [], h.index
-        a, b5 = pre["a1h"], np.where(np.isnan(pre["b5"]), pre["a1h"], pre["b5"])
+        a, b5 = pre["a1h"], MULT * np.where(np.isnan(pre["b5"]), pre["a1h"], pre["b5"])
         C, H, Lo = h.close.values, h.high.values, h.low.values
         g0 = int(ix.searchsorted(I.GO))
         for q in reds:
