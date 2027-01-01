@@ -35,3 +35,9 @@ No variant above zero. Best, tested once on Dec 2025 - Dec 2026 as agreed: Rf.
 ## Return to a fresh 1h pivot at FTC on flipped 1h lines (ml/paper/ftc_test.py), target 2R, Dec 2023 - Nov 2025, net per trade
 RAt -0.057 | RAf -0.024 | RBt -0.032 | RBf -0.018 | NAt (no level) -0.126. Return to FTC within 72h: 80-84% of the setups.
 None above zero. Best, tested once on Dec 2025 - Dec 2026 as agreed: RBf.
+
+## Carrying the green-line result over to 1h trading (ml/paper/bridge_test.py), target 2R, Dec 2023 - Nov 2025, net per trade
+Alone, no gain: T1 -0.085 T4 -0.064 T8 -0.036 T12 +0.023 | F1 -0.076 F4 -0.080 | G4 -0.037 G12 +0.009 | C2 with 1h pivot entry Et +0.105 Ef +0.102 (C2 +0.194)
+Red line within 1.5% of a green one AND trade with the daily context (ctx): T1 -0.127 T4 +0.145 T8 +0.065 T12 +0.198 R0 +0.102 Rf +0.096 RBf +0.001
+Frozen before the one test (Dec 2025 - Dec 2026): primary T12 ctx+green (best, 272 trades, both years > 0);
+secondary, because the user wants 1h: R0 ctx+green (662 trades, +0.102, both years > 0). Pass: net > 0 and better than the same rule without the two filters.
