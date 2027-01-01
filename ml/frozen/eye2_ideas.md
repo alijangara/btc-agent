@@ -4,3 +4,4 @@
 2. Breakout of a green line not confirmed: wait for the other direction (chart 13).
 3. Stop and target too wide (chart 11); too noisy (chart 7).
 4. Code says first return, user says not: charts 5, 6, 16, 19, 20.
+5. From charts 21-30: return judged on the green line next to the red one (21); main line again (30); green line between entry and target = no room (26); breakout of a green or blue line failed or not confirmed = other direction (24, 26, 29); noisy (28).
