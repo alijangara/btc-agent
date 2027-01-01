@@ -6,7 +6,7 @@ on:
       module:
         default: stage0
         type: choice
-        options: [stage0, stage0_fix, test1, eye, eye_check, first_test, eye2, main_check, main_test, eye2_1r]
+        options: [stage0, stage0_fix, test1, eye, eye_check, first_test, eye2, main_check, main_test, eye2_1r, exit_user]
 
 permissions:
   contents: read
