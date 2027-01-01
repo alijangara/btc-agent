@@ -65,3 +65,7 @@ Coins: the December 2026 universe without the 53 traded ones (134). Dec 2021 - D
 Rule: zone_test V1 (one step, first return), blue <= 0.1, direction from a reversal pivot at the green line (src = 2), unchanged until the entry, 2R.
 Pass: net > 0 and better than the same red lines without the direction rule. Fail -> the idea is put aside. V2 and V3 are shown for information.
 For comparison on the same coins: C2 (daily green lines), unchanged, against lines moved by 7%.
+Result: FAILED. 115 trades, 30% wins, -0.139R (same lines without the rule -0.069R); V2 -0.165 (52), V3 +0.063 (262). Put aside.
+C2 on the same coins: 492 trades, 37%, +0.086R (95% -0.08 to +0.26) and NOT better than moved lines (+0.127R, 1,073). So the advantage of
+the green lines themselves was seen on the 53 coins only. All 187 coins: 1,154 trades about +0.20R, moved lines about +0.07R.
+Expectation for C2 lowered; paper account at most.
