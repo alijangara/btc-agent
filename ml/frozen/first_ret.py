@@ -7,10 +7,10 @@ import numpy as np
 import ml.v3.engine as EN
 
 
-def first(C, H, L, e, s, a, k, last, Z):
+def first(C, H, L, e, s, a, k, last, Z, A=1.0):
     """(bar, "touch" | "near") at which the first return of the breakout at bar k happened up to bar last, or None."""
     lo, hi, c, e = (L if s == 1 else -H)[k + 1:last + 1], (H if s == 1 else -L)[k + 1:last + 1], s * C[k + 1:last + 1], s * e
-    g = np.flatnonzero(hi >= e + a)
+    g = np.flatnonzero(hi >= e + A * a)
     if not g.size:
         return None
     i = int(g[0]) + 1
@@ -25,10 +25,10 @@ def first(C, H, L, e, s, a, k, last, Z):
     return (k + 1 + t, "touch") if t < len(lo) else None
 
 
-def state(C, H, L, p, b5, a1h, s, k0, last, Z, edge=None):
+def state(C, H, L, p, b5, a1h, s, k0, last, Z, edge=None, A=1.0):
     """Last real breakout in direction s since bar k0 and its first return up to bar last."""
     b = [k for k, d in EN.breakouts(C, H, L, p, b5, a1h, k0, last) if d == s]
     if not b:
         return None, None
     k = b[-1]
-    return k, first(C, H, L, p + s * b5[k] if edge is None else edge, s, a1h[k], k, last, Z)
+    return k, first(C, H, L, p + s * b5[k] if edge is None else edge, s, a1h[k], k, last, Z, A)
