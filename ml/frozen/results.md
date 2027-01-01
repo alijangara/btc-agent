@@ -17,3 +17,8 @@ Approved by the user on 1 Jan 2027, 15:06 London.
 Difference A - B +0.056R (95% -0.07 to +0.18), needed +0.10R. Group 53 +0.117R, group 134 -0.043R (needed > 0 in both).
 Left out for missing funding: A 108 (+0.236R), B 306 (+0.176R), 45 coins. Still open at the end and therefore left out as well: part of these.
 By the rules version B goes to test 2. Waiting for the user.
+
+## Test 2, first step (1 Jan 2027): STOPPED before any run, no profit was looked at
+Data before Dec 2021: 69 of the 187 coins have at least 60 days (52 one year, 28 two years); 53 of the 69 have futures funding, the archive begins in January 2020.
+Already used: yes. The line-trading method was developed and tested on entries of 2018-2021 and the v3 test on breakouts from 1 Jan 2021 (all coins of that time), also zone, 4h-breakout and model studies from 2018.
+The exact 28-day rule itself was never run on those years. By the rule "if used, stop" test 2 is not run.
