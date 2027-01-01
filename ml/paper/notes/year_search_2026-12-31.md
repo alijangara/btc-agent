@@ -30,3 +30,4 @@ Open points: best of 8 ideas, only coins that still trade, results come in clust
 ## 1h pivot (Khakestar) as confirmation on 1h levels (ml/paper/pivot_conf.py), target 2R, Dec 2023 - Nov 2025, net per trade
 R0 no pivot -0.016 | Rt -0.053 | Rf -0.011 || H0 -0.089 | Ht -0.067 | Hf -0.048 || Zt -0.139 || P (every pivot, no level) -0.102
 No variant above zero. Best, tested once on Dec 2025 - Dec 2026 as agreed: Rf.
+(Those figures had two faults in the pivot code: after the crash of 10 Oct 2025 about 18 coins had no pivots for months. Fixed and both periods run again; see the reply of 1 Jan 2027 and runs of pivot_conf after that.)
