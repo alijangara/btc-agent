@@ -26,3 +26,7 @@ Test of C2 (Dec 2025 - Dec 2026): PASSED. 102 trades +0.488R net (95% by weeks +
 Checks: random prices -0.039 +- 0.038 (no bias in the code); same rule on lines moved by 4-10%: 2,603 trades +0.007R, real lines
 458 trades +0.260R, difference +0.25R (95% +0.11 to +0.39). Whole period: 22 of 37 months positive, max drawdown 30R, at most 12 open.
 Open points: best of 8 ideas, only coins that still trade, results come in clusters. Not on any agent; needs the user's explicit order.
+
+## 1h pivot (Khakestar) as confirmation on 1h levels (ml/paper/pivot_conf.py), target 2R, Dec 2023 - Nov 2025, net per trade
+R0 no pivot -0.016 | Rt -0.053 | Rf -0.011 || H0 -0.089 | Ht -0.067 | Hf -0.048 || Zt -0.139 || P (every pivot, no level) -0.102
+No variant above zero. Best, tested once on Dec 2025 - Dec 2026 as agreed: Rf.
