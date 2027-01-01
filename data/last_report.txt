@@ -1,29 +1,29 @@
-<b>₿ 50,886</b> (+1.8%) | ⚪️ Neutral | Confidence low
-<i>BTC is stuck under supply near $50.9K, with a neutral bias and low confidence.</i>
-<code>NY open: Thu 31 Dec 14:30 London time</code>
+<b>₿ 49,510</b> (+0.3%) | 🔴 Bearish | Confidence low
+<i>BTC is stuck near 49.5K with a slight bearish lean (low confidence), and a range day is most likely.</i>
+<code>NY open: Fri 01 Jan 14:30 London time</code>
 
-📊 <b>Base range (50%):</b> 49,661 – 51,692
-📈 <b>Above 51,692</b> → 52,762 / 55,130 <i>(invalidation 50,419)</i>
-📉 <b>Below 49,952</b> → 49,661 / 48,892 <i>(invalidation 51,305)</i>
-Daily σ 3.05% | 95% range: 45,837–55,935
+📊 <b>Base range (52%):</b> 48,769 – 50,419
+📈 <b>Above 49,700</b> → 50,419 / 50,887 <i>(invalidation 49,269)</i>
+📉 <b>Below 49,081</b> → 48,769 / 48,228 <i>(invalidation 49,489)</i>
+Daily σ 3.04% | 95% range: 45,526–53,495
 
 💼 <b>Trade idea: 🔴 SHORT</b> · limit order
-Entry <b>51,692</b> | Stop <b>52,900</b> (risk 2.34%)
-Targets: 49,661 (1.68R) / 48,892 (2.32R)
-<i>Selling a rally into the Asia high and supply zone, with a stop above the zone and targets at support and demand.</i>
+Entry <b>50,419</b> | Stop <b>50,950</b> (risk 1.05%)
+Targets: 49,300 (2.11R) / 48,769 (3.11R)
+<i>Sell a rally into 50,419 resistance with the stop above the 50,887 swing, in line with the mild bearish composite.</i>
 ⏱ valid until 16:00 NY (21:00 London time)
 
-🕗 <b>NY open:</b> Watch for a sweep of the Asia high (51,692) or London high (51,305) and whether it gets rejected. No US data is scheduled, and New Year&#x27;s Eve liquidity may be thin.
+🕗 <b>NY open:</b> Watch for sweeps of the London high (49,657) and low (49,269) and of the Asia low (49,081). There are no US events on the calendar, so expect a liquidity-driven open.
 
 🎯 <b>Levels:</b>
-52,762 · Supply zone top
-51,692 · Asia high, supply
-50,419 · Minor support
-49,952 · Asia low
-49,661 · Double-touch support
-48,892 · Fresh demand zone top
+51,069 · Fresh supply zone
+50,419 · Range-top resistance
+49,661 · London high area
+49,300 · Near London low
+48,769 · Four touches
+48,547 · Demand zone 48.5–48.9K
 
-⚠️ Directional edge is unproven; the range matters more than the bias.
-⚠️ Holiday liquidity is thin, so expect false breakouts.
+⚠️ Thin New Year&#x27;s Day liquidity can cause false breakouts.
+⚠️ Bias has no proven edge; the track record is weak.
 📒 Track record (20d): range 15% | bias 30% | 5 trades: win 40%, avg R +0.22
 <i>Probabilistic analysis, not financial advice.</i>

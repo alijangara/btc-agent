@@ -1,0 +1,755 @@
+{
+ "facts": {
+  "generated_utc": "2027-01-01T13:32+00:00",
+  "window": {
+   "ny_open_utc": "2027-01-01T14:30:00+00:00",
+   "start_utc": "2027-01-01T14:30:00+00:00",
+   "end_utc": "2027-01-02T14:30:00+00:00",
+   "trade_valid_until_utc": "2027-01-01T21:00:00+00:00",
+   "ny_open_london_time": "Fri 01 Jan 14:30",
+   "ny_close_london_time": "21:00",
+   "now_london_time": "13:32",
+   "is_monday": false
+  },
+  "indicators": {
+   "price": 49510.4,
+   "ema20_d": 48965.2,
+   "ema50_d": 54156.2,
+   "ema200_d": 66653.1,
+   "rsi14_d": 48.9,
+   "rsi14_4h": 52.4,
+   "macd_hist_d": 840.0,
+   "macd_hist_4h": -41.9,
+   "atr14_d": 2392.2,
+   "atr14_4h": 740.1,
+   "chg_24h_pct": 0.26,
+   "chg_7d_pct": -0.79
+  },
+  "sessions": {
+   "asia_high": 49489,
+   "asia_low": 49081,
+   "london_high_so_far": 49657,
+   "london_low_so_far": 49269,
+   "prev_day_high": 51692,
+   "prev_day_low": 48874,
+   "week_open": 49282,
+   "note": "Asia = 00:00-08:00 London; London = 08:00 London until the report."
+  },
+  "levels": {
+   "supports": [
+    {
+     "price": 49300.0,
+     "touches": 1
+    },
+    {
+     "price": 48769.0,
+     "touches": 4
+    },
+    {
+     "price": 48228.0,
+     "touches": 2
+    },
+    {
+     "price": 47575.0,
+     "touches": 4
+    }
+   ],
+   "resistances": [
+    {
+     "price": 49661.0,
+     "touches": 2
+    },
+    {
+     "price": 50419.0,
+     "touches": 1
+    },
+    {
+     "price": 50887.0,
+     "touches": 3
+    },
+    {
+     "price": 51692.0,
+     "touches": 1
+    }
+   ]
+  },
+  "zones": {
+   "demand": [
+    {
+     "low": 48547,
+     "high": 48892,
+     "tests": 1,
+     "formed": "12-30 12:00"
+    },
+    {
+     "low": 48198,
+     "high": 48892,
+     "tests": 1,
+     "formed": "12-30 16:00"
+    },
+    {
+     "low": 47133,
+     "high": 47821,
+     "tests": 3,
+     "formed": "12-24 04:00"
+    }
+   ],
+   "supply": [
+    {
+     "low": 51069,
+     "high": 51305,
+     "tests": 0,
+     "formed": "12-31 08:00"
+    },
+    {
+     "low": 51119,
+     "high": 52762,
+     "tests": 4,
+     "formed": "12-04 12:00"
+    },
+    {
+     "low": 51128,
+     "high": 51475,
+     "tests": 0,
+     "formed": "12-31 04:00"
+    }
+   ]
+  },
+  "volume_profile": {
+   "days": 30,
+   "poc": 44539,
+   "vah": 51127,
+   "val": 44389,
+   "low_volume_nodes": [
+    42592,
+    51427,
+    51726,
+    52325,
+    52625,
+    56218
+   ]
+  },
+  "derivatives": {
+   "hyperliquid": {
+    "funding_hourly": 1.25e-05,
+    "funding_annualized_pct": 10.95,
+    "open_interest_btc": 55311.69464,
+    "open_interest_usd": 2737431079,
+    "mark_price": 49491.0,
+    "day_volume_usd": 2700212059.290517
+   },
+   "deribit_perp": {
+    "funding_8h": 6.5e-07,
+    "funding_annualized_pct": 0.07,
+    "open_interest_usd": 570446900
+   },
+   "options": {
+    "put_call_oi_ratio": 0.773,
+    "key_expiry": "2027-01-08",
+    "key_expiry_oi_btc": 12074,
+    "max_pain": 49000.0
+   },
+   "dvol": {
+    "dvol": 58.23,
+    "dvol_7d_avg": 61.06,
+    "dvol_24h_change": -0.53
+   },
+   "funding_annualized_pct_avg": 5.51,
+   "hl_oi_btc": 55311.69464
+  },
+  "coinbase_premium": {
+   "premium_now_pct": -0.1361,
+   "premium_24h_avg_pct": -0.1383
+  },
+  "macro": {
+   "DXY": {
+    "last": 107.44,
+    "chg_1d_pct": 0.411,
+    "chg_5d_pct": 1.006,
+    "corr_30d_with_btc": -0.2,
+    "as_of": "2026-12-31"
+   },
+   "Nasdaq100_fut": {
+    "last": 27493.25,
+    "chg_1d_pct": -1.172,
+    "chg_5d_pct": -2.307,
+    "corr_30d_with_btc": 0.28,
+    "as_of": "2026-12-31"
+   },
+   "SP500_fut": {
+    "last": 7315.5,
+    "chg_1d_pct": -1.028,
+    "chg_5d_pct": -1.693,
+    "corr_30d_with_btc": 0.3,
+    "as_of": "2026-12-31"
+   },
+   "Gold": {
+    "last": 3596.7,
+    "chg_1d_pct": 1.786,
+    "chg_5d_pct": -0.605,
+    "corr_30d_with_btc": 0.04,
+    "as_of": "2026-12-31"
+   },
+   "US10Y": {
+    "last": 5.2,
+    "chg_1d_pct": 2.848,
+    "chg_5d_pct": 3.421,
+    "corr_30d_with_btc": 0.14,
+    "as_of": "2026-12-31"
+   },
+   "USDJPY": {
+    "last": 162.55,
+    "chg_1d_pct": 0.076,
+    "chg_5d_pct": 0.458,
+    "corr_30d_with_btc": -0.11,
+    "as_of": "2027-01-01"
+   }
+  },
+  "fear_greed": {
+   "value": 19,
+   "label": "Extreme Fear",
+   "week_ago": 15
+  },
+  "calendar": [],
+  "signals": {
+   "trend": {
+    "score": -0.6,
+    "why": "قیمت بالای 1 از ۳ میانگین EMA20/50/200 روزانه"
+   },
+   "momentum": {
+    "score": -0.38,
+    "why": "RSI 4h=52.4، MACD 4h منفی"
+   },
+   "funding": {
+    "score": 0.0,
+    "why": "فاندینگ سالانه ≈ 5.51٪"
+   },
+   "open_interest": {
+    "score": 0.0,
+    "why": "OI تقریباً ثابت؛ تغییر OI +1.8٪ از اجرای قبل"
+   },
+   "fear_greed": {
+    "score": 1.0,
+    "why": "شاخص ترس و طمع 19 (Extreme Fear)"
+   },
+   "dxy": {
+    "score": -1.37,
+    "why": "DXY روز قبل +0.41٪"
+   },
+   "nasdaq": {
+    "score": -0.66,
+    "why": "نزدک فیوچرز -1.17٪، همبستگی ۳۰ روزه 0.28"
+   },
+   "coinbase_premium": {
+    "score": -2.0,
+    "why": "میانگین پرمیوم کوین‌بیس ۲۴ ساعت -0.138٪"
+   },
+   "news": {
+    "score": -0.51,
+    "why": "امتیاز وزنی اخبار -0.51"
+   }
+  },
+  "composite_score": -0.583,
+  "bias": "bearish",
+  "range": {
+   "sigma_pct": 3.04,
+   "sigma_iv_pct": 3.05,
+   "sigma_atr_pct": 3.02,
+   "event_multiplier": 1.0,
+   "k68": 1.2,
+   "k95": 2.65,
+   "center": 49510,
+   "range_68": [
+    47706,
+    51315
+   ],
+   "range_95": [
+    45526,
+    53495
+   ],
+   "note": "Ranges calibrated on 2023-2026 data: the 68%/95% ranges actually held on ~68%/95% of past days. Typical (median) max move from the report price over 24h is about 1.2 sigma."
+  },
+  "news_features": {
+   "news_n": 26,
+   "news_neg": 10,
+   "news_weighted": -22.0,
+   "news_weighted_fresh": -8.0,
+   "news_max_importance": 3.0,
+   "news_priced_in_share": 0.846,
+   "news_macro_fed_n": 2,
+   "news_macro_fed_score": -2.0,
+   "news_regulation_n": 2,
+   "news_exchange_hack_n": 2,
+   "news_exchange_hack_score": -4.0,
+   "news_adoption_n": 1,
+   "news_altcoins_n": 1,
+   "news_altcoins_score": -2.0,
+   "news_other_n": 18,
+   "news_other_score": -14.0
+  },
+  "track_record": {
+   "n": 20,
+   "range_hit_pct": 15,
+   "close_in_range_pct": 45,
+   "in_95_pct": 90,
+   "bias_hit_pct": 30,
+   "trades": {
+    "proposed": 20,
+    "n": 5,
+    "win_pct": 40,
+    "avg_r": 0.22,
+    "total_r": 1.11
+   }
+  },
+  "data_status": {
+   "binance_1h": "ok",
+   "binance_1d": "ok",
+   "coinbase_premium": "ok",
+   "hyperliquid": "ok",
+   "deribit_perp": "ok",
+   "deribit_dvol": "ok",
+   "deribit_options": "ok",
+   "macro_yahoo": "ok",
+   "fear_greed": "ok",
+   "calendar": "ok",
+   "news": "ok",
+   "news_llm": "ok"
+  }
+ },
+ "news_all_scored": [
+  {
+   "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+   "summary": "Bitcoin fell below $50,000 just hours before the end of 2026, closing the year down 43.6% after losing 17.2% in December alone.",
+   "source": "cointelegraph.com",
+   "published": "01-01 12:20",
+   "id": 1,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Year-end recap; BTC already below $50K, largely priced in."
+  },
+  {
+   "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
+   "summary": "In one week in December, a government warning and a vague disclosure from AI labs sent Bitcoin below $50,000. Here's what happened, what's actually at risk, and what comes next.",
+   "source": "decrypt.co",
+   "published": "12-31 16:01",
+   "id": 21,
+   "sentiment": -1,
+   "importance": 3,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Recap of AI and quantum fears; already reflected in price."
+  },
+  {
+   "title": "Relay halts services as 2027 kicks off with suspected $11M exploit",
+   "summary": "Relay said no user funds were at risk and that it was working on a fix after identifying the source of the incident.",
+   "source": "cointelegraph.com",
+   "published": "01-01 11:43",
+   "id": 4,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "exchange_hack",
+   "reason_fa": "Relay exploit ~$11M; small, user funds reportedly safe."
+  },
+  {
+   "title": "Crypto VC funding fell 40% in 2026, with fewer but larger deals",
+   "summary": "Prediction markets accounted for 27% of crypto venture funding in 2026, according to The Block Pro data dashboard.",
+   "source": "theblock.co",
+   "published": "12-31 22:32",
+   "id": 7,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Crypto VC funding down 40%; slow-moving, already known trend."
+  },
+  {
+   "title": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
+   "summary": "Crypto stocks had a rough 2026. MSTR fell 60% and COIN 58%, while Riot gained on AI data center deals. GEMI and XXII dropped over 90%.",
+   "source": "theblock.co",
+   "published": "12-31 19:31",
+   "id": 10,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Crypto equities' 2026 losses; backward-looking, already known."
+  },
+  {
+   "title": "The bond market is flashing a 5% warning for stocks and the economy ahead of 2027",
+   "summary": "“At some point, something is going to crack,” says one economist — and that’s when the bond market is going to rally.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-31 18:43",
+   "id": 13,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "macro_fed",
+   "reason_fa": "Bond market warning of stock stress; mild risk-off tone."
+  },
+  {
+   "title": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
+   "summary": "In 2026, crypto treasury companies and Bitcoin miners sold billions of dollars in tokens to chase AI. Here's why they did it, and how the bet is going so far.",
+   "source": "decrypt.co",
+   "published": "12-31 18:01",
+   "id": 15,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Treasury firms selling tokens for AI; trend already known."
+  },
+  {
+   "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+   "summary": "Justin Drake warned that pools relying on the BN254 elliptic curve could be drained within days or weeks, though he provided no publicly verifiable proof.",
+   "source": "cointelegraph.com",
+   "published": "12-31 16:59",
+   "id": 20,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "altcoins",
+   "reason_fa": "Unverified ETH privacy pool drain claim; limited BTC spillover."
+  },
+  {
+   "title": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
+   "summary": "Kaspersky said it uncovered an Android backdoor disguised as a VPN application that can allow hackers steal crypto wallet keys.",
+   "source": "theblock.co",
+   "published": "12-31 14:54",
+   "id": 22,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": false,
+   "category": "other",
+   "reason_fa": "Android malware stealing wallet keys; localized security risk."
+  },
+  {
+   "title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
+   "summary": "Bittensor developers had not applied a previously released security fix when attackers exploited a wallet migration flaw to steal TAO.",
+   "source": "theblock.co",
+   "published": "12-31 14:37",
+   "id": 23,
+   "sentiment": -1,
+   "importance": 2,
+   "priced_in": true,
+   "category": "exchange_hack",
+   "reason_fa": "Bittensor TAO theft; altcoin-specific, limited BTC impact."
+  },
+  {
+   "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments",
+   "summary": "CryptoQuant's downside, base, and upside estimates for bitcoin's 2027 high are $74,000, $84,000, and $99,000.",
+   "source": "theblock.co",
+   "published": "12-31 19:01",
+   "id": 12,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Analyst 2027 price targets; speculative, not actionable for 24h."
+  },
+  {
+   "title": "Sen. Blumenthal presses Polymarket CEO over suspicious bets ahead of US strikes on Cuba",
+   "summary": "Sen. Richard Blumenthal, D-Conn., criticized the prediction market platform for being a \"notorious haven\" for insider trading.",
+   "source": "theblock.co",
+   "published": "12-31 17:41",
+   "id": 17,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Senator criticism of Polymarket; political noise, minor market effect."
+  },
+  {
+   "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
+   "summary": "Bitcoin sought to close the yearly candle above a key psychological level while stocks slumped into the year’s last Wall Street trading session.",
+   "source": "cointelegraph.com",
+   "published": "12-31 17:32",
+   "id": 18,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Year-end session price action; the level is already known."
+  },
+  {
+   "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
+   "summary": "Experts say a crypto market structure bill could still pass in a Democrat-controlled Congress, but it'll have to start from scratch.",
+   "source": "decrypt.co",
+   "published": "12-31 14:01",
+   "id": 25,
+   "sentiment": 0,
+   "importance": 2,
+   "priced_in": true,
+   "category": "regulation",
+   "reason_fa": "Clarity Act odds; long-dated and already widely expected."
+  },
+  {
+   "title": "My husband, 62, wants to retire and take a trip to Japan. Is it wrong to ask him to wait?",
+   "summary": "“I don’t like the idea of him being retired while I’m still working.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "01-01 13:15",
+   "id": 0,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance advice; no crypto market relevance."
+  },
+  {
+   "title": "My financial adviser is targeting a double-digit return in my 60s. Should I be suspicious?",
+   "summary": "“He charges between 0.75% and 1% of the value of a client’s portfolio, depending on its size.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "01-01 12:16",
+   "id": 2,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Generic personal finance advice; no BTC relevance."
+  },
+  {
+   "title": "The year’s most popular Moneyist letter came from a Walmart worker in his 70s",
+   "summary": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.",
+   "source": "feeds.content.dowjones.io",
+   "published": "01-01 12:15",
+   "id": 3,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance column recap; no BTC relevance."
+  },
+  {
+   "title": "Retirees fear their 401(k)s will run dry. So why do the rest of us treat our paychecks as infinite?",
+   "summary": "“It’s far easier to live off a pile of money than to wonder if you will even earn that pile.”",
+   "source": "feeds.content.dowjones.io",
+   "published": "01-01 11:30",
+   "id": 5,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance opinion; no crypto market relevance."
+  },
+  {
+   "title": "How do you stack up financially against your peers? Our most-read money stories answer that question and nine more worth asking in 2027.",
+   "summary": "Four of MarketWatch’s top 10 personal-finance stories this year were about buying, selling or owning a home. The most popular offered readers a way to see how their wealth stacks up.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-31 23:07",
+   "id": 6,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Personal finance recap; no crypto market relevance."
+  },
+  {
+   "title": "Social Security’s future, Dolly Parton’s estate and college kids moving into retirement communities: Here are the most popular retirement stories of 2026",
+   "summary": "Readers wanted to know about filing taxes and the issues bubbling with Medicare Advantage and Social Security",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-31 20:59",
+   "id": 8,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Retirement stories recap; no crypto market relevance."
+  },
+  {
+   "title": "Nvidia’s stock just had its worst year since 2022. Why analysts are betting on a big 2027 comeback.",
+   "summary": "The chip maker has been weighed down by concerns over competition and a national-security scandal — but Nvidia’s recent moves could be enough to turn the tide.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-31 20:35",
+   "id": 9,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Nvidia equity recap; indirect and weak BTC link."
+  },
+  {
+   "title": "Mortgage rates stuck above 7% cap a tough year for home buyers. 2027 might not be much better.",
+   "summary": "2026 was supposed to be a reset for the housing market. It wasn’t.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-31 19:21",
+   "id": 11,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "macro_fed",
+   "reason_fa": "Mortgage rate commentary; no direct near-term BTC impact."
+  },
+  {
+   "title": "How the stock market has been transformed heading into 2027",
+   "summary": "Also in Weekend Reads: Areas with vibrant job markets and less expensive housing, and the Moneyist’s advice on how to worry less when you are retired.",
+   "source": "feeds.content.dowjones.io",
+   "published": "12-31 18:16",
+   "id": 14,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Weekend reads roundup; no crypto market relevance."
+  },
+  {
+   "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
+   "summary": "From making stablecoins part of everyday life to preparing blockchains for quantum computing, crypto executives share their priorities for the year ahead.",
+   "source": "cointelegraph.com",
+   "published": "12-31 18:00",
+   "id": 16,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Executive New Year wish list; no actionable market impact."
+  },
+  {
+   "title": "Ethereum Fell From 80% of RWA Volume to 14%. Here’s Who Took It",
+   "summary": "RWA Value Rises 65% as Treasuries Flatline Tokenized RWAs had another big year in 2026. Onchain RWA value, excluding stablecoins, went from roughly $25 billion at the start of the year to $41.6 billion by the end of November. In 2025, most",
+   "source": "theblock.co",
+   "published": "12-31 17:00",
+   "id": 19,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "adoption",
+   "reason_fa": "RWA tokenization stats; no direct BTC impact."
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+   "source": "cointelegraph.com",
+   "published": "12-31 14:10",
+   "id": 24,
+   "sentiment": 0,
+   "importance": 1,
+   "priced_in": true,
+   "category": "other",
+   "reason_fa": "Generic daily crypto recap; no new information."
+  }
+ ],
+ "news_features": {
+  "news_n": 26,
+  "news_n_important": 0,
+  "news_pos": 0,
+  "news_neg": 10,
+  "news_weighted": -22.0,
+  "news_weighted_fresh": -8.0,
+  "news_max_importance": 3.0,
+  "news_priced_in_share": 0.846,
+  "news_etf_flows_n": 0,
+  "news_etf_flows_score": 0.0,
+  "news_macro_fed_n": 2,
+  "news_macro_fed_score": -2.0,
+  "news_regulation_n": 2,
+  "news_regulation_score": 0.0,
+  "news_whales_onchain_n": 0,
+  "news_whales_onchain_score": 0.0,
+  "news_exchange_hack_n": 2,
+  "news_exchange_hack_score": -4.0,
+  "news_adoption_n": 1,
+  "news_adoption_score": 0.0,
+  "news_derivatives_n": 0,
+  "news_derivatives_score": 0.0,
+  "news_mining_n": 0,
+  "news_mining_score": 0.0,
+  "news_geopolitics_n": 0,
+  "news_geopolitics_score": 0.0,
+  "news_altcoins_n": 1,
+  "news_altcoins_score": -2.0,
+  "news_other_n": 18,
+  "news_other_score": -14.0
+ },
+ "llm_output": {
+  "bias": "bearish",
+  "confidence": "low",
+  "headline_fa": "BTC is stuck near 49.5K with a slight bearish lean (low confidence), and a range day is most likely.",
+  "base_case": {
+   "low": 48769,
+   "high": 50419,
+   "probability_pct": 52,
+   "text_fa": "Price will probably chop between the 48,769 support and the 50,419 resistance."
+  },
+  "bull_case": {
+   "trigger": 49700,
+   "targets": [
+    50419,
+    50887
+   ],
+   "invalidation": 49269,
+   "probability_pct": 22,
+   "text_fa": "A hold above the London high and 49,661 resistance could open a move to 50.4K–50.9K."
+  },
+  "bear_case": {
+   "trigger": 49081,
+   "targets": [
+    48769,
+    48228
+   ],
+   "invalidation": 49489,
+   "probability_pct": 26,
+   "text_fa": "A break below the Asia low could pull price to the 48.8K demand zone."
+  },
+  "open_playbook_fa": "Watch for sweeps of the London high (49,657) and low (49,269) and of the Asia low (49,081). There are no US events on the calendar, so expect a liquidity-driven open.",
+  "trade": {
+   "action": "short",
+   "entry_type": "limit",
+   "entry": 50419,
+   "stop": 50950,
+   "targets": [
+    49300,
+    48769
+   ],
+   "rr": [
+    2.11,
+    3.11
+   ],
+   "risk_pct": 1.05,
+   "rationale_fa": "Sell a rally into 50,419 resistance with the stop above the 50,887 swing, in line with the mild bearish composite."
+  },
+  "key_levels": [
+   {
+    "price": 50419,
+    "type": "resistance",
+    "note_fa": "Range-top resistance"
+   },
+   {
+    "price": 49661,
+    "type": "resistance",
+    "note_fa": "London high area"
+   },
+   {
+    "price": 49300,
+    "type": "support",
+    "note_fa": "Near London low"
+   },
+   {
+    "price": 48769,
+    "type": "support",
+    "note_fa": "Four touches"
+   },
+   {
+    "price": 48547,
+    "type": "demand",
+    "note_fa": "Demand zone 48.5–48.9K"
+   },
+   {
+    "price": 51069,
+    "type": "supply",
+    "note_fa": "Fresh supply zone"
+   }
+  ],
+  "drivers_fa": [
+   "Composite score is bearish (-0.58), but the backtest shows no directional edge.",
+   "Coinbase premium is negative (-0.14%), DXY is up and Nasdaq futures are down.",
+   "Extreme Fear (19) and falling DVOL point to a range day."
+  ],
+  "warnings_fa": [
+   "Thin New Year's Day liquidity can cause false breakouts.",
+   "Bias has no proven edge; the track record is weak."
+  ]
+ },
+ "report_text": "<b>₿ 49,510</b> (+0.3%) | 🔴 Bearish | Confidence low\n<i>BTC is stuck near 49.5K with a slight bearish lean (low confidence), and a range day is most likely.</i>\n<code>NY open: Fri 01 Jan 14:30 London time</code>\n\n📊 <b>Base range (52%):</b> 48,769 – 50,419\n📈 <b>Above 49,700</b> → 50,419 / 50,887 <i>(invalidation 49,269)</i>\n📉 <b>Below 49,081</b> → 48,769 / 48,228 <i>(invalidation 49,489)</i>\nDaily σ 3.04% | 95% range: 45,526–53,495\n\n💼 <b>Trade idea: 🔴 SHORT</b> · limit order\nEntry <b>50,419</b> | Stop <b>50,950</b> (risk 1.05%)\nTargets: 49,300 (2.11R) / 48,769 (3.11R)\n<i>Sell a rally into 50,419 resistance with the stop above the 50,887 swing, in line with the mild bearish composite.</i>\n⏱ valid until 16:00 NY (21:00 London time)\n\n🕗 <b>NY open:</b> Watch for sweeps of the London high (49,657) and low (49,269) and of the Asia low (49,081). There are no US events on the calendar, so expect a liquidity-driven open.\n\n🎯 <b>Levels:</b>\n51,069 · Fresh supply zone\n50,419 · Range-top resistance\n49,661 · London high area\n49,300 · Near London low\n48,769 · Four touches\n48,547 · Demand zone 48.5–48.9K\n\n⚠️ Thin New Year&#x27;s Day liquidity can cause false breakouts.\n⚠️ Bias has no proven edge; the track record is weak.\n📒 Track record (20d): range 15% | bias 30% | 5 trades: win 40%, avg R +0.22\n<i>Probabilistic analysis, not financial advice.</i>"
+}
