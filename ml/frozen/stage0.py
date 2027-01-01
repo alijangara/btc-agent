@@ -14,6 +14,11 @@ _red = LN.red_pit
 COINS = pd.read_csv("data/paper/universe_2026-12.csv").sym.tolist()
 
 
+def closed(t):
+    """Weekend, 25 and 26 December and 1 January of EVERY year, and 28 December 2026 as in the agent. The old list began in 2023."""
+    return I.closed_day(t) or f"{t:%m-%d}" in ("12-25", "12-26", "01-01")
+
+
 def key(x):
     return x["dir"], f"{pd.Timestamp(x['fill']):%Y-%m-%d %H:%M}", round(float(x["r"]), 4)
 
