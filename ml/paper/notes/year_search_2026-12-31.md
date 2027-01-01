@@ -52,3 +52,9 @@ Result: FAILED. 187 trades -0.033R (other red lines -0.001R), 8 of 24 months pos
 Pass: net > 0 and better than the moved lines.
 Result: PASSED. 204 trades, 45% wins, +0.341R net (95% +0.10 to +0.57), moved lines +0.158R (1,280). Five years: 662 trades, 43%, +0.285R
 (95% +0.14 to +0.43), moved lines +0.057R, 36 of 61 months positive, max drawdown 30R. Still only coins that trade today.
+
+## The user's zone system (ml/paper/zone_test.py), Dec 2021 - Dec 2026, net per trade
+Main variant V1 2R, blue + direction: 305 trades +0.064R (95% -0.10 to +0.23); periods -0.096 / +0.117 / +0.166 -> NOT passed (one period < 0),
+but better than the same trades without the direction (-0.055R, 1,483). Exit at the opposite green line: -0.096R.
+Found afterwards (not a test): only the direction that came from a reversal pivot at the green line: V1 +0.092 (158), V2 +0.236 (78),
+V3 +0.076 (376), each > 0 in all three periods; direction from a break: +0.034 / -0.078 / -0.196. All red lines: no such effect.
