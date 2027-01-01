@@ -28,3 +28,13 @@
 {"q": 28, "answer": "skip", "reason": "too noisy", "at": "2027-01-01 21:01"}
 {"q": 29, "answer": "skip", "reason": "breakout of the green line probably failed; waits for longs", "at": "2027-01-01 21:01"}
 {"q": 30, "answer": "skip", "reason": "wrong line: the trade belongs on the blue dashed line one above, and there it is not the first return either", "at": "2027-01-01 21:01"}
+{"q": 31, "answer": "take", "reason": "first return", "at": "2027-01-01 21:17"}
+{"q": 32, "answer": "skip", "reason": "wrong line: the trade belongs on the blue dashed line one above, and there it is not the first return either", "at": "2027-01-01 21:17"}
+{"q": 33, "answer": "take", "reason": "first return", "at": "2027-01-01 21:17"}
+{"q": 34, "answer": "take", "reason": "first return", "at": "2027-01-01 21:17"}
+{"q": 35, "answer": "skip", "reason": "wrong line: the trade belongs on the blue dashed line one above, and there it is not the first return either", "at": "2027-01-01 21:17"}
+{"q": 36, "answer": "take", "reason": "first return", "at": "2027-01-01 21:17"}
+{"q": 37, "answer": "take", "reason": "first return", "at": "2027-01-01 21:17"}
+{"q": 38, "answer": "skip", "reason": "the main line is the green one, and it is not the first return to it", "at": "2027-01-01 21:17"}
+{"q": 39, "answer": "skip", "reason": "too noisy", "at": "2027-01-01 21:17"}
+{"q": 40, "answer": "skip", "reason": "the main line is the green one, and it is not the first return to it", "at": "2027-01-01 21:17"}
