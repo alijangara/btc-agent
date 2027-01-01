@@ -5,6 +5,8 @@ Top (bottom is the mirror image); a = average true range of the ATR_N bars befor
 2. return:   price fell at least BACK x a from the highest high;
 3. cover:    a bar closed below the open of the last rising master candle of that leg.
    Single-candle pivot ("tabsareh"): the candle of the high does it alone: master candle, upper shadow >= PIN of its range.
+   Without cover: a close LEG x ATR away from the extreme (the larger of the ATR then and now). Needed after a crash, whose candle
+   is so long that nothing covers it for months (own choice; before it some coins had no pivots from 10 Oct 2025 on).
 A turn that meets 2 and 3 but not 1 is only a minor turn. A move that goes on after minor turns, or that goes beyond an earlier
 pivot of the same side, is still the same move: it is measured from the last pivot on the other side (else the real extreme after an
 early pivot would be missed). The earlier pivot stays in the list; `beyond` marks the later one.
@@ -46,6 +48,8 @@ def find(h, all_turns=False):
             r = hi[e] - lo[e]
             top = hi[e] - max(o[e], c[e])
             return (e, "single") if r >= MASTER * a and top >= PIN * r and hi[e] - c[e] >= PIN * r else None
+        if hi[e] - c[i] >= LEG * max(a, A[i]):  # a whole leg the other way (measured with today's ATR) ends the move in any case
+            return e, "move"
         for j in range(e, max(k0, begin[d]) - 1, -1):  # last rising master candle of the leg
             if c[j] > o[j] and hi[j] - lo[j] >= MASTER * A[j]:
                 return (e, "cover") if c[i] < o[j] else None
