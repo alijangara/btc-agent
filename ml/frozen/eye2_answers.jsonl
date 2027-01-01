@@ -1,0 +1,10 @@
+{"q": 1, "answer": "skip", "reason": "wrong line: the trade belongs on the blue dashed line one above, and there it is not the first return either", "at": "2027-01-01 20:21"}
+{"q": 2, "answer": "skip", "reason": "wrong line: the trade belongs on the blue dashed line one above, and there it is not the first return either", "at": "2027-01-01 20:21"}
+{"q": 3, "answer": "take", "reason": "first return", "at": "2027-01-01 20:21"}
+{"q": 4, "answer": "skip", "reason": "wrong line: the trade belongs on the blue dashed line one above, and there it is not the first return either", "at": "2027-01-01 20:21"}
+{"q": 5, "answer": "skip", "reason": "not first return", "at": "2027-01-01 20:21"}
+{"q": 6, "answer": "skip", "reason": "not first return", "at": "2027-01-01 20:21"}
+{"q": 7, "answer": "skip", "reason": "too noisy", "at": "2027-01-01 20:21"}
+{"q": 8, "answer": "take", "reason": "first return", "at": "2027-01-01 20:21"}
+{"q": 9, "answer": "take", "reason": "first return", "at": "2027-01-01 20:21"}
+{"q": 10, "answer": "take", "reason": "first return", "at": "2027-01-01 20:21"}
