@@ -63,7 +63,7 @@ def find(h, all_turns=False):
             ext[s] = i
         for d in ((s,) if s else (1, -1)):
             hi = view[d][1]
-            if hi[i] > hi[ext[d]]:
+            if ext[d] < 0 or hi[i] > hi[ext[d]]:
                 ext[d] = i
         hit = None
         for d in ((s,) if s else (1, -1)):
@@ -89,7 +89,7 @@ def find(h, all_turns=False):
         s = -d
         start[s], begin[s] = -hi[e], e
         x = view[s][1]
-        ext[s] = e + int(np.argmax(x[e:i + 1]))
+        ext[s] = e + 1 + int(np.argmax(x[e + 1:i + 1])) if i > e else -1  # from the bars after the extreme: one bar is not both ends
     return pd.DataFrame(out)
 
 
