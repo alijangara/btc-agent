@@ -44,7 +44,7 @@ def one(sym):
                 return
             st, r, g, j = sim.run(i, s, E, S, False)
             last[(v, key, s)] = j
-            out.append({"v": v, "sym": sym, "dir": s, "line": line, "fill": f"{sim.t[i]:%Y-%m-%d %H:%M}", "risk": abs(E - S) / E * 100, "st": st, "r": r, "gross": g, "days": (j - i) / 288})
+            out.append({"v": v, "sym": sym, "dir": s, "line": line, "fill": f"{sim.t[i]:%Y-%m-%d %H:%M}", "risk": abs(E - S) / E * 100, "st": st, "r": r, "gross": g, "days": (j - i) / 288, "E": E})
 
         def rtp(v, line, s, j, tip, ftc, at, far, key):
             """Limit at FTC from the close of bar j on."""
