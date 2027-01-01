@@ -1,0 +1,28 @@
+name: Frozen tests (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        default: stage0
+        type: choice
+        options: [stage0]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-ml.txt pyarrow matplotlib
+      - run: python -m ml.frozen.${{ inputs.module }}
