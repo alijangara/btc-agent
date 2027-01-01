@@ -20,5 +20,7 @@ By the rules version B goes to test 2. Waiting for the user.
 
 ## Test 2, first step (1 Jan 2027): STOPPED before any run, no profit was looked at
 Data before Dec 2021: 69 of the 187 coins have at least 60 days (52 one year, 28 two years); 53 of the 69 have futures funding, the archive begins in January 2020.
-Already used: yes. The line-trading method was developed and tested on entries of 2018-2021 and the v3 test on breakouts from 1 Jan 2021 (all coins of that time), also zone, 4h-breakout and model studies from 2018.
+Already used: yes. Jan - Nov 2021: the v3 test of the line method (green and red lines, up to 160 coins of that time, breakouts from 1 Jan 2021;
+its report also covers Dec 2021 - Sep 2023). 2018 - 2020: zone, 4h-breakout and model studies, mostly on a few coins; the line method was not tested there.
+Correction: Dec 2021 - Nov 2023 had been called "never seen" on 1 Jan 2027. That holds for the exact green-line and FTC rules, not for the data.
 The exact 28-day rule itself was never run on those years. By the rule "if used, stop" test 2 is not run.
