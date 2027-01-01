@@ -21,6 +21,11 @@ def geo(c):
     return min((abs(v - 100) / b for v in m), default=99), not any(0 < s * (v - c["E"]) < 4 * b for v in g)
 
 
+def coin(rs):
+    """All charts of one coin in one process (two processes must not write the same cache file)."""
+    return [one(r) for r in rs]
+
+
 def one(r):
     I.setup()
     EN.EST_H, EN.EST_ATR = 12, 2.0
@@ -44,7 +49,11 @@ if __name__ == "__main__":
             if r["q"] in a:
                 job.append((n, r["q"], a[r["q"]] == "take", geo(c[str(r["q"])]), {k: r[k] for k in ("sym", "fill", "line", "dir", "E")}))
     with ProcessPoolExecutor(4) as ex:
-        st = list(ex.map(one, [j[4] for j in job]))
+        job.sort(key=lambda j: j[4]["sym"])
+        by = {}
+        for j in job:
+            by.setdefault(j[4]["sym"], []).append(j[4])
+        st = [o for x in ex.map(coin, by.values()) for o in x]
     for j, o in zip(job, st):
         print("CHK", j[0], j[1], "take" if j[2] else "skip", o, f"W {j[3][0]:.1f} room {j[3][1]}")
     for i, (A, Z) in enumerate(GRID):
