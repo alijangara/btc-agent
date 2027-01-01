@@ -8,3 +8,13 @@
 {"q": 8, "answer": "take", "reason": "first return", "at": "2027-01-01 20:21"}
 {"q": 9, "answer": "take", "reason": "first return", "at": "2027-01-01 20:21"}
 {"q": 10, "answer": "take", "reason": "first return", "at": "2027-01-01 20:21"}
+{"q": 11, "answer": "skip", "reason": "stop and target too wide", "at": "2027-01-01 20:38"}
+{"q": 12, "answer": "skip", "reason": "wrong line: the trade belongs on the blue dashed line one above", "at": "2027-01-01 20:38"}
+{"q": 13, "answer": "skip", "reason": "breakout of the green line not confirmed; waits for sells", "at": "2027-01-01 20:38"}
+{"q": 14, "answer": "skip", "reason": "wrong line: the trade belongs on the green line below, and there it is not the first return either", "at": "2027-01-01 20:38"}
+{"q": 15, "answer": "take", "reason": "first return", "at": "2027-01-01 20:38"}
+{"q": 16, "answer": "skip", "reason": "not first return", "at": "2027-01-01 20:38"}
+{"q": 17, "answer": "take", "reason": "first return", "at": "2027-01-01 20:38"}
+{"q": 18, "answer": "take", "reason": "first return", "at": "2027-01-01 20:38"}
+{"q": 19, "answer": "skip", "reason": "not first return", "at": "2027-01-01 20:38"}
+{"q": 20, "answer": "skip", "reason": "not first return", "at": "2027-01-01 20:38"}
