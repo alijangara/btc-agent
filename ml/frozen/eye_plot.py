@@ -1,4 +1,4 @@
-"""Draws the charts of the eye test from eye_charts.json: python eye_plot.py FIRST LAST OUTDIR"""
+"""Draws the charts of the eye test from eye_charts.json: python eye_plot.py FIRST LAST OUTDIR [charts file] [name prefix]"""
 import json
 import os
 import sys
@@ -81,6 +81,7 @@ def draw(c, path):
 
 if __name__ == "__main__":
     p, q, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
-    c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "eye_charts.json")))
+    c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[4] if len(sys.argv) > 4 else "eye_charts.json")))
+    pre = sys.argv[5] if len(sys.argv) > 5 else "chart"
     for i in range(p, q + 1):
-        draw(c[str(i)], f"{out}/chart_{i:02d}.png")
+        draw(c[str(i)], f"{out}/{pre}_{i:02d}.png")
