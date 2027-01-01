@@ -46,3 +46,7 @@ secondary, because the user wants 1h: R0 ctx+green (662 trades, +0.102, both yea
 Dec 2023 - Dec 2026, all entries: R0 -0.057 Rf -0.058 T4 -0.111 T12 -0.042, only RBf (three candles away, limit at FTC, stop far edge or
 behind the pivot, 2R) was positive in both periods: +0.089 / +0.108, 450 trades, 95% -0.05 to +0.24.
 Test: RBf with blue <= 0.1 on 1 Dec 2021 - 30 Nov 2023, no other condition. Pass: net > 0 and better than RBf on the other red lines.
+Result: FAILED. 187 trades -0.033R (other red lines -0.001R), 8 of 24 months positive.
+
+## The same hard test for C2 (daily green lines), written before the run: unchanged rule on 1 Dec 2021 - 30 Nov 2023, real against moved lines
+Pass: net > 0 and better than the moved lines.
