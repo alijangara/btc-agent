@@ -8,3 +8,13 @@
 {"q": 8, "answer": "skip", "reason": "", "at": "2027-01-01 18:45"}
 {"q": 9, "answer": "skip", "reason": "", "at": "2027-01-01 18:45"}
 {"q": 10, "answer": "skip", "reason": "", "at": "2027-01-01 18:45"}
+{"q": 11, "answer": "take", "reason": "", "at": "2027-01-01 19:16"}
+{"q": 12, "answer": "skip", "reason": "second return", "at": "2027-01-01 19:16"}
+{"q": 13, "answer": "skip", "reason": "wrong line: the trade belongs on the line below it, and there it is not the first return either", "at": "2027-01-01 19:16"}
+{"q": 14, "answer": "skip", "reason": "second return", "at": "2027-01-01 19:16"}
+{"q": 15, "answer": "take", "reason": "", "at": "2027-01-01 19:16"}
+{"q": 16, "answer": "skip", "reason": "second return", "at": "2027-01-01 19:16"}
+{"q": 17, "answer": "skip", "reason": "second return", "at": "2027-01-01 19:16"}
+{"q": 18, "answer": "skip", "reason": "second return", "at": "2027-01-01 19:16"}
+{"q": 19, "answer": "skip", "reason": "second return", "at": "2027-01-01 19:16"}
+{"q": 20, "answer": "skip", "reason": "second return", "at": "2027-01-01 19:16"}
