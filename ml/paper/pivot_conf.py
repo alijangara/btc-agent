@@ -39,7 +39,7 @@ def one(sym):
                 return
             st, r, g, j = sim.run(i, s, E, S, taker)
             last[(v, key, s)] = j
-            out.append({"v": v, "sym": sym, "dir": s, "line": line, "fill": f"{sim.t[i]:%Y-%m-%d %H:%M}", "risk": abs(E - S) / E * 100, "st": st, "r": r, "gross": g, "days": (j - i) / 288})
+            out.append({"v": v, "sym": sym, "dir": s, "line": line, "fill": f"{sim.t[i]:%Y-%m-%d %H:%M}", "risk": abs(E - S) / E * 100, "st": st, "r": r, "gross": g, "days": (j - i) / 288, "E": E})
 
         def limit(v, line, s, k, E, S, key):
             i0, i1 = sim.at(ix[k]), sim.at(ix[k] + I.H1)

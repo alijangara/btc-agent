@@ -22,6 +22,9 @@ from ml.v3 import khakestar as K
 np, pd, EN, L, LN = I.np, I.pd, I.EN, I.L, I.LN
 
 
+TFS, OWN, STASH = (1, 4, 8, 12), (1, 4), {}  # timeframes of T, of F; what blue_test needs from the last call
+
+
 def atr(d, n=14):
     c = d.close.shift().fillna(d.close.iloc[0])
     return pd.concat([d.high - d.low, (d.high - c).abs(), (d.low - c).abs()], axis=1).max(axis=1).rolling(n).mean().values
@@ -44,7 +47,7 @@ def one(sym):
                 return
             st, r, g, j = sim.run(i, s, E, S, taker)
             last[(v, key, s)] = j
-            out.append({"v": v, "sym": sym, "dir": s, "line": line, "fill": f"{sim.t[i]:%Y-%m-%d %H:%M}", "risk": abs(E - S) / E * 100, "st": st, "r": r, "gross": g, "days": (j - i) / 288, "touch": touch})
+            out.append({"v": v, "sym": sym, "dir": s, "line": line, "fill": f"{sim.t[i]:%Y-%m-%d %H:%M}", "risk": abs(E - S) / E * 100, "st": st, "r": r, "gross": g, "days": (j - i) / 288, "touch": touch, "E": E})
 
         off = int(ix.searchsorted(I.GO - pd.Timedelta("90D")))
         piv = {1: [], -1: []}
@@ -95,7 +98,7 @@ def one(sym):
         c2("E", d, green, D1, .02, hourly=True)
         c2("C2", d, green, D1, .02)
         touches = {q["p"]: int(q.get("n", q.get("touches", 0)) or 0) for q in reds}
-        for tf in (1, 4, 8, 12):
+        for tf in TFS:
             dt = pd.Timedelta(hours=tf)
             b = h if tf == 1 else h.resample(f"{tf}h").agg(L.AGG).dropna()
             ke = ix.searchsorted(b.index + dt) - 1
@@ -109,7 +112,7 @@ def one(sym):
             if tf in (4, 12):
                 gp = d.index.searchsorted((b.index + dt).normalize(), "left") - 1  # last day that is complete at the close of the bar
                 c2(f"G{tf}", b, [green[x] if x >= 0 else () for x in gp], dt, .02)
-            if tf in (1, 4):
+            if tf in OWN:
                 f, keep = (tf / 24) ** .5, (LN.G_TOL, LN.G_GAP)
                 try:
                     LN.G_TOL, LN.G_GAP = keep[0] * f, keep[1] * f
@@ -124,7 +127,6 @@ def one(sym):
                 raise RuntimeError(res[2])
             for r in res[1]:
                 if r["v"] in keep:
-                    r.pop("E", None)
                     out.append(r | {"touch": touches.get(r["line"], 0)})
         # daily context
         dc, da = d.close.values, atr(d)
@@ -141,8 +143,10 @@ def one(sym):
         for r in out:
             j = int(d.index.searchsorted(pd.Timestamp(r["fill"], tz="UTC").normalize())) - 1
             s = r["dir"]
+            r["brk"] = int(brk[j][0] == s and j - brk[j][1] <= 30)
             r["ctx"] = int(brk[j][0] == s and j - brk[j][1] <= 30 and s * (dc[j] - ma[j]) > 0)
             r["near"] = min((abs(p / r["line"] - 1) * 100 for p in green[j]), default=99.0)
+        STASH.update(green=green, reds=reds, d=d, h=h, m5=m5)
         return sym, out, f"trades {len(out)}"
     except Exception:
         return sym, [], "FAILED " + traceback.format_exc()[-600:].replace("\n", " | ")
