@@ -41,3 +41,8 @@ Alone, no gain: T1 -0.085 T4 -0.064 T8 -0.036 T12 +0.023 | F1 -0.076 F4 -0.080 |
 Red line within 1.5% of a green one AND trade with the daily context (ctx): T1 -0.127 T4 +0.145 T8 +0.065 T12 +0.198 R0 +0.102 Rf +0.096 RBf +0.001
 Frozen before the one test (Dec 2025 - Dec 2026): primary T12 ctx+green (best, 272 trades, both years > 0);
 secondary, because the user wants 1h: R0 ctx+green (662 trades, +0.102, both years > 0). Pass: net > 0 and better than the same rule without the two filters.
+
+## Red lines on a dashed blue line (blue <= 0.1 step): one frozen rule on unseen years (1 Jan 2027, written before the run)
+Dec 2023 - Dec 2026, all entries: R0 -0.057 Rf -0.058 T4 -0.111 T12 -0.042, only RBf (three candles away, limit at FTC, stop far edge or
+behind the pivot, 2R) was positive in both periods: +0.089 / +0.108, 450 trades, 95% -0.05 to +0.24.
+Test: RBf with blue <= 0.1 on 1 Dec 2021 - 30 Nov 2023, no other condition. Pass: net > 0 and better than RBf on the other red lines.
