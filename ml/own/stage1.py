@@ -12,7 +12,7 @@ from ml.own import data as D
 from ml.own.views import W
 
 SMOKE = os.environ.get("SMOKE") == "1"
-N, ND, MINUTES = (120, 60, 2) if SMOKE else (600, 350, 200)
+N, ND, MINUTES = (400, 100, 2) if SMOKE else (600, 350, 200)
 START = time.time()
 LIMIT = 325  # minutes for everything
 EPOCHS = 12
@@ -30,7 +30,7 @@ def main():
     held = set(np.random.default_rng(8).choice(new, 15, replace=False))
     coins = sorted(set(allc) | set(D.L.FIXED))
     if SMOKE:
-        coins = sorted(held)[:3] + [c for c in coins if c not in held][:4]
+        coins = sorted(held)[:1] + [c for c in D.L.FIXED if c not in held][:3]
     D.I.setup()
     got, dr = {}, []
     with ProcessPoolExecutor(4) as ex:
