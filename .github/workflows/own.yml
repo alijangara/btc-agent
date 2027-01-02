@@ -6,7 +6,7 @@ on:
       module:
         default: stage1
         type: choice
-        options: [stage1]
+        options: [stage1, vault]
       smoke:
         default: "1"
 
@@ -19,12 +19,14 @@ jobs:
     timeout-minutes: 340
     env:
       SMOKE: ${{ inputs.smoke }}
+      MODEL_KEY: ${{ secrets.MODEL_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements-ml.txt pyarrow matplotlib
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m ml.own.${{ inputs.module }}
+      - run: pip install -r requirements-ml.txt pyarrow matplotlib cryptography
+      - if: inputs.module != 'vault'
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m ml.own.${{ inputs.module }} ${{ inputs.module == 'vault' && 'test' || '' }}
