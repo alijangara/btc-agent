@@ -1,0 +1,38 @@
+name: Own model (keep the locked file)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+      name:
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODEL_KEY: ${{ secrets.MODEL_KEY }}
+      RUN_ID: ${{ inputs.run_id }}
+      NAME: ${{ inputs.name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q cryptography
+      - run: gh run download "$RUN_ID" -n own-model-locked -D /tmp/art
+      - name: Opens with the key, then is stored locked
+        run: |
+          f=$(find /tmp/art -name '*.locked' | head -1)
+          python -c "import sys; from ml.own.vault import unlock; print('RES opens with the key, MB', round(len(unlock(open(sys.argv[1], 'rb').read())) / 1e6, 1))" "$f"
+          [[ "$NAME" =~ ^[a-z0-9_]+$ ]]
+          mkdir -p ml/own/model && cp "$f" "ml/own/model/$NAME.locked"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ml/own/model && git commit -qm "Own model: locked file $NAME"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && echo "RES stored" && exit 0; sleep 3; done
+          exit 1
