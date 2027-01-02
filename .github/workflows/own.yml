@@ -6,7 +6,7 @@ on:
       module:
         default: stage1
         type: choice
-        options: [stage1, vault]
+        options: [stage1, vault, trend_eye]
       smoke:
         default: "1"
 

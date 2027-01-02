@@ -5,7 +5,7 @@ ROWS = 96
 W = {"d": 360, "h4": 360, "h1": 240, "m5": 288}
 
 
-def view(o, h, l, c, n, greens, line, b):
+def view(o, h, l, c, n, greens, line, b, ROWS=ROWS):
     """Last n candles -> (cols uint8 [n, 5]: low, high, body low, body high, state (0 empty, 1 up, 2 down); rows uint8 [ROWS] line bits)."""
     m = min(n, len(c))
     o, h, l, c = (np.log(x[-m:]) for x in (o, h, l, c))
@@ -49,3 +49,38 @@ def crossings(c, line):
     s = np.sign(c - line)
     s = s[s != 0]
     return int((s[1:] != s[:-1]).sum())
+
+
+def states(o, h, l, c, greens):
+    """State after every daily close by the user's full rule (rules_stage1c.md): 1 up, -1 down, 0 wait."""
+    g = np.array(sorted(greens), float)
+    n = len(c)
+    out = np.zeros(n, np.int8)
+    if not len(g):
+        return out
+    step = float(np.median(np.diff(np.log(g)))) if len(g) > 1 else .2
+    z = np.searchsorted(g, c)
+    T = d = 0  # trend; direction of an unconfirmed break
+    G = lvl = ext = 0.0
+    day = 0
+    for i in range(1, n):
+        if z[i] != z[i - 1]:
+            s = 1 if z[i] > z[i - 1] else -1
+            a = g[z[i] - 1] if s == 1 else g[z[i]]
+            back = d == -s and s * (c[i] - G) > 0  # closes back over the line of the unconfirmed break
+            if not back and (s != d or s * (a - G) > 0):
+                j = z[i] if s == 1 else z[i] - 1
+                b = g[j] if 0 <= j < len(g) else a * np.exp(s * step)
+                d, G, lvl, ext, day = s, a, a + (b - a) / 3, (h if s == 1 else l)[i], i
+        if d:
+            e = (h if d == 1 else l)[i]
+            if d * (e - ext) > 0:
+                ext, day = e, i
+            if d * (c[i] - lvl) > 0:
+                T, d = d, 0
+            elif d * (c[i] - G) < 0 and day < i:
+                d = 0
+            elif d == T:
+                d = 0
+        out[i] = 0 if d else T
+    return out
