@@ -16,7 +16,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     env:
       SMOKE: ${{ inputs.smoke }}
       MODEL_KEY: ${{ secrets.MODEL_KEY }}
@@ -30,3 +30,9 @@ jobs:
       - if: inputs.module != 'vault'
         run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m ml.own.${{ inputs.module }} ${{ inputs.module == 'vault' && 'test' || '' }}
+      - if: inputs.module != 'vault'
+        uses: actions/upload-artifact@v4
+        with:
+          name: own-model-locked
+          path: out/*.locked
+          if-no-files-found: error

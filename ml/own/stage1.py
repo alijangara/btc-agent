@@ -1,4 +1,5 @@
-"""Stage 1 of the user's own model (rules_stage1.md). SMOKE=1: a few coins and two short rounds, to test the code only."""
+"""Stage 1 of the user's own model (rules_stage1b.md; the first training is in the git history). SMOKE=1: a few coins and two short rounds, to test the code only."""
+import io
 import math
 import os
 import time
@@ -11,7 +12,9 @@ from ml.own import data as D
 from ml.own.views import W
 
 SMOKE = os.environ.get("SMOKE") == "1"
-N, MINUTES = (120, 2) if SMOKE else (1800, 150)
+N, ND, MINUTES = (120, 60, 2) if SMOKE else (600, 350, 200)
+START = time.time()
+LIMIT = 325  # minutes for everything
 EPOCHS = 12
 
 
@@ -22,21 +25,28 @@ def main():
     from ml.own.net import Reader, render
     torch.manual_seed(7)
     torch.set_num_threads(os.cpu_count())
-    coins = sorted(D.L.FIXED)
-    held = set(np.random.default_rng(7).choice(coins, 10, replace=False))
+    allc = pd.read_csv("data/paper/universe_2026-12.csv").sym.tolist()
+    new = sorted(set(allc) - set(D.L.FIXED))
+    held = set(np.random.default_rng(8).choice(new, 15, replace=False))
+    coins = sorted(set(allc) | set(D.L.FIXED))
     if SMOKE:
-        coins = sorted(held)[:2] + [c for c in coins if c not in held][:4]
+        coins = sorted(held)[:3] + [c for c in coins if c not in held][:4]
     D.I.setup()
-    got = {}
+    got, dr = {}, []
     with ProcessPoolExecutor(4) as ex:
-        for sym, z, note in ex.map(D.moments, [(c, N, 100 + i) for i, c in enumerate(coins)]):
+        for sym, z, q, note in ex.map(D.moments, [(c, N, 100 + i, 0 if c in held else ND, pd.Timestamp("2025-06-15", tz="UTC")) for i, c in enumerate(coins)]):
             print("RES", sym, "exam" if sym in held else "learn", note, flush=True)
+            if q and sym not in held:
+                dr.append(q)
             if z:
                 t = pd.to_datetime(z[0], utc=True)
                 m = (t >= "2025-07-01") if sym in held else (t < "2025-06-15")
                 got.setdefault(sym in held, []).append([v[np.asarray(m)] for v in z[1:]])
     S = {k: [torch.from_numpy(np.concatenate([g[i] for g in v])) for i in range(len(v[0]))] for k, v in got.items()}
     tr, te = S[False], S[True]
+    DR = [torch.from_numpy(np.concatenate([q[i] for q in dr])) for i in range(3)]
+    print("RES drills", len(DR[2]), "up", round(float((DR[2] > 0).float().mean()), 3), "minutes so far", round((time.time() - START) / 60), flush=True)
+    minutes = min(MINUTES, LIMIT - (time.time() - START) / 60)
     Y, Yt = tr[-1], te[-1]
     mu, sd = Y[:, 3:].mean(0), Y[:, 3:].std(0)
     print("RES learn", len(Y), "exam", len(Yt), "r10 shares", [round(float((Y[:, 1] == i).float().mean()), 3) for i in range(3)], "r60", [round(float((Y[:, 2] == i).float().mean()), 3) for i in range(3)], flush=True)
@@ -87,7 +97,7 @@ def main():
         ls = 0
         for i in torch.randperm(len(Y))[:steps * B].split(B):
             if total is None and done == 30:  # length of the whole training from the measured speed
-                total = int(min(EPOCHS * steps, MINUTES * 60 / ((time.time() - t0) / 30)))
+                total = int(min(EPOCHS * steps, minutes * 60 / ((time.time() - t0) / 30)))
                 print("RES steps", total, "of", EPOCHS * steps, flush=True)
             T = total or EPOCHS * steps
             if done >= T:
@@ -96,13 +106,14 @@ def main():
                 q["lr"] = 2e-3 * min(1, done / 200) * .5 * (1 + math.cos(math.pi * done / T)) + 1e-6
             f = torch.rand(len(i)) < .5
             y = Y[i]
-            o, e = net(batch(tr, i, f))
+            q, fq = torch.randint(len(DR[2]), (B,)), torch.rand(B) < .5
+            o, e = net(batch(tr, i, f), render(DR[0][q], DR[1][q], fq))
             td = (y[:, 0] > 0) ^ f
             z = (y[:, 3:] - mu) / sd
             app = torch.where(f, -y[:, 5] - mu[2], y[:, 5] - mu[2]) / sd[2]
             z = torch.stack([z[:, 0], z[:, 1], app], 1)
             m = (y[:, 0] != 0).float()
-            loss = (F.cross_entropy(o["trend"], td.long(), reduction="none") * m).sum() / m.sum().clamp(min=1)
+            loss = (F.cross_entropy(o["trend"], td.long(), reduction="none") * m).sum() / m.sum().clamp(min=1) + F.cross_entropy(o["drill"], ((DR[2][q] > 0) ^ fq).long())
             loss = loss + F.cross_entropy(o["r10"], y[:, 1].long(), wt[1]) + F.cross_entropy(o["r60"], y[:, 2].long(), wt[2]) + F.smooth_l1_loss(o["reg"], z) * 3
             same = f == f.roll(1)  # a wrong pair must not be recognisable by the upside-down picture
             n = torch.arange(len(i))
@@ -119,6 +130,13 @@ def main():
         exam("learned coins", tr, 2000)
         if total and done >= total:
             break
+    from ml.own.vault import lock
+    buf = io.BytesIO()
+    torch.save({"net": {k: v.half() if v.is_floating_point() else v for k, v in net.state_dict().items()}, "mu": mu, "sd": sd, "rules": "stage1b", "exam": sorted(held)}, buf)
+    os.makedirs("out", exist_ok=True)
+    with open("out/own_eye.locked", "wb") as f:
+        f.write(lock(buf.getvalue()))
+    print("RES model file saved, locked, MB", round(os.path.getsize("out/own_eye.locked") / 1e6, 1), flush=True)
     r = exam("EXAM other coins, later months", te, 20000)
     ok = {"trend": .85, "return10": .80, "noise": .70, "speed": .70, "match": .85}
     for k, v in ok.items():

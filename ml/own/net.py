@@ -40,16 +40,22 @@ class Reader(nn.Module):
         super().__init__()
         self.eyes = nn.ModuleDict({k: Eye(n) for k, n in W.items()})
         self.b = nn.Sequential(nn.Linear(96 * 4, 192), nn.ReLU(), nn.Dropout(.1))
-        self.h = nn.ModuleDict({"trend": nn.Linear(192, 2), "r10": nn.Linear(192, 3), "r60": nn.Linear(192, 3), "reg": nn.Linear(192, 3)})
+        self.h = nn.ModuleDict({"r10": nn.Linear(192, 3), "r60": nn.Linear(192, 3), "reg": nn.Linear(192, 3)})
+        self.t = nn.Sequential(nn.Linear(96, 64), nn.ReLU(), nn.Linear(64, 2))  # trend: from the daily window alone
         self.m = nn.Sequential(nn.Linear(96 * 4, 96), nn.ReLU(), nn.Linear(96, 1))
 
     def see(self, v):
         return [self.eyes[k](v[k]) for k in W]
 
-    def forward(self, v):
+    def forward(self, v, drill=None):
+        """drill: extra daily pictures; their trend answers come back as "drill"."""
+        n = len(v["d"])
+        if drill is not None:
+            v = v | {"d": torch.cat([v["d"], drill])}
         e = self.see(v)
+        t, e[0] = self.t(e[0]), e[0][:n]
         b = self.b(torch.cat(e, 1))
-        return {k: f(b) for k, f in self.h.items()}, e
+        return {k: f(b) for k, f in self.h.items()} | {"trend": t[:n], "drill": t[n:]}, e
 
     def match(self, e, perm):
         """Logit: the 1h and 5m windows belong to the daily and 4h windows."""

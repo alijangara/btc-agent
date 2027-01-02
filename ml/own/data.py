@@ -62,8 +62,34 @@ class Coin:
         return [self.tr[j], self.ret(k, p, s, 10), self.ret(k, p, s, 60), np.log1p(V.crossings(c1, p)), np.log1p(sp), np.clip(ap, -15, 15)]
 
 
+def drills(x, n, rng, before):
+    """Trend drills: real candles of a random timeframe and length, made-up green lines, answer by the user's rule."""
+    out = []
+    for _ in range(n * 3):
+        if len(out) == n:
+            break
+        tf = ("d", "h4", "h1")[rng.integers(3)]
+        ix = {"d": x.d, "h4": x.h4, "h1": x.h}[tf].index
+        last, m = int(ix.searchsorted(before)), int(rng.integers(150, 361))
+        if last <= m + 5:
+            continue
+        e = int(rng.integers(m, last))
+        o, h, l, c = (v[e - m:e] for v in x.A[tf])
+        lo, hi = np.log(l.min()), np.log(h.max())
+        st = (hi - lo) * rng.uniform(.2, 1.1)
+        g = [lo - rng.uniform(0, 1.5) * st]
+        while g[-1] < hi + st:
+            g.append(g[-1] + st * rng.uniform(.7, 1.5))
+        g = np.exp(g)
+        t = V.trend(c, g)[0]
+        if t:
+            p = c[-1] * np.exp((hi - lo) * rng.uniform(-.15, .15))
+            out.append((*V.view(o, h, l, c, V.W["d"], g, p, p * (hi - lo) * rng.uniform(.01, .05)), t))
+    return [np.stack([v[0] for v in out]), np.stack([v[1] for v in out]), np.array([v[2] for v in out], np.float32)] if out else None
+
+
 def moments(a):
-    sym, n, seed = a
+    sym, n, seed, nd, before = a
     try:
         x = Coin(sym)
         C, b5, ix = x.h.close.values, x.pre["b5"], x.h.index
@@ -82,8 +108,9 @@ def moments(a):
             if w:
                 out.append((ix[k].value, *[v for n_ in V.W for v in w[0][n_]], x.answers(k, p, 1 if C[k] > p else -1, w[1])))
         if not out:
-            return sym, None, "no moments"
+            return sym, None, None, "no moments"
         z = list(zip(*out))
-        return sym, [np.array(z[0])] + [np.stack(v) for v in z[1:-1]] + [np.array(z[-1], np.float32)], f"{len(out)} moments"
+        dr = drills(x, nd, rng, before) if nd else None
+        return sym, [np.array(z[0])] + [np.stack(v) for v in z[1:-1]] + [np.array(z[-1], np.float32)], dr, f"{len(out)} moments, {len(dr[2]) if dr else 0} drills"
     except Exception:
-        return sym, None, "FAILED " + traceback.format_exc()[-600:].replace("\n", " | ")
+        return sym, None, None, "FAILED " + traceback.format_exc()[-600:].replace("\n", " | ")
