@@ -18,7 +18,7 @@ from ml.v3 import data as D
 from ml.v3 import lines as LN
 
 SMOKE = os.environ.get("SMOKE") == "1"
-MINUTES, LIMIT, START = (3 if SMOKE else 270), 335, time.time()
+MINUTES, LIMIT, START = (3 if SMOKE else 270), 300, time.time()
 R, N1, N2 = 192, 360, 110
 CUT, EXAM = pd.Timestamp("2025-06-15", tz="UTC"), pd.Timestamp("2025-07-01", tz="UTC")
 LINE = 1e-9
@@ -196,7 +196,7 @@ def main():
         if done == 20:
             tot = int(minutes * 60 / ((time.time() - t0) / 20))
             print("RES steps", tot, "drills", tot * B, flush=True)
-        if tot and done >= tot:
+        if tot and (done >= tot or time.time() - t0 > (minutes + 20) * 60):
             break
         T = tot or 10**6
         for q in opt.param_groups:
